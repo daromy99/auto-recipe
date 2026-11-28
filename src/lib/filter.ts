@@ -1,0 +1,117 @@
+import { GOALS, LEVELS, TOOLS } from './taxonomy';
+
+/** 필터·검색에 필요한 최소 필드. */
+export interface RecipeFilterItem {
+  title: string;
+  description: string;
+  tools: readonly string[];
+  level: string;
+  goals: readonly string[];
+}
+
+export interface FilterState {
+  q: string;
+  tools: string[];
+  levels: string[];
+  goals: string[];
+}
+
+export type FilterGroup = 'tools' | 'levels' | 'goals';
+
+export const FILTER_GROUPS: readonly FilterGroup[] = ['tools', 'levels', 'goals'];
+export const EMPTY_FILTER: FilterState = { q: '', tools: [], levels: [], goals: [] };
+
+/** URL 쿼리 키 ↔ 그룹. */
+export const QUERY_KEYS: Record<FilterGroup, string> = { tools: 'tool', levels: 'level', goals: 'goal' };
+
+const ALLOWED: Record<FilterGroup, readonly string[]> = { tools: TOOLS, levels: LEVELS, goals: GOALS };
+
+/** 검색용 정규화: NFC, 소문자, 공백·기호 제거. */
+export function normalizeText(s: string): string {
+  return s.normalize('NFC').toLowerCase().replace(/[^0-9a-z가-힣]/g, '');
+}
+
+/** 레시피 한 건의 검색 대상 문자열(title + description, 정규화). */
+export function searchHaystack(item: Pick<RecipeFilterItem, 'title' | 'description'>): string {
+  return normalizeText(`${item.title} ${item.description}`);
+}
+
+function toggle(list: string[], value: string): string[] {
+  return list.includes(value) ? list.filter((v) => v !== value) : [...list, value];
+}
+
+/** 칩 토글. 그룹 내 OR 이므로 단순 추가/제거. */
+export function toggleChip(state: FilterState, group: FilterGroup, value: string): FilterState {
+  return { ...state, [group]: toggle(state[group], value) };
+}
+
+export function isEmptyFilter(state: FilterState): boolean {
+  return !state.q.trim() && !state.tools.length && !state.levels.length && !state.goals.length;
+}
+
+export function matchesQuery(haystack: string, q: string): boolean {
+  const tokens = q.split(/\s+/).map(normalizeText).filter(Boolean);
+  return tokens.every((t) => haystack.includes(t));
+}
+
+/** 그룹 내 OR, 그룹 간 AND. */
+export function matchesFilter(item: RecipeFilterItem, state: FilterState): boolean {
+  if (state.tools.length && !item.tools.some((t) => state.tools.includes(t))) return false;
+  if (state.levels.length && !state.levels.includes(item.level)) return false;
+  if (state.goals.length && !item.goals.some((g) => state.goals.includes(g))) return false;
+  return matchesQuery(searchHaystack(item), state.q);
+}
+
+export function filterRecipes<T extends RecipeFilterItem>(items: T[], state: FilterState): T[] {
+  return items.filter((it) => matchesFilter(it, state));
+}
+
+export interface ChipCounts {
+  tools: Record<string, number>;
+  levels: Record<string, number>;
+  goals: Record<string, number>;
+}
+
+/** 칩별 레시피 수. 모든 허용 값을 0 으로 초기화하므로 0건 칩도 키가 존재한다. */
+export function countByChip(recipes: ReadonlyArray<Pick<RecipeFilterItem, 'tools' | 'level' | 'goals'>>): ChipCounts {
+  const counts: ChipCounts = {
+    tools: Object.fromEntries(TOOLS.map((t) => [t, 0])),
+    levels: Object.fromEntries(LEVELS.map((l) => [l, 0])),
+    goals: Object.fromEntries(GOALS.map((g) => [g, 0])),
+  };
+  for (const r of recipes) {
+    for (const t of new Set(r.tools)) if (t in counts.tools) counts.tools[t]++;
+    if (r.level in counts.levels) counts.levels[r.level]++;
+    for (const g of new Set(r.goals)) if (g in counts.goals) counts.goals[g]++;
+  }
+  return counts;
+}
+
+// ---------- URL 쿼리 동기화 (?tool=a,b&level=x&goal=y&q=...) ----------
+
+function pick(raw: string | null, allowed: readonly string[]): string[] {
+  if (!raw) return [];
+  const out: string[] = [];
+  for (const v of raw.split(',')) if (allowed.includes(v) && !out.includes(v)) out.push(v);
+  return out;
+}
+
+export function parseQuery(search: string): FilterState {
+  const p = new URLSearchParams(search);
+  return {
+    q: (p.get('q') ?? '').slice(0, 100),
+    tools: pick(p.get(QUERY_KEYS.tools), ALLOWED.tools),
+    levels: pick(p.get(QUERY_KEYS.levels), ALLOWED.levels),
+    goals: pick(p.get(QUERY_KEYS.goals), ALLOWED.goals),
+  };
+}
+
+export function serializeQuery(state: FilterState): string {
+  const p = new URLSearchParams();
+  if (state.tools.length) p.set(QUERY_KEYS.tools, state.tools.join(','));
+  if (state.levels.length) p.set(QUERY_KEYS.levels, state.levels.join(','));
+  if (state.goals.length) p.set(QUERY_KEYS.goals, state.goals.join(','));
+  if (state.q.trim()) p.set('q', state.q.trim());
+  const s = p.toString();
+  return s ? `?${s}` : '';
+}

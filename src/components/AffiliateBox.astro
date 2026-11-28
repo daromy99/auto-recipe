@@ -1,0 +1,35 @@
+---
+import affiliates from '../data/affiliates.json';
+
+interface AffiliateEntry {
+  label?: string;
+  url?: string;
+  description?: string;
+}
+
+interface Props {
+  /** 레시피 frontmatter 의 affiliates[] 키 목록 */
+  keys?: string[];
+}
+const { keys = [] } = Astro.props;
+const table = affiliates as Record<string, AffiliateEntry>;
+const items = keys
+  .map((k) => ({ key: k, ...table[k] }))
+  .filter((it): it is { key: string; label?: string; url: string; description?: string } => typeof it.url === 'string' && it.url.trim().length > 0);
+---
+
+{
+  items.length > 0 && (
+    <aside class="notice notice--info my-6" aria-label="제휴 링크">
+      <ul class="space-y-2">
+        {items.map((it) => (
+          <li>
+            <a href={it.url} rel="sponsored nofollow noopener" target="_blank" class="font-bold">{it.label ?? it.key}</a>
+            {it.description && <span class="ml-1">— {it.description}</span>}
+          </li>
+        ))}
+      </ul>
+      <p class="mt-2 text-xs opacity-80">이 글에는 제휴 링크가 포함될 수 있습니다. 링크를 통해 구매하시면 운영자가 소정의 수수료를 받을 수 있으며, 가격에는 영향이 없습니다.</p>
+    </aside>
+  )
+}

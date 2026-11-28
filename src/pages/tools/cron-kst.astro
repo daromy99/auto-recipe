@@ -1,0 +1,211 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import AdSlot from '../../components/AdSlot.astro';
+import { breadcrumbLd, webAppLd } from '../../lib/jsonld';
+import { describeSpec, explainUtcCron, kstToUtcCron, type CronSpec } from '../../lib/cron';
+
+const PATH = '/tools/cron-kst';
+const defaultSpec: CronSpec = { kind: 'daily', hour: 6, minute: 0 };
+const defaultResult = kstToUtcCron(defaultSpec);
+const defaultYaml = `on:\n  schedule:\n    - cron: '${defaultResult.cron}'  # ${describeSpec(defaultSpec)}`;
+const defaultExplainInput = '0 21 * * *';
+const defaultExplain = explainUtcCron(defaultExplainInput);
+
+const selectCls = 'mt-1 block w-full min-h-11 rounded-lg border border-line bg-white px-3 py-2 text-base';
+const labelCls = 'block text-sm font-semibold';
+const dayNames = ['일', '월', '화', '수', '목', '금', '토'];
+const hours = Array.from({ length: 24 }, (_, i) => i);
+const minutes = Array.from({ length: 60 }, (_, i) => i);
+const monthDays = Array.from({ length: 31 }, (_, i) => i + 1);
+const pad2 = (n: number) => String(n).padStart(2, '0');
+
+const modes = [
+  { id: 'daily', label: '매일' },
+  { id: 'weekly', label: '매주 요일 선택' },
+  { id: 'monthly', label: '매월' },
+  { id: 'everyNHours', label: 'N시간마다' },
+];
+const presets = [
+  { id: 'morning6', label: '매일 아침 6시' },
+  { id: 'weekday9', label: '평일 오전 9시' },
+  { id: 'every6h', label: '6시간마다' },
+];
+
+const faqs = [
+  {
+    q: '왜 UTC로 바꿔야 하나요?',
+    a: 'GitHub Actions의 schedule은 항상 UTC 기준으로 동작합니다. 한국 시간(KST)은 UTC보다 9시간 빠르므로, 한국 시간 오전 6시에 돌리려면 전날 21시(UTC)로 써야 합니다. 이 변환기는 그 계산과 요일·날짜 이동을 대신해 줍니다.',
+  },
+  {
+    q: '정해 둔 시각에 정확히 실행되나요?',
+    a: '아니요. GitHub는 스케줄 작업이 몰리는 시간대(특히 정각)에 실행을 늦추거나 일부를 건너뛸 수 있습니다. 분을 7, 23처럼 비켜 두면 지연이 줄어드는 경우가 많고, 몇 분~수십 분 늦을 수 있다는 전제로 설계하세요.',
+  },
+  {
+    q: '매월 1일 오전 6시 같은 설정은 왜 경고가 뜨나요?',
+    a: 'KST 오전 9시 이전은 UTC로는 전날입니다. 매월 1일 아침은 UTC로 "전월 말일"인데, 말일은 달마다 28~31일로 달라서 cron 한 줄로 정확히 쓸 수 없습니다. 28~31일에 실행하고 스크립트에서 KST 날짜가 1일인지 확인하거나, 시각을 오전 9시 이후로 옮기세요.',
+  },
+  {
+    q: '5분보다 짧은 간격도 되나요?',
+    a: 'GitHub Actions 스케줄의 최소 간격은 5분입니다. 그보다 짧게 쓰면 동작하지 않거나 무시됩니다. 이 변환기는 시간 단위(N시간마다)까지만 만들어 줍니다.',
+  },
+  {
+    q: '입력한 값은 어디로 전송되나요?',
+    a: '전송되지 않습니다. 변환은 모두 브라우저 안에서 이뤄지고, 서버에 저장하거나 보내지 않습니다.',
+  },
+];
+---
+
+<BaseLayout
+  title="KST → UTC Cron 변환기 (GitHub Actions 스케줄)"
+  description="한국 시간 기준 실행 일정을 GitHub Actions의 UTC cron 식과 YAML 스니펫으로 바꿔 주고, 다음 실행 시각을 KST로 미리 보여 줍니다. 입력값은 브라우저 밖으로 나가지 않습니다."
+  path={PATH}
+  jsonLd={[
+    breadcrumbLd([{ name: '홈', path: '/' }, { name: '무료 툴', path: '/tools' }, { name: 'KST → UTC Cron 변환기', path: PATH }]),
+    webAppLd({ name: 'KST → UTC Cron 변환기', description: '한국 시간 실행 일정을 GitHub Actions UTC cron 식으로 바꿔 주는 무료 변환기' }, PATH),
+  ]}
+>
+  <Breadcrumbs items={[{ name: '홈', href: '/' }, { name: '무료 툴', href: '/tools' }, { name: 'KST → UTC Cron 변환기' }]} />
+  <main class="container-x py-6">
+    <h1 class="text-2xl font-extrabold">KST → UTC Cron 변환기</h1>
+    <p class="mt-2 text-muted">
+      &ldquo;매일 아침 6시&rdquo; 같은 한국 시간 일정을 GitHub Actions에 붙여 넣을 UTC cron 식으로 바꿔 줍니다. 입력값은 서버로 전송되지 않습니다.
+    </p>
+
+    <section class="mt-5" aria-labelledby="gen-title">
+      <h2 id="gen-title" class="section-title">한국 시간 → UTC cron</h2>
+      <div class="grid gap-4 rounded-xl border border-line bg-surface p-4" id="cron-form">
+        <div>
+          <span class={labelCls}>자주 쓰는 설정</span>
+          <div class="mt-1 flex flex-wrap gap-2">
+            {presets.map((p) => <button type="button" class="chip" data-preset={p.id}>{p.label}</button>)}
+          </div>
+        </div>
+
+        <div>
+          <span class={labelCls} id="kind-label">반복 방식</span>
+          <div class="mt-1 flex flex-wrap gap-2" role="group" aria-labelledby="kind-label">
+            {modes.map((m) => <button type="button" class="chip" data-kind={m.id} aria-pressed={m.id === 'daily' ? 'true' : 'false'}>{m.label}</button>)}
+          </div>
+        </div>
+
+        <fieldset data-panel="weekly" hidden class="min-w-0">
+          <legend class={labelCls}>요일 (한국 시간 기준)</legend>
+          <div class="mt-1 flex flex-wrap gap-2">
+            {dayNames.map((d, i) => <button type="button" class="chip" data-day={i} aria-pressed={i === 1 ? 'true' : 'false'}>{d}</button>)}
+          </div>
+        </fieldset>
+
+        <div class="grid grid-cols-2 gap-4 sm:grid-cols-4">
+          <label class={labelCls} data-panel="monthly" hidden>
+            <span>일</span>
+            <select id="sel-day" class={selectCls}>
+              {monthDays.map((d) => <option value={d} selected={d === 1}>{d}일</option>)}
+            </select>
+          </label>
+          <label class={labelCls} data-panel="everyNHours" hidden>
+            <span>간격</span>
+            <select id="sel-n" class={selectCls}>
+              {[1, 2, 3, 4, 6, 8, 12].map((n) => <option value={n} selected={n === 6}>{n}시간마다</option>)}
+            </select>
+          </label>
+          <label class={labelCls} data-panel="time">
+            <span>시 (KST)</span>
+            <select id="sel-hour" class={selectCls}>
+              {hours.map((h) => <option value={h} selected={h === 6}>{pad2(h)}시</option>)}
+            </select>
+          </label>
+          <label class={labelCls}>
+            <span id="minute-label">분</span>
+            <select id="sel-minute" class={selectCls}>
+              {minutes.map((m) => <option value={m} selected={m === 0}>{pad2(m)}분</option>)}
+            </select>
+          </label>
+        </div>
+        <p class="hidden text-xs text-muted" data-panel="everyNHours">N시간마다는 한국 시간 0시를 기준으로 24시간을 N등분해요(예: 6시간마다 = KST 0·6·12·18시). 24의 약수만 선택할 수 있어요.</p>
+      </div>
+
+      <div class="mt-4" aria-live="polite">
+        <p id="cron-error" class="notice notice--danger mb-3" hidden></p>
+        <h3 class="text-base font-bold">UTC cron 식</h3>
+        <div class="mt-1 flex flex-wrap items-center gap-2">
+          <code id="cron-out" class="rounded-lg bg-code-bg px-3 py-2 font-mono text-lg font-bold text-code-fg">{defaultResult.cron}</code>
+          <button type="button" class="btn btn-secondary" data-copy-target="cron-out">복사</button>
+        </div>
+        <p id="cron-desc" class="mt-1 text-sm text-muted">{defaultResult.utcDescription}</p>
+
+        <ul id="cron-warnings" class="mt-3 space-y-2">
+          {defaultResult.warnings.map((w) => <li class="notice">{w}</li>)}
+        </ul>
+
+        <h3 class="mt-4 text-base font-bold">워크플로 YAML</h3>
+        <div class="code-block">
+          <span class="code-block__lang">yaml</span>
+          <button type="button" class="copy-btn" data-copy-target="yaml-out">복사</button>
+          <pre><code id="yaml-out">{defaultYaml}</code></pre>
+        </div>
+
+        <h3 class="mt-4 text-base font-bold">다음 실행 5회 (한국 시간)</h3>
+        <ol id="next-runs" class="mt-1 list-decimal pl-6">
+          <li class="text-muted">자바스크립트를 켜면 다음 실행 시각이 표시돼요.</li>
+        </ol>
+      </div>
+    </section>
+
+    <AdSlot variant="list" slot="tool-below" />
+
+    <section class="mt-6" aria-labelledby="rev-title">
+      <h2 id="rev-title" class="section-title">UTC cron → 한국 시간 설명</h2>
+      <p class="text-sm text-muted">이미 가지고 있는 cron 식을 붙여 넣으면 한국 시간 기준으로 풀어 줍니다. 분·시는 <code class="code-inline">*</code>, 숫자, 콤마, 범위, <code class="code-inline">*/n</code>을 지원하고, 일·월·요일은 숫자만 지원해요.</p>
+      <label class={`${labelCls} mt-3`}>
+        <span>UTC cron 식 (5개 필드)</span>
+        <input id="explain-in" class={`${selectCls} font-mono`} type="text" value={defaultExplainInput} spellcheck="false" autocomplete="off" />
+      </label>
+      <div class="mt-3" aria-live="polite">
+        <p id="explain-out" class="text-lg font-bold">{defaultExplain.supported ? defaultExplain.description : defaultExplain.reason}</p>
+        <ul id="explain-notes" class="mt-1 list-disc space-y-1 pl-5 text-sm text-muted">
+          {defaultExplain.supported && defaultExplain.notes.map((n) => <li>{n}</li>)}
+        </ul>
+        <ol id="explain-runs" class="mt-2 list-decimal pl-6 text-sm"></ol>
+      </div>
+    </section>
+
+    <section class="mt-8" aria-labelledby="warn-title">
+      <h2 id="warn-title" class="section-title">GitHub 스케줄 주의사항</h2>
+      <div class="notice">
+        <ul class="list-disc space-y-1.5 pl-5">
+          <li><strong>지연·누락 가능</strong>: 혼잡한 시간대(특히 정각)에는 실행이 늦어지거나 일부가 건너뛰어질 수 있어요. 분을 7·23처럼 비켜 두세요.</li>
+          <li><strong>최소 간격 5분</strong>: 5분보다 짧은 간격은 지원되지 않아요.</li>
+          <li><strong>60일 무활동 시 비활성화</strong>: 공개 저장소에서 60일 동안 활동이 없으면 스케줄이 자동으로 꺼져요. 가끔 heartbeat 커밋(또는 워크플로 수동 실행 후 재활성화)이 필요해요.</li>
+          <li><strong>기본 브랜치에서만</strong>: schedule은 저장소의 기본 브랜치에 있는 워크플로 파일만 읽어요. 다른 브랜치에서 고쳐도 병합 전에는 반영되지 않아요.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="prose-kr mt-8" aria-labelledby="howto-title">
+      <h2 id="howto-title">사용법</h2>
+      <ol>
+        <li>자주 쓰는 설정을 누르거나, 반복 방식과 한국 시간 기준 시각을 직접 고릅니다.</li>
+        <li>아래 UTC cron 식이나 YAML을 복사해 워크플로 파일(<code>.github/workflows/*.yml</code>)의 <code>on.schedule</code>에 붙여 넣습니다.</li>
+        <li>&lsquo;다음 실행 5회&rsquo;가 의도한 한국 시간과 맞는지 확인합니다.</li>
+      </ol>
+      <p>스케줄로 AI 요약·수집 작업을 돌려 보고 싶다면 <a href="/recipes">레시피 목록</a>에서 GitHub Actions 레시피를 찾아보세요.</p>
+    </section>
+
+    <section class="mt-8" aria-labelledby="faq-title">
+      <h2 id="faq-title" class="section-title">자주 묻는 질문</h2>
+      {
+        faqs.map((f) => (
+          <details class="faq">
+            <summary>{f.q}</summary>
+            <p>{f.a}</p>
+          </details>
+        ))
+      }
+    </section>
+  </main>
+</BaseLayout>
+
+<script>
+  import '../../scripts/cron-tool';
+</script>

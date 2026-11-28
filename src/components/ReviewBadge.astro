@@ -1,0 +1,15 @@
+---
+import { formatDotted } from '../lib/date';
+
+interface Props {
+  reviewStatus: 'draft' | 'verified';
+  /** YYYY-MM-DD (verified 일 때) */
+  verifiedAt?: string;
+  large?: boolean;
+}
+const { reviewStatus, verifiedAt, large = false } = Astro.props;
+const verified = reviewStatus === 'verified';
+const label = verified ? `검수 완료${verifiedAt ? ` · ${formatDotted(verifiedAt)}` : ''}` : '초안(검수 중)';
+---
+
+<span class:list={['status-badge', { 'status-badge--lg': large }]} data-tone={verified ? 'verified' : 'draft'}>{label}</span>

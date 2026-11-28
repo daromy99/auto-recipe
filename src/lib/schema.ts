@@ -1,0 +1,31 @@
+import { z } from 'astro/zod';
+import { GOALS, LEVELS, TOOLS } from './taxonomy';
+
+// YAML 은 따옴표 없는 2026-11-29 를 Date 로 파싱하므로 문자열로 되돌린 뒤 검증한다.
+const ymd = z.preprocess(
+  (v) => (v instanceof Date ? v.toISOString().slice(0, 10) : v),
+  z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'YYYY-MM-DD 형식이어야 합니다'),
+);
+
+export const RecipeSchema = z
+  .object({
+    title: z.string().min(1),
+    description: z.string().min(1).max(160),
+    tools: z.array(z.enum(TOOLS)).min(1),
+    level: z.enum(LEVELS),
+    goals: z.array(z.enum(GOALS)).min(1),
+    reviewStatus: z.enum(['draft', 'verified']),
+    verifiedAt: ymd.optional(),
+    updatedAt: ymd,
+    estimatedMinutes: z.number().int().positive().optional(),
+    prerequisites: z.array(z.string()).default([]),
+    affiliates: z.array(z.string()).default([]),
+    featured: z.boolean().default(false),
+  })
+  .superRefine((v, ctx) => {
+    if (v.reviewStatus === 'verified' && !v.verifiedAt) {
+      ctx.addIssue({ code: 'custom', path: ['verifiedAt'], message: 'reviewStatus: verified 이면 verifiedAt 이 필요합니다' });
+    }
+  });
+
+export type Recipe = z.infer<typeof RecipeSchema>;

@@ -1,0 +1,63 @@
+name: deploy-preview
+
+# 별도 Worker(auto-recipe-preview)에 테스트 배포한다. 실서비스 Worker(auto-recipe)를 덮어쓰지 않는다.
+# SITE_ENV=preview 이므로 전 페이지 noindex, nofollow. 수동 실행만 허용.
+on:
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-preview
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check Cloudflare secrets (값은 출력하지 않음)
+        env:
+          CF_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CF_ACCOUNT: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          missing=0
+          if [ -n "$CF_TOKEN" ]; then echo "CLOUDFLARE_API_TOKEN: 등록됨"; else echo "::error::CLOUDFLARE_API_TOKEN Secret 이 없습니다. Settings → Secrets and variables → Actions 에 등록하세요."; missing=1; fi
+          if [ -n "$CF_ACCOUNT" ]; then echo "CLOUDFLARE_ACCOUNT_ID: 등록됨"; else echo "::error::CLOUDFLARE_ACCOUNT_ID Secret 이 없습니다. Settings → Secrets and variables → Actions 에 등록하세요."; missing=1; fi
+          exit $missing
+
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - run: npm test
+
+      - run: npm run check
+
+      - name: Build (preview)
+        env:
+          SITE_ENV: preview
+          # 프로덕션 가드는 production 에서만 동작하므로 미등록이어도 빌드는 된다.
+          PUBLIC_SITE_URL: ${{ vars.PREVIEW_SITE_URL || secrets.PREVIEW_SITE_URL || vars.PUBLIC_SITE_URL || secrets.PUBLIC_SITE_URL }}
+        run: npm run build
+
+      - name: Deploy to workers.dev
+        id: deploy
+        uses: cloudflare/wrangler-action@v4
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: deploy --name auto-recipe-preview
+
+      - name: Show URL
+        env:
+          DEPLOY_URL: ${{ steps.deploy.outputs.deployment-url }}
+        run: |
+          echo "배포 주소: $DEPLOY_URL"
+          echo "### 테스트 배포 주소: $DEPLOY_URL" >> "$GITHUB_STEP_SUMMARY"

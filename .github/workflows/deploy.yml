@@ -1,0 +1,70 @@
+name: deploy
+
+# main 에 push 되면 테스트 → 타입 체크 → 프로덕션 빌드 → Cloudflare Workers 배포.
+# Cloudflare 키가 없으면 배포 단계만 건너뛰고 안내를 남긴다 (빌드·테스트는 항상 수행).
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      # secrets 는 if: 에서 직접 못 쓰므로 등록 여부(true/false)만 노출한다.
+      HAS_CF_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN != '' && secrets.CLOUDFLARE_ACCOUNT_ID != '' }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - run: npm test
+
+      - run: npm run check
+
+      - name: Build (production)
+        env:
+          SITE_ENV: production
+          # Variables 우선, 없으면 같은 이름의 Secret 도 읽는다 (어느 탭에 등록해도 동작).
+          PUBLIC_SITE_URL: ${{ vars.PUBLIC_SITE_URL || secrets.PUBLIC_SITE_URL }}
+          PUBLIC_SITE_NAME: ${{ vars.PUBLIC_SITE_NAME || secrets.PUBLIC_SITE_NAME }}
+          PUBLIC_ADSENSE_CLIENT: ${{ vars.PUBLIC_ADSENSE_CLIENT || secrets.PUBLIC_ADSENSE_CLIENT }}
+          PUBLIC_ADSENSE_SLOT_RECIPE: ${{ vars.PUBLIC_ADSENSE_SLOT_RECIPE || secrets.PUBLIC_ADSENSE_SLOT_RECIPE }}
+          PUBLIC_ADSENSE_SLOT_LIST: ${{ vars.PUBLIC_ADSENSE_SLOT_LIST || secrets.PUBLIC_ADSENSE_SLOT_LIST }}
+          PUBLIC_CONTACT_EMAIL: ${{ vars.PUBLIC_CONTACT_EMAIL || secrets.PUBLIC_CONTACT_EMAIL }}
+        run: npm run build
+
+      - name: Deploy to Cloudflare Workers
+        if: env.HAS_CF_TOKEN == 'true'
+        uses: cloudflare/wrangler-action@v4
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: deploy
+
+      - name: Skip deploy notice
+        if: env.HAS_CF_TOKEN != 'true'
+        run: |
+          {
+            echo "### 배포를 건너뛰었습니다 (Cloudflare 키 미등록)"
+            echo ""
+            echo "테스트와 빌드는 통과했습니다. 배포하려면 저장소 Settings → Secrets and variables → Actions 에 다음 Secrets 를 등록하세요."
+            echo ""
+            echo "- \`CLOUDFLARE_API_TOKEN\` (Workers 편집 권한 토큰)"
+            echo "- \`CLOUDFLARE_ACCOUNT_ID\`"
+            echo ""
+            echo "또한 \`PUBLIC_SITE_URL\` (실제 도메인) 을 Variables 에 등록해야 프로덕션 빌드 가드를 통과합니다."
+          } >> "$GITHUB_STEP_SUMMARY"
