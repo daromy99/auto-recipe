@@ -1,29 +1,32 @@
 ---
-title: "Claude Code Plan Mode로 MVP 서비스 설계·테스트까지 끝내는 법"
+title: "설계부터 테스트까지 MVP 한 번에 (Claude Code Plan Mode)"
 description: "기획서(PRD) 파일을 주고 Plan Mode로 계획을 세운 뒤, 단계별로 구현을 맡기고 테스트·빌드·브라우저로 검증하는 작업 흐름과 CLAUDE.md 뼈대를 정리했습니다."
 tools: [claude-code]
 level: setup
 goals: [website]
-reviewStatus: draft
+reviewStatus: verified
+verifiedAt: 2026-11-29
 updatedAt: 2026-11-29
 estimatedMinutes: 60
 prerequisites:
   - Claude Code 설치와 로그인 완료
   - Node.js 22 이상과 git
   - 만들 서비스를 설명하는 기획서(PRD) 문서 한 장
-affiliates: []
+monthlyCost: "구독·API 요금"
+alwaysOnPc: false
+requiredAccounts: ["Claude"]
 featured: false
 ---
 
 ## ① 한눈에 요약
 
-처음부터 "만들어 줘" 하고 시키면 방향이 어긋난 채 코드가 쌓이기 쉽습니다. Claude Code의 Plan Mode는 파일을 고치지 않고 읽기·조사·질문만 하는 모드라서, 코드를 쓰기 전에 계획을 먼저 합의하는 데 알맞습니다. 이 레시피의 흐름은 다음과 같습니다.
+처음부터 "만들어 줘" 하고 시키면 방향이 어긋난 채 코드가 쌓이기 쉽습니다. Claude Code의 Plan Mode는 소스 파일을 고치지 않고 파일 읽기·탐색용 명령 실행·질문을 거쳐 계획만 작성하는 모드라서([권한 모드 문서](https://code.claude.com/docs/en/permission-modes), 2026-11-29 확인), 코드를 쓰기 전에 계획을 먼저 합의하는 데 알맞습니다. 이 레시피의 흐름은 다음과 같습니다.
 
 1. 기획서(PRD) 파일을 저장소에 둔다.
 2. Plan Mode로 들어가 PRD 파일을 읽게 한다.
 3. 기존 저장소의 패턴을 먼저 조사하게 한다.
 4. 모호한 부분은 질문을 받아 결정한다.
-5. 검증 방법까지 들어 있는 계획 파일을 만들게 한다.
+5. 검증 방법까지 들어 있는 계획을 작성하게 한다. 계획은 승인 전까지 Claude Code의 계획 파일에만 기록되므로, 승인 후 `docs/IMPLEMENTATION_PLAN.md` 로 옮겨 저장하게 한다.
 6. 계획을 승인한다.
 7. 단계별로 구현을 위임한다. 계획과 검증은 더 큰 모델이, 구현은 더 저렴한 모델이 맡는 식으로 나눌 수 있다.
 8. 단계가 끝날 때마다 테스트, 타입 검사, 빌드, 브라우저 확인을 한다.
@@ -31,7 +34,7 @@ featured: false
 
 시간이 얼마나 걸리는지는 서비스 크기와 검증 수준에 따라 크게 달라집니다. 이 글은 속도를 약속하지 않고, 어긋남을 줄이는 순서에 초점을 둡니다.
 
-> Claude Code의 모드 이름, 단축키, 모델 선택 방법은 버전에 따라 바뀝니다. 2026-11 기준 설명이며, 공식 문서를 함께 확인하세요.
+> Plan Mode는 대화 중 `Shift+Tab` 으로 모드를 바꾸거나 `claude --permission-mode plan` 으로 시작해 들어갈 수 있습니다([공통 워크플로 문서](https://code.claude.com/docs/en/common-workflows), 2026-11-29 확인). 모드 이름, 단축키, 모델 선택 방법은 버전에 따라 바뀌므로 공식 문서를 함께 확인하세요.
 
 ## ② 준비물
 

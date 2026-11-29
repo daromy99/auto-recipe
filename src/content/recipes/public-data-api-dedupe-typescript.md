@@ -1,26 +1,29 @@
 ---
-title: "공공데이터포털 API 연동 및 중복 제거 TypeScript 패턴"
-description: "공공데이터포털 API의 인증키·403 문제를 피하고, 원본 필드 해시로 변경분만 저장하며 삭제·급감을 안전하게 처리하는 TypeScript 코드를 정리했습니다."
+title: "공공데이터 API 수집·중복 제거 (공공데이터포털 + TypeScript)"
+description: "공공데이터포털 API의 인증키·승인 오류를 확인하고, 원본 필드 해시로 변경분만 저장하며 삭제·급감을 안전하게 처리하는 TypeScript 코드를 정리했습니다."
 tools: [public-data, github-actions]
 level: pipeline
 goals: [collect-summarize]
-reviewStatus: draft
+reviewStatus: verified
+verifiedAt: 2026-11-29
 updatedAt: 2026-11-29
 estimatedMinutes: 60
 prerequisites:
   - 공공데이터포털 회원가입과 사용할 API의 활용 신청
   - Node.js 22 이상과 TypeScript 기본 지식
   - 수집 결과를 JSON 파일로 저장해 git으로 관리하려는 계획
-affiliates: []
+monthlyCost: "0원(무료 한도 내)"
+alwaysOnPc: false
+requiredAccounts: ["공공데이터포털", "GitHub"]
 featured: false
 ---
 
 ## ① 한눈에 요약
 
-공공데이터포털의 오픈 API를 매일 수집해 파일로 저장할 때 반복해서 만나는 문제를 정리한 패턴 모음입니다. 이전에 운영한 공공데이터 사이트에서 겪은 시행착오를 일반화했습니다.
+공공데이터포털의 오픈 API를 매일 수집해 파일로 저장할 때 반복해서 만나는 문제를 정리한 패턴 모음입니다. 공공데이터 수집에서 흔히 겪는 시행착오를 일반화했습니다.
 
-- 인증키는 포털이 보여 주는 두 종류(Encoding, Decoding) 중 Decoding 키를 저장하고, 코드에서 URL 인코딩을 한 번만 한다. 이중 인코딩을 피하기 위해서다.
-- 활용 신청이 승인되기 전에는 호출해도 HTTP 403이 나올 수 있다. 데이터셋마다 신청과 승인이 따로 필요하다.
+- 인증키는 포털이 보여 주는 두 종류(Encoding, Decoding) 중 Decoding 키를 저장하고, 코드에서 URL 인코딩을 한 번만 한다. 이중 인코딩을 피하기 위해서다. 데이터셋 명세의 `serviceKey` 예시도 함께 확인한다.
+- 활용 신청이 승인되기 전이나 키가 잘못됐을 때 HTTP 403이 나오기도 하지만, 많은 API는 HTTP 200 응답 본문에 결과 코드를 담아 오류를 알린다(데이터셋 명세 예: 20 서비스 접근 거부, 22 일일 호출 한도 초과, 30 등록되지 않은 키, 31 기한 만료). 상태 코드와 결과 코드를 함께 확인한다. 데이터셋마다 신청과 승인이 따로 필요하다.
 - 항목의 고유 ID는 `{source}-{sourceId}` 형태로 만든다.
 - 변경 감지는 정렬된 키의 canonical JSON을 만들어 sha256으로 해시한다. 해시는 원본(RAW) 필드에만 적용한다.
 - 내용이 바뀐 항목만 파일에 쓰고, 키를 정렬해 저장해서 git diff를 작게 유지한다.
@@ -89,11 +92,17 @@ export async function fetchPage(page: number, perPage = 100): Promise<unknown> {
     throw new Error('HTTP 403: 활용 신청 승인 여부와 키 종류(Decoding)를 확인하세요');
   }
   if (!res.ok) throw new Error(`HTTP ${res.status}`);
-  return res.json();
+  const body = (await res.json()) as { response?: { header?: { resultCode?: string; resultMsg?: string } } };
+  // 많은 API가 HTTP 200 + 결과 코드로 오류를 알린다. 필드 경로는 데이터셋 명세에 맞게 고친다.
+  const code = body.response?.header?.resultCode;
+  if (code && code !== '00') {
+    throw new Error(`API 결과 코드 ${code}: ${body.response?.header?.resultMsg ?? ''}`);
+  }
+  return body;
 }
 ```
 
-포털마다 키 파라미터 이름은 데이터셋 안내문에서 확인합니다. 위 `serviceKey` 는 예시입니다. 오류 로그에는 URL 전체를 찍지 마세요. 키가 쿼리에 들어 있기 때문입니다.
+키·페이지·형식 파라미터 이름(`serviceKey`, `page`, `perPage`, `returnType`)과 결과 코드 필드 위치는 데이터셋마다 다르므로 안내문에서 확인합니다. 위 코드는 예시입니다. 오류 로그에는 URL 전체를 찍지 마세요. 키가 쿼리에 들어 있기 때문입니다.
 
 ### 2) 고유 ID와 정규화
 
@@ -241,7 +250,7 @@ describe('hashRaw', () => {
 
 ## ⑤ 단계
 
-1. 공공데이터포털에서 사용할 API의 활용 신청을 합니다. 승인 전에는 403이 날 수 있으니 신청을 먼저 해 둡니다.
+1. 공공데이터포털에서 사용할 API의 활용 신청을 합니다. 승인 전에는 403이나 접근 거부 결과 코드가 올 수 있으니 신청을 먼저 해 둡니다.
 2. 마이페이지에서 인증키를 확인하고 Decoding 키를 환경변수 `DATA_API_KEY` 에 넣습니다. 로컬에서는 `.env` 파일을 쓰되 `.gitignore` 에 추가합니다.
 3. 데이터셋 안내 문서에서 요청 주소, 파라미터 이름, 응답 필드를 확인하고 `fetchPage` 와 정규화 코드를 맞춥니다.
 4. 응답 중 원본 그대로인 필드만 `raw` 에 넣습니다. 분류 결과나 요약처럼 우리가 만든 값은 `derived` 로 분리합니다.
@@ -254,7 +263,7 @@ describe('hashRaw', () => {
 
 | 증상 | 원인 | 해결 |
 | --- | --- | --- |
-| HTTP 403 | 해당 데이터셋의 활용 신청이 승인되지 않았거나 키가 잘못됨 | 포털에서 신청 상태와 승인 여부를 확인한다. 데이터셋마다 신청이 따로 필요하다 |
+| HTTP 403, 또는 HTTP 200인데 결과 코드 20·30·31 | 해당 데이터셋의 활용 신청이 승인되지 않았거나 키가 잘못됨·만료됨 | 포털에서 신청 상태와 승인 여부를 확인한다. 데이터셋마다 신청이 따로 필요하다 |
 | 키가 맞는데 인증 오류 | Encoding 키를 코드가 한 번 더 인코딩함(이중 인코딩) | Decoding 키를 저장하고 코드에서 한 번만 인코딩한다 |
 | 로그에 키가 노출됨 | 오류 메시지에 요청 URL을 그대로 출력 | URL 대신 상태 코드와 데이터셋 이름만 기록한다. 노출됐다면 키를 재발급한다 |
 | 매일 모든 파일이 바뀐 것으로 나옴 | JSON 키 순서가 일정하지 않거나 공백 처리 차이 | 정렬된 키로 저장하고 `\r\n` 을 `\n` 으로 정규화한다 |

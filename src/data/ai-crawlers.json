@@ -1,0 +1,110 @@
+[
+  {
+    "id": "gptbot",
+    "userAgent": "GPTBot",
+    "operator": "OpenAI",
+    "purpose": "학습용 수집 (OpenAI 생성형 AI 모델 학습에 쓰일 수 있는 콘텐츠 수집)",
+    "category": "training",
+    "sourceUrl": "https://developers.openai.com/api/docs/bots",
+    "verifiedAt": "2026-11-29"
+  },
+  {
+    "id": "oai-searchbot",
+    "userAgent": "OAI-SearchBot",
+    "operator": "OpenAI",
+    "purpose": "검색 결과 노출 (ChatGPT 검색 기능에 사이트 노출)",
+    "category": "search",
+    "sourceUrl": "https://developers.openai.com/api/docs/bots",
+    "verifiedAt": "2026-11-29"
+  },
+  {
+    "id": "chatgpt-user",
+    "userAgent": "ChatGPT-User",
+    "operator": "OpenAI",
+    "purpose": "사용자 요청 시 접속 (사용자가 시킨 동작이라 robots.txt가 적용되지 않을 수 있다고 공식 문서에 명시)",
+    "category": "user",
+    "sourceUrl": "https://developers.openai.com/api/docs/bots",
+    "verifiedAt": "2026-11-29"
+  },
+  {
+    "id": "claudebot",
+    "userAgent": "ClaudeBot",
+    "operator": "Anthropic",
+    "purpose": "학습용 수집 (Anthropic 생성형 AI 모델 학습에 쓰일 수 있는 공개 웹 콘텐츠 수집)",
+    "category": "training",
+    "sourceUrl": "https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler",
+    "verifiedAt": "2026-11-29"
+  },
+  {
+    "id": "claude-searchbot",
+    "userAgent": "Claude-SearchBot",
+    "operator": "Anthropic",
+    "purpose": "검색 결과 노출 (검색 결과의 관련성·정확도 개선을 위한 수집)",
+    "category": "search",
+    "sourceUrl": "https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler",
+    "verifiedAt": "2026-11-29"
+  },
+  {
+    "id": "claude-user",
+    "userAgent": "Claude-User",
+    "operator": "Anthropic",
+    "purpose": "사용자 요청 시 접속 (Claude 사용자가 웹 접근이 필요한 질문을 할 때 방문)",
+    "category": "user",
+    "sourceUrl": "https://support.claude.com/en/articles/8896518-does-anthropic-crawl-data-from-the-web-and-how-can-site-owners-block-the-crawler",
+    "verifiedAt": "2026-11-29"
+  },
+  {
+    "id": "google-extended",
+    "userAgent": "Google-Extended",
+    "operator": "Google",
+    "purpose": "학습용 수집 허용 여부 (Gemini 모델 학습·활용 제어용 토큰, Google 검색 노출·순위에는 영향 없음)",
+    "category": "training",
+    "sourceUrl": "https://developers.google.com/search/docs/crawling-indexing/google-common-crawlers",
+    "verifiedAt": "2026-11-29"
+  },
+  {
+    "id": "applebot-extended",
+    "userAgent": "Applebot-Extended",
+    "operator": "Apple",
+    "purpose": "학습용 수집 허용 여부 (Apple 생성형 AI 학습 제어용 토큰, 검색 노출에는 영향 없음)",
+    "category": "training",
+    "sourceUrl": "https://support.apple.com/en-us/119829",
+    "verifiedAt": "2026-11-29"
+  },
+  {
+    "id": "perplexitybot",
+    "userAgent": "PerplexityBot",
+    "operator": "Perplexity",
+    "purpose": "검색 결과 노출 (Perplexity 검색 결과에 사이트 링크 노출, AI 모델 학습용 아님)",
+    "category": "search",
+    "sourceUrl": "https://docs.perplexity.ai/guides/bots",
+    "verifiedAt": "2026-11-29"
+  },
+  {
+    "id": "perplexity-user",
+    "userAgent": "Perplexity-User",
+    "operator": "Perplexity",
+    "purpose": "사용자 요청 시 접속 (사용자가 시킨 동작이라 robots.txt를 대체로 따르지 않는다고 공식 문서에 명시)",
+    "category": "user",
+    "sourceUrl": "https://docs.perplexity.ai/guides/bots",
+    "verifiedAt": "2026-11-29"
+  },
+  {
+    "id": "ccbot",
+    "userAgent": "CCBot",
+    "operator": "Common Crawl",
+    "purpose": "학습용 수집 (비영리 Common Crawl의 공개 웹 크롤 데이터셋 수집, 여러 AI 모델 학습에 쓰임)",
+    "category": "training",
+    "sourceUrl": "https://commoncrawl.org/ccbot",
+    "verifiedAt": "2026-11-29"
+  },
+  {
+    "id": "meta-externalagent",
+    "userAgent": "meta-externalagent",
+    "operator": "Meta",
+    "purpose": "학습용 수집 (AI 모델 학습 또는 콘텐츠 직접 색인을 위한 웹 수집)",
+    "category": "training",
+    "sourceUrl": "https://developers.facebook.com/docs/sharing/webmasters/web-crawlers",
+    "verifiedAt": "2026-11-29"
+  }
+]

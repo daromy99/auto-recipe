@@ -2,24 +2,14 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import { breadcrumbLd } from '../../lib/jsonld';
+import { FREE_TOOLS } from '../../data/free-tools';
 
-const tools = [
-  {
-    href: '/tools/ai-cost-calculator',
-    name: 'AI API 비용 계산기',
-    desc: '프롬프트·응답 글자 수와 하루 호출 횟수를 넣으면 모델별 월 비용(USD·원)을 비교해 줍니다. 입력값은 브라우저 안에서만 계산됩니다.',
-  },
-  {
-    href: '/tools/cron-kst',
-    name: 'KST → UTC Cron 변환기',
-    desc: '한국 시간 기준 실행 일정을 GitHub Actions의 UTC cron 식과 YAML 스니펫으로 바꾸고, 다음 실행 시각을 미리 보여 줍니다.',
-  },
-];
+const tools = FREE_TOOLS;
 ---
 
 <BaseLayout
   title="무료 툴"
-  description="AI API 비용 계산기와 KST→UTC Cron 변환기. 가입 없이 브라우저에서 바로 쓰는 무료 자동화 도우미입니다."
+  description="AI API 비용 계산기, 토큰 계산기, robots.txt 생성기, KST→UTC Cron 변환기 등 무료 툴 4종. 가입 없이 브라우저에서 바로 쓰는 무료 자동화 도우미입니다."
   path="/tools"
   jsonLd={[breadcrumbLd([{ name: '홈', path: '/' }, { name: '무료 툴', path: '/tools' }])]}
 >

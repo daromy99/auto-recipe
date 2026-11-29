@@ -12,7 +12,7 @@ export function organizationLd(): Json {
     '@type': 'Organization',
     name: SITE_NAME,
     url: SITE_URL,
-    description: '한국 환경에서 바로 쓸 수 있는 AI 자동화 레시피와 무료 툴을 제공하는 정보 사이트',
+    description: '복붙으로 끝내는 실전 AI 자동화 레시피와 무료 툴을 제공하는 정보 사이트',
   };
 }
 

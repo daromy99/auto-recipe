@@ -1,0 +1,44 @@
+{
+  "claude-code": {
+    "name": "Claude Code",
+    "summary": "터미널에서 코드를 읽고 고치고 실행하는 Anthropic의 AI 코딩 에이전트",
+    "pricing": "유료",
+    "url": "https://claude.com/product/claude-code",
+    "isAffiliate": false
+  },
+  "gemini": {
+    "name": "Gemini API",
+    "summary": "Google AI Studio에서 키를 발급받아 쓰는 생성형 AI API",
+    "pricing": "무료 티어 있음",
+    "url": "https://aistudio.google.com/docs/pricing",
+    "isAffiliate": false
+  },
+  "obsidian": {
+    "name": "Obsidian",
+    "summary": "마크다운 파일 기반의 로컬 노트 앱",
+    "pricing": "무료",
+    "url": "https://obsidian.md",
+    "isAffiliate": false
+  },
+  "github-actions": {
+    "name": "GitHub Actions",
+    "summary": "저장소 안에서 빌드·정기 실행·배포를 자동화하는 CI/CD",
+    "pricing": "무료 티어 있음",
+    "url": "https://github.com/features/actions",
+    "isAffiliate": false
+  },
+  "cloudflare": {
+    "name": "Cloudflare Workers",
+    "summary": "정적 사이트와 서버리스 코드를 올리는 Cloudflare의 배포 플랫폼",
+    "pricing": "무료 티어 있음",
+    "url": "https://developers.cloudflare.com/workers/",
+    "isAffiliate": false
+  },
+  "public-data": {
+    "name": "공공데이터포털",
+    "summary": "정부·공공기관의 데이터를 파일과 오픈 API로 제공하는 포털",
+    "pricing": "무료",
+    "url": "https://www.data.go.kr",
+    "isAffiliate": false
+  }
+}

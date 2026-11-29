@@ -36,7 +36,17 @@ jobs:
 
       - run: npm test
 
+      # 네트워크 없이 도는 기계 검증(섹션·프런트매터·코드 펜스·콘텐츠 안전). 실패하면 배포하지 않는다.
+      - run: npm run verify:recipes -- --offline
+
       - run: npm run check
+
+      # 방문자 👍 집계(Worker /api/stats)를 받아 TOP 5 에 쓴다. 실패해도 기존 파일을 유지하고 계속한다.
+      - name: Fetch popularity
+        if: env.HAS_SITE_URL == 'true'
+        env:
+          PUBLIC_SITE_URL: ${{ vars.PUBLIC_SITE_URL || secrets.PUBLIC_SITE_URL }}
+        run: npm run popularity
 
       - name: Build
         env:
@@ -57,7 +67,10 @@ jobs:
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          command: deploy
+          # 피드백 Worker 가 이슈를 등록할 저장소는 현재 저장소로 주입한다(코드에 하드코딩하지 않는다).
+          # GITHUB_TOKEN(Worker 시크릿)은 한 번만 `npx wrangler secret put GITHUB_TOKEN` 으로 넣으면 배포해도 유지된다.
+          # KV 네임스페이스는 첫 배포에서 자동 생성되므로 API 토큰에 Workers KV Storage 편집 권한이 필요하다.
+          command: deploy --var GITHUB_REPO:${{ github.repository }}
 
       - name: Skip deploy notice
         if: env.HAS_CF_TOKEN != 'true' || env.HAS_SITE_URL != 'true'

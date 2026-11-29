@@ -3,13 +3,18 @@ import { render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import ReviewBadge from '../../components/ReviewBadge.astro';
-import AffiliateBox from '../../components/AffiliateBox.astro';
+import LevelBadge from '../../components/LevelBadge.astro';
+import SpecBadges from '../../components/SpecBadges.astro';
+import ToolsBox from '../../components/ToolsBox.astro';
+import AiPromptButton from '../../components/AiPromptButton.astro';
 import AdSlot from '../../components/AdSlot.astro';
+import FeedbackBox from '../../components/FeedbackBox.astro';
+import { absoluteUrl } from '../../lib/site';
 import RecipeCard from '../../components/RecipeCard.astro';
 import { breadcrumbLd, techArticleLd } from '../../lib/jsonld';
 import { formatKorean } from '../../lib/date';
 import { loadRecipes, relatedRecipes } from '../../lib/recipes';
-import { LEVEL_LABELS, TOOL_LABELS, GOAL_LABELS } from '../../lib/taxonomy';
+import { TOOL_LABELS, GOAL_LABELS } from '../../lib/taxonomy';
 
 export async function getStaticPaths() {
   const recipes = await loadRecipes();
@@ -41,7 +46,7 @@ const related = relatedRecipes(all, entry, 3);
       <header>
         <div class="flex flex-wrap items-center gap-2">
           <ReviewBadge reviewStatus={r.reviewStatus} verifiedAt={r.verifiedAt} large />
-          <span class="tag">{LEVEL_LABELS[r.level]}</span>
+          <LevelBadge level={r.level} />
           {r.tools.map((t) => <span class="tag">{TOOL_LABELS[t]}</span>)}
           {r.goals.map((g) => <span class="tag">{GOAL_LABELS[g]}</span>)}
         </div>
@@ -50,7 +55,21 @@ const related = relatedRecipes(all, entry, 3);
         <p class="mt-2 text-sm text-muted">
           최종 수정 {formatKorean(r.updatedAt)}{r.estimatedMinutes ? ` · 예상 소요 약 ${r.estimatedMinutes}분` : ''}
         </p>
+        <SpecBadges monthlyCost={r.monthlyCost} alwaysOnPc={r.alwaysOnPc} requiredAccounts={r.requiredAccounts} />
+        <ToolsBox tools={r.tools} variant="compact" />
       </header>
+
+      <AiPromptButton
+        title={r.title}
+        url={absoluteUrl(path)}
+        reviewStatus={r.reviewStatus}
+        monthlyCost={r.monthlyCost}
+        alwaysOnPc={r.alwaysOnPc}
+        requiredAccounts={r.requiredAccounts}
+        prerequisites={r.prerequisites}
+        toolNames={r.tools.map((t) => TOOL_LABELS[t])}
+        body={entry.body ?? ''}
+      />
 
       {
         !verified && (
@@ -69,13 +88,13 @@ const related = relatedRecipes(all, entry, 3);
         )
       }
 
-      <AffiliateBox keys={r.affiliates} />
-
       <div class="prose-kr" data-recipe-body>
         <Content />
       </div>
 
-      <AffiliateBox keys={r.affiliates} />
+      <ToolsBox tools={r.tools} variant="cards" />
+
+      <FeedbackBox slug={entry.id} />
 
       {verified && <AdSlot variant="recipe" slot="recipe-bottom" />}
     </article>

@@ -1,17 +1,20 @@
 ---
-title: "Astro + Cloudflare Workers로 서버비 0원 정적 사이트 10분 만에 띄우기"
+title: "서버비 0원 정적 사이트 10분 배포 (Astro + Cloudflare Workers)"
 description: "Astro 정적 빌드를 Cloudflare Workers Static Assets에 올리는 wrangler 설정, 주소 단일 출처 관리, 미리보기 Worker, 배포 워크플로를 복붙으로 정리했습니다."
 tools: [cloudflare, github-actions]
 level: copy10
 goals: [website, zero-cost]
-reviewStatus: draft
+reviewStatus: verified
+verifiedAt: 2026-11-29
 updatedAt: 2026-11-29
 estimatedMinutes: 20
 prerequisites:
-  - Node.js 22 이상
+  - Astro 문서가 요구하는 Node.js(2026-11 기준 v22.23.4 이상)
   - Cloudflare 계정 (무료 플랜)
   - GitHub 저장소 (자동 배포까지 할 때)
-affiliates: []
+monthlyCost: "0원(무료 한도 내)"
+alwaysOnPc: false
+requiredAccounts: ["Cloudflare", "GitHub"]
 featured: true
 ---
 
@@ -234,13 +237,13 @@ jobs:
 | canonical·사이트맵이 예시 도메인으로 나옴 | 빌드 때 `PUBLIC_SITE_URL` 이 비어 있음 | CI의 환경변수와 로컬 `.env` 를 확인한다. 프로덕션 빌드에서 기본값이면 빌드를 실패시키는 가드를 두면 안전하다 |
 | 배포 단계가 건너뛰어짐 | `HAS_CF_TOKEN` 이 false | `CLOUDFLARE_API_TOKEN` 이 Secrets에 있는지 확인한다 |
 | `Authentication error` 류 실패 | 토큰 권한 부족 또는 계정 ID 불일치 | 토큰에 Workers 배포 권한이 있는지, 계정 ID가 같은 계정인지 확인한다 |
-| 배포가 파일 개수 때문에 실패 | 버전당 파일 수 한도 초과 (2026-11 기준 20,000개로 안내됨) | 페이지 수를 줄이거나 불필요한 정적 파일을 정리한다. 한도는 바뀔 수 있으니 공식 문서를 확인한다 |
+| 배포가 파일 개수 때문에 실패 | 버전당 파일 수 한도 초과 (무료 20,000개·유료 100,000개, 파일당 25 MiB — [Workers 한도](https://developers.cloudflare.com/workers/platform/limits/), 2026-11-29 확인) | 페이지 수를 줄이거나 불필요한 정적 파일을 정리한다. 한도는 바뀔 수 있으니 공식 문서를 확인한다 |
 | 미리보기 주소가 검색에 노출됨 | 미리보기 빌드에 noindex 미적용 | 프로덕션이 아닐 때 전체 `noindex, nofollow` 를 내보내도록 한다 |
 
 ## ⑦ 비용
 
-- Cloudflare Workers 무료 플랜의 정적 자산은 소규모 사이트에 충분한 편이지만, 요청 수·파일 수·용량 한도가 있습니다. 한도는 2026-11 기준으로 안내된 내용이며 변경될 수 있으므로 공식 문서를 확인하세요.
+- Cloudflare Workers의 정적 자산 요청은 무료·무제한으로 안내되어 있고, 무료 플랜에서 걸리는 한도는 버전당 파일 수(20,000개)와 파일당 크기(25 MiB)입니다([정적 자산 과금·제한](https://developers.cloudflare.com/workers/static-assets/billing-and-limitations/), 2026-11-29 확인). Worker 스크립트가 먼저 실행되도록 지정한 경로는 Workers 요청 한도에 포함됩니다. 한도는 바뀔 수 있으니 적용 전에 확인하세요.
 - 도메인을 직접 구입하면 연 단위 비용이 별도로 듭니다. `*.workers.dev` 주소만 쓰면 0원으로 시작할 수 있습니다.
-- GitHub Actions는 하루 몇 번 짧게 빌드하는 수준이면 무료 한도 안에서 운영하기 쉽습니다.
+- GitHub Actions는 public 저장소의 표준 러너가 무료이고, private 저장소는 플랜별 월 포함 사용량 안에서 쓸 수 있습니다([GitHub Actions 과금](https://docs.github.com/en/billing/concepts/product-billing/github-actions), 2026-11-29 확인). 하루 몇 번 짧게 빌드하는 수준이면 포함 사용량 안에서 운영하기 쉽습니다.
 
 정기 실행이 필요하다면 [Cron 변환기](/tools/cron-kst)로 한국 시간을 UTC cron으로 바꿔 보세요.

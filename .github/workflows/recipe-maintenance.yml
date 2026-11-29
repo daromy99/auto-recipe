@@ -1,0 +1,78 @@
+name: recipe-maintenance
+
+# 주 1회 레시피 유지보수를 한 워크플로로 직렬 실행한다.
+#   1) 방문자 피드백(user-feedback 이슈) 기반 자가 치유  2) 품질 게이트 재검수 + 통과한 draft 승격
+#   3) 테스트·타입 검사  4) 변경이 있으면 PR 생성(main 에는 절대 직접 push 하지 않는다)
+# cron 은 UTC 기준이다: 37 0 * * 1 = 월요일 00:37 UTC = 월요일 09:37 KST (정각을 피해 지연을 줄인다).
+on:
+  schedule:
+    - cron: '37 0 * * 1'
+  workflow_dispatch:
+
+concurrency:
+  group: recipe-maintenance
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  pull-requests: write
+  issues: read
+
+jobs:
+  maintain:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      # Variables 우선, 없으면 같은 이름의 Secret 도 읽는다.
+      GEMINI_MODEL: ${{ vars.GEMINI_MODEL || secrets.GEMINI_MODEL }}
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      # self-heal 이 user-feedback 이슈를 읽을 때 쓴다(issues: read).
+      GITHUB_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      # Gemini 키나 이슈가 없으면 "skipped" 로 보고하고 성공한다.
+      - name: Self-heal (피드백 이슈 → 최소 수정)
+        run: npm run self-heal -- --out "$RUNNER_TEMP/self-heal.md"
+
+      # 품질 게이트: 통과한 draft 만 verified 로 승격한다. verified 레시피가 실패해도 자동 강등하지 않고 보고서에만 남긴다.
+      - name: Verify recipes (promote)
+        continue-on-error: true
+        run: npm run verify:recipes -- --promote --report "$RUNNER_TEMP/verify-report.md"
+
+      - run: npm test
+
+      - run: npm run check
+
+      - name: Build PR body
+        run: |
+          {
+            cat "$RUNNER_TEMP/self-heal.md" 2>/dev/null || echo "self-heal 보고서가 없습니다."
+            echo ""
+            cat "$RUNNER_TEMP/verify-report.md" 2>/dev/null || echo "verify 보고서가 없습니다."
+            echo ""
+            echo "---"
+            echo "이 PR 은 자동 생성되었습니다. 병합 전에 변경 내용과 근거 URL 을 확인하세요. 초안(draft)의 최종 승격은 운영자 검수 후에만 하세요."
+          } > "$RUNNER_TEMP/pr-body.md"
+
+      - name: Create pull request
+        uses: peter-evans/create-pull-request@v8
+        with:
+          branch: auto/recipe-maintenance
+          delete-branch: true
+          add-paths: |
+            src/content/recipes
+            src/data/verify-cache.json
+          commit-message: 'chore(recipes): 주간 레시피 유지보수 (자가 치유·품질 게이트)'
+          title: '주간 레시피 유지보수'
+          body-path: ${{ runner.temp }}/pr-body.md
+          labels: |
+            automated
+            recipe-maintenance

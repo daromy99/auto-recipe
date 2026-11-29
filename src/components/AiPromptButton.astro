@@ -1,0 +1,17 @@
+---
+import { buildAiPrompt, type AiPromptInput } from '../lib/ai-prompt';
+
+type Props = AiPromptInput;
+const prompt = buildAiPrompt(Astro.props);
+---
+
+<section class="ai-prompt" aria-label="AI 지시문 복사">
+  <button type="button" class="ai-prompt__btn" data-ai-prompt-btn>🤖 내 AI에게 이 레시피 그대로 시키기</button>
+  <p class="ai-prompt__guide">버튼을 누르면 AI 지시문이 복사됩니다. Claude Code·Cursor 같은 AI 코딩 도구의 채팅창에 붙여넣으세요.</p>
+  <p class="ai-prompt__status" role="status" aria-live="polite" data-ai-prompt-status></p>
+  <script type="application/json" data-ai-prompt set:html={JSON.stringify(prompt).replace(/</g, '\\u003c')} />
+</section>
+
+<script>
+  import '../scripts/ai-prompt';
+</script>

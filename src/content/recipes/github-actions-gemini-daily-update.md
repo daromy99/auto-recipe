@@ -1,10 +1,11 @@
 ---
-title: "PC 안 켜고 GitHub Actions + Gemini 무료 API로 매일 웹사이트 자동 업데이트하기"
+title: "PC 안 켜고 매일 사이트 자동 업데이트 (GitHub Actions + Gemini)"
 description: "매일 새벽 GitHub Actions가 데이터를 모으고 Gemini로 요약해 빌드·커밋·배포까지 끝내는 워크플로 하나와 안전한 API 호출 코드를 정리했습니다."
 tools: [github-actions, gemini, cloudflare]
 level: pipeline
 goals: [collect-summarize, zero-cost, website]
-reviewStatus: draft
+reviewStatus: verified
+verifiedAt: 2026-11-29
 updatedAt: 2026-11-29
 estimatedMinutes: 90
 prerequisites:
@@ -12,7 +13,9 @@ prerequisites:
   - Node.js 22 이상과 TypeScript 기본 지식
   - Google AI Studio에서 발급한 Gemini API 키
   - 정적 사이트 프로젝트 (Astro 등)와 Cloudflare 계정 (배포까지 자동화할 때)
-affiliates: []
+monthlyCost: "0원(무료 한도 내)"
+alwaysOnPc: false
+requiredAccounts: ["GitHub", "Google AI Studio", "Cloudflare"]
 featured: true
 ---
 
@@ -150,7 +153,7 @@ jobs:
 설계 이유를 짚어 둡니다.
 
 - `HAS_CF_TOKEN` 게이트: 시크릿은 `if:` 에서 바로 참조할 수 없습니다. env로 옮긴 뒤 `env.HAS_CF_TOKEN` 으로 비교하면 토큰이 없는 포크나 초기 단계에서도 워크플로가 실패하지 않고 배포만 건너뜁니다.
-- heartbeat 커밋: 저장소에 60일 동안 활동이 없으면 예약 실행이 자동으로 꺼질 수 있습니다. 데이터가 안 바뀐 날에도 기록을 갱신하는 커밋을 남기면 이를 피할 수 있습니다. 위 예시는 변경이 있을 때만 커밋하므로, 매일 바뀌는 `heartbeat.json` 이 사실상 활동 기록 역할을 합니다.
+- heartbeat 커밋: public 저장소는 60일 동안 활동이 없으면 예약 실행이 자동으로 꺼집니다([워크플로 트리거 이벤트 문서](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows), 2026-11-29 확인). 데이터가 안 바뀐 날에도 기록을 갱신하는 커밋을 남기면 이를 피할 수 있습니다. 위 예시는 변경이 있을 때만 커밋하므로, 매일 바뀌는 `heartbeat.json` 이 사실상 활동 기록 역할을 합니다.
 - `GITHUB_TOKEN` 으로 푸시한 커밋은 다른 워크플로를 새로 실행시키지 않습니다. 그래서 별도의 "푸시되면 배포" 워크플로에 기대지 말고, 같은 워크플로 안에서 빌드와 배포까지 끝내야 합니다.
 
 ### 2) scripts/ai/gemini.ts
@@ -175,7 +178,7 @@ const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
 export class QuotaStop extends Error {}
 
-/** 응답 본문의 retryDelay("12s" 형태)나 Retry-After 헤더(초)를 밀리초로 바꾼다. */
+/** 응답 본문의 retryDelay("12s" 형태)나 Retry-After 헤더(초)가 있으면 밀리초로 바꾼다. 둘 다 없을 수 있으므로 호출부는 지수 백오프를 기본으로 쓴다. */
 function parseRetryMs(res: Response, bodyText: string): number | undefined {
   const header = res.headers.get('retry-after');
   if (header && /^\d+$/.test(header)) return Number(header) * 1000;
@@ -204,7 +207,7 @@ export async function generate(prompt: string): Promise<string> {
       },
       body: JSON.stringify({
         contents: [{ role: 'user', parts: [{ text: prompt }] }],
-        generationConfig: { temperature: 0.2 },
+        generationConfig: { temperature: 0.2 }, // 일부 최신 모델은 temperature 를 무시한다 (API 문서 확인)
       }),
     });
 
@@ -282,10 +285,10 @@ export async function run(items: Item[]): Promise<void> {
 
 | 증상 | 원인 | 해결 |
 | --- | --- | --- |
-| 429가 연달아 나고 로그가 에러로 가득함 | 분당·일일 한도 초과 상태에서 계속 재시도 | RPM을 낮추고, 응답의 `retryDelay` 나 `Retry-After` 만큼 기다린 뒤 재시도한다. 연속 3회면 그날은 중단하고 다음 실행에서 이어간다 |
-| 몇 주 뒤 예약 실행이 멈춤 | 저장소에 60일 동안 활동이 없으면 예약 워크플로가 비활성화될 수 있음 | 매 실행마다 heartbeat 파일을 갱신해 커밋한다. 이미 꺼졌다면 Actions 탭에서 다시 활성화한다 |
+| 429가 연달아 나고 로그가 에러로 가득함 | 분당·일일 한도 초과 상태에서 계속 재시도 | RPM을 낮추고, 응답에 `retryDelay` 나 `Retry-After` 가 있으면 그만큼, 없으면 지수 백오프로 기다린 뒤 재시도한다. 연속 3회면 그날은 중단하고 다음 실행에서 이어간다 |
+| 몇 주 뒤 예약 실행이 멈춤 | public 저장소에 60일 동안 활동이 없으면 예약 워크플로가 비활성화됨 | 매 실행마다 heartbeat 파일을 갱신해 커밋한다. 이미 꺼졌다면 Actions 탭에서 다시 활성화한다 |
 | `API key not valid` 또는 빈 값 오류 | 키를 Variable에 넣었거나 이름이 다름 | 키는 Secrets 탭에 `GEMINI_API_KEY` 로 등록한다. Variable에 넣으면 로그에 노출될 수 있다. 이미 노출됐다면 키를 폐기하고 새로 발급한다 |
-| 어제까지 되던 모델이 404 또는 동작 변경 | 모델 폐기·전환 | 모델 이름을 코드에 두지 않고 `GEMINI_MODEL` 변수로 관리한다. Google 가격 페이지(2026-11-29 확인)에 따르면 `gemini-2.5-flash`, `gemini-2.5-flash-lite` 요청은 2026-12-01부터 더 새로운 모델로 라우팅된다고 안내되어 있다. 응답 품질이나 비용이 달라질 수 있으니 공식 공지를 확인하자 |
+| 어제까지 되던 모델이 404 또는 동작 변경 | 모델 폐기·전환 | 모델 이름을 코드에 두지 않고 `GEMINI_MODEL` 변수로 관리한다. [가격 페이지](https://aistudio.google.com/docs/pricing)와 [지원 중단 페이지](https://aistudio.google.com/docs/deprecations)(2026-11-29 확인)에 따르면 2026-12-01부터 `gemini-2.5-flash` 요청은 `gemini-3.5-flash-lite` 로, `gemini-2.5-pro` 요청은 Gemini 3.8 Flash로 라우팅되고 새 모델 요금이 적용된다. `gemini-2.5-flash-lite` 는 별도 안내가 있을 때까지 계속 제공된다. 응답 품질이나 비용이 달라질 수 있으니 공식 공지를 확인하자 |
 | 푸시는 됐는데 배포가 안 됨 | `GITHUB_TOKEN` 푸시는 다른 워크플로를 트리거하지 않음 | 배포를 같은 워크플로의 마지막 단계로 둔다 |
 | `git push` 가 non-fast-forward 로 거부됨 | 실행 중에 다른 커밋이 들어옴 | `git pull --rebase` 후 푸시하고, `concurrency` 로 중복 실행을 막는다 |
 | 배포 단계에서 `if:` 조건이 항상 거짓 | 시크릿을 `if:` 에서 직접 참조함 | env로 옮긴 `HAS_CF_TOKEN` 값을 비교한다 |
@@ -293,7 +296,7 @@ export async function run(items: Item[]): Promise<void> {
 
 ## ⑦ 비용
 
-- GitHub Actions: 2026-11 기준 private 저장소는 무료 플랜에 월 사용 시간 한도가 있고, public 저장소는 표준 러너가 무료로 안내되어 있습니다. 하루 1회 10분 안팎 실행이면 한도 안에서 운영하기 쉽습니다.
+- GitHub Actions: public 저장소는 표준 러너가 무료이고, private 저장소는 플랜별 월 포함 사용량이 시간이 아니라 금액으로 안내되어 있습니다(Free 플랜 월 $12 상당, [GitHub Actions 과금](https://docs.github.com/en/billing/concepts/product-billing/github-actions), 2026-11-29 확인). 하루 1회 10분 안팎 실행이면 포함 사용량 안에서 운영하기 쉽습니다.
 - Gemini API: 무료 등급이 있지만 모델별 분당·일일 한도와 학습 데이터 사용 조건이 다릅니다. 민감한 내용은 보내지 않는 것이 안전합니다.
 - Cloudflare: 정적 자산 배포는 무료 플랜 한도 안에서 가능합니다.
 

@@ -1,0 +1,10 @@
+---
+import { LEVEL_LABELS, type Level } from '../lib/taxonomy';
+
+interface Props {
+  level: Level;
+}
+const { level } = Astro.props;
+---
+
+<span class="level-badge" data-level={level}>{LEVEL_LABELS[level]}</span>

@@ -1,17 +1,20 @@
 ---
-title: "Claude Code + Gemini 하이브리드로 AI 토큰 비용 줄이는 워크플로우"
+title: "AI 토큰 비용 줄이는 하이브리드 워크플로 (Claude Code + Gemini)"
 description: "설계·코드·검증은 Claude Code로, 대량 요약은 파이프라인 안의 저렴한 Gemini 모델로 나누고 해시 캐시와 숫자 검증으로 비용과 오류를 함께 줄이는 방법입니다."
 tools: [claude-code, gemini]
 level: setup
 goals: [collect-summarize, zero-cost]
-reviewStatus: draft
+reviewStatus: verified
+verifiedAt: 2026-11-29
 updatedAt: 2026-11-29
 estimatedMinutes: 45
 prerequisites:
   - Claude Code 사용 환경
   - Gemini API 키 (Google AI Studio에서 발급)
   - 요약할 원본 데이터를 JSON 등으로 저장하는 수집 단계
-affiliates: []
+monthlyCost: "구독·API 요금"
+alwaysOnPc: false
+requiredAccounts: ["Claude", "Google AI Studio"]
 featured: false
 ---
 
@@ -185,7 +188,7 @@ export async function summarizeAll(items: Item[]): Promise<void> {
 | 매번 모든 항목을 다시 요약함 | 해시에 파생 필드가 섞여 있거나 캐시 키를 저장하지 않음 | 원본 필드만으로 해시를 만들고 `summarizedFrom` 에 저장한다 |
 | 요약에 원문에 없는 숫자가 들어감 | 모델이 계산하거나 추정함 | 프롬프트에서 계산·추정을 금지하고, 그라운딩 체크로 걸러 폴백한다 |
 | 그라운딩이 너무 자주 실패함 | 숫자 표기 형식 차이(쉼표, 한글 단위) | 정규화 규칙을 추가하되, 실패 항목은 대체 문구로 안전하게 처리한다 |
-| 429가 계속 남 | 분당 한도 초과 | 클라이언트에 요청 간격 조절과 재시도, 연속 3회 중단을 둔다 |
+| 429가 계속 남 | 분당·일일 요청 한도 초과 (한도는 API 키가 아니라 프로젝트 단위) | 클라이언트에 요청 간격 조절과 재시도, 연속 3회 중단을 둔다 |
 | 모델 교체 후 결과 형식이 달라짐 | 모델별 응답 스타일 차이 | 소량으로 비교 검증하고, 프롬프트에 출력 형식을 명시한다 |
 | 비용이 예상보다 큼 | 긴 원문을 통째로 보냄 | 필요한 필드만 보내고, 길이 상한을 둔다 |
 | 개인정보가 포함된 원문이 외부 API로 전송됨 | 입력 선별 부재 | 개인정보가 들어올 수 있는 필드는 보내지 않는 규칙을 만들고 Gemini의 데이터 사용 조건을 확인한다 |
@@ -193,6 +196,6 @@ export async function summarizeAll(items: Item[]): Promise<void> {
 ## ⑦ 비용
 
 - Claude Code: 구독 또는 API 사용료가 듭니다. 요금제와 한도는 2026-11 기준이며 바뀔 수 있습니다.
-- Gemini API: 무료 등급과 유료 등급이 있고 모델별 한도와 단가가 다릅니다. 가격 페이지를 확인하세요.
+- Gemini API: 무료 등급과 유료 등급이 있고 모델별 한도와 단가가 다릅니다([Gemini API 가격](https://aistudio.google.com/docs/pricing), 2026-11-29 확인).
 - 비용은 (호출 횟수) x (입력·출력 토큰) x (모델 단가)로 결정됩니다. 캐시는 호출 횟수를 줄이고, 원문 길이 제한은 토큰을 줄입니다.
 - 숫자를 직접 넣어 비교하려면 [AI 비용 계산기](/tools/ai-cost-calculator)를 사용하세요. 이 글에는 가격을 적어 두지 않았습니다. 가격은 계산기의 기준일과 출처 링크를 확인하세요.
