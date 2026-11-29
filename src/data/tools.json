@@ -40,5 +40,75 @@
     "pricing": "무료",
     "url": "https://www.data.go.kr",
     "isAffiliate": false
+  },
+  "context7": {
+    "name": "Context7",
+    "summary": "라이브러리의 최신 공식 문서를 AI 코딩 도구에 넣어 주는 MCP 서버",
+    "pricing": "무료 티어 있음",
+    "url": "https://github.com/upstash/context7",
+    "isAffiliate": false
+  },
+  "playwright": {
+    "name": "Playwright MCP",
+    "summary": "AI가 실제 브라우저를 열어 페이지를 읽고 클릭하게 해 주는 Microsoft의 MCP 서버",
+    "pricing": "무료",
+    "url": "https://github.com/microsoft/playwright-mcp",
+    "isAffiliate": false
+  },
+  "python": {
+    "name": "Python",
+    "summary": "자동화 스크립트에 널리 쓰이는 프로그래밍 언어",
+    "pricing": "무료",
+    "url": "https://www.python.org",
+    "isAffiliate": false
+  },
+  "telegram": {
+    "name": "Telegram Bot API",
+    "summary": "봇을 만들어 내 텔레그램으로 알림 메시지를 보내는 공식 HTTP API",
+    "pricing": "무료",
+    "url": "https://core.telegram.org/bots/api",
+    "isAffiliate": false
+  },
+  "youtube": {
+    "name": "YouTube",
+    "summary": "영상 공유 플랫폼. 공개 영상의 URL을 AI 요약의 입력으로 쓸 수 있다",
+    "pricing": "무료",
+    "url": "https://www.youtube.com",
+    "isAffiliate": false
+  },
+  "notion": {
+    "name": "Notion API",
+    "summary": "노션 페이지와 데이터베이스를 코드로 읽고 쓰는 공식 API",
+    "pricing": "무료 티어 있음",
+    "url": "https://developers.notion.com",
+    "isAffiliate": false
+  },
+  "gmail": {
+    "name": "Gmail",
+    "summary": "Google의 이메일 서비스. 검색 연산자와 라벨로 메일을 자동 분류할 수 있다",
+    "pricing": "무료",
+    "url": "https://workspace.google.com/products/gmail/",
+    "isAffiliate": false
+  },
+  "apps-script": {
+    "name": "Google Apps Script",
+    "summary": "Gmail·스프레드시트를 자바스크립트로 자동화하는 Google의 클라우드 스크립트",
+    "pricing": "무료",
+    "url": "https://developers.google.com/apps-script",
+    "isAffiliate": false
+  },
+  "search-console": {
+    "name": "Google Search Console",
+    "summary": "내 사이트의 검색 노출·색인 상태를 확인하는 Google의 무료 도구",
+    "pricing": "무료",
+    "url": "https://search.google.com/search-console/about",
+    "isAffiliate": false
+  },
+  "macrodroid": {
+    "name": "MacroDroid",
+    "summary": "트리거와 동작을 조합해 안드로이드 폰 작업을 자동화하는 앱",
+    "pricing": "무료 티어 있음",
+    "url": "https://www.macrodroid.com",
+    "isAffiliate": false
   }
 }
