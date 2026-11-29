@@ -63,7 +63,7 @@ Variables와 Secrets 어느 쪽에 등록해도 동작하도록 워크플로가 
 |---|---|---|---|
 | `CLOUDFLARE_API_TOKEN` | Secrets | 배포 시 필수 | Workers 편집 권한 토큰. 없으면 deploy는 테스트·빌드만 하고 배포를 건너뜀 |
 | `CLOUDFLARE_ACCOUNT_ID` | Secrets | 배포 시 필수 | Cloudflare 계정 ID |
-| `PUBLIC_SITE_URL` | Variables | production 필수 | 실제 도메인(`https://...`). 비우면 프로덕션 빌드 실패. 사이트 URL의 단일 소스 |
+| `PUBLIC_SITE_URL` | Variables | production 필수 | 실제 도메인(`https://...`). 사이트 URL의 단일 소스. `deploy.yml`은 이 값이 없으면 프리뷰 모드(noindex)로 빌드만 검증하고 배포를 건너뜀 |
 | `PUBLIC_SITE_NAME` | Variables | 선택 | 기본 `오토레시피` |
 | `PUBLIC_ADSENSE_CLIENT` | Variables | 선택 | 애드센스 승인 후 `ca-pub-...`. 비우면 광고 미렌더 |
 | `PUBLIC_ADSENSE_SLOT_RECIPE` | Variables | 선택 | 레시피 상세 광고 단위 ID |
