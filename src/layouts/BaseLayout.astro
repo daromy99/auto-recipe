@@ -3,7 +3,7 @@ import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { websiteLd } from '../lib/jsonld';
-import { ADSENSE_CLIENT, IS_PRODUCTION, SITE_DESCRIPTION, SITE_NAME, SITE_TAGLINE, absoluteUrl } from '../lib/site';
+import { ADSENSE_CLIENT, CF_ANALYTICS_TOKEN, IS_PRODUCTION, SITE_DESCRIPTION, SITE_NAME, SITE_TAGLINE, absoluteUrl } from '../lib/site';
 
 interface Props {
   title: string;
@@ -32,6 +32,8 @@ const fullTitle = isHome ? `${SITE_NAME} — ${SITE_TAGLINE}` : `${title} | ${SI
 const canonical = absoluteUrl(path === '/' ? '/' : path.replace(/\/$/, ''));
 const ogImageUrl = ogImage.startsWith('http') ? ogImage : absoluteUrl(ogImage);
 const ldItems = [websiteLd(), ...jsonLd].filter(Boolean);
+// Cloudflare Web Analytics beacon 설정(토큰만 넘긴다).
+const cfBeacon = JSON.stringify({ token: CF_ANALYTICS_TOKEN });
 ---
 
 <!doctype html>
@@ -80,5 +82,7 @@ const ldItems = [websiteLd(), ...jsonLd].filter(Boolean);
       <slot />
     </div>
     <Footer />
+    {/* Cloudflare Web Analytics — 쿠키를 쓰지 않는 방문 통계. */}
+    <script is:inline type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={cfBeacon}></script>
   </body>
 </html>
