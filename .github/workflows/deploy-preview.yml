@@ -2,6 +2,8 @@ name: deploy-preview
 
 # 별도 Worker(auto-recipe-preview)에 테스트 배포한다. 실서비스 Worker(auto-recipe)를 덮어쓰지 않는다.
 # SITE_ENV=preview 이므로 전 페이지 noindex, nofollow. 수동 실행만 허용.
+# 피드백 Worker(wrangler.jsonc 의 main/KV/ratelimits)도 같은 설정으로 배포된다. 이름이 달라 KV 는 별도로 만들어지고,
+# GITHUB_REPO 가 플레이스홀더이고 GITHUB_TOKEN 시크릿도 없으므로 프리뷰에서는 오류 제보가 이슈로 등록되지 않는다(503).
 on:
   workflow_dispatch:
 

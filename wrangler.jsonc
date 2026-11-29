@@ -1,9 +1,27 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "auto-recipe",
+  "main": "worker/index.ts",
   "compatibility_date": "2026-11-01",
   "assets": {
     "directory": "./dist",
-    "not_found_handling": "404-page"
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    // /api/* 만 Worker 가 먼저 받는다. 나머지는 정적 파일이 바로 응답한다(Worker 호출 없음).
+    "run_worker_first": ["/api/*"]
+  },
+  // 👍 집계와 시간당 요청 카운터 저장소.
+  // id 를 생략했으므로 첫 `wrangler deploy` 때 Wrangler 가 네임스페이스를 자동 생성한다(자동 프로비저닝).
+  // 직접 만들려면: npx wrangler kv namespace create FEEDBACK_KV  → 출력된 id 를 "id": "..." 로 추가.
+  "kv_namespaces": [{ "binding": "FEEDBACK_KV" }],
+  // 분당 요청 제한(위치별 근사치). namespace_id 는 계정 안에서 유일한 양의 정수 문자열이다.
+  // 같은 계정의 다른 Worker 와 겹치면 다른 숫자로 바꾼다. period 는 10 또는 60 만 허용된다.
+  "ratelimits": [{ "name": "FEEDBACK_LIMITER", "namespace_id": "7301", "simple": { "limit": 5, "period": 60 } }],
+  "vars": {
+    // 이슈를 등록할 저장소. 운영자가 "소유자/저장소" 로 바꾼다.
+    "GITHUB_REPO": "OWNER/REPO"
   }
+  // 비밀값은 여기에 쓰지 않는다:
+  //   npx wrangler secret put GITHUB_TOKEN   (fine-grained PAT, 해당 저장소 한 곳에 Issues: Read and write 만)
+  //   npx wrangler secret put FEEDBACK_SALT  (선택, 임의 문자열. IP 해시에 섞인다)
 }

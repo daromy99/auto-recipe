@@ -9,9 +9,9 @@ function env(name: string): string | undefined {
 }
 
 export const SITE_NAME = env('PUBLIC_SITE_NAME') ?? '오토레시피';
-export const SITE_TAGLINE = '한국형 AI 자동화 레시피와 무료 툴';
+export const SITE_TAGLINE = '실전 AI 자동화 레시피와 무료 툴';
 export const SITE_DESCRIPTION =
-  'Claude Code·Gemini·GitHub Actions·Cloudflare 같은 도구로 한국 환경에서 바로 돌릴 수 있는 AI 자동화 레시피와, 비용 계산기·Cron 변환기 같은 무료 툴을 모았습니다.';
+  '복붙으로 끝내는 AI 자동화 레시피. Claude Code·Gemini·GitHub Actions·Cloudflare 설정을 내 AI 코딩 툴(Claude Code, Cursor)에 붙여넣어 바로 실행하세요. 무료 툴 4종(AI 비용 계산기, Cron 변환기, 토큰 계산기, robots.txt 생성기)도 제공합니다.';
 export const SITE_URL = (env('PUBLIC_SITE_URL') ?? DEFAULT_SITE_URL).replace(/\/$/, '');
 export const IS_PRODUCTION = env('SITE_ENV') === 'production';
 export const ADSENSE_CLIENT = env('PUBLIC_ADSENSE_CLIENT') ?? null;

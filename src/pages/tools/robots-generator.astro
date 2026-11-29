@@ -1,0 +1,159 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import AdSlot from '../../components/AdSlot.astro';
+import { breadcrumbLd, webAppLd } from '../../lib/jsonld';
+import { formatDotted } from '../../lib/date';
+import { AI_CRAWLERS, CATEGORY_LABEL, CATEGORY_ORDER, PRESETS, buildRobotsTxt, presetBots } from '../../lib/robots';
+
+const PATH = '/tools/robots-generator';
+const defaultOut = buildRobotsTxt({ allowSearchEngines: true, bots: presetBots('block-training'), disallowPaths: [] });
+const verifiedAt = AI_CRAWLERS.reduce((m, c) => (c.verifiedAt > m ? c.verifiedAt : m), '0000-00-00');
+const groups = CATEGORY_ORDER.map((cat) => ({ cat, label: CATEGORY_LABEL[cat], items: AI_CRAWLERS.filter((c) => c.category === cat) })).filter((g) => g.items.length > 0);
+const defaultBlocked = presetBots('block-training');
+
+const inputCls = 'mt-1 block w-full min-h-11 rounded-lg border border-line bg-white px-3 py-2 text-base';
+const labelCls = 'block text-sm font-semibold';
+
+const faqs = [
+  {
+    q: 'robots.txt로 접근을 막을 수 있나요?',
+    a: 'robots.txt는 크롤러에게 "여기는 가져가지 말아 주세요"라고 알리는 자발적 표준입니다. 지키는 크롤러는 따르지만 접근 자체를 막는 보안 장치는 아니고, 무시하는 봇도 있습니다. 민감한 페이지는 로그인·접근 제한 같은 서버 쪽 방법으로 보호하세요.',
+  },
+  {
+    q: '학습용만 차단하면 검색 노출은 그대로인가요?',
+    a: '학습용 수집 토큰(예: GPTBot, ClaudeBot)을 막아도 일반 검색엔진 크롤러에는 영향이 없습니다. 다만 AI 검색용 봇(예: OAI-SearchBot)을 막으면 해당 AI 검색 결과에서 노출이 줄 수 있습니다. 각 봇의 역할은 위 목록의 공식 문서에서 확인하세요.',
+  },
+  {
+    q: '사용자 요청 시 접속하는 봇도 막히나요?',
+    a: '사용자가 직접 시킨 동작으로 접속하는 에이전트는 공식 문서에서 robots.txt가 적용되지 않거나 대체로 따르지 않는다고 밝힌 경우가 있습니다(예: ChatGPT-User, Perplexity-User). 이런 항목은 차단 규칙을 넣어도 접속을 막지 못할 수 있습니다.',
+  },
+  {
+    q: '허용한 봇은 왜 결과에 안 나오나요?',
+    a: '허용으로 둔 봇은 별도 규칙 없이 맨 위의 User-agent: * 규칙을 따릅니다. 그래서 결과에는 차단한 봇만 따로 나옵니다.',
+  },
+  {
+    q: '입력한 값은 어디로 전송되나요?',
+    a: '전송되지 않습니다. 파일 내용은 모두 브라우저 안에서 만들어지고 서버에 저장하거나 보내지 않습니다.',
+  },
+];
+---
+
+<BaseLayout
+  title="robots.txt & AI 크롤러 설정 생성기"
+  description="AI 크롤러(GPTBot, ClaudeBot 등)를 학습용·검색용·사용자 요청용으로 나눠 허용·차단을 고르고 robots.txt를 바로 만들어 복사합니다. 입력값은 브라우저 밖으로 나가지 않습니다."
+  path={PATH}
+  jsonLd={[
+    breadcrumbLd([{ name: '홈', path: '/' }, { name: '무료 툴', path: '/tools' }, { name: 'robots.txt & AI 크롤러 설정 생성기', path: PATH }]),
+    webAppLd({ name: 'robots.txt & AI 크롤러 설정 생성기', description: 'AI 크롤러별 허용·차단을 골라 robots.txt를 만들어 주는 무료 생성기' }, PATH),
+  ]}
+>
+  <Breadcrumbs items={[{ name: '홈', href: '/' }, { name: '무료 툴', href: '/tools' }, { name: 'robots.txt & AI 크롤러 설정 생성기' }]} />
+  <main class="container-x py-6">
+    <h1 class="text-2xl font-extrabold">robots.txt &amp; AI 크롤러 설정 생성기</h1>
+    <p class="mt-2 text-muted">
+      AI 크롤러별로 허용·차단을 골라 robots.txt를 만들어 줍니다. 입력값은 서버로 전송되지 않습니다.
+    </p>
+
+    <div class="notice mt-4" role="note">
+      robots.txt는 크롤러가 따르기로 한 <strong>자발적 표준</strong>입니다. 그 자체로 접근을 막지 못하고, 규칙을 무시하는 봇도 있습니다.
+    </div>
+
+    <section class="mt-5" aria-labelledby="gen-title">
+      <h2 id="gen-title" class="section-title">설정</h2>
+      <form class="grid gap-4 rounded-xl border border-line bg-surface p-4" onsubmit="return false" autocomplete="off">
+        <div>
+          <span class={labelCls} id="preset-label">프리셋</span>
+          <div class="mt-1 flex flex-wrap gap-2" role="group" aria-labelledby="preset-label">
+            {PRESETS.map((p) => <button type="button" class="chip" data-preset={p.id} aria-pressed={p.id === 'block-training' ? 'true' : 'false'}>{p.label}</button>)}
+          </div>
+        </div>
+
+        <label class="flex min-h-11 items-center gap-2 text-sm font-semibold">
+          <input id="allow-search" type="checkbox" checked class="h-5 w-5" />
+          <span>검색엔진 등 일반 크롤러 허용 (<code class="code-inline">User-agent: *</code>)</span>
+        </label>
+
+        {
+          groups.map((g) => (
+            <fieldset class="min-w-0">
+              <legend class={labelCls}>{g.label} <span class="font-normal text-muted">(체크하면 차단)</span></legend>
+              <ul class="mt-1 space-y-2">
+                {g.items.map((c) => (
+                  <li class="rounded-lg border border-line bg-white p-3">
+                    <label class="flex min-h-11 items-start gap-3">
+                      <input type="checkbox" data-bot={c.id} checked={defaultBlocked[c.id] === 'block'} class="mt-1 h-5 w-5 shrink-0" />
+                      <span class="min-w-0 text-sm">
+                        <span class="font-bold">{c.userAgent}</span> <span class="text-muted">· {c.operator}</span>
+                        <span class="block text-muted">{c.purpose}</span>
+                      </span>
+                    </label>
+                    <p class="mt-1 pl-8 text-xs"><a href={c.sourceUrl} rel="noopener" target="_blank">공식 문서</a> · 확인 {formatDotted(c.verifiedAt)}</p>
+                  </li>
+                ))}
+              </ul>
+            </fieldset>
+          ))
+        }
+
+        <label class={labelCls}>
+          <span>일반 크롤러에게 막을 경로 (한 줄에 하나)</span>
+          <textarea id="disallow-paths" class={`${inputCls} font-mono`} rows="3" spellcheck="false" placeholder={'/admin/\n/private/'}></textarea>
+        </label>
+        <label class={labelCls}>
+          <span>사이트맵 주소 (선택)</span>
+          <input id="sitemap-url" class={`${inputCls} font-mono`} type="url" inputmode="url" spellcheck="false" placeholder="https://example.com/sitemap-index.xml" />
+        </label>
+      </form>
+    </section>
+
+    <section class="mt-6" aria-labelledby="out-title">
+      <h2 id="out-title" class="section-title">robots.txt 미리보기</h2>
+      <p id="robots-error" class="notice notice--danger mb-3" role="alert" hidden></p>
+      <div class="flex flex-wrap items-center gap-2">
+        <button type="button" id="robots-copy" class="btn btn-secondary" data-label="복사">복사</button>
+        <span id="copy-status" class="text-sm text-muted" role="status" aria-live="polite"></span>
+      </div>
+      <div class="code-block mt-2">
+        <span class="code-block__lang">robots.txt</span>
+        <pre><code id="robots-out">{defaultOut}</code></pre>
+      </div>
+      <p class="mt-2 text-sm text-muted">허용으로 둔 봇은 <code class="code-inline">User-agent: *</code> 규칙을 따르므로 결과에서 생략됩니다. 파일은 사이트 루트에 <code class="code-inline">robots.txt</code>로 두세요.</p>
+      <p class="mt-2 text-sm">크롤러 목록 확인일 {formatDotted(verifiedAt)} · 각 항목의 공식 문서 링크에서 최신 내용을 확인하세요.</p>
+    </section>
+
+    <AdSlot variant="list" slot="tool-below" />
+
+    <section class="prose-kr mt-8" aria-labelledby="howto-title">
+      <h2 id="howto-title">사용법</h2>
+      <ol>
+        <li>프리셋(모두 허용 / 학습용 AI만 차단 / AI 전부 차단)을 고르거나, 봇마다 체크해 차단 여부를 정합니다.</li>
+        <li>일반 크롤러에게 막을 경로와 사이트맵 주소를 필요한 만큼 넣습니다.</li>
+        <li>미리보기를 복사해 사이트 루트의 <code>robots.txt</code>에 붙여 넣고 배포합니다.</li>
+      </ol>
+      <p>
+        초안 페이지를 검색에서 빼는 방법은 <a href="/recipes/adsense-noindex-draft-pages">초안 페이지 noindex 처리 레시피</a>를 참고하세요. robots.txt는 크롤링 규칙이고, 색인 제외는 noindex로 따로 지정합니다.
+      </p>
+    </section>
+
+    <section class="mt-8" aria-labelledby="faq-title">
+      <h2 id="faq-title" class="section-title">자주 묻는 질문</h2>
+      {
+        faqs.map((f) => (
+          <details class="faq">
+            <summary>{f.q}</summary>
+            <p>{f.a}</p>
+          </details>
+        ))
+      }
+    </section>
+
+    <p class="mt-8 text-sm">
+      다른 도구는 <a href="/tools">무료 툴 목록</a>에서, 따라 할 수 있는 설정은 <a href="/recipes">AI 자동화 레시피</a>에서 찾아보세요.
+    </p>
+  </main>
+</BaseLayout>
+
+<script>
+  import '../../scripts/robots-tool';
+</script>

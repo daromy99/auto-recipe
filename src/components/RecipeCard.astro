@@ -1,6 +1,7 @@
 ---
 import ReviewBadge from './ReviewBadge.astro';
-import { LEVEL_LABELS, TOOL_LABELS } from '../lib/taxonomy';
+import LevelBadge from './LevelBadge.astro';
+import { TOOL_LABELS } from '../lib/taxonomy';
 import { searchHaystack } from '../lib/filter';
 import type { Recipe } from '../lib/schema';
 
@@ -27,7 +28,7 @@ const dataAttrs = filterable
   <p class="card__meta">{recipe.description}</p>
   <div class="card__tags">
     <ReviewBadge reviewStatus={recipe.reviewStatus} verifiedAt={recipe.verifiedAt} />
-    <span class="tag">{LEVEL_LABELS[recipe.level]}</span>
+    <LevelBadge level={recipe.level} />
     {recipe.tools.map((t) => <span class="tag">{TOOL_LABELS[t]}</span>)}
     {recipe.estimatedMinutes && <span class="tag">약 {recipe.estimatedMinutes}분</span>}
   </div>

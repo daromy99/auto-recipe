@@ -8,9 +8,12 @@ interface Props {
 }
 const { variant = 'recipe', slot = 'default' } = Astro.props;
 const adSlotId = variant === 'list' ? ADSENSE_SLOT_LIST : ADSENSE_SLOT_RECIPE;
+// 애드센스 클라이언트가 없는 프로덕션 빌드(승인 전)에서는 빈 예약 공간이 생기지 않도록 슬롯 자체를 렌더하지 않는다.
+const render = Boolean(ADSENSE_CLIENT) || !IS_PRODUCTION;
 ---
 
 {/* 높이를 먼저 예약(.ad-slot: 모바일 280px / 데스크톱 250px)해 광고 로드 시 레이아웃이 밀리지 않게 한다. Auto ads 는 사용하지 않는다. 플레이스홀더는 프로덕션 외 빌드에서만 보인다. */}
+{render && (
 <aside class="ad-slot" data-variant={variant} data-slot={slot} aria-label="광고">
   {
     ADSENSE_CLIENT ? (
@@ -22,11 +25,12 @@ const adSlotId = variant === 'list' ? ADSENSE_SLOT_LIST : ADSENSE_SLOT_RECIPE;
         data-ad-format="auto"
         data-full-width-responsive="true"
       />
-    ) : !IS_PRODUCTION ? (
+    ) : (
       <div class="ad-placeholder" aria-hidden="true">광고 영역 ({slot})</div>
-    ) : null
+    )
   }
 </aside>
+)}
 {
   ADSENSE_CLIENT && (
     <script is:inline>{`(window.adsbygoogle = window.adsbygoogle || []).push({});`}</script>

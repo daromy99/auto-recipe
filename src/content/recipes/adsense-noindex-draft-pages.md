@@ -1,23 +1,26 @@
 ---
-title: "애드센스 거절 피하는 미완성 페이지 noindex 자동화 & 시맨틱 구조"
+title: "애드센스 거절 막는 초안 페이지 noindex 자동화 (Astro)"
 description: "검수 전 초안 페이지를 noindex·사이트맵 제외·광고 미노출로 자동 처리하고, 시맨틱 HTML 뼈대까지 잡는 Astro 설정을 복붙으로 정리했습니다."
 tools: [cloudflare]
 level: setup
 goals: [website, zero-cost]
-reviewStatus: draft
+reviewStatus: verified
+verifiedAt: 2026-11-29
 updatedAt: 2026-11-29
 estimatedMinutes: 30
 prerequisites:
-  - Node.js 22 이상이 설치된 PC
+  - Astro 문서가 요구하는 Node.js(2026-11 기준 v22.23.4 이상)가 설치된 PC
   - Astro 정적 사이트 프로젝트 (npm create astro 로 만든 기본 프로젝트면 충분)
   - 배포 환경에서 환경변수를 지정할 수 있는 호스팅 (Cloudflare 등)
-affiliates: []
+monthlyCost: "0원"
+alwaysOnPc: false
+requiredAccounts: ["Cloudflare"]
 featured: true
 ---
 
 ## ① 한눈에 요약
 
-애드센스 심사에서 자주 문제가 되는 것은 "내용이 비어 있거나 덜 만든 페이지가 색인되는 것"입니다. 이 레시피는 사람이 신경 쓰지 않아도 아래 네 가지가 자동으로 지켜지게 만듭니다.
+애드센스 게시자 정책은 "내용이 없거나 가치가 낮은 화면, 제작 중인 화면"에 광고를 게재하지 못하게 합니다([Google 게시자 정책](https://support.google.com/publisherpolicies/answer/11112688), 2026-11-29 확인). 그래서 덜 만든 페이지는 광고를 빼고 검색에도 내보내지 않는 편이 안전합니다. 이 레시피는 사람이 신경 쓰지 않아도 아래 네 가지가 자동으로 지켜지게 만듭니다.
 
 - 검수가 끝나지 않은 페이지는 `noindex, follow` 메타 태그를 단다.
 - 같은 페이지는 사이트맵(`sitemap-index.xml`)에서도 뺀다.
@@ -46,6 +49,7 @@ npm install @astrojs/sitemap
 .
 ├─ astro.config.mjs              # 사이트맵 필터 (초안 경로 제외)
 ├─ src/
+│  ├─ content.config.ts           # recipes 컬렉션 (glob 로더)
 │  ├─ content/recipes/*.md       # reviewStatus 가 들어 있는 글
 │  ├─ lib/
 │  │  ├─ site.ts                 # 환경변수 단일 출처

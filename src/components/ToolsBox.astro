@@ -1,0 +1,67 @@
+---
+import toolsData from '../data/tools.json';
+import { TOOL_LABELS, type Tool } from '../lib/taxonomy';
+
+interface ToolEntry {
+  name: string;
+  summary: string;
+  pricing: string;
+  url: string;
+  isAffiliate: boolean;
+}
+
+interface Props {
+  tools: Tool[];
+  variant: 'compact' | 'cards';
+}
+const { tools, variant } = Astro.props;
+const table = toolsData as Record<string, ToolEntry>;
+const items = tools
+  .map((id) => ({ id, entry: table[id] }))
+  .filter((it): it is { id: Tool; entry: ToolEntry } => Boolean(it.entry));
+const hasAffiliate = items.some((it) => it.entry.isAffiliate);
+const rel = (a: boolean) => (a ? 'sponsored nofollow noopener' : 'noopener');
+---
+
+{
+  items.length > 0 && variant === 'compact' && (
+    <div class="tools-compact" aria-label="사용된 도구">
+      <span class="tools-compact__label">사용된 도구</span>
+      <ul class="tools-compact__list">
+        {items.map(({ id, entry }) => (
+          <li>
+            <a class="tools-chip" href={entry.url} target="_blank" rel={rel(entry.isAffiliate)}>
+              {entry.name || TOOL_LABELS[id]}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  )
+}
+
+{
+  items.length > 0 && variant === 'cards' && (
+    <section class="my-8" aria-labelledby="used-tools">
+      <h2 id="used-tools" class="section-title">사용된 도구</h2>
+      <ul class="tools-grid">
+        {items.map(({ entry }) => (
+          <li class="tool-card">
+            <div class="flex items-start justify-between gap-2">
+              <h3 class="tool-card__name">
+                <a href={entry.url} target="_blank" rel={rel(entry.isAffiliate)}>{entry.name}</a>
+              </h3>
+              <span class="price-pill" data-pricing={entry.pricing}>{entry.pricing}</span>
+            </div>
+            <p class="tool-card__summary">{entry.summary}</p>
+          </li>
+        ))}
+      </ul>
+      {
+        hasAffiliate && (
+          <p class="mt-2 text-xs text-muted">이 글에는 제휴 링크가 포함될 수 있습니다. 링크를 통해 구매하시면 운영자가 소정의 수수료를 받을 수 있으며, 가격에는 영향이 없습니다.</p>
+        )
+      }
+    </section>
+  )
+}

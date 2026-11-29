@@ -19,7 +19,9 @@ export const RecipeSchema = z
     updatedAt: ymd,
     estimatedMinutes: z.number().int().positive().optional(),
     prerequisites: z.array(z.string()).default([]),
-    affiliates: z.array(z.string()).default([]),
+    monthlyCost: z.string().min(1).max(20),
+    alwaysOnPc: z.boolean(),
+    requiredAccounts: z.array(z.string().min(1)).min(1),
     featured: z.boolean().default(false),
   })
   .superRefine((v, ctx) => {

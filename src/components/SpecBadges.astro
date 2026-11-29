@@ -1,0 +1,23 @@
+---
+interface Props {
+  monthlyCost: string;
+  alwaysOnPc: boolean;
+  requiredAccounts: string[];
+}
+const { monthlyCost, alwaysOnPc, requiredAccounts } = Astro.props;
+---
+
+<dl class="spec-strip" aria-label="현실 스펙">
+  <div class="spec-strip__item">
+    <dt>월 유지비</dt>
+    <dd>{monthlyCost}</dd>
+  </div>
+  <div class="spec-strip__item">
+    <dt>PC 상시 가동</dt>
+    <dd>{alwaysOnPc ? '필요' : '불필요'}</dd>
+  </div>
+  <div class="spec-strip__item">
+    <dt>필수 계정</dt>
+    <dd>{requiredAccounts.join(', ')}</dd>
+  </div>
+</dl>

@@ -14,7 +14,10 @@
     "check": "astro check",
     "deploy": "wrangler deploy",
     "og": "tsx scripts/make-og.ts",
-    "content:report": "tsx scripts/content-report.ts"
+    "content:report": "tsx scripts/content-report.ts",
+    "verify:recipes": "tsx scripts/verify-recipes.ts",
+    "self-heal": "tsx scripts/self-heal.ts",
+    "popularity": "tsx scripts/fetch-popularity.ts"
   },
   "dependencies": {
     "@astrojs/check": "^0.9.12",
@@ -29,6 +32,7 @@
     "sharp": "^0.35.5",
     "tsx": "^4.23.15",
     "vitest": "^5.1.2",
-    "wrangler": "^4.169.0"
+    "wrangler": "^4.169.0",
+    "yaml": "^2.9.1"
   }
 }

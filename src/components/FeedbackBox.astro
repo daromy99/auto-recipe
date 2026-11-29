@@ -1,0 +1,38 @@
+---
+interface Props {
+  slug: string;
+}
+const { slug } = Astro.props;
+---
+
+<section class="feedback" aria-labelledby="feedback-title" data-feedback data-slug={slug}>
+  <h2 id="feedback-title" class="feedback__title">이 레시피, 어땠나요?</h2>
+  <div class="feedback__actions">
+    <button type="button" class="btn btn-secondary" data-feedback-up>👍 잘 돌아가요</button>
+    <button type="button" class="btn btn-secondary" data-feedback-issue-toggle aria-expanded="false" aria-controls="feedback-form">
+      ⚠️ 오류 제보
+    </button>
+  </div>
+
+  <form id="feedback-form" class="feedback__form" data-feedback-form hidden novalidate>
+    <label class="feedback__label" for="feedback-message">어디가 안 되나요? 한 줄로 적어 주세요.</label>
+    <div class="feedback__row">
+      <input id="feedback-message" class="feedback__input" type="text" name="message" maxlength="300" autocomplete="off" />
+      <button type="submit" class="btn btn-primary">보내기</button>
+    </div>
+    <p class="feedback__counter"><span data-feedback-count>0</span> / 300</p>
+    <div class="feedback__hp" aria-hidden="true">
+      <label>
+        website
+        <input type="text" name="website" tabindex="-1" autocomplete="off" />
+      </label>
+    </div>
+    <p class="feedback__notice">제보 내용은 공개 GitHub 이슈로 등록될 수 있으니 개인정보를 적지 마세요.</p>
+  </form>
+
+  <p class="feedback__status" role="status" aria-live="polite" data-feedback-status></p>
+</section>
+
+<script>
+  import '../scripts/feedback';
+</script>

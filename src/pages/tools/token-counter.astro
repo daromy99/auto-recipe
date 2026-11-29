@@ -1,0 +1,252 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import AdSlot from '../../components/AdSlot.astro';
+import { breadcrumbLd, webAppLd } from '../../lib/jsonld';
+import { todayKST, formatDotted } from '../../lib/date';
+import pricing from '../../data/ai-pricing.json';
+import {
+  DEFAULT_KRW_PER_USD,
+  formatInt,
+  formatKrw,
+  formatUsd,
+  priceChangeNote,
+  type PricingEntry,
+  type Provider,
+} from '../../lib/cost';
+import {
+  DEFAULT_COEFFICIENTS,
+  classifyChars,
+  compareTokenCosts,
+  estimateTextTokens,
+} from '../../lib/tokens';
+
+const PATH = '/tools/token-counter';
+const entries = pricing as unknown as PricingEntry[];
+const today = todayKST();
+
+const defaults = { requestsPerDay: 10, daysPerMonth: 30, outputTokens: 0, krw: DEFAULT_KRW_PER_USD };
+const counts = classifyChars('');
+const inputTokens = estimateTextTokens(counts, DEFAULT_COEFFICIENTS);
+const rows = compareTokenCosts(entries, { inputTokens, outputTokens: defaults.outputTokens, requestsPerDay: defaults.requestsPerDay, daysPerMonth: defaults.daysPerMonth }, today, defaults.krw);
+
+const providerLabel: Record<Provider, string> = { anthropic: 'Anthropic', google: 'Google', openai: 'OpenAI' };
+const sources = (Object.keys(providerLabel) as Provider[]).map((p) => ({
+  label: providerLabel[p],
+  url: entries.find((e) => e.provider === p)?.sourceUrl ?? '#',
+}));
+const verifiedAt = entries.reduce((m, e) => (e.verifiedAt > m ? e.verifiedAt : m), '0000-00-00');
+
+const inputCls = 'mt-1 block w-full min-h-11 rounded-lg border border-line bg-white px-3 py-2 text-base';
+const labelCls = 'block text-sm font-semibold';
+
+const faqs = [
+  {
+    q: '왜 실제 토큰 수와 다른가요?',
+    a: '이 계산기는 글자 종류(한글·영문/숫자·공백·기호)별로 "글자당 토큰 수"를 곱해 어림한 추정치입니다. 실제 토큰은 모델마다 다른 토크나이저가 단어와 글자 조각을 나누는 방식으로 정해지므로, 같은 글도 모델에 따라 수가 달라집니다. 정확한 값이 필요하면 각 사가 제공하는 토큰 계산 기능으로 확인하세요.',
+  },
+  {
+    q: '한글은 영어보다 토큰이 더 많이 드나요?',
+    a: '대체로 그렇습니다. 영어 단어는 하나의 토큰으로 묶이는 경우가 많지만 한글은 글자 단위에 가깝게 잘리는 경우가 많아, 같은 의미라도 한글 쪽이 토큰이 더 나오기 쉽습니다. 그래서 기본값을 한글 1글자 = 1토큰, 영문 1글자 = 0.25토큰(약 4글자 = 1토큰)으로 두었습니다. 둘 다 추정치이며 고급 설정에서 바꿀 수 있습니다.',
+  },
+  {
+    q: '공백과 줄바꿈은 토큰으로 세나요?',
+    a: '기본값은 0입니다. 공백은 대부분 앞뒤 단어와 함께 묶여 따로 세지 않는다고 보고 어림한 값이고, 들여쓰기가 많은 코드라면 고급 설정에서 조금 올려 보세요.',
+  },
+  {
+    q: '출력 토큰은 어떻게 넣나요?',
+    a: '붙여 넣은 글은 입력으로만 계산합니다. 모델이 답할 분량을 토큰 수로 어림해 "예상 출력 토큰"에 넣으면 출력 단가가 더해집니다. 기본값은 0입니다.',
+  },
+  {
+    q: '입력한 텍스트는 어디로 전송되나요?',
+    a: '어디에도 전송하거나 저장하지 않습니다. 모든 계산이 지금 보고 있는 브라우저 안에서만 이뤄지고, 페이지를 닫으면 사라집니다.',
+  },
+];
+---
+
+<BaseLayout
+  title="텍스트·프롬프트 토큰 계산기 (한글·영문 토큰 추정)"
+  description="글이나 프롬프트를 붙여 넣으면 한글·영문·기호별 글자 수와 추정 토큰 수, 모델별 요청 1회·월 비용을 보여 줍니다. 입력한 텍스트는 브라우저 밖으로 나가지 않습니다."
+  path={PATH}
+  jsonLd={[
+    breadcrumbLd([{ name: '홈', path: '/' }, { name: '무료 툴', path: '/tools' }, { name: '텍스트·프롬프트 토큰 계산기', path: PATH }]),
+    webAppLd({ name: '텍스트·프롬프트 토큰 계산기', description: '붙여 넣은 텍스트의 토큰 수를 글자 종류별로 추정하고 모델별 API 비용을 비교하는 무료 계산기' }, PATH),
+  ]}
+>
+  <Breadcrumbs items={[{ name: '홈', href: '/' }, { name: '무료 툴', href: '/tools' }, { name: '텍스트·프롬프트 토큰 계산기' }]} />
+  <main class="container-x py-6">
+    <h1 class="text-2xl font-extrabold">텍스트·프롬프트 토큰 계산기</h1>
+    <p class="mt-2 text-muted">
+      프롬프트나 문서를 붙여 넣으면 글자 종류별로 세어 토큰 수를 어림하고, 모델별 비용을 비교해 줍니다. 입력한 텍스트는 브라우저 밖으로 전송되지 않습니다.
+    </p>
+
+    <section aria-labelledby="calc-title" class="mt-5">
+      <h2 id="calc-title" class="sr-only">계산기</h2>
+      <form class="grid gap-4 rounded-xl border border-line bg-surface p-4" onsubmit="return false" autocomplete="off">
+        <label class={labelCls}>
+          <span>텍스트·프롬프트</span>
+          <textarea id="text-in" class={`${inputCls} min-h-40 font-mono`} rows="8" spellcheck="false" placeholder="여기에 텍스트를 붙여 넣으세요."></textarea>
+        </label>
+        <div>
+          <button type="button" id="text-clear" class="btn btn-secondary">지우기</button>
+          <p class="mt-2 text-xs text-muted">입력한 텍스트는 브라우저 밖으로 전송되지 않습니다.</p>
+        </div>
+
+        <div class="grid gap-4 sm:grid-cols-2">
+          <label class={labelCls}>
+            <span>예상 출력 토큰 (요청 1회당)</span>
+            <input id="out-tokens" class={inputCls} type="number" inputmode="numeric" min="0" step="1" value={defaults.outputTokens} />
+          </label>
+          <label class={labelCls}>
+            <span>하루 요청 수 (회)</span>
+            <input id="req-per-day" class={inputCls} type="number" inputmode="numeric" min="0" step="1" value={defaults.requestsPerDay} />
+          </label>
+          <label class={labelCls}>
+            <span>월 일수 (일)</span>
+            <input id="days" class={inputCls} type="number" inputmode="numeric" min="1" max="31" step="1" value={defaults.daysPerMonth} />
+          </label>
+          <label class={labelCls}>
+            <span>환율 (원 / 1달러)</span>
+            <input id="krw" class={inputCls} type="number" inputmode="numeric" min="0" step="1" value={defaults.krw} />
+          </label>
+        </div>
+
+        <details class="faq">
+          <summary>고급: 글자당 토큰 수 (추정치)</summary>
+          <p class="text-xs text-muted">아래 값은 모두 <strong>추정치</strong>이고, 모델마다 토크나이저가 달라 실제와 차이가 납니다. 필요하면 직접 바꿔 보세요.</p>
+          <div class="mt-3 grid grid-cols-2 gap-4 sm:grid-cols-4">
+            <label class={labelCls}>
+              <span>한글</span>
+              <input id="coef-ko" class={inputCls} type="number" inputmode="decimal" min="0" step="0.05" value={DEFAULT_COEFFICIENTS.korean} />
+            </label>
+            <label class={labelCls}>
+              <span>영문·숫자</span>
+              <input id="coef-en" class={inputCls} type="number" inputmode="decimal" min="0" step="0.05" value={DEFAULT_COEFFICIENTS.english} />
+            </label>
+            <label class={labelCls}>
+              <span>공백</span>
+              <input id="coef-ws" class={inputCls} type="number" inputmode="decimal" min="0" step="0.05" value={DEFAULT_COEFFICIENTS.whitespace} />
+            </label>
+            <label class={labelCls}>
+              <span>기호·코드</span>
+              <input id="coef-sym" class={inputCls} type="number" inputmode="decimal" min="0" step="0.05" value={DEFAULT_COEFFICIENTS.symbol} />
+            </label>
+          </div>
+        </details>
+      </form>
+    </section>
+
+    <section aria-labelledby="count-title" class="mt-6">
+      <h2 id="count-title" class="section-title">글자 수와 추정 토큰</h2>
+      <p class="text-lg font-bold" aria-live="polite">
+        입력 약 <span id="token-est">{formatInt(inputTokens)}</span> 토큰 <span class="text-sm font-normal text-muted">(추정)</span>
+      </p>
+      <dl class="mt-2 grid grid-cols-2 gap-2 text-sm sm:grid-cols-3">
+        <div class="rounded-lg border border-line bg-surface px-3 py-2"><dt class="text-muted">전체 글자</dt><dd class="font-bold tabular-nums" id="count-total">{formatInt(counts.total)}</dd></div>
+        <div class="rounded-lg border border-line bg-surface px-3 py-2"><dt class="text-muted">줄 수</dt><dd class="font-bold tabular-nums" id="count-lines">{formatInt(counts.lines)}</dd></div>
+        <div class="rounded-lg border border-line bg-surface px-3 py-2"><dt class="text-muted">한글</dt><dd class="font-bold tabular-nums" id="count-ko">{formatInt(counts.korean)}</dd></div>
+        <div class="rounded-lg border border-line bg-surface px-3 py-2"><dt class="text-muted">영문·숫자</dt><dd class="font-bold tabular-nums" id="count-en">{formatInt(counts.english)}</dd></div>
+        <div class="rounded-lg border border-line bg-surface px-3 py-2"><dt class="text-muted">공백</dt><dd class="font-bold tabular-nums" id="count-ws">{formatInt(counts.whitespace)}</dd></div>
+        <div class="rounded-lg border border-line bg-surface px-3 py-2"><dt class="text-muted">기호·코드 기타</dt><dd class="font-bold tabular-nums" id="count-sym">{formatInt(counts.symbol)}</dd></div>
+      </dl>
+    </section>
+
+    <section aria-labelledby="result-title" class="mt-6">
+      <h2 id="result-title" class="section-title">모델별 비용</h2>
+      <div class="mt-2 overflow-x-auto rounded-xl border border-line">
+        <table class="w-full text-left text-sm">
+          <thead class="bg-surface text-muted">
+            <tr>
+              <th scope="col" class="px-3 py-2 font-semibold">모델</th>
+              <th scope="col" class="px-3 py-2 text-right font-semibold">요청 1회</th>
+              <th scope="col" class="px-3 py-2 text-right font-semibold">월 예상</th>
+            </tr>
+          </thead>
+          <tbody id="token-cost-body" aria-live="polite">
+            {
+              rows.map((r) => {
+                const note = priceChangeNote(r.entry, today);
+                return (
+                  <tr data-id={r.entry.id} data-cheapest={r.cheapest ? 'true' : 'false'} class="border-t border-line align-top data-[cheapest=true]:bg-brand-50">
+                    <th scope="row" class="px-3 py-2 font-normal">
+                      <span class="text-xs text-muted">{providerLabel[r.entry.provider]}</span>
+                      <span class="block font-bold">
+                        {r.entry.label}
+                        <span data-role="badge" class="ml-1 rounded-full bg-brand-600 px-2 py-0.5 text-xs font-bold text-white" hidden={!r.cheapest}>
+                          최저가
+                        </span>
+                      </span>
+                      <span class="block text-xs text-muted">
+                        입력 $<span data-role="in-price">{r.price.inputPerMTokUsd}</span> / 출력 $<span data-role="out-price">{r.price.outputPerMTokUsd}</span> (100만 토큰당)
+                      </span>
+                      {r.entry.notes && <span class="block text-xs text-muted">{r.entry.notes}</span>}
+                      <span data-role="change-note" class="block text-xs font-semibold text-amber-800" hidden={!note}>{note}</span>
+                    </th>
+                    <td class="whitespace-nowrap px-3 py-2 text-right tabular-nums">
+                      <span data-role="req-usd">{formatUsd(r.requestUsd)}</span>
+                      <span class="block text-xs text-muted" data-role="req-krw">{formatKrw(r.requestKrw)}</span>
+                    </td>
+                    <td class="whitespace-nowrap px-3 py-2 text-right tabular-nums">
+                      <span data-role="mon-usd">{formatUsd(r.monthlyUsd)}</span>
+                      <span class="block font-bold" data-role="mon-krw">{formatKrw(r.monthlyKrw)}</span>
+                    </td>
+                  </tr>
+                );
+              })
+            }
+          </tbody>
+        </table>
+      </div>
+
+      <p class="mt-3 text-sm">
+        가격 기준일 {formatDotted(verifiedAt)} · 공식 가격표:
+        {
+          sources.map((s, i) => (
+            <>
+              {i > 0 ? ',' : ''} <a href={s.url} rel="noopener" target="_blank">{s.label}</a>
+            </>
+          ))
+        }
+      </p>
+      <div class="notice mt-3" role="note">
+        토큰 수는 글자 종류별 계수로 어림한 <strong>추정치</strong>이고 모델마다 토크나이저가 다릅니다. 실제 청구액은 캐싱·배치 할인, 추론(thinking) 토큰, 입력 길이별 요금 구간 등에 따라 달라지니 참고용으로만 쓰세요.
+      </div>
+    </section>
+
+    <AdSlot variant="list" slot="tool-below" />
+
+    <section class="prose-kr mt-8" aria-labelledby="howto-title">
+      <h2 id="howto-title">사용법</h2>
+      <ol>
+        <li>위 입력란에 토큰을 알고 싶은 프롬프트나 문서를 붙여 넣습니다.</li>
+        <li>글자 종류별 개수와 추정 토큰 수가 바로 계산됩니다.</li>
+        <li>모델이 답할 분량, 하루 요청 수, 월 일수를 넣으면 요청 1회와 월 비용이 모델별로 정렬됩니다.</li>
+        <li>글 성격이 다르면(영문 위주, 코드 위주 등) &lsquo;고급&rsquo;에서 글자당 토큰 수를 바꿔 보세요.</li>
+      </ol>
+      <p>
+        글자 수만으로 월 비용을 비교하려면 <a href="/tools/ai-cost-calculator">AI API 비용 계산기</a>를, 토큰을 아끼는 구성이 궁금하면
+        <a href="/recipes/claude-gemini-hybrid-token-saving">Claude와 Gemini로 토큰 아끼는 레시피</a>를 참고하세요.
+      </p>
+    </section>
+
+    <section class="mt-8" aria-labelledby="faq-title">
+      <h2 id="faq-title" class="section-title">자주 묻는 질문</h2>
+      {
+        faqs.map((f) => (
+          <details class="faq">
+            <summary>{f.q}</summary>
+            <p>{f.a}</p>
+          </details>
+        ))
+      }
+    </section>
+
+    <p class="mt-8 text-sm">
+      다른 도구는 <a href="/tools">무료 툴 목록</a>에서, 따라 할 수 있는 설정은 <a href="/recipes">AI 자동화 레시피</a>에서 찾아보세요.
+    </p>
+  </main>
+</BaseLayout>
+
+<script>
+  import '../../scripts/token-counter';
+</script>
