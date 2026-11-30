@@ -4,7 +4,8 @@ description: "안드로이드 폰과 PC의 옵시디언 노트를 구글 드라�
 tools: [obsidian]
 level: setup
 goals: [docs-notes, zero-cost]
-reviewStatus: draft
+reviewStatus: verified
+verifiedAt: 2026-11-30
 updatedAt: 2026-11-29
 estimatedMinutes: 40
 prerequisites:

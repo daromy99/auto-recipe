@@ -1,1 +1,145 @@
-{}
+{
+  "adsense-noindex-draft-pages": {
+    "hash": "d7c39f67e463261f901d4c7573c6b55ba4cf3b7dd2c920d13a1b7451b0906962",
+    "aiPass": true,
+    "issues": [],
+    "model": "gemini-3.5-flash-lite",
+    "checkedAt": "2026-11-30T01:57:53.773Z"
+  },
+  "android-gdrive-obsidian-sync": {
+    "hash": "f6e6ca16ddfe222a6ce4317ac2e451cc62458f9c9946b6f478441f34662ac142",
+    "aiPass": true,
+    "issues": [],
+    "model": "gemini-3.5-flash-lite",
+    "checkedAt": "2026-11-30T01:58:00.985Z"
+  },
+  "astro-cloudflare-workers-static-site": {
+    "hash": "f816321b34edd11277bf7680cd92aa3a663fa7a4ec44498d9c3f6dd0ab98c2bf",
+    "aiPass": true,
+    "issues": [],
+    "model": "gemini-3.5-flash-lite",
+    "checkedAt": "2026-11-30T01:58:08.495Z"
+  },
+  "card-benefit-ai-rules": {
+    "hash": "c06880ad9bee90a5eba783d0349b6458cb7b3c9f449ac749d95289dd75a82701",
+    "aiPass": true,
+    "issues": [],
+    "model": "gemini-3.5-flash-lite",
+    "checkedAt": "2026-11-30T01:58:16.018Z"
+  },
+  "claude-code-plan-mode-mvp": {
+    "hash": "5141be842dd9d522ecc6c1ef8559ca5021df517955d40572c2ea47a1ea0c2e60",
+    "aiPass": true,
+    "issues": [],
+    "model": "gemini-3.5-flash-lite",
+    "checkedAt": "2026-11-30T01:58:23.412Z"
+  },
+  "claude-gemini-hybrid-token-saving": {
+    "hash": "c73037e2e94e3981a57b00b6ddcfeb9bc868cddb7d1841a231aba8235a6ece78",
+    "aiPass": true,
+    "issues": [],
+    "model": "gemini-3.5-flash-lite",
+    "checkedAt": "2026-11-30T01:58:30.900Z"
+  },
+  "context7-mcp-claude-code-docs": {
+    "hash": "d34dcf907c51960869ae36e4ff55807e4300cbc9aae0ca126087af6aefd92e29",
+    "aiPass": true,
+    "issues": [],
+    "model": "gemini-3.5-flash-lite",
+    "checkedAt": "2026-11-30T01:58:38.358Z"
+  },
+  "github-actions-broken-link-check": {
+    "hash": "c127e9c8aeae8c9d9f63dbe738c4361810583d90fa2fc745c719715fba542a08",
+    "aiPass": false,
+    "issues": [
+      {
+        "kind": "unsourced-number",
+        "quote": "- GitHub Actions: public 저장소에서 표준 GitHub 호스트 러너는 무료입니다. private 저장소는 Free 플랜 기준 월 $12 상당의 사용량이 포함되고, Linux 2코어 러너는 분당 $0.006입니다([GitHub Actions 과금 문서](https://docs.github.com/en/billing/concepts/product-billing/github-actions), 2026-11-29 확인).",
+        "reason": "GitHub Actions Free 플랜의 월 사용량($12 상당) 및 Linux 2코어 러너 분당 요금($0.006)은 실제 GitHub 공식 과금 체계와 다르거나 근거가 부족합니다."
+      }
+    ],
+    "model": "gemini-3.5-flash-lite",
+    "checkedAt": "2026-11-30T01:58:46.252Z"
+  },
+  "github-actions-gemini-daily-update": {
+    "hash": "ccf30a8a13f780bb0ea8db4c3d238ae8c508d06ce53e1b00265cead0221520af",
+    "aiPass": true,
+    "issues": [],
+    "model": "gemini-3.5-flash-lite",
+    "checkedAt": "2026-11-30T01:58:53.416Z"
+  },
+  "github-actions-gemini-pr-review": {
+    "hash": "1d908ed797b3b6f57a3ba048c0fbab0ae2d288bc7c09dda3598bcaf0412cd716",
+    "aiPass": true,
+    "issues": [],
+    "model": "gemini-3.5-flash-lite",
+    "checkedAt": "2026-11-30T01:59:01.007Z"
+  },
+  "gmail-receipts-apps-script-sheet": {
+    "hash": "4fc7d24708514410476a4da58aa6cd762f6b23df1c434223473c35bd8a029664",
+    "aiPass": true,
+    "issues": [],
+    "model": "gemini-3.5-flash-lite",
+    "checkedAt": "2026-11-30T01:59:08.422Z"
+  },
+  "macrodroid-card-alert-gmail": {
+    "hash": "42e67417ba68e0e10dc4d8ff922c3726b391ea5fa9835fc4cd36c0e47e69ac1f",
+    "aiPass": true,
+    "issues": [],
+    "model": "gemini-3.5-flash-lite",
+    "checkedAt": "2026-11-30T01:59:15.838Z"
+  },
+  "markdown-gemini-sns-drafts": {
+    "hash": "10a4b6430be42ff5b605c1e6e9c81a4a182a61d7117241bb5d564e92c29d6726",
+    "aiPass": true,
+    "issues": [],
+    "model": "gemini-3.5-flash-lite",
+    "checkedAt": "2026-11-30T01:59:23.431Z"
+  },
+  "playwright-mcp-browser-check": {
+    "hash": "abe4245d9c941a1fddacaafecbda51609744503e154dae4d276d8b99461be46a",
+    "aiPass": true,
+    "issues": [],
+    "model": "gemini-3.5-flash-lite",
+    "checkedAt": "2026-11-30T01:59:30.923Z"
+  },
+  "public-data-api-dedupe-typescript": {
+    "hash": "5a35fc2fd59174513121f11fc0a6fc1a9d5d4f70dad29e93f450eed924d31c73",
+    "aiPass": true,
+    "issues": [],
+    "model": "gemini-3.5-flash-lite",
+    "checkedAt": "2026-11-30T01:59:38.479Z"
+  },
+  "public-data-bid-telegram-alert": {
+    "hash": "28f9bb501ebbf93bba6e09910facd970696f21ab3afc49910ee34795797345bf",
+    "aiPass": false,
+    "issues": [
+      {
+        "kind": "nonexistent-package",
+        "quote": "actions/checkout@v7",
+        "reason": "actions/checkout은 v7 버전이 존재하지 않습니다 (현재 v4가 최신 메이저 버전입니다)."
+      },
+      {
+        "kind": "nonexistent-package",
+        "quote": "actions/setup-python@v7",
+        "reason": "actions/setup-python은 v7 버전이 존재하지 않습니다 (현재 v5가 최신 메이저 버전입니다)."
+      }
+    ],
+    "model": "gemini-3.5-flash-lite",
+    "checkedAt": "2026-11-30T01:59:46.199Z"
+  },
+  "rss-gemini-telegram-digest": {
+    "hash": "61fa078a5b4807ce51f57e9c8ba3a1dfc52956b4af4d0dd211f641aa9ca8ec20",
+    "aiPass": true,
+    "issues": [],
+    "model": "gemini-3.5-flash-lite",
+    "checkedAt": "2026-11-30T01:59:53.640Z"
+  },
+  "youtube-summary-notion-log": {
+    "hash": "3b94d1819dafc8ea32ce2f07c0e5f506c6e767f0686bd67638fcadd58c3b8f2a",
+    "aiPass": true,
+    "issues": [],
+    "model": "gemini-3.5-flash-lite",
+    "checkedAt": "2026-11-30T02:00:08.519Z"
+  }
+}
