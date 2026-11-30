@@ -4,7 +4,7 @@ import Breadcrumbs from '../components/Breadcrumbs.astro';
 import { SITE_NAME, absoluteUrl } from '../lib/site';
 
 const llmsUrl = absoluteUrl('/llms.txt');
-const llmsPrompt = `${llmsUrl} 이 주소 읽고 내 업무에 맞는 자동화 레시피 추천해 줘`;
+const llmsPrompt = `${llmsUrl} 이 주소를 읽고 내 업무에 맞는 자동화 레시피 추천해 줘`;
 ---
 
 <BaseLayout title="소개" description="오토레시피가 어떤 사이트이고 레시피를 어떻게 만들고 검수하는지 소개합니다." path="/about">
@@ -30,7 +30,7 @@ const llmsPrompt = `${llmsUrl} 이 주소 읽고 내 업무에 맞는 자동화 
     </p>
     <h2>이 사이트를 ChatGPT·Claude에 연결하는 법</h2>
     <div class="notice notice--info" role="note">
-      <p class="font-semibold">AI 채팅창에 아래 주소를 알려 주면, AI가 검수 완료된 레시피와 무료 툴 목록을 읽을 수 있습니다.</p>
+      <p class="font-semibold">웹 접속이 되는 AI 채팅이라면 아래 주소를 알려 주면, AI가 검수 완료된 레시피와 무료 툴 목록을 읽을 수 있습니다.</p>
       <p class="mt-2 flex flex-wrap items-center gap-2">
         <code class="break-all rounded bg-white px-2 py-1 text-sm">{llmsUrl}</code>
         <button type="button" class="chip" data-llms-copy data-copy-text={llmsUrl}>주소 복사</button>
