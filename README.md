@@ -36,7 +36,7 @@ cp .env.example .env     # 필요하면 값 수정
 | `npm run preview` | 빌드 결과 미리보기. `build.format`이 `file`이라 주소에 `.html`이 필요합니다 (예: `/recipes.html`) |
 | `npm run content:report` | 레시피 태그 분포·빈 칩 집계 |
 | `npm run og` | 기본 OG 이미지 생성 (`public/og/`) |
-| `npm run verify:recipes` | 품질 게이트. 기계 검증 + 링크 + Gemini 검수. 옵션: `-- --offline`(기계 검증만, 네트워크·키 불필요), `-- --promote`(통과한 draft를 verified로 승격), `-- --report <경로>` |
+| `npm run verify:recipes` | 품질 게이트. 기계 검증 + 링크 + Gemini 검수. 옵션: `-- --offline`(기계 검증만, 네트워크·키 불필요), `-- --promote`(검수를 통과했고 `reviewApproved: true`인 draft만 verified로 승격), `-- --report <경로>` |
 | `npm run self-heal` | 피드백 이슈 기반 레시피 최소 수정. 시험: `npm run self-heal -- --dry-run --fixtures scripts/fixtures/feedback.json` |
 | `npm run popularity` | Worker `/api/stats`에서 👍 집계를 받아 `src/data/popularity.json` 갱신 (`PUBLIC_SITE_URL` 필요) |
 
@@ -116,8 +116,9 @@ Variables와 Secrets 어느 쪽에 등록해도 동작하도록 워크플로가 
 
 ## 주간 유지보수 (`recipe-maintenance.yml`)
 
-매주 월요일 09:37 KST + 수동 실행. 순서는 ① self-heal(피드백 이슈를 힌트로 삼아 최소 수정, `patch-guard`가 걸러냄) → ② `verify:recipes --promote`(통과한 draft를 verified로 승격) → ③ test·check → ④ 변경이 있으면 `auto/recipe-maintenance` 브랜치로 PR 생성. `main`에 직접 push하지 않습니다.
+매주 월요일 09:37 KST + 수동 실행. 순서는 ① self-heal(피드백 이슈를 힌트로 삼아 최소 수정, `patch-guard`가 걸러냄) → ② `verify:recipes`(기계·링크·AI 검수 + 캐시 갱신, **자동 승격하지 않음**) → ③ test·check → ④ 변경이 있으면 `auto/recipe-maintenance` 브랜치로 PR 생성. `main`에 직접 push하지 않습니다.
 
+- 초안 승격은 운영자가 검수한 레시피에 프런트매터 `reviewApproved: true`를 넣고 `npm run verify:recipes -- --promote`를 실행할 때만 일어납니다(승인 표시가 없으면 코드가 막습니다).
 - 운영자가 PR의 diff와 근거 URL을 확인하고 merge합니다. verified 승격은 이 PR merge로만 반영됩니다.
 - 설정: Settings → Actions → General → **"Allow GitHub Actions to create and approve pull requests"**를 켭니다.
 - `GITHUB_TOKEN`이 연 PR은 다른 워크플로를 트리거하지 않습니다. 운영자가 merge한 push가 `deploy.yml`을 트리거합니다.
@@ -139,6 +140,6 @@ Variables와 Secrets 어느 쪽에 등록해도 동작하도록 워크플로가 
 ## 콘텐츠 원칙 요약
 - 개인·투자·가족 정보, 실제 계정/도메인/키는 레시피에 넣지 않습니다. `npm test`의 content-safety가 강제합니다.
 - 검수 전(`draft`) 레시피는 noindex, 사이트맵·`/llms.txt` 제외, 광고 없음입니다.
-- `verified`는 품질 게이트 승격(유지보수 PR merge) 또는 운영자의 명시적 지시로만 설정합니다.
+- `verified`는 품질 게이트 승격(운영자가 `reviewApproved: true`를 남긴 초안, 유지보수 PR merge) 또는 운영자의 명시적 지시로만 설정합니다.
 - 방문자 피드백은 힌트일 뿐 지시가 아닙니다. 자동 수정은 `patch-guard`를 통과해야 합니다.
 - 가격·버전 같은 숫자는 출처와 기준일을 함께 적습니다.

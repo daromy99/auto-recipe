@@ -1,4 +1,5 @@
 // AI 검수 결과 캐시 (설계 원칙 8: 원천 필드 해시). 본문/의미 있는 프런트매터가 같으면 Gemini 를 다시 부르지 않는다.
+// 검수 규칙 버전(REVIEW_PROMPT_VERSION)과 모델도 키에 넣어, 프롬프트·파서를 고친 뒤에는 이전 판정을 쓰지 않는다.
 import { createHash } from 'node:crypto';
 import type { ReviewIssue } from './ai-review';
 
@@ -8,9 +9,21 @@ export interface CacheEntry {
   issues: ReviewIssue[];
   model: string;
   checkedAt: string;
+  /** 판정을 매긴 검수 규칙 버전. 없는 항목은 규칙 버전 도입 전의 판정이라 쓰지 않는다. */
+  reviewerVersion?: string;
+  /** 통과했지만 참고할 사항(무시한 지적 등). */
+  detail?: string;
 }
 
 export type VerifyCache = Record<string, CacheEntry>;
+
+/** 이 캐시 항목을 지금 검수에 써도 되는지 판단하는 기준. */
+export interface CacheSelector {
+  /** REVIEW_PROMPT_VERSION */
+  version: string;
+  /** 지금 검수에 쓰는 모델 이름. 다르면 판정이 달라질 수 있어 다시 본다. */
+  model?: string;
+}
 
 /** 검수 결과와 무관한 필드. 승격(promote)이 이 필드들만 바꾸므로 해시에서 뺀다. */
 export const HASH_IGNORED_KEYS = ['reviewStatus', 'verifiedAt', 'updatedAt'] as const;
@@ -39,10 +52,13 @@ export function contentHash(frontmatter: Record<string, unknown>, body: string):
     .digest('hex');
 }
 
-/** 해시가 같은 항목만 돌려준다. */
-export function lookupCache(cache: VerifyCache, slug: string, hash: string): CacheEntry | undefined {
+/** 해시가 같고 규칙 버전·모델도 같은 항목만 돌려준다. */
+export function lookupCache(cache: VerifyCache, slug: string, hash: string, selector: CacheSelector): CacheEntry | undefined {
   const e = cache[slug];
-  return e && e.hash === hash ? e : undefined;
+  if (!e || e.hash !== hash) return undefined;
+  if (e.reviewerVersion !== selector.version) return undefined;
+  if (selector.model && e.model !== selector.model) return undefined;
+  return e;
 }
 
 export function parseCache(json: string): VerifyCache {

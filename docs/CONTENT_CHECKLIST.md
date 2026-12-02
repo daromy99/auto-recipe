@@ -1,6 +1,6 @@
 # 레시피 검수 체크리스트
 
-레시피를 `reviewStatus: verified`로 바꾸기 전에 모든 항목을 확인한다. AI 초안은 아래 검수를 통과하기 전까지 draft다. (Phase 2에서 변경: `verified`는 품질 게이트 `--promote`가 든 주간 유지보수 PR을 운영자가 merge하거나, 운영자가 명시적으로 지시할 때만 설정한다. 실기기 테스트가 필요한 레시피는 직접 확인 후 전환한다.)
+레시피를 `reviewStatus: verified`로 바꾸기 전에 모든 항목을 확인한다. AI 초안은 아래 검수를 통과하기 전까지 draft다. (Phase 2에서 변경: `verified`는 ① 운영자가 검수하고 프런트매터에 `reviewApproved: true`를 남긴 초안을 품질 게이트 `--promote`가 승격한 주간 유지보수 PR을 merge할 때, 또는 ② 운영자가 명시적으로 지시할 때만 설정한다. 실기기 테스트가 필요한 레시피는 직접 확인 후 전환한다. `reviewApproved`가 없으면 코드가 승격을 막는다.)
 
 ## 1. 절대 원칙 (기획서)
 - [ ] **개인·투자·가족 정보가 없다.** 투자 종목·수익률·자산, 가족 관련 서술, 운영자 개인 사정이 본문·예시·설명에 없다.
@@ -28,7 +28,7 @@
 - 오탐이면 본문을 고치거나 `allow`에 구절을 추가한다. 테스트를 우회하지 않는다.
 
 ## 4. verified 전환 절차
-0. PR을 올리기 전에 `npm run verify:recipes -- --offline`(기계 검증: 스키마, 섹션 7개 순서, 코드 펜스·yaml/json 파싱, 콘텐츠 안전)을 통과시킨다. 링크·AI 검수까지 보려면 `npm run verify:recipes`(Gemini 키 필요, 로컬은 셸 환경변수로 주입)를 쓴다. 승격은 주간 유지보수 PR의 `--promote`가 하며, 수동으로 바꿀 때만 아래 2번을 따른다.
+0. PR을 올리기 전에 `npm run verify:recipes -- --offline`(기계 검증: 스키마, 섹션 7개 순서, 코드 펜스·yaml/json 파싱, 콘텐츠 안전)을 통과시킨다. 링크·AI 검수까지 보려면 `npm run verify:recipes`(Gemini 키 필요, 로컬은 셸 환경변수로 주입)를 쓴다. 승격은 주간 유지보수 PR의 `--promote`가 하며, 이때 **운영자가 확인한 레시피에 `reviewApproved: true`를 넣어야** 승격된다(없으면 `승격 보류`로 보고만 된다). 수동으로 바꿀 때만 아래 2번을 따른다.
 1. 위 체크리스트를 모두 통과시킨다.
 2. frontmatter를 수정한다.
 
