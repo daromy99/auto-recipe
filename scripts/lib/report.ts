@@ -42,6 +42,8 @@ export function renderDetails(reports: RecipeReport[]): string[] {
     if (r.ai.state === 'fail') {
       if (r.ai.detail) lines.push(`[ai] ${r.ai.detail}`);
       for (const i of r.ai.issues) lines.push(`[ai ${i.kind}] "${i.quote}" - ${i.reason}`);
+    } else if (r.ai.state === 'pass' && r.ai.detail) {
+      lines.push(`[ai] ${r.ai.detail}`);
     }
     if (lines.length) out.push(`${r.slug}:`, ...lines.map((l) => `  ${l}`));
   }
@@ -50,7 +52,7 @@ export function renderDetails(reports: RecipeReport[]): string[] {
 
 const esc = (s: string) => s.replace(/\|/g, '\\|').replace(/\n/g, ' ');
 
-export function renderMarkdown(reports: RecipeReport[], opts: { mode: string; date: string }): string {
+export function renderMarkdown(reports: RecipeReport[], opts: { mode: string; date: string; notes?: string[] }): string {
   const lines: string[] = [`## 레시피 품질 게이트 (${opts.mode}, ${opts.date})`, '', '| slug | 상태 | 기계 | 링크 | AI | 결과 |', '| --- | --- | --- | --- | --- | --- |'];
   for (const r of reports) {
     lines.push(`| ${esc(r.slug)} | ${r.status} | ${r.machine.length ? `${r.machine.length} error` : 'ok'} | ${linkLabel(r)} | ${esc(aiLabel(r))} | ${verdictLabel(r)} |`);
@@ -58,6 +60,9 @@ export function renderMarkdown(reports: RecipeReport[], opts: { mode: string; da
   const details = renderDetails(reports);
   if (details.length) {
     lines.push('', '### 상세', '', '```text', ...details, '```');
+  }
+  if (opts.notes?.length) {
+    lines.push('', '### 참고', '', ...opts.notes.map((n) => `- ${n}`));
   }
   return `${lines.join('\n')}\n`;
 }

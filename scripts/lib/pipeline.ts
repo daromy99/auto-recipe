@@ -1,7 +1,7 @@
 // 레시피 한 편에 대한 검증 파이프라인(기계 → 링크 → AI). 외부 의존(fetch, Gemini, 캐시)은 모두 주입한다.
 import { checkRecipeText, type Check } from './recipe';
 import { checkLinks, extractLinks, type LinkResult } from './links';
-import { buildReviewPrompt, parseReviewResponse, type ReviewIssue } from './ai-review';
+import { buildReviewPrompt, parseReviewResponse, REVIEW_PROMPT_VERSION, type ReviewIssue } from './ai-review';
 import { contentHash, lookupCache, type VerifyCache } from './cache';
 import { QuotaStop, type GeminiClient } from '../ai/gemini';
 
@@ -65,9 +65,9 @@ export async function verifyRecipe(slug: string, text: string, ctx: PipelineCont
   // AI (캐시 → Gemini)
   const fm = machine.frontmatter!;
   const hash = contentHash(fm, machine.body);
-  const hit = lookupCache(ctx.cache, slug, hash);
+  const hit = lookupCache(ctx.cache, slug, hash, { version: REVIEW_PROMPT_VERSION, model: ctx.gemini?.model });
   if (hit) {
-    report.ai = { state: hit.aiPass ? 'pass' : 'fail', cached: true, issues: hit.issues };
+    report.ai = { state: hit.aiPass ? 'pass' : 'fail', cached: true, issues: hit.issues, ...(hit.detail ? { detail: hit.detail } : {}) };
   } else if (ctx.state.quotaStopped) {
     report.ai = { state: 'skipped', reason: 'skipped: quota', issues: [] };
   } else if (!ctx.gemini) {
@@ -82,13 +82,15 @@ export async function verifyRecipe(slug: string, text: string, ctx: PipelineCont
       if (!parsed.ok) {
         report.ai = { state: 'fail', cached: false, issues: [], detail: `${parsed.reason}: ${parsed.detail}` };
       } else {
-        report.ai = { state: parsed.pass ? 'pass' : 'fail', cached: false, issues: parsed.issues };
+        report.ai = { state: parsed.pass ? 'pass' : 'fail', cached: false, issues: parsed.issues, ...(parsed.detail ? { detail: parsed.detail } : {}) };
         ctx.cache[slug] = {
           hash,
           aiPass: parsed.pass,
           issues: parsed.issues,
           model: ctx.gemini.model,
           checkedAt: ctx.now().toISOString(),
+          reviewerVersion: REVIEW_PROMPT_VERSION,
+          ...(parsed.detail ? { detail: parsed.detail } : {}),
         };
         ctx.state.cacheDirty = true;
       }

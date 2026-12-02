@@ -16,6 +16,8 @@ export const RecipeSchema = z
     goals: z.array(z.enum(GOALS)).min(1),
     reviewStatus: z.enum(['draft', 'verified']),
     verifiedAt: ymd.optional(),
+    // 운영자가 "이 초안은 내가 검수했으니 자동 승격해도 된다"고 남기는 표시. 없으면 승격되지 않는다.
+    reviewApproved: z.boolean().optional(),
     updatedAt: ymd,
     estimatedMinutes: z.number().int().positive().optional(),
     prerequisites: z.array(z.string()).default([]),

@@ -79,7 +79,7 @@
 - **원칙 4 (Gemini 클라이언트)**: 1호기 `scripts/ai/gemini.ts`를 이식한다. 호출 스로틀, 재시도(백오프), **429 연속 3회면 중단**, 실행 시간 예산(time budget)을 둔다. 중단 사유는 실행 리포트에 남긴다.
 - **원칙 8 (변경 감지 해시)**: 해시는 **원천(raw source) 필드만**으로 계산한다. 분류 규칙이나 프롬프트를 바꿔도 해시가 변하지 않아야 불필요한 AI 재가공이 생기지 않는다.
 - **원칙 3 (grounding 검사)**: AI는 서술만 맡고, 숫자·버전·가격·URL은 원천 필드에서 가져온다. 초안에 원문에 없는 숫자가 나오면 해당 초안을 제외하거나 PR 생성을 차단한다.
-- **초안 상태**: 자동 생성물은 항상 `reviewStatus: draft`다. `verified` 전환은 운영자만 한다. 콘텐츠 안전 테스트는 PR에서도 돈다. (**Phase 2에서 변경**: `verified`는 주간 유지보수 PR 안의 품질 게이트 `--promote`를 운영자가 merge하거나, 운영자가 명시적으로 지시할 때만 설정한다. 그 밖에 AI가 임의로 바꾸지 않으며 자동화 결과는 여전히 PR로만 올린다.)
+- **초안 상태**: 자동 생성물은 항상 `reviewStatus: draft`다. `verified` 전환은 운영자만 한다. 콘텐츠 안전 테스트는 PR에서도 돈다. (**Phase 2에서 변경**: `verified`는 운영자가 `reviewApproved: true`를 남긴 초안을 주간 유지보수 PR 안의 품질 게이트 `--promote`가 승격하고 운영자가 merge하거나, 운영자가 명시적으로 지시할 때만 설정한다. 승인 표시가 없으면 코드가 승격을 막으며 자동화 결과는 여전히 PR로만 올린다.)
 - **분류 확정**: 씨앗 7개 + 자동 초안이 쌓이면 `npm run content:report`로 태그 분포를 집계해 taxonomy를 확정한다. 빈 칩은 정리한다.
 - **운영 주의**: 스케줄은 60일 무활동이면 꺼지므로 heartbeat가 필요하다. 비공개 저장소의 Actions 무료 시간을 고려해 실행 시간 예산을 둔다.
 
@@ -101,23 +101,23 @@
 기획은 [PRD-v2.md](./PRD-v2.md) 3절 A~G다. 아래는 구현에서 확정된 결정과 파일 지도다.
 
 ### 결정 요약
-- **verified 정책 변경(운영자 결정)**: `verified`는 ① 주간 유지보수 PR 안의 품질 게이트 `--promote`(운영자가 PR merge) 또는 ② 운영자의 명시적 지시로만 설정한다. AI가 그 밖에서 임의로 바꾸지 않는다. Phase 2 자동화는 여전히 PR로만 `main`에 들어온다.
+- **verified 정책 변경(운영자 결정)**: `verified`는 ① 운영자가 `reviewApproved: true`를 남긴 초안을 주간 유지보수 PR 안의 품질 게이트 `--promote`가 승격하고 운영자가 PR을 merge할 때 또는 ② 운영자의 명시적 지시로만 설정한다. AI가 그 밖에서 임의로 바꾸지 않는다. `reviewApproved` 없는 초안은 코드가 승격을 막는다. Phase 2 자동화는 여전히 PR로만 `main`에 들어온다.
 - **초기 씨앗**: 7개 중 6개를 Claude(Opus)가 공식 문서와 교차검수해 2026-11-29에 verified로 설정했다. `android-gdrive-obsidian-sync`는 실기기 테스트 전이라 draft로 둔다. 제목은 "결과 중심 앞 20자 + (도구명)" 규칙으로 다시 썼고 slug는 그대로다.
 - **(A) 브랜딩**: '한국형' 표기를 사이트 전체에서 제거. `tests/branding.test.ts`가 강제.
 - **(B) AI 프롬프트·llms.txt**: 레시피 상단 "내 AI에게 이 레시피 그대로 시키기" 복사 버튼(`src/lib/ai-prompt.ts`, `AiPromptButton.astro`, `src/scripts/ai-prompt.ts`). `/llms.txt`는 빌드 시 생성되며 verified 레시피와 무료 툴 4종만 `absoluteUrl()`로 나열(`src/pages/llms.txt.ts`, `src/lib/llms.ts`).
 - **(C) 도구 정보**: `src/data/tools.json`(키 = taxonomy TOOLS, name·summary·pricing·url·isAffiliate)을 `ToolsBox.astro`가 상단(compact)·하단(카드)에 렌더. `affiliates` 필드, `affiliates.json`, `AffiliateBox`는 제거. 제휴 전환은 `url` 교체 + `isAffiliate: true`.
 - **(D) 무료 툴 2종 추가**: `/tools/token-counter`(`src/lib/tokens.ts`, 추정치), `/tools/robots-generator`(`src/lib/robots.ts`, `src/data/ai-crawlers.json`). 크롤러는 모두 `sourceUrl` + `verifiedAt`을 갖고 공식 문서에 있는 봇만 넣는다. 무료 툴은 총 4종(`src/data/free-tools.ts`).
 - **(E) 품질 게이트** `npm run verify:recipes`:
-  - `--offline`: 기계 검증만(deploy.yml에서 사용). 기본: 기계 + 링크 + AI 검수. `--promote`: 통과한 draft를 verified + `verifiedAt`으로 승격.
+  - `--offline`: 기계 검증만(deploy.yml에서 사용). 기본: 기계 + 링크 + AI 검수. `--promote`: 기계·링크·AI 검수를 모두 통과하고 `reviewApproved: true`가 있는 draft 만 verified + `verifiedAt`으로 승격(없으면 `승격 보류`로 보고).
   - 기계 검증: 스키마, 고정 섹션 7개 순서, 코드 펜스·yaml/json 파싱, 콘텐츠 안전(`src/lib/content-safety.ts`를 테스트와 공유), 링크(404/410/DNS 실패는 오류, 403/429/5xx는 경고).
-  - AI 교차검수: Gemini(`scripts/ai/gemini.ts`: 스로틀, 재시도, 429 연속 3회 중단, 시간 예산)가 엄격한 JSON으로 응답. 해시 캐시 `src/data/verify-cache.json`(reviewStatus·verifiedAt·updatedAt은 해시 제외).
+  - AI 교차검수: Gemini(`scripts/ai/gemini.ts`: 스로틀, 재시도, 429 연속 3회 중단, 시간 예산)가 엄격한 JSON으로 응답. 해시 캐시 `src/data/verify-cache.json`(reviewStatus·verifiedAt·updatedAt은 해시 제외, 검수 규칙 버전·모델도 키에 포함). 허용 목록에 없는 `kind`는 검수 전체를 실패시키지 않고 기록만 한다.
 - **(G) 스펙 필드**: frontmatter에 `monthlyCost`(문자열, ⑦ 비용과 일치), `alwaysOnPc`(PC를 24시간 켜 둬야 하는지), `requiredAccounts`(문자열 배열) 필수. 상단 `SpecBadges`, `LevelBadge`(copy10 초록 / setup 파랑 / pipeline 주황). 인기 레시피 TOP 5는 홈과 `/recipes`에 표시하며 👍 집계(`src/data/popularity.json`)를 `npm run popularity`가 빌드 전에 받아온다(deploy.yml). verified만, 최소 3개이며 데이터가 없으면 숨긴다.
 - **(F) 피드백 Worker**: 같은 Worker에 스크립트 추가.
   - `wrangler.jsonc`: `main: worker/index.ts`, `assets.binding: ASSETS`, `run_worker_first: ["/api/*"]`(정적 페이지는 Worker를 거치지 않음), KV `FEEDBACK_KV`(첫 배포에서 자동 생성 또는 수동 생성), 레이트리밋 `FEEDBACK_LIMITER`(60초 5회), var `GITHUB_REPO`(저장소는 `OWNER/REPO` 플레이스홀더, deploy.yml이 `--var GITHUB_REPO:${{ github.repository }}`로 주입).
   - 시크릿(`wrangler secret put`): `GITHUB_TOKEN`(fine-grained PAT, 이 저장소 한 곳의 Issues Read/Write만), 선택 `FEEDBACK_SALT`.
   - `POST /api/feedback`(`up` / `issue`, 300자, 허니팟, Origin 검사, IP는 매일 바뀌는 해시로만 사용, 분당·시간당 제한). 이슈는 라벨 `user-feedback`으로 등록하고 멘션·URL은 무력화한다. `GET /api/stats`는 👍 집계.
   - `FeedbackBox.astro`는 레시피 하단. `privacy.astro` 7절에 수집 내용을 적었다.
-- **자가 치유**: `.github/workflows/recipe-maintenance.yml`이 매주 월요일 09:37 KST(cron `37 0 * * 1` UTC) + 수동으로 실행한다. 순서는 self-heal → `verify:recipes --promote` → test/check → PR(`peter-evans/create-pull-request@v8`, 브랜치 `auto/recipe-maintenance`, 라벨 `automated`·`recipe-maintenance`).
+- **자가 치유**: `.github/workflows/recipe-maintenance.yml`이 매주 월요일 09:37 KST(cron `37 0 * * 1` UTC) + 수동으로 실행한다. 순서는 self-heal → `verify:recipes`(검수·캐시 갱신, **자동 승격 없음**) → test/check → PR(`peter-evans/create-pull-request@v8`, 브랜치 `auto/recipe-maintenance`, 라벨 `automated`·`recipe-maintenance`).
   - self-heal: `user-feedback` 이슈를 **신뢰하지 않는 힌트**로 Gemini에 넘겨 최소 수정안을 받고, `scripts/lib/patch-guard.ts`가 거른다. 거부 조건: frontmatter 수정, 유일하지 않은 find, 15% 초과 변경, 제목 변경, 허용 목록 밖 URL, 광고·제휴 단어, 8편집 초과, 콘텐츠 안전 실패. 통과해도 게이트를 다시 돌린다.
   - 시험: `npm run self-heal -- --dry-run --fixtures scripts/fixtures/feedback.json`.
   - `GITHUB_TOKEN`이 연 PR은 다른 워크플로를 트리거하지 않는다. 운영자가 merge하는 push가 `deploy.yml`을 트리거한다.
