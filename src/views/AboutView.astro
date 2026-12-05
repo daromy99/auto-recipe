@@ -1,0 +1,112 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { absoluteUrl, siteName } from '../lib/site';
+import { localePath, type Lang } from '../i18n';
+import { t } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const ko = lang === 'ko';
+const name = siteName(lang);
+const llmsUrl = absoluteUrl('/llms.txt');
+const llmsPrompt = ko
+  ? `${llmsUrl} 이 주소를 읽고 내 상황에 맞는 가이드를 추천해 줘`
+  : `Read ${llmsUrl} and recommend a guide that fits my situation`;
+const L = (p: string) => localePath(lang, p);
+---
+
+<BaseLayout
+  title={t(lang, 'crumb.about')}
+  description={ko ? `${name}가 어떤 사이트이고 가이드를 어떻게 만들고 검수하는지 소개합니다.` : `What ${name} is, and how its guides are made and reviewed.`}
+  path={L('/about')}
+  lang={lang}
+  alternates={{ ko: '/about', en: '/en/about' }}
+>
+  <Breadcrumbs items={[{ name: t(lang, 'nav.home'), href: L('/') }, { name: t(lang, 'crumb.about') }]} />
+  <main class="container-x prose-kr py-6">
+    <h1>{t(lang, 'crumb.about')}</h1>
+    {
+      ko ? (
+        <>
+          <p>
+            {name}는 AI를 처음 쓰는 분도 따라 할 수 있는 가이드를 모은 사이트입니다. 내 화면을 꾸미는 완성 파일(<a href="/decorate">화면 꾸미기</a>), AI에게 내 말투와 규칙을 알려 주는 세트(<a href="/starter">AI 시작 세트</a>),
+            코드를 몰라도 따라 할 수 있는 <a href="/guides">입문 가이드</a>를 제공합니다. 모든 가이드에는 내가 쓰는 AI 앱(Claude 앱, Claude Code, ChatGPT, Gemini)에 맞는 문장을 복사하는 버튼이 있습니다.
+          </p>
+          <p>
+            개발 환경을 다뤄 본 분을 위해 GitHub Actions·Gemini·Cloudflare 등으로 반복 작업을 자동화하는 <a href="/dev">개발자용 레시피</a>도 계속 운영합니다.
+          </p>
+          <h2>가이드는 이렇게 만듭니다</h2>
+          <ul>
+            <li>가이드 초안은 AI의 도움을 받아 작성하며, 운영자가 검수하기 전까지는 &lsquo;초안(검수 중)&rsquo; 표시를 붙입니다.</li>
+            <li>검수가 끝난 가이드에는 &lsquo;검수 완료&rsquo; 표시와 검수 날짜를 남깁니다.</li>
+            <li>초안 상태의 가이드는 검색엔진에 노출되지 않도록 설정하고, 광고도 붙이지 않습니다.</li>
+            <li>가격·버전처럼 바뀌는 숫자는 출처와 기준일을 함께 적습니다.</li>
+            <li>영어 버전은 한국어 가이드를 바탕으로 AI의 도움을 받아 옮긴 것이며, 같은 기준으로 검수합니다.</li>
+          </ul>
+          <h2>무료 툴</h2>
+          <p>
+            AI API 비용 계산기, KST→UTC Cron 변환기, 토큰 계산기, robots.txt 생성기 4종을 제공합니다. 모든 툴은 입력한 값을 브라우저 안에서만 계산하며 서버로 보내지 않습니다. <a href="/tools">무료 툴 보러 가기</a>
+          </p>
+        </>
+      ) : (
+        <>
+          <p>
+            {name} is a collection of guides that someone brand new to AI can follow. You get ready-made files to decorate your screen (<a href="/en/decorate">Decorate</a>), packs that teach an AI your tone and rules (<a href="/en/starter">AI Starter Packs</a>),
+            and <a href="/en/guides">beginner guides</a> you can follow without knowing how to code. Every guide has a button that copies text tailored to the AI app you use (Claude app, Claude Code, ChatGPT or Gemini).
+          </p>
+          <p>
+            For people comfortable with a dev environment, the <a href="/en/dev">developer recipes</a> keep running: automations built on GitHub Actions, Gemini, Cloudflare and more. Those recipes are in Korean.
+          </p>
+          <h2>How guides are made</h2>
+          <ul>
+            <li>Guide drafts are written with AI help and carry a “Draft (under review)” badge until the operator reviews them.</li>
+            <li>Reviewed guides show a “Reviewed” badge with the review date.</li>
+            <li>Draft guides are kept out of search engines and carry no ads.</li>
+            <li>Numbers that change, such as prices and versions, come with a source and a date.</li>
+            <li>English versions are translated from the Korean guides with AI help and reviewed by the same standard.</li>
+          </ul>
+          <h2>Free tools</h2>
+          <p>
+            Four tools: AI API cost calculator, KST→UTC cron converter, token counter and robots.txt generator. Everything is calculated inside your browser and never sent to a server. The tool screens are in Korean only for now. <a href="/en/tools">See the tools</a>
+          </p>
+        </>
+      )
+    }
+    <section id="ai" aria-labelledby="ai-title">
+      <h2 id="ai-title">{ko ? '이 사이트를 ChatGPT·Claude에 연결하는 법' : 'Connect this site to ChatGPT or Claude'}</h2>
+      <div class="notice notice--info" role="note">
+        <p class="font-semibold">
+          {
+            ko
+              ? '웹 접속이 되는 AI 채팅이라면 아래 주소를 알려 주면, AI가 검수 완료된 가이드와 무료 툴 목록을 읽을 수 있습니다.'
+              : 'If your AI chat can browse the web, give it the address below and it can read the list of reviewed guides and free tools.'
+          }
+        </p>
+        <p class="mt-2 flex flex-wrap items-center gap-2">
+          <code class="break-all rounded bg-white px-2 py-1 text-sm">{llmsUrl}</code>
+          <button type="button" class="chip" data-llms-copy data-copy-text={llmsUrl}>{ko ? '주소 복사' : 'Copy address'}</button>
+          <span class="text-sm" role="status" aria-live="polite" data-llms-copy-status></span>
+        </p>
+        <p class="mt-2 text-sm">{ko ? '붙여넣을 문장 예시:' : 'A sentence you can paste:'}</p>
+        <p class="mt-1"><code class="break-all rounded bg-white px-2 py-1 text-sm">{llmsPrompt}</code></p>
+      </div>
+    </section>
+    <h2>{ko ? '알려드립니다' : 'Please note'}</h2>
+    <p>
+      {
+        ko ? (
+          <>가이드의 코드와 설정은 참고용입니다. 실행하기 전에 내용을 직접 확인해 주세요. 잘못된 내용을 발견하시면 <a href="/contact">문의 페이지</a>로 알려 주세요.</>
+        ) : (
+          <>Code and settings in the guides are for reference. Read them before you run anything. If you spot a mistake, tell us on the <a href="/en/contact">contact page</a>.</>
+        )
+      }
+    </p>
+  </main>
+</BaseLayout>
+
+<script>
+  import '../scripts/llms-copy';
+</script>

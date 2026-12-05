@@ -25,6 +25,8 @@ export const RecipeSchema = z
     alwaysOnPc: z.boolean(),
     requiredAccounts: z.array(z.string().min(1)).min(1),
     featured: z.boolean().default(false),
+    // 'beginner' = 입문 가이드(/guides), 'dev' = 개발자용(/dev). 생략하면 dev.
+    track: z.enum(['beginner', 'dev']).default('dev'),
   })
   .superRefine((v, ctx) => {
     if (v.reviewStatus === 'verified' && !v.verifiedAt) {

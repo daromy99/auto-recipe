@@ -1,0 +1,41 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import RecipeCard from '../components/RecipeCard.astro';
+import { breadcrumbLd } from '../lib/jsonld';
+import { loadRecipes, loadGuidesEn } from '../lib/recipes';
+import { localePath, type Lang } from '../i18n';
+import { t } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const guides = lang === 'ko' ? await loadRecipes('beginner') : await loadGuidesEn();
+const path = localePath(lang, '/guides');
+---
+
+<BaseLayout
+  title={t(lang, 'guides.title')}
+  description={t(lang, 'guides.desc')}
+  path={path}
+  lang={lang}
+  alternates={{ ko: '/guides', en: '/en/guides' }}
+  jsonLd={[breadcrumbLd([{ name: t(lang, 'nav.home'), path: localePath(lang, '/') }, { name: t(lang, 'guides.title'), path }])]}
+>
+  <Breadcrumbs items={[{ name: t(lang, 'nav.home'), href: localePath(lang, '/') }, { name: t(lang, 'guides.title') }]} />
+  <main class="container-x py-6">
+    <h1 class="text-2xl font-extrabold">{t(lang, 'guides.title')}</h1>
+    <p class="mt-2 text-muted">{t(lang, 'guides.intro')}</p>
+    {lang === 'en' && <p class="mt-1 text-sm text-muted">{t(lang, 'guides.notTranslated')}</p>}
+    {guides.length === 0 && <p class="mt-6 text-muted">{t(lang, 'guides.empty')}</p>}
+    <ul class="card-list mt-4">
+      {guides.map((r) => <RecipeCard slug={r.id} recipe={r.data} lang={lang} />)}
+    </ul>
+    <p class="mt-6 text-sm text-muted">
+      {lang === 'ko' ? '코딩을 해 본 적이 있다면 ' : 'Comfortable with code? '}
+      <a href={localePath(lang, '/dev')}>{t(lang, 'dev.title')}</a>
+      {lang === 'ko' ? '도 둘러보세요.' : ' may be for you.'}
+    </p>
+  </main>
+</BaseLayout>

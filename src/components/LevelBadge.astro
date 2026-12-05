@@ -1,10 +1,12 @@
 ---
-import { LEVEL_LABELS, type Level } from '../lib/taxonomy';
+import { levelLabel, type Level } from '../lib/taxonomy';
+import type { Lang } from '../i18n';
 
 interface Props {
   level: Level;
+  lang?: Lang;
 }
-const { level } = Astro.props;
+const { level, lang = 'ko' } = Astro.props;
 ---
 
-<span class="level-badge" data-level={level}>{LEVEL_LABELS[level]}</span>
+<span class="level-badge" data-level={level}>{levelLabel(lang, level)}</span>

@@ -1,0 +1,24 @@
+---
+import RecipeView from '../../../views/RecipeView.astro';
+import { loadRecipes, loadGuidesEn } from '../../../lib/recipes';
+
+export async function getStaticPaths() {
+  const en = await loadGuidesEn();
+  const ko = await loadRecipes('beginner');
+  return en.map((entry) => {
+    const twin = ko.find((k) => k.id === entry.id);
+    return {
+      params: { slug: entry.id },
+      props: {
+        entry,
+        all: en,
+        alternatePath: twin ? `/guides/${entry.id}` : undefined,
+        alternateIndexable: Boolean(twin && twin.data.reviewStatus === 'verified' && entry.data.reviewStatus === 'verified'),
+      },
+    };
+  });
+}
+const { entry, all, alternatePath, alternateIndexable } = Astro.props;
+---
+
+<RecipeView entry={entry} all={all} lang="en" alternatePath={alternatePath} alternateIndexable={alternateIndexable} />

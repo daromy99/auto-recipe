@@ -16,8 +16,15 @@ export interface LlmsInput {
   tagline: string;
   description: string;
   siteUrl: string;
+  /** 개발자용 레시피 */
   recipes: LlmsRecipe[];
   tools: LlmsTool[];
+  /** 시작하기 페이지(화면 꾸미기·AI 시작 세트 등) */
+  start?: LlmsTool[];
+  /** 입문 가이드 */
+  guides?: LlmsRecipe[];
+  /** 영어 페이지 */
+  english?: LlmsTool[];
 }
 
 const oneLine = (s: string) => s.replace(/\s+/g, ' ').trim();

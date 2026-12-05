@@ -60,3 +60,45 @@ export const GOAL_LABELS: Record<Goal, string> = {
   content: '콘텐츠 제작',
   'daily-life': '생활·가계',
 };
+
+// 영어 라벨 (영어 가이드 화면용).
+export const TOOL_LABELS_EN: Record<Tool, string> = {
+  'claude-code': 'Claude Code',
+  gemini: 'Gemini',
+  obsidian: 'Obsidian',
+  'github-actions': 'GitHub Actions',
+  cloudflare: 'Cloudflare',
+  'public-data': 'Public data portal',
+  context7: 'Context7',
+  playwright: 'Playwright MCP',
+  python: 'Python',
+  telegram: 'Telegram',
+  youtube: 'YouTube',
+  notion: 'Notion',
+  gmail: 'Gmail',
+  'apps-script': 'Apps Script',
+  'search-console': 'Search Console',
+  macrodroid: 'MacroDroid',
+};
+
+export const LEVEL_LABELS_EN: Record<Level, string> = {
+  copy10: 'Copy-paste, 10 min',
+  setup: 'Beginner setup',
+  pipeline: 'Intermediate pipeline',
+};
+
+export const GOAL_LABELS_EN: Record<Goal, string> = {
+  website: 'Website',
+  'docs-notes': 'Docs & notes',
+  'collect-summarize': 'Collect & summarize',
+  'zero-cost': 'Free to run',
+  'ai-coding': 'AI coding & checks',
+  alerts: 'Alerts',
+  content: 'Content',
+  'daily-life': 'Daily life & budget',
+};
+
+type Lang = 'ko' | 'en';
+export const toolLabel = (l: Lang, t: Tool) => (l === 'en' ? TOOL_LABELS_EN[t] : TOOL_LABELS[t]);
+export const levelLabel = (l: Lang, v: Level) => (l === 'en' ? LEVEL_LABELS_EN[v] : LEVEL_LABELS[v]);
+export const goalLabel = (l: Lang, g: Goal) => (l === 'en' ? GOAL_LABELS_EN[g] : GOAL_LABELS[g]);

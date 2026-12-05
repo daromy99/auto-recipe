@@ -1,23 +1,27 @@
 ---
+import { t } from '../i18n/ui';
+import type { Lang } from '../i18n';
+
 interface Props {
   monthlyCost: string;
   alwaysOnPc: boolean;
   requiredAccounts: string[];
+  lang?: Lang;
 }
-const { monthlyCost, alwaysOnPc, requiredAccounts } = Astro.props;
+const { monthlyCost, alwaysOnPc, requiredAccounts, lang = 'ko' } = Astro.props;
 ---
 
-<dl class="spec-strip" aria-label="현실 스펙">
+<dl class="spec-strip" aria-label={t(lang, 'spec.aria')}>
   <div class="spec-strip__item">
-    <dt>월 유지비</dt>
+    <dt>{t(lang, 'spec.cost')}</dt>
     <dd>{monthlyCost}</dd>
   </div>
   <div class="spec-strip__item">
-    <dt>PC 상시 가동</dt>
-    <dd>{alwaysOnPc ? '필요' : '불필요'}</dd>
+    <dt>{t(lang, 'spec.pc')}</dt>
+    <dd>{alwaysOnPc ? t(lang, 'spec.pcYes') : t(lang, 'spec.pcNo')}</dd>
   </div>
   <div class="spec-strip__item">
-    <dt>필수 계정</dt>
+    <dt>{t(lang, 'spec.accounts')}</dt>
     <dd>{requiredAccounts.join(', ')}</dd>
   </div>
 </dl>

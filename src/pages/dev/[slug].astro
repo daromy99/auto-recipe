@@ -1,0 +1,12 @@
+---
+import RecipeView from '../../views/RecipeView.astro';
+import { loadRecipes } from '../../lib/recipes';
+
+export async function getStaticPaths() {
+  const recipes = await loadRecipes('dev');
+  return recipes.map((entry) => ({ params: { slug: entry.id }, props: { entry, all: recipes } }));
+}
+const { entry, all } = Astro.props;
+---
+
+<RecipeView entry={entry} all={all} lang="ko" />

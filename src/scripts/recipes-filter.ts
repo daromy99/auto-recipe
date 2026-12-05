@@ -1,4 +1,4 @@
-// /recipes 필터. 카드는 서버에서 전부 렌더되어 있고, JS 는 hidden 토글과 URL 동기화만 한다.
+// /dev 필터. 카드는 서버에서 전부 렌더되어 있고, JS 는 hidden 토글과 URL 동기화만 한다.
 import {
   EMPTY_FILTER,
   isEmptyFilter,

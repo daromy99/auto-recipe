@@ -32,7 +32,7 @@ AI가 낡은 학습 데이터로 존재하지 않는 함수나 옵션을 지어�
 
 ## ② 준비물
 
-- Claude Code (구독 또는 Anthropic API 연동). 설치와 첫 사용은 [Plan Mode MVP 레시피](/recipes/claude-code-plan-mode-mvp)를 참고하세요.
+- Claude Code (구독 또는 Anthropic API 연동). 설치와 첫 사용은 [Plan Mode MVP 레시피](/dev/claude-code-plan-mode-mvp)를 참고하세요.
 - Context7 계정과 API 키. [context7.com/dashboard](https://context7.com/dashboard)의 설정 탭에서 무료로 발급한다고 README에 안내되어 있습니다. 이 글의 예시는 자리표시자 `YOUR_API_KEY`만 씁니다.
 - 로컬 `npx` 방식을 쓸 경우 Node.js가 필요합니다. 필요한 버전은 `@upstash/context7-mcp` 패키지 안내를 확인하세요.
 
@@ -137,7 +137,7 @@ Supabase 클라이언트 초기화 코드를 작성해줘. use library /supabase
 | `project` | 현재 프로젝트만 | 예(버전 관리) | 프로젝트 루트의 `.mcp.json` |
 | `user` | 내 모든 프로젝트 | 아니오 | `~/.claude.json` |
 
-계획 단계에서 설계 품질을 높이는 방법은 [Plan Mode 레시피](/recipes/claude-code-plan-mode-mvp)에서, 토큰을 아끼는 방법은 [Claude와 Gemini 하이브리드 레시피](/recipes/claude-gemini-hybrid-token-saving)에서 다룹니다.
+계획 단계에서 설계 품질을 높이는 방법은 [Plan Mode 레시피](/dev/claude-code-plan-mode-mvp)에서, 토큰을 아끼는 방법은 [Claude와 Gemini 하이브리드 레시피](/dev/claude-gemini-hybrid-token-saving)에서 다룹니다.
 
 ## ⑥ 자주 나는 에러·해결
 

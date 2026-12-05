@@ -32,7 +32,7 @@ PR을 올리거나 새 커밋을 푸시할 때마다 GitHub Actions가 변경 �
 
 > 한도, 모델 이름, 정책은 자주 바뀝니다. 아래 내용은 2026-11 기준이며, 적용 전에 GitHub Actions와 Google AI 공식 문서를 확인하세요. AI 리뷰는 사람 리뷰를 대체하지 않습니다.
 
-Gemini 호출을 재시도·속도 제한까지 갖춘 클라이언트로 키우고 싶다면 [매일 사이트 자동 업데이트 레시피](/recipes/github-actions-gemini-daily-update)의 `gemini.ts` 를 참고하세요. 이 글은 PR 리뷰에 필요한 최소 호출만 다룹니다.
+Gemini 호출을 재시도·속도 제한까지 갖춘 클라이언트로 키우고 싶다면 [매일 사이트 자동 업데이트 레시피](/dev/github-actions-gemini-daily-update)의 `gemini.ts` 를 참고하세요. 이 글은 PR 리뷰에 필요한 최소 호출만 다룹니다.
 
 ## ② 준비물
 
@@ -328,7 +328,7 @@ DRY_RUN=1 node scripts/ai-review.mjs
 | `GitHub POST ... -> 403` 이 경고로 나옴 | 워크플로 `permissions:` 에 `pull-requests: write` 가 없거나, 저장소·조직 설정이 토큰 권한을 읽기 전용으로 제한함 | `permissions:` 블록을 확인한다. 조직 정책이 막고 있다면 관리자에게 문의한다 |
 | `GEMINI_API_KEY 가 없어 리뷰를 건너뜁니다` | 키를 등록하지 않았거나 Variables 탭에 넣었음, 또는 포크 PR | Secrets 탭에 정확한 이름으로 등록한다. Variable에 넣으면 노출될 수 있으니 이미 넣었다면 키를 폐기하고 새로 발급한다 |
 | `Gemini 404` | `GEMINI_MODEL` 값이 없는 모델이거나 폐기된 모델 | 변수 값을 [모델 목록](https://aistudio.google.com/docs/pricing)의 이름으로 고친다. 이름을 코드에 박지 않았으므로 변수만 바꾸면 된다 |
-| `Gemini 429` | 무료 등급의 분당·일일 한도 초과 | PR이 몰리는 시간대를 피하거나 유료 등급을 쓴다. 이 스크립트는 재시도하지 않으므로 필요하면 [daily-update 레시피](/recipes/github-actions-gemini-daily-update)의 대기·재시도 로직을 붙인다 |
+| `Gemini 429` | 무료 등급의 분당·일일 한도 초과 | PR이 몰리는 시간대를 피하거나 유료 등급을 쓴다. 이 스크립트는 재시도하지 않으므로 필요하면 [daily-update 레시피](/dev/github-actions-gemini-daily-update)의 대기·재시도 로직을 붙인다 |
 | `AI 리뷰 실패: Unexpected end of JSON input` 또는 `Unexpected token` 경고 | 출력이 `maxOutputTokens` 로 잘렸거나 모델이 형식을 어김 | 로그의 `finishReason` 을 확인하고 `findings` 최대 개수나 `maxOutputTokens` 를 조정한다. 그래도 반복되면 프롬프트의 형식 지시를 더 짧고 명확하게 고친다 |
 | 코멘트가 매번 새로 생김 | 코멘트를 찾는 조건과 안 맞음 (표식 제거, 작성자 유형 차이) | `MARKER` 문자열이 본문에 들어갔는지, 코멘트 작성자가 봇으로 표시되는지 확인한다 |
 | 큰 PR에서 "diff 앞부분만 검토" 문구 | diff가 `MAX_DIFF_CHARS` 를 넘음 | 정상 동작이다. PR을 작게 나누는 것이 가장 좋고, 상한을 올리면 토큰 비용이 늘어난다 |

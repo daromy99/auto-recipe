@@ -1,0 +1,93 @@
+---
+// 개발자용 레시피 목록. 한국어 화면은 필터·검색을 쓰고, 영어 화면은 안내와 목록만 보여 준다(레시피 본문은 한국어).
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import FilterBar from '../components/FilterBar.astro';
+import RecipeCard from '../components/RecipeCard.astro';
+import AdSlot from '../components/AdSlot.astro';
+import { breadcrumbLd } from '../lib/jsonld';
+import { countByChip } from '../lib/filter';
+import { loadRecipes } from '../lib/recipes';
+import { topRecipes } from '../lib/popularity';
+import popularity from '../data/popularity.json';
+import { localePath, type Lang } from '../i18n';
+import { t } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const recipes = await loadRecipes('dev');
+const top = topRecipes(recipes, popularity);
+const counts = countByChip(recipes.map((r) => r.data));
+// 검수 완료 레시피가 하나라도 있을 때만 광고를 둔다 (초안만 있는 목록에는 광고 없음).
+const hasVerified = recipes.some((r) => r.data.reviewStatus === 'verified');
+const AD_EVERY = 8;
+const AD_MAX = 3;
+const path = localePath(lang, '/dev');
+const ko = lang === 'ko';
+---
+
+<BaseLayout
+  title={t(lang, 'dev.title')}
+  description={t(lang, 'dev.desc')}
+  path={path}
+  lang={lang}
+  alternates={{ ko: '/dev', en: '/en/dev' }}
+  jsonLd={[breadcrumbLd([{ name: t(lang, 'nav.home'), path: localePath(lang, '/') }, { name: t(lang, 'dev.title'), path }])]}
+>
+  <Breadcrumbs items={[{ name: t(lang, 'nav.home'), href: localePath(lang, '/') }, { name: t(lang, 'dev.title') }]} />
+  <main class="container-x py-6">
+    <h1 class="text-2xl font-extrabold">{t(lang, 'dev.title')}</h1>
+    <p class="mt-2 text-muted">{t(lang, 'dev.intro')}</p>
+    <p class="mt-2 text-sm"><a href={localePath(lang, '/guides')}>{t(lang, 'dev.beginnerLink')}</a></p>
+
+    {
+      ko && (
+        <>
+          <div class="mt-5 rounded-xl border border-line bg-surface p-4">
+            <FilterBar counts={counts} total={recipes.length} />
+          </div>
+          <p class="mt-6 text-muted" data-empty hidden>{t(lang, 'dev.filterEmpty')}</p>
+        </>
+      )
+    }
+
+    {
+      top.length > 0 && (
+        <section class="mt-6" aria-labelledby="top5-title">
+          <h2 class="section-title" id="top5-title">{t(lang, 'dev.top')}</h2>
+          <p class="text-sm text-muted">{t(lang, 'dev.topDesc')}</p>
+          <ul class="card-list mt-3">
+            {top.map((r) => <RecipeCard slug={r.id} recipe={r.data} lang={lang} />)}
+          </ul>
+        </section>
+      )
+    }
+
+    {recipes.length === 0 && <p class="mt-6 text-muted">{t(lang, 'dev.none')}</p>}
+
+    <ul class="card-list mt-4">
+      {
+        recipes.map((r, i) => (
+          <>
+            <RecipeCard slug={r.id} recipe={r.data} filterable={ko} lang={lang} />
+            {hasVerified && (i + 1) % AD_EVERY === 0 && i + 1 < recipes.length && (i + 1) / AD_EVERY <= AD_MAX && (
+              <li data-list-ad style="grid-column:1/-1" class="list-none">
+                <AdSlot variant="list" slot={`list-${(i + 1) / AD_EVERY}`} />
+              </li>
+            )}
+          </>
+        ))
+      }
+    </ul>
+  </main>
+
+  {
+    ko && (
+      <script>
+        import '../scripts/recipes-filter';
+      </script>
+    )
+  }
+</BaseLayout>

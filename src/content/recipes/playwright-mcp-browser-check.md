@@ -28,7 +28,7 @@ featured: false
 
 > 이 내용은 2026-11 기준이며, 옵션과 도구 이름은 바뀔 수 있습니다. 적용 전에 [Playwright MCP 공식 저장소](https://github.com/microsoft/playwright-mcp)와 [Claude Code MCP 문서](https://code.claude.com/docs/en/mcp)를 확인하세요.
 
-설계 단계부터 AI와 함께 만드는 방법은 [/recipes/claude-code-plan-mode-mvp](/recipes/claude-code-plan-mode-mvp)에서 다룹니다. 이 글은 만든 뒤의 "화면 검사"만 다룹니다.
+설계 단계부터 AI와 함께 만드는 방법은 [/dev/claude-code-plan-mode-mvp](/dev/claude-code-plan-mode-mvp)에서 다룹니다. 이 글은 만든 뒤의 "화면 검사"만 다룹니다.
 
 ## ② 준비물
 
@@ -171,4 +171,4 @@ Playwright MCP로 http://localhost:4321 을 열어서 아래를 순서대로 점
 - Playwright MCP 서버는 오픈소스이며 설치에 비용이 들지 않습니다([공식 저장소](https://github.com/microsoft/playwright-mcp), 2026-11-29 확인). 사용 요금은 없고, 비용은 Claude 사용량에서 나옵니다.
 - 접근성 스냅샷과 도구 결과가 대화에 들어가므로 점검을 오래 하면 토큰이 늘어납니다. 점검 항목을 짧게 정하고, 끝나면 대화를 정리하세요.
 - Claude 구독 한도 또는 API 요금은 계정 종류에 따라 다르므로 공식 가격 페이지에서 현재 값을 확인하세요.
-- 토큰을 줄이는 방법은 [/recipes/claude-gemini-hybrid-token-saving](/recipes/claude-gemini-hybrid-token-saving)에 정리되어 있고, 사용량은 [토큰 계산기](/tools/token-counter)와 [AI 비용 계산기](/tools/ai-cost-calculator)로 추정할 수 있습니다.
+- 토큰을 줄이는 방법은 [/dev/claude-gemini-hybrid-token-saving](/dev/claude-gemini-hybrid-token-saving)에 정리되어 있고, 사용량은 [토큰 계산기](/tools/token-counter)와 [AI 비용 계산기](/tools/ai-cost-calculator)로 추정할 수 있습니다.

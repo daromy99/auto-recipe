@@ -3,12 +3,13 @@ import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import { websiteLd } from '../lib/jsonld';
-import { ADSENSE_CLIENT, CF_ANALYTICS_TOKEN, IS_PRODUCTION, SITE_DESCRIPTION, SITE_NAME, SITE_TAGLINE, absoluteUrl } from '../lib/site';
+import { ADSENSE_CLIENT, CF_ANALYTICS_TOKEN, IS_PRODUCTION, SITE_DESCRIPTION, SITE_DESCRIPTION_EN, SITE_TAGLINE, SITE_TAGLINE_EN, absoluteUrl, siteName } from '../lib/site';
+import { HTML_LANG, OG_LOCALE, langFromPath, localePath, otherLang, type Lang } from '../i18n';
 
 interface Props {
   title: string;
   description?: string;
-  /** 사이트 루트 기준 경로 (예: "/recipes/foo"). canonical 에 사용. */
+  /** 사이트 루트 기준 경로 (예: "/guides/foo"). canonical 에 사용. */
   path: string;
   ogImage?: string;
   /** true 면 이 페이지만 noindex (follow 유지). 비프로덕션 빌드는 자동으로 전체 noindex, nofollow. */
@@ -16,9 +17,23 @@ interface Props {
   jsonLd?: Array<Record<string, unknown> | null>;
   ogType?: 'website' | 'article';
   isHome?: boolean;
+  /** 페이지 언어. 생략하면 path 가 /en 으로 시작하는지로 판정한다. */
+  lang?: Lang;
+  /** 같은 내용의 다른 언어 페이지 경로. 둘 다 색인 대상일 때만 넘긴다(hreflang). */
+  alternates?: Partial<Record<Lang, string>>;
+  /** false 면 alternates 는 언어 전환 링크에만 쓰고 hreflang 은 내보내지 않는다(상대가 초안 등). */
+  hreflang?: boolean;
 }
 
-const { title, description = SITE_DESCRIPTION, path, ogImage = '/og/default.png', noindex = false, jsonLd = [], ogType = 'website', isHome = false } = Astro.props;
+const { title, path, ogImage = '/og/default.png', noindex = false, jsonLd = [], ogType = 'website', isHome = false, alternates, hreflang = true } = Astro.props;
+const lang: Lang = Astro.props.lang ?? langFromPath(path);
+const description = Astro.props.description ?? (lang === 'en' ? SITE_DESCRIPTION_EN : SITE_DESCRIPTION);
+const name = siteName(lang);
+const tagline = lang === 'en' ? SITE_TAGLINE_EN : SITE_TAGLINE;
+const other = otherLang(lang);
+// 언어 전환 링크: 같은 내용의 페이지가 있으면 그곳으로, 없으면 반대 언어의 홈으로.
+const switchHref = alternates?.[other] ?? localePath(other, '/');
+const hreflangs = hreflang && !noindex && alternates?.ko && alternates?.en ? alternates : null;
 
 // 프로덕션이 아닌 빌드(개발·프리뷰)는 사이트 전체를 noindex, nofollow 로 둔다.
 // 프로덕션의 개별 페이지 noindex(초안 레시피 등)는 follow 를 유지한다.
@@ -28,20 +43,29 @@ const robotsContent = !IS_PRODUCTION
     ? 'noindex, follow'
     : 'index, follow, max-image-preview:large';
 
-const fullTitle = isHome ? `${SITE_NAME} — ${SITE_TAGLINE}` : `${title} | ${SITE_NAME}`;
+const fullTitle = isHome ? `${name} — ${tagline}` : `${title} | ${name}`;
 const canonical = absoluteUrl(path === '/' ? '/' : path.replace(/\/$/, ''));
 const ogImageUrl = ogImage.startsWith('http') ? ogImage : absoluteUrl(ogImage);
-const ldItems = [websiteLd(), ...jsonLd].filter(Boolean);
+const ldItems = [websiteLd(lang), ...jsonLd].filter(Boolean);
 ---
 
 <!doctype html>
-<html lang="ko">
+<html lang={HTML_LANG[lang]}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
+    {
+      hreflangs && (
+        <>
+          <link rel="alternate" hreflang="ko" href={absoluteUrl(hreflangs.ko!)} />
+          <link rel="alternate" hreflang="en" href={absoluteUrl(hreflangs.en!)} />
+          <link rel="alternate" hreflang="x-default" href={absoluteUrl(hreflangs.ko!)} />
+        </>
+      )
+    }
     <meta name="robots" content={robotsContent} />
     <meta name="naver-site-verification" content="a8f2ccb6a31c3141dd18bb02d75472c2ab86979a" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
@@ -49,8 +73,9 @@ const ldItems = [websiteLd(), ...jsonLd].filter(Boolean);
     <meta name="theme-color" content="#0f766e" />
 
     <meta property="og:type" content={ogType} />
-    <meta property="og:site_name" content={SITE_NAME} />
-    <meta property="og:locale" content="ko_KR" />
+    <meta property="og:site_name" content={name} />
+    <meta property="og:locale" content={OG_LOCALE[lang]} />
+    {hreflangs && <meta property="og:locale:alternate" content={OG_LOCALE[other]} />}
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
@@ -75,12 +100,12 @@ const ldItems = [websiteLd(), ...jsonLd].filter(Boolean);
     }
   </head>
   <body class="min-h-screen flex flex-col">
-    <a class="skip-link" href="#main">본문 바로가기</a>
-    <Header />
+    <a class="skip-link" href="#main">{lang === 'en' ? 'Skip to content' : '본문 바로가기'}</a>
+    <Header lang={lang} path={path} switchHref={switchHref} />
     <div id="main" class="flex-1" tabindex="-1">
       <slot />
     </div>
-    <Footer />
+    <Footer lang={lang} />
     {/*
       Cloudflare Web Analytics — 쿠키를 쓰지 않는 방문 통계.
       내 접속·자동화 브라우저는 집계에서 뺀다.

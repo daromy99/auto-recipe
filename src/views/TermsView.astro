@@ -1,0 +1,97 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { SITE_NAME, siteName } from '../lib/site';
+import { localePath, type Lang } from '../i18n';
+import { t } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const ko = lang === 'ko';
+const name = siteName(lang);
+---
+
+<BaseLayout
+  title={t(lang, 'crumb.terms')}
+  description={ko ? '서비스 이용 조건, 코드 사용에 대한 면책, 제휴 링크와 AI 초안 안내입니다.' : 'Terms of use, code and file disclaimer, affiliate links and notes on AI-drafted guides.'}
+  path={localePath(lang, '/terms')}
+  lang={lang}
+  alternates={{ ko: '/terms', en: '/en/terms' }}
+>
+  <Breadcrumbs items={[{ name: t(lang, 'nav.home'), href: localePath(lang, '/') }, { name: t(lang, 'crumb.terms') }]} />
+  <main class="container-x prose-kr py-6">
+    {
+      ko ? (
+        <>
+    <h1>이용약관 및 면책조항</h1>
+    <p class="notice notice--danger"><strong>레시피의 코드와 설정은 참고용입니다.</strong> 실행하기 전에 내용을 직접 확인하고, 실행 결과에 대한 책임은 사용자에게 있습니다.</p>
+
+    <h2>1. 서비스의 성격</h2>
+    <p>{SITE_NAME}는 AI 자동화 방법을 정리한 레시피와 무료 툴을 제공하는 정보 서비스입니다. 특정 제품·서비스 회사와 제휴하거나 그 공식 사이트임을 나타내지 않습니다.</p>
+
+    <h2>2. 코드와 설정의 사용</h2>
+    <ul>
+      <li>가이드·레시피에 실린 코드·설정 파일·명령어와 내려받는 완성 파일은 예시이며, 환경에 따라 동작이 다를 수 있습니다.</li>
+      <li>API 키 등 비밀 값은 반드시 본인의 환경 변수나 Secrets에만 보관하고, 코드에 직접 적거나 저장소에 올리지 마세요.</li>
+      <li>외부 서비스 사용 시 발생하는 요금·사용량 제한·계정 문제는 사용자가 해당 서비스에서 직접 확인해야 합니다.</li>
+      <li>AI에게 비밀번호·카드번호·신분증 번호를 보내지 마세요. AI의 답은 틀릴 수 있으니 돈·건강·계약처럼 중요한 일은 직접 한 번 더 확인하세요.</li>
+    </ul>
+
+    <h2>3. AI 작성 초안 안내</h2>
+    <p>가이드·레시피 초안은 AI의 도움을 받아 작성됩니다. 운영자가 검수하기 전의 글은 &lsquo;초안(검수 중)&rsquo;으로 표시하며, 오류나 누락이 있을 수 있습니다. 영어 버전은 한국어 가이드를 AI의 도움을 받아 옮긴 것입니다. &lsquo;검수 완료&rsquo; 표시가 있어도 도구의 업데이트로 내용이 달라질 수 있으니 공식 문서를 함께 확인하세요.</p>
+
+    <h2>4. 가격·수치 정보</h2>
+    <p>툴과 레시피에 표시한 가격, 버전, 한도 등은 &lsquo;기준일&rsquo; 시점의 공개 자료를 바탕으로 한 참고 값이며 실제 청구 금액과 다를 수 있습니다.</p>
+
+    <h2>5. 제휴 링크 고지</h2>
+    <p>일부 페이지에는 제휴 링크가 포함될 수 있습니다. 해당 링크를 통해 구매하면 운영자가 수수료를 받을 수 있으며, 이 경우 &lsquo;이 글에는 제휴 링크가 포함될 수 있습니다&rsquo;라고 고지합니다.</p>
+
+    <h2>6. 책임의 제한</h2>
+    <p>사이트의 정보를 이용해 발생한 손해(데이터 손실, 요금 발생, 서비스 중단, 외부 사이트 이용 등)에 대해 사이트는 고의 또는 중대한 과실이 없는 한 책임을 지지 않습니다.</p>
+
+    <h2>7. 저작권</h2>
+    <p>사이트가 작성한 글과 디자인의 저작권은 운영자에게 있습니다. 레시피의 코드 예시는 출처를 밝히는 조건으로 개인 프로젝트에서 자유롭게 참고할 수 있습니다. 내려받는 완성 파일(바탕화면, 위젯·시작 페이지 파일, 지침 세트)은 개인 용도로 자유롭게 쓰고 고칠 수 있습니다.</p>
+
+    <h2>8. 약관의 변경</h2>
+    <p>약관은 필요 시 변경될 수 있으며 변경 내용은 이 페이지에 게시합니다.</p>
+        </>
+      ) : (
+        <>
+    <h1>Terms of use and disclaimer</h1>
+    <p class="notice notice--danger"><strong>Code and settings in the guides are for reference only.</strong> Read them before you run anything; you are responsible for the results.</p>
+
+    <h2>1. Nature of the service</h2>
+    <p>{name} is an information service offering guides on using AI, automation recipes and free tools. It is not affiliated with any product or service company and does not claim to be their official site.</p>
+
+    <h2>2. Using code, files and settings</h2>
+    <ul>
+      <li>Code, config files, ready-made files and commands in the guides are examples and may behave differently in your environment.</li>
+      <li>Keep API keys and other secrets only in your own environment variables or secrets. Never write them into code or upload them to a repository.</li>
+      <li>You are responsible for checking fees, usage limits and account issues with the external services you use.</li>
+      <li>Never send passwords, card numbers or ID numbers to an AI. AI answers can be wrong; double-check anything important such as money, health or contracts.</li>
+    </ul>
+
+    <h2>3. AI-drafted guides</h2>
+    <p>Guide drafts are written with AI help. Guides the operator has not yet reviewed are labelled “Draft (under review)” and may contain errors or omissions. Even a guide marked “Reviewed” can become outdated when tools update, so check the official documentation as well. English versions are translated from the Korean guides with AI help.</p>
+
+    <h2>4. Prices and figures</h2>
+    <p>Prices, versions, limits and similar figures in tools and guides are reference values from public sources as of the stated date and may differ from what you are actually charged.</p>
+
+    <h2>5. Affiliate link disclosure</h2>
+    <p>Some pages may contain affiliate links. If you buy through such a link the operator may earn a commission; in that case we state “This page may contain affiliate links”.</p>
+
+    <h2>6. Limitation of liability</h2>
+    <p>Unless there is intent or gross negligence, the site is not liable for damage arising from using its information (data loss, charges, service outages, use of external sites and so on).</p>
+
+    <h2>7. Copyright</h2>
+    <p>Copyright in the text and design of the site belongs to the operator. Code examples in the guides may be freely referred to in personal projects if you credit the source. Ready-made files offered for download (wallpapers, widget and start page files, instruction packs) may be used and edited for personal use.</p>
+
+    <h2>8. Changes to these terms</h2>
+    <p>The terms may change when necessary; changes are posted on this page.</p>
+        </>
+      )
+    }
+  </main>
+</BaseLayout>

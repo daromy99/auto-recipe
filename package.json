@@ -12,6 +12,7 @@
     "preview": "astro preview",
     "test": "vitest run",
     "check": "astro check",
+    "check:links": "tsx scripts/check-internal-links.ts",
     "deploy": "wrangler deploy",
     "og": "tsx scripts/make-og.ts",
     "content:report": "tsx scripts/content-report.ts",

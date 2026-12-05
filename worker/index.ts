@@ -39,11 +39,14 @@ async function bumpHourly(env: Env, key: string, max: number): Promise<boolean> 
 }
 
 async function recipeExists(env: Env, url: URL, slug: string): Promise<boolean> {
-  // build.format 이 'file' 이라 실제 파일은 /recipes/<slug>.html 이다.
+  // build.format 이 'file' 이라 실제 파일은 /dev/<slug>.html 또는 /guides/<slug>.html 이다.
   // 정적 자산은 .html 요청을 확장자 없는 주소로 리다이렉트하므로 둘 다 시도한다.
-  for (const path of [`/recipes/${slug}`, `/recipes/${slug}.html`]) {
-    const res = await env.ASSETS.fetch(new URL(path, url));
-    if (res.status === 200) return true;
+  // (v1 의 /recipes/<slug> 는 _redirects 로 새 주소에 연결되므로 확인 대상에서 뺀다.)
+  for (const base of ['/dev', '/guides']) {
+    for (const path of [`${base}/${slug}`, `${base}/${slug}.html`]) {
+      const res = await env.ASSETS.fetch(new URL(path, url));
+      if (res.status === 200) return true;
+    }
   }
   return false;
 }

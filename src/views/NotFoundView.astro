@@ -1,0 +1,23 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { localePath, type Lang } from '../i18n';
+import { t } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+---
+
+<BaseLayout title={t(lang, 'notfound.title')} path="/404" lang={lang} noindex>
+  <main class="container-x py-16 text-center">
+    <h1 class="text-3xl font-extrabold">{t(lang, 'notfound.title')}</h1>
+    <p class="mt-3 text-muted">{t(lang, 'notfound.body')}</p>
+    {lang === 'ko' && <p class="mt-2 text-sm text-muted" lang="en">Page not found. The address may have changed, or the page may have been removed.</p>}
+    <div class="mt-6 flex flex-wrap justify-center gap-2">
+      <a class="btn btn-primary" href={localePath(lang, '/')}>{t(lang, 'notfound.home')}</a>
+      <a class="btn btn-secondary" href={localePath(lang, '/guides')}>{t(lang, 'nav.guides')}</a>
+      <a class="btn btn-secondary" href={localePath(lang, '/tools')}>{t(lang, 'nav.tools')}</a>
+    </div>
+  </main>
+</BaseLayout>

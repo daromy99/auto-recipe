@@ -4,9 +4,8 @@ description: "Gmail 검색 쿼리로 영수증·결제 메일을 찾아 Apps Scr
 tools: [gmail, apps-script, gemini]
 level: setup
 goals: [daily-life, docs-notes, zero-cost]
-reviewStatus: verified
-verifiedAt: 2026-11-29
-updatedAt: 2026-11-29
+reviewStatus: draft
+updatedAt: 2026-12-05
 estimatedMinutes: 40
 prerequisites:
   - Google 계정 (Gmail과 구글 시트 사용)
@@ -15,10 +14,22 @@ prerequisites:
 monthlyCost: "0원(무료 한도 내)"
 alwaysOnPc: false
 requiredAccounts: ["Google 계정", "Google AI Studio"]
-featured: false
+featured: true
+track: beginner
 ---
 
 ## ① 한눈에 요약
+
+> 🔰 **처음이라면** — 결제·영수증 메일을 AI가 읽고 구글 시트에 한 줄씩 정리해 주는 자동화입니다. 코드를 직접 짤 필요는 없고 **붙여넣기만** 하면 되지만, 구글 Apps Script 화면에서 몇 번 눌러야 합니다. 걸리는 시간은 약 40분입니다. 결제 메일에는 개인정보가 있으니 ⑦ 비용의 개인정보 주의를 꼭 읽으세요.
+
+**처음 보는 말 풀이**
+
+- **Apps Script**: 구글이 무료로 제공하는, 내 구글 계정 안에서 작은 프로그램을 돌려 주는 도구입니다. 내 PC를 켜 둘 필요가 없어요.
+- **API 키**: 어떤 서비스(여기서는 Gemini)를 쓰게 해 주는 열쇠 문자열입니다. 남에게 보이면 안 되니 코드에 적지 않고 “스크립트 속성”에만 넣습니다.
+- **트리거**: 정해진 시간마다 프로그램을 자동으로 실행시키는 알람입니다.
+- **라벨**: Gmail 메일에 붙이는 이름표입니다. 처리한 메일을 표시하는 데 씁니다.
+
+> **막히면 이렇게 하세요.** 이 페이지 위쪽의 “내 AI에게 시키기” 버튼에서 내가 쓰는 AI 앱(Claude 앱·ChatGPT·Gemini 등)을 고르고 복사해서 붙여넣으면, AI가 이 가이드를 쉬운 말로 한 단계씩 같이 따라 해 줍니다. 비밀번호·카드번호는 AI에게 보내지 마세요.
 
 영수증·결제 안내 메일이 쌓이면 한 달에 얼마를 어디에 썼는지 알기 어렵습니다. 아래 구성은 메일이 오면 구글 시트에 한 줄씩 정리해 둡니다. PC는 켜 둘 필요가 없습니다. Apps Script는 Google 서버에서 돌아갑니다.
 
@@ -302,4 +313,4 @@ function installTrigger() {
 - 개인정보 주의: 같은 가격 페이지에 무료 등급은 "Content used to improve our products", 유료 등급은 콘텐츠가 제품 개선에 쓰이지 않는다고 안내돼 있습니다(2026-11-29 확인). 결제 메일 본문이 무료 등급에서는 제품 개선에 쓰일 수 있다는 뜻입니다. 그래서 이 레시피는 보내기 전에 카드번호·전화번호·이메일 패턴을 가리고 본문을 3000자로 자릅니다. 마스킹은 완벽하지 않으므로 이름·주소·주문번호 같은 정보가 본문에 남을 수 있습니다. 민감한 메일이 많다면 결제를 연결한 유료 등급 키를 쓰거나, 쿼리를 `from:` 으로 좁혀 보낼 메일을 줄이세요.
 - 시트에는 카드번호 대신 결제수단 종류만 저장합니다. 시트 공유 설정은 본인만 보게 두세요.
 
-토큰 사용량은 [토큰 계산기](/tools/token-counter)로 어림해 보고, 유료 등급 비용은 [AI 비용 계산기](/tools/ai-cost-calculator)에 숫자를 넣어 계산할 수 있습니다. 정기 실행을 PC 없이 돌리는 다른 방법은 [GitHub Actions + Gemini 일일 업데이트](/recipes/github-actions-gemini-daily-update)를 참고하세요.
+토큰 사용량은 [토큰 계산기](/tools/token-counter)로 어림해 보고, 유료 등급 비용은 [AI 비용 계산기](/tools/ai-cost-calculator)에 숫자를 넣어 계산할 수 있습니다. 정기 실행을 PC 없이 돌리는 다른 방법은 [GitHub Actions + Gemini 일일 업데이트](/dev/github-actions-gemini-daily-update)를 참고하세요.

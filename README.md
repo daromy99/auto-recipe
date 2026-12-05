@@ -33,7 +33,7 @@ cp .env.example .env     # 필요하면 값 수정
 | `npm test` | Vitest (필터, Cron, 비용, 콘텐츠 안전, 브랜딩, Worker, patch-guard 등) |
 | `npm run check` | `astro check` 타입 검사 |
 | `npm run build` | 정적 빌드 (`dist/`) |
-| `npm run preview` | 빌드 결과 미리보기. `build.format`이 `file`이라 주소에 `.html`이 필요합니다 (예: `/recipes.html`) |
+| `npm run preview` | 빌드 결과 미리보기. `build.format`이 `file`이라 주소에 `.html`이 필요합니다 (예: `/dev.html`) |
 | `npm run content:report` | 레시피 태그 분포·빈 칩 집계 |
 | `npm run og` | 기본 OG 이미지 생성 (`public/og/`) |
 | `npm run verify:recipes` | 품질 게이트. 기계 검증 + 링크 + Gemini 검수. 옵션: `-- --offline`(기계 검증만, 네트워크·키 불필요), `-- --promote`(검수를 통과했고 `reviewApproved: true`인 draft만 verified로 승격), `-- --report <경로>` |

@@ -2,21 +2,46 @@ import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
 import { DEFAULT_SITE_URL, assertProductionSiteUrl } from './src/lib/guards.ts';
-import { readdirSync, readFileSync, existsSync } from 'node:fs';
+import { readdirSync, readFileSync, existsSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { isRecipeIndexable, shouldIncludeInSitemap } from './src/lib/indexing.ts';
+import { buildRedirects, recipePath, trackFromRaw } from './src/lib/routes.ts';
 
 const site = process.env.PUBLIC_SITE_URL || DEFAULT_SITE_URL;
 const isProduction = process.env.SITE_ENV === 'production';
 
-// 검수 완료(verified)가 아닌 레시피는 사이트맵에서 제외한다 (원문 frontmatter 를 직접 읽어 판정).
+// 검수 완료(verified)가 아닌 레시피·가이드는 사이트맵에서 제외한다 (원문 frontmatter 를 직접 읽어 판정).
+// 경로 규칙(track → /guides | /dev, 영어 → /en/guides)은 src/lib/routes.ts 가 단일 소스다.
 const recipesDir = join(process.cwd(), 'src/content/recipes');
+const recipesEnDir = join(process.cwd(), 'src/content/recipes-en');
 const extraExcluded = new Set();
+const redirectItems = [];
 if (existsSync(recipesDir)) {
   for (const f of readdirSync(recipesDir).filter((x) => x.endsWith('.md'))) {
-    if (!isRecipeIndexable(readFileSync(join(recipesDir, f), 'utf8'))) extraExcluded.add(`/recipes/${f.replace(/\.md$/, '')}`);
+    const slug = f.replace(/\.md$/, '');
+    const raw = readFileSync(join(recipesDir, f), 'utf8');
+    const track = trackFromRaw(raw);
+    redirectItems.push({ slug, track });
+    if (!isRecipeIndexable(raw)) extraExcluded.add(recipePath(slug, track));
   }
 }
+if (existsSync(recipesEnDir)) {
+  for (const f of readdirSync(recipesEnDir).filter((x) => x.endsWith('.md'))) {
+    const slug = f.replace(/\.md$/, '');
+    if (!isRecipeIndexable(readFileSync(join(recipesEnDir, f), 'utf8'))) extraExcluded.add(recipePath(slug, 'beginner', 'en'));
+  }
+}
+
+/** 빌드가 끝나면 옛 /recipes/* 주소를 새 주소로 보내는 _redirects(301)를 dist 에 쓴다. */
+const legacyRedirects = {
+  name: 'legacy-recipes-redirects',
+  hooks: {
+    'astro:build:done': ({ dir }) => {
+      writeFileSync(join(fileURLToPath(dir), '_redirects'), buildRedirects(redirectItems), 'utf8');
+    },
+  },
+};
 
 /** SITE_ENV=production 에서 PUBLIC_SITE_URL 이 미설정/기본값이면 빌드를 중단하는 가드. */
 const productionGuard = {
@@ -37,7 +62,10 @@ export default defineConfig({
     productionGuard,
     sitemap({
       filter: (page) => shouldIncludeInSitemap(page, { isProduction, extraExcluded }),
+      // 한국어(기본)와 /en 아래 영어 페이지를 서로 hreflang 으로 연결한다.
+      i18n: { defaultLocale: 'ko', locales: { ko: 'ko-KR', en: 'en-US' } },
     }),
+    legacyRedirects,
   ],
   vite: { plugins: [tailwindcss()] },
 });

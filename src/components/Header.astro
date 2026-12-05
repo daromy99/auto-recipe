@@ -1,34 +1,58 @@
 ---
-import { NAV_LINKS, SITE_NAME } from '../lib/site';
-const current = Astro.url.pathname.replace(/\.html$/, '').replace(/\/$/, '') || '/';
+import { NAV_LINKS, siteName } from '../lib/site';
+import { localePath, otherLang, stripLang, type Lang } from '../i18n';
+import { t } from '../i18n/ui';
+
+interface Props {
+  lang?: Lang;
+  /** 현재 페이지 경로 (메뉴 강조용) */
+  path?: string;
+  /** 언어 전환 링크 */
+  switchHref?: string;
+}
+const { lang = 'ko', path, switchHref } = Astro.props;
+const current = stripLang(path ?? Astro.url.pathname);
+const other = otherLang(lang);
+const name = siteName(lang);
 ---
 
 <header class="border-b border-line bg-white">
-  <div class="container-x flex flex-wrap items-center justify-between gap-x-6 gap-y-1 py-2">
-    <a href="/" class="flex items-center gap-2 py-1 font-extrabold text-lg text-brand-900 no-underline" aria-label={`${SITE_NAME} 홈`}>
+  <div class="container-x flex flex-wrap items-center justify-between gap-x-4 gap-y-1 py-2">
+    <a href={localePath(lang, '/')} class="flex items-center gap-2 py-1 font-extrabold text-lg text-brand-900 no-underline" aria-label={`${name} — ${t(lang, 'nav.homeLabel')}`}>
       <svg width="26" height="26" viewBox="0 0 32 32" aria-hidden="true">
         <rect x="2" y="2" width="28" height="28" rx="7" fill="#0f766e"></rect>
         <path d="M10 11l-4 5 4 5M22 11l4 5-4 5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path>
         <path d="M17.5 9l-3 14" stroke="#fcd34d" stroke-width="2.4" stroke-linecap="round"></path>
       </svg>
-      {SITE_NAME}
+      {name}
     </a>
-    <nav aria-label="주요 메뉴">
-      <ul class="flex flex-wrap items-center gap-x-1">
-        {
-          NAV_LINKS.map((l) => (
-            <li>
-              <a
-                href={l.href}
-                class="inline-flex min-h-11 items-center px-2 text-[0.95rem] font-semibold text-ink no-underline hover:text-brand-600"
-                aria-current={current === l.href || current.startsWith(`${l.href}/`) ? 'page' : undefined}
-              >
-                {l.label}
-              </a>
-            </li>
-          ))
-        }
-      </ul>
-    </nav>
+    <div class="flex flex-wrap items-center justify-end gap-x-1">
+      <nav aria-label={t(lang, 'nav.main')}>
+        <ul class="flex flex-wrap items-center gap-x-0.5">
+          {
+            NAV_LINKS.map((l) => (
+              <li>
+                <a
+                  href={localePath(lang, l.href)}
+                  class="inline-flex min-h-11 items-center px-2 text-[0.92rem] font-semibold text-ink no-underline hover:text-brand-600"
+                  aria-current={current === l.href || current.startsWith(`${l.href}/`) ? 'page' : undefined}
+                >
+                  {t(lang, l.key)}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+      <a
+        href={switchHref ?? localePath(other, '/')}
+        class="lang-switch"
+        hreflang={other}
+        lang={other}
+        aria-label={`${t(lang, 'nav.lang')}: ${t(lang, other === 'en' ? 'nav.toEn' : 'nav.toKo')}`}
+      >
+        <span aria-hidden="true">🌐</span> {t(lang, other === 'en' ? 'nav.toEn' : 'nav.toKo')}
+      </a>
+    </div>
   </div>
 </header>
