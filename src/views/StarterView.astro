@@ -1,0 +1,198 @@
+---
+// 2안: AI 입문자용 말투·지침·스킬 세트 — 세 가지를 비교하고 ZIP 또는 지시문으로 적용.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import AiPromptButton from '../components/AiPromptButton.astro';
+import { breadcrumbLd } from '../lib/jsonld';
+import { buildAllTargets, buildApplyPrompt } from '../lib/ai-prompt';
+import { PRESETS, SAMPLE_QUESTION, instructionsText } from '../data/starter';
+import { zipBaseName } from '../data/downloads';
+import { localePath, type Lang } from '../i18n';
+import { t } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const path = localePath(lang, '/starter');
+
+const C = {
+  ko: {
+    title: 'AI 말투·지침·스킬 세트',
+    desc: '친절한 길잡이·간결한 요약가·꼼꼼한 검수자 세 가지 세트를 비교하고, ZIP을 받거나 지시문을 복사해 Claude·ChatGPT·Gemini에 적용하세요.',
+    lead: 'AI는 처음 한 번만 “이렇게 말해 줘”라고 알려 주면 계속 그 방식으로 답해요. 아래 세 가지 중 내 스타일을 골라 비교해 보세요.',
+    whatTitle: '세 가지 말을 먼저 알아봐요',
+    what: [
+      ['말투', 'AI가 어떤 분위기로 대답할지(다정하게, 간결하게 등)예요.'],
+      ['지침', 'AI가 항상 지켜야 할 규칙 목록이에요. AI 앱의 “맞춤 설정”이나 “프로젝트 지침”에 붙여넣어요.'],
+      ['스킬', '특정 상황에서 불러 쓰는 작은 지침 묶음이에요. Claude 등에서 ZIP으로 올려 쓸 수 있어요.'],
+    ],
+    compareTitle: '한눈에 비교',
+    rows: ['한 줄', '이럴 때', '답 길이', '말투', '주의할 점'],
+    sampleTitle: '같은 질문, 다른 답',
+    sampleNote: '아래 답은 이해를 돕기 위한 예시예요. 실제 AI 답변은 앱과 모델에 따라 달라요.',
+    questionLabel: '질문',
+    applyTitle: '내 AI에 적용하기',
+    bundle: '전체 세트 ZIP',
+    skill: '스킬 전용 ZIP',
+    bundleHint: '말투·지침·CLAUDE.md·스킬이 모두 들어 있어요.',
+    skillHint: 'Claude의 스킬 올리기(Skills 설정)에 그대로 올리는 용도예요. 메뉴 이름은 바뀔 수 있어요.',
+    promptHint: '또는 복사 한 번으로: 앱을 고르고 복사해 새 대화에 붙여넣으세요.',
+    goal: (n: string) => `AI 말투·지침 적용하기: ${n}`,
+    payloadLabel: '적용할 지침',
+    whereTitle: '앱별로 어디에 넣나요?',
+    whereHead: ['앱', '한 번만 써 보기', '계속 쓰기'],
+    where: [
+      ['Claude 앱', '새 대화에 지시문 붙여넣기', '프로젝트 지침, 또는 스킬 ZIP 올리기'],
+      ['Claude Code', '입력창에 지시문 붙여넣기', '작업 폴더의 CLAUDE.md 파일'],
+      ['ChatGPT', '새 대화에 지시문 붙여넣기', '설정의 맞춤 설정(Custom instructions)'],
+      ['Gemini', '새 대화에 지시문 붙여넣기', 'Gemini 스킬(예전 Gem)의 지침'],
+    ],
+    whereNote: '메뉴 이름과 위치는 앱 업데이트로 바뀔 수 있어요. 안 보이면 “새 대화에 붙여넣기”부터 시작하세요.',
+    safeTitle: '안전하게 쓰는 법',
+    safe: ['지침에는 비밀번호·카드번호·주소 같은 개인정보를 넣지 마세요.', '출처를 모르는 스킬 ZIP은 올리지 마세요. 이 사이트의 ZIP 안에는 글로 된 지침 파일만 들어 있고 실행 파일은 없어요.', '지침을 적용해도 AI가 틀릴 수 있어요. 돈·건강·계약처럼 중요한 일은 직접 한 번 더 확인하세요.'],
+    next: '화면 꾸미기도 해 보세요',
+    nextHref: '/decorate',
+  },
+  en: {
+    title: 'AI tone, instruction and skill packs',
+    desc: 'Compare three packs (friendly guide, concise briefer, careful checker), then download a ZIP or copy a prompt to apply it in Claude, ChatGPT or Gemini.',
+    lead: 'Tell an AI “answer like this” once and it keeps doing it. Compare the three packs below and pick the style that suits you.',
+    whatTitle: 'Three words to know first',
+    what: [
+      ['Tone', 'The mood of the AI’s replies (warm, brief, and so on).'],
+      ['Instructions', 'A list of rules the AI should always follow. You paste it into an AI app’s custom instructions or project instructions.'],
+      ['Skill', 'A small bundle of instructions you can call on in certain situations. In Claude and similar apps you can upload it as a ZIP.'],
+    ],
+    compareTitle: 'Side by side',
+    rows: ['In a line', 'Good when', 'Answer length', 'Voice', 'Watch out'],
+    sampleTitle: 'Same question, different answers',
+    sampleNote: 'The answers below are illustrations. Real AI replies vary by app and model.',
+    questionLabel: 'Question',
+    applyTitle: 'Apply it to your AI',
+    bundle: 'Full pack ZIP',
+    skill: 'Skill-only ZIP',
+    bundleHint: 'Includes tone notes, instructions, CLAUDE.md and the skill.',
+    skillHint: 'Made to upload as-is in Claude’s Skills settings. Menu names may change.',
+    promptHint: 'Or with one copy: pick your app, copy, and paste into a new chat.',
+    goal: (n: string) => `Apply an AI tone and instructions: ${n}`,
+    payloadLabel: 'Instructions to apply',
+    whereTitle: 'Where does it go in each app?',
+    whereHead: ['App', 'Try it once', 'Keep it'],
+    where: [
+      ['Claude app', 'Paste the prompt into a new chat', 'Project instructions, or upload the skill ZIP'],
+      ['Claude Code', 'Paste the prompt into the input box', 'CLAUDE.md in your working folder'],
+      ['ChatGPT', 'Paste the prompt into a new chat', 'Custom instructions in settings'],
+      ['Gemini', 'Paste the prompt into a new chat', 'Instructions of a Gemini skill (formerly Gems)'],
+    ],
+    whereNote: 'Menu names and places change with app updates. If you cannot find one, start with “paste into a new chat”.',
+    safeTitle: 'Using these safely',
+    safe: ['Do not put personal data such as passwords, card numbers or addresses into instructions.', 'Do not upload skill ZIPs from unknown sources. The ZIPs here contain only written instruction files, no programs.', 'Even with instructions, an AI can be wrong. Double-check anything important such as money, health or contracts.'],
+    next: 'Try decorating your screen too',
+    nextHref: '/decorate',
+  },
+}[lang];
+
+const cards = PRESETS.map((p) => ({
+  p,
+  prompts: buildAllTargets((target) =>
+    buildApplyPrompt({
+      lang,
+      target,
+      mode: 'adopt',
+      goal: C.goal(p.name[lang]),
+      payloadLabel: C.payloadLabel,
+      payload: `${instructionsText(p, lang)}\n\n${p.tone[lang].trim()}`,
+    }),
+  ),
+}));
+---
+
+<BaseLayout
+  title={C.title}
+  description={C.desc}
+  path={path}
+  lang={lang}
+  alternates={{ ko: '/starter', en: '/en/starter' }}
+  jsonLd={[breadcrumbLd([{ name: t(lang, 'nav.home'), path: localePath(lang, '/') }, { name: C.title, path }])]}
+>
+  <Breadcrumbs items={[{ name: t(lang, 'nav.home'), href: localePath(lang, '/') }, { name: C.title }]} />
+  <main class="container-x py-6">
+    <h1 class="text-2xl sm:text-3xl font-extrabold">{C.title}</h1>
+    <p class="mt-2 max-w-2xl text-muted">{C.lead}</p>
+
+    <section class="mt-5 rounded-xl border border-line bg-surface p-4" aria-labelledby="what-title">
+      <h2 id="what-title" class="section-title">{C.whatTitle}</h2>
+      <dl class="mt-1 space-y-1">
+        {C.what.map(([k, v]) => <div><dt class="inline font-extrabold">{k}</dt><dd class="inline"> — {v}</dd></div>)}
+      </dl>
+    </section>
+
+    <section class="mt-8" aria-labelledby="compare-title">
+      <h2 id="compare-title" class="section-title">{C.compareTitle}</h2>
+      <div class="table-scroll mt-2" tabindex="0" role="region" aria-label={C.compareTitle}>
+        <table class="compare-table">
+          <thead>
+            <tr><th scope="col"></th>{PRESETS.map((p) => <th scope="col">{p.name[lang]}</th>)}</tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">{C.rows[0]}</th>{PRESETS.map((p) => <td>{p.tagline[lang]}</td>)}</tr>
+            <tr><th scope="row">{C.rows[1]}</th>{PRESETS.map((p) => <td>{p.bestFor[lang]}</td>)}</tr>
+            <tr><th scope="row">{C.rows[2]}</th>{PRESETS.map((p) => <td>{p.length[lang]}</td>)}</tr>
+            <tr><th scope="row">{C.rows[3]}</th>{PRESETS.map((p) => <td>{p.voice[lang]}</td>)}</tr>
+            <tr><th scope="row">{C.rows[4]}</th>{PRESETS.map((p) => <td>{p.watch[lang]}</td>)}</tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="mt-8" aria-labelledby="sample-title">
+      <h2 id="sample-title" class="section-title">{C.sampleTitle}</h2>
+      <p class="mt-1 rounded-lg bg-brand-50 p-3"><strong>{C.questionLabel}.</strong> {SAMPLE_QUESTION[lang]}</p>
+      <div class="sample-grid mt-3">
+        {PRESETS.map((p) => <article class="sample-bubble"><h3>{p.name[lang]}</h3>{p.sample[lang]}</article>)}
+      </div>
+      <p class="mt-2 text-sm text-muted">{C.sampleNote}</p>
+    </section>
+
+    <section class="mt-8" aria-labelledby="apply-title">
+      <h2 id="apply-title" class="section-title">{C.applyTitle}</h2>
+      {
+        cards.map(({ p, prompts }) => (
+          <article class="item-card mt-4" id={p.id} aria-labelledby={`${p.id}-title`}>
+            <h3 id={`${p.id}-title`} class="text-lg font-extrabold">{p.name[lang]} <span class="text-sm font-semibold text-muted">· {p.tagline[lang]}</span></h3>
+            <div class="dl-row">
+              <a class="btn btn-primary" href={`/downloads/${zipBaseName(p, lang, 'bundle')}.zip`} download>{C.bundle}</a>
+              <a class="btn btn-secondary" href={`/downloads/${zipBaseName(p, lang, 'skill')}.zip`} download>{C.skill}</a>
+            </div>
+            <p class="text-sm text-muted">{C.bundleHint} {C.skillHint}</p>
+            <p class="mt-3 font-bold">{C.promptHint}</p>
+            <AiPromptButton prompts={prompts} lang={lang} id={p.id} defaultTarget="claude-app" />
+          </article>
+        ))
+      }
+    </section>
+
+    <section class="mt-8" aria-labelledby="where-title">
+      <h2 id="where-title" class="section-title">{C.whereTitle}</h2>
+      <div class="table-scroll mt-2" tabindex="0" role="region" aria-label={C.whereTitle}>
+        <table class="compare-table">
+          <thead>
+            <tr>{C.whereHead.map((h) => <th scope="col">{h}</th>)}</tr>
+          </thead>
+          <tbody>
+            {C.where.map((r) => <tr><th scope="row">{r[0]}</th><td>{r[1]}</td><td>{r[2]}</td></tr>)}
+          </tbody>
+        </table>
+      </div>
+      <p class="mt-2 text-sm text-muted">{C.whereNote}</p>
+    </section>
+
+    <section class="mt-8 notice notice--info" aria-labelledby="safe-title" role="note">
+      <h2 id="safe-title" class="font-extrabold">{C.safeTitle}</h2>
+      <ul class="mt-1 list-disc pl-5 space-y-1">{C.safe.map((s) => <li>{s}</li>)}</ul>
+    </section>
+
+    <p class="mt-6"><a class="btn btn-secondary" href={localePath(lang, C.nextHref)}>{C.next} →</a></p>
+  </main>
+</BaseLayout>

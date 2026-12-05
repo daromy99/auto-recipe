@@ -257,7 +257,7 @@ describe('hashRaw', () => {
 5. `hashRaw` 테스트를 먼저 통과시킨 뒤, 수집 스크립트를 한 페이지만 돌려 파일이 생성되는지 확인합니다.
 6. 같은 스크립트를 한 번 더 돌려 `git status` 에 변경이 없는지 봅니다. 변경이 생긴다면 해시나 저장 형식이 불안정하다는 뜻입니다.
 7. 급감 가드와 삭제 유예가 동작하는지 테스트 데이터를 줄여서 확인합니다.
-8. [GitHub Actions + Gemini 일일 업데이트](/recipes/github-actions-gemini-daily-update) 레시피의 워크플로에 수집 단계로 붙입니다. API 키는 저장소 Secrets에 등록합니다.
+8. [GitHub Actions + Gemini 일일 업데이트](/dev/github-actions-gemini-daily-update) 레시피의 워크플로에 수집 단계로 붙입니다. API 키는 저장소 Secrets에 등록합니다.
 
 ## ⑥ 자주 나는 에러·해결
 

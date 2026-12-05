@@ -43,6 +43,19 @@ export function formatKorean(ymd: string): string {
   return `${y}년 ${m}월 ${d}일`;
 }
 
+const EN_MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+/** 2026-11-28 → "Nov 28, 2026" */
+export function formatEnglish(ymd: string): string {
+  const [y, m, d] = ymd.split('-').map(Number);
+  return `${EN_MONTHS[m - 1]} ${d}, ${y}`;
+}
+
+/** 언어별 날짜 표기. */
+export function formatDate(lang: 'ko' | 'en', ymd: string): string {
+  return lang === 'en' ? formatEnglish(ymd) : formatKorean(ymd);
+}
+
 export function yearOf(ymd: string): number {
   return Number(ymd.slice(0, 4));
 }

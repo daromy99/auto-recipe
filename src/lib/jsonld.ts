@@ -1,18 +1,25 @@
-import { SITE_NAME, SITE_URL, absoluteUrl } from './site';
+import { SITE_URL, absoluteUrl, siteName } from './site';
+import { LD_LANG, type Lang } from '../i18n';
 
 type Json = Record<string, unknown>;
 
-export function websiteLd(): Json {
-  return { '@context': 'https://schema.org', '@type': 'WebSite', name: SITE_NAME, url: SITE_URL, inLanguage: 'ko-KR' };
+export function websiteLd(lang: Lang = 'ko'): Json {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: siteName(lang),
+    url: lang === 'en' ? absoluteUrl('/en') : SITE_URL,
+    inLanguage: LD_LANG[lang],
+  };
 }
 
 export function organizationLd(): Json {
   return {
     '@context': 'https://schema.org',
     '@type': 'Organization',
-    name: SITE_NAME,
+    name: siteName('ko'),
     url: SITE_URL,
-    description: '복붙으로 끝내는 실전 AI 자동화 레시피와 무료 툴을 제공하는 정보 사이트',
+    description: 'AI 입문자를 위한 가이드와 개발자용 자동화 레시피, 무료 툴을 제공하는 정보 사이트',
   };
 }
 
@@ -41,18 +48,18 @@ export interface RecipeLdInput {
 }
 
 /** HowTo 리치결과는 폐지되었으므로 TechArticle 을 쓴다. */
-export function techArticleLd(recipe: RecipeLdInput, path: string): Json {
+export function techArticleLd(recipe: RecipeLdInput, path: string, lang: Lang = 'ko'): Json {
   return {
     '@context': 'https://schema.org',
     '@type': 'TechArticle',
     headline: recipe.title,
     description: recipe.description,
     url: absoluteUrl(path),
-    inLanguage: 'ko-KR',
+    inLanguage: LD_LANG[lang],
     datePublished: recipe.publishedAt ?? recipe.updatedAt,
     dateModified: recipe.updatedAt,
     ...(recipe.tools?.length ? { about: recipe.tools.map((name) => ({ '@type': 'Thing', name })) } : {}),
-    publisher: { '@type': 'Organization', name: SITE_NAME, url: SITE_URL },
+    publisher: { '@type': 'Organization', name: siteName(lang), url: SITE_URL },
   };
 }
 

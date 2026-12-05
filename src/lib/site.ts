@@ -9,9 +9,13 @@ function env(name: string): string | undefined {
 }
 
 export const SITE_NAME = env('PUBLIC_SITE_NAME') ?? '오토레시피';
-export const SITE_TAGLINE = '실전 AI 자동화 레시피와 무료 툴';
+export const SITE_NAME_EN = 'Auto Recipe';
+export const SITE_TAGLINE = 'AI 입문자를 위한 쉬운 AI 활용 가이드';
+export const SITE_TAGLINE_EN = 'Easy AI guides for beginners';
 export const SITE_DESCRIPTION =
-  '복붙으로 끝내는 AI 자동화 레시피. Claude Code·Gemini·GitHub Actions·Cloudflare 설정을 내 AI 코딩 툴(Claude Code, Cursor)에 붙여넣어 바로 실행하세요. 무료 툴 4종(AI 비용 계산기, Cron 변환기, 토큰 계산기, robots.txt 생성기)도 제공합니다.';
+  'AI를 처음 쓰는 분도 복사 버튼 한 번으로 따라 할 수 있는 가이드. 내 화면 꾸미기(바탕화면·위젯), AI 말투·지침 세트, 쉬운 자동화 입문 가이드와 무료 툴, 개발자용 자동화 레시피를 모았습니다.';
+export const SITE_DESCRIPTION_EN =
+  'Beginner-friendly AI guides you can follow with one copy button: decorate your desktop and widgets, ready-made AI tone and instruction packs, simple automation walkthroughs, free tools, and developer recipes.';
 export const SITE_URL = (env('PUBLIC_SITE_URL') ?? DEFAULT_SITE_URL).replace(/\/$/, '');
 export const IS_PRODUCTION = env('SITE_ENV') === 'production';
 export const ADSENSE_CLIENT = env('PUBLIC_ADSENSE_CLIENT') ?? null;
@@ -22,12 +26,21 @@ export const ADSENSE_SLOT_LIST = env('PUBLIC_ADSENSE_SLOT_LIST') ?? null;
 export const CF_ANALYTICS_TOKEN = env('PUBLIC_CF_ANALYTICS_TOKEN') ?? 'b753eaf241494d59b0327d649de37433';
 export const CONTACT_EMAIL = env('PUBLIC_CONTACT_EMAIL') ?? 'contact@example.com';
 
+/** 언어별 사이트 이름. */
+export function siteName(lang: 'ko' | 'en'): string {
+  return lang === 'en' ? SITE_NAME_EN : SITE_NAME;
+}
+
 export function absoluteUrl(path: string): string {
   return `${SITE_URL}${path.startsWith('/') ? path : `/${path}`}`;
 }
 
+/** 헤더 메뉴. label 은 src/i18n/ui.ts 의 키. href 는 한국어 기준 경로(영어는 localePath 로 변환). */
 export const NAV_LINKS = [
-  { href: '/recipes', label: '레시피' },
-  { href: '/tools', label: '무료 툴' },
-  { href: '/about', label: '소개' },
+  { href: '/decorate', key: 'nav.decorate' },
+  { href: '/starter', key: 'nav.starter' },
+  { href: '/guides', key: 'nav.guides' },
+  { href: '/dev', key: 'nav.dev' },
+  { href: '/tools', key: 'nav.tools' },
+  { href: '/about', key: 'nav.about' },
 ] as const;

@@ -4,10 +4,30 @@ import { join } from 'node:path';
 import { rules, scanContentSafety } from '../src/lib/content-safety';
 
 const DIR = join(process.cwd(), 'src/content/recipes');
+const DIR_EN = join(process.cwd(), 'src/content/recipes-en');
 const files = readdirSync(DIR).filter((f) => f.endsWith('.md'));
+// 영어 입문 가이드와 v2 화면 문구(views·i18n 사전)도 같은 규칙으로 검사한다.
+const extra: Array<{ label: string; path: string }> = [
+  ...readdirSync(DIR_EN).filter((f) => f.endsWith('.md')).map((f) => ({ label: `en/${f}`, path: join(DIR_EN, f) })),
+  ...readdirSync(join(process.cwd(), 'src/views')).map((f) => ({ label: `views/${f}`, path: join(process.cwd(), 'src/views', f) })),
+  { label: 'i18n/ui.ts', path: join(process.cwd(), 'src/i18n/ui.ts') },
+  { label: 'data/starter.ts', path: join(process.cwd(), 'src/data/starter.ts') },
+  { label: 'data/decorate.ts', path: join(process.cwd(), 'src/data/decorate.ts') },
+];
 
 describe('content safety: 레시피 원문 스캔', () => {
   it('레시피 파일이 하나 이상 있다', () => expect(files.length).toBeGreaterThan(0));
+  it('영어 가이드가 5편 있다', () => expect(extra.filter((e) => e.label.startsWith('en/'))).toHaveLength(5));
+
+  for (const { label, path } of extra) {
+    const text = readFileSync(path, 'utf8');
+    for (const rule of rules) {
+      it(`${label}: ${rule.name} 없음`, () => {
+        const hits = rule.find(text);
+        expect(hits, `${label} 에서 ${rule.name} 발견: ${hits.join(', ')}`).toEqual([]);
+      });
+    }
+  }
 
   for (const file of files) {
     const text = readFileSync(join(DIR, file), 'utf8');

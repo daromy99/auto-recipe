@@ -42,7 +42,7 @@ AI 비용은 "무엇에 어떤 모델을 쓰느냐" 로 크게 갈립니다. 이
 - Claude Code: 파이프라인 코드를 만들고 검증하는 데 씁니다.
 - Gemini API 키: 자리표시자 `YOUR_GEMINI_API_KEY`. 실제 값은 환경변수나 Secrets에만 둡니다.
 - 모델 이름은 변수로 관리합니다(`GEMINI_MODEL`). 모델이 바뀌거나 폐기될 때 코드를 고치지 않으려는 목적입니다.
-- 원본 데이터가 항목별 JSON으로 저장되어 있고, 항목마다 원본 해시가 계산되어 있는 상태. 해시 방법은 [공공데이터 API 중복 제거 패턴](/recipes/public-data-api-dedupe-typescript) 레시피를 참고하세요.
+- 원본 데이터가 항목별 JSON으로 저장되어 있고, 항목마다 원본 해시가 계산되어 있는 상태. 해시 방법은 [공공데이터 API 중복 제거 패턴](/dev/public-data-api-dedupe-typescript) 레시피를 참고하세요.
 
 ## ③ 폴더 구조
 
@@ -159,7 +159,7 @@ export async function summarizeAll(items: Item[]): Promise<void> {
 }
 ```
 
-`gemini.ts` 클라이언트(스로틀, 재시도, 연속 429 중단)는 [GitHub Actions + Gemini 일일 업데이트](/recipes/github-actions-gemini-daily-update) 레시피의 코드를 그대로 쓰면 됩니다.
+`gemini.ts` 클라이언트(스로틀, 재시도, 연속 429 중단)는 [GitHub Actions + Gemini 일일 업데이트](/dev/github-actions-gemini-daily-update) 레시피의 코드를 그대로 쓰면 됩니다.
 
 ### 4) CLAUDE.md의 역할 분담 규칙
 

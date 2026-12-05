@@ -5,8 +5,9 @@ tools: [gemini, claude-code]
 level: copy10
 goals: [daily-life, zero-cost]
 reviewStatus: verified
-verifiedAt: 2026-11-29
-updatedAt: 2026-11-29
+verifiedAt: 2026-12-05
+reviewApproved: true
+updatedAt: 2026-12-05
 estimatedMinutes: 20
 prerequisites:
   - 가진 카드의 약관·혜택 안내 페이지 (전월실적, 월 한도, 실적 제외 항목 확인용)
@@ -15,10 +16,22 @@ prerequisites:
 monthlyCost: "0원(무료 AI 사용 시)"
 alwaysOnPc: false
 requiredAccounts: ["Google 계정 또는 Claude 계정"]
-featured: false
+featured: true
+track: beginner
 ---
 
 ## ① 한눈에 요약
+
+> 🔰 **처음이라면** — 카드마다 다른 혜택 규칙을 AI에게 **딱 한 번** 알려 주면, 그다음부터는 “이번 달 얼마나 더 써야 해?”라고 물어보기만 하면 됩니다. 코딩은 필요 없고, 글 한 장을 복사해 붙여넣는 정도예요. 걸리는 시간은 약 20분입니다.
+
+**처음 보는 말 풀이**
+
+- **지침서**: AI에게 “이 규칙대로만 답해 줘”라고 알려 주는 메모 한 장입니다.
+- **전월실적**: 지난달에 이만큼 써야 이번 달 혜택을 준다는 카드사의 조건입니다.
+- **프로젝트·스킬·`CLAUDE.md`**: AI 앱이 지침서를 계속 기억해 두는 곳의 이름입니다. 앱마다 이름이 달라요(아래 ⑤단계). 어려우면 **새 대화에 붙여넣기**만 해도 시작할 수 있습니다.
+- **마크다운(`.md`)**: 꾸밈 없는 글 파일입니다. 메모장으로 열어 고칠 수 있어요.
+
+> **막히면 이렇게 하세요.** 이 페이지 위쪽의 “내 AI에게 시키기” 버튼에서 내가 쓰는 AI 앱(Claude 앱·ChatGPT·Gemini 등)을 고르고 복사해서 붙여넣으면, AI가 이 가이드를 쉬운 말로 한 단계씩 같이 따라 해 줍니다. 비밀번호·카드번호는 AI에게 보내지 마세요.
 
 카드마다 다른 전월실적 조건과 월 혜택 한도를 마크다운 한 장(`card-rules.md`)에 적어 두고, AI가 그 장만 근거로 답하게 만드는 방법입니다.
 
@@ -26,7 +39,7 @@ featured: false
 - 지침서를 Gemini의 스킬(예전 이름 Gem), Claude의 프로젝트 지침, Claude Code의 `CLAUDE.md` 중 편한 곳에 넣습니다.
 - "A카드 실적 얼마 남았어?", "이 결제 어떤 카드로 할까?" 같은 질문에 AI가 계산 과정을 보여 주며 답합니다.
 - 답변 규칙을 지침에 함께 적습니다. 지침에 없는 숫자는 추측하지 않고, 최신 사용액은 내가 준 데이터만 쓰고, 마지막에 약관과 카드사 앱 확인을 권하게 합니다.
-- 월 합계는 [MacroDroid로 카드 알림을 Gmail로 모으는 레시피](/recipes/macrodroid-card-alert-gmail)나 [Gmail 영수증을 시트에 쌓는 레시피](/recipes/gmail-receipts-apps-script-sheet)의 결과를 붙여 넣어 쓰면 편합니다.
+- 월 합계는 [MacroDroid로 카드 알림을 Gmail로 모으는 레시피](/guides/macrodroid-card-alert-gmail)나 [Gmail 영수증을 시트에 쌓는 레시피](/guides/gmail-receipts-apps-script-sheet)의 결과를 붙여 넣어 쓰면 편합니다.
 
 > 이 글은 금융 조언이 아니라 정리 방법입니다. AI는 계산을 틀릴 수 있고, 카드 약관은 상품마다 다르며 수시로 바뀝니다. 아래 서비스 화면과 정책은 2026-11 기준이며, 적용 전에 각 공식 문서를 확인하세요.
 
@@ -37,6 +50,7 @@ featured: false
   - Gemini: 스킬(Skills)에 지침을 넣는 방식. 2026-11 기준 변경이 진행 중이라 아래 안내를 먼저 읽으세요.
   - Claude: 프로젝트(Projects)의 지침과 지식 파일 방식. 공식 도움말에 무료 계정도 쓸 수 있다고 적혀 있습니다.
   - Claude Code: 폴더에 `CLAUDE.md`를 두는 방식. 터미널 사용에 익숙할 때만 고르세요.
+  - ChatGPT 등 다른 AI: 새 대화에 `card-rules.md` 내용을 붙여넣고 시작할 수 있습니다. 계속 쓰는 방법(맞춤 설정 등)과 메뉴 이름은 앱의 도움말에서 확인하세요.
 - 이번 달 카드별 사용 합계. 카드사 앱에서 보거나, 알림·영수증을 모은 시트에서 가져옵니다.
 
 ### 반드시 지킬 입력 금지 목록
@@ -173,7 +187,7 @@ card-rules/
    - **Claude Code**: 카드 규칙 전용 폴더에 `card-rules.md`와 `CLAUDE.md`를 두고 그 폴더에서 Claude Code를 실행합니다. [메모리 문서](https://code.claude.com/docs/en/memory)에 따르면 `CLAUDE.md`는 시작할 때 컨텍스트로 불러오며, 강제되는 설정이 아니라 지침으로 취급됩니다. 한 파일은 200줄 아래로 두라는 권장이 있습니다. (2026-11-29 확인)
 5. 시험 질문으로 검증합니다. 먼저 지침서에 없는 질문을 해 봅니다. 예를 들어 "C카드 혜택 알려 줘"라고 물어 "지침서에 없음"이라고 답하면 규칙이 잘 걸린 것입니다.
 6. 이번 달 합계를 표로 붙여 넣고 "A카드 실적 얼마 남았어?"를 물어봅니다. 계산 과정이 나오면 직접 한 번 더 더해 맞는지 확인합니다.
-7. 월 합계는 이전 레시피의 결과를 씁니다. [MacroDroid 카드 알림 레시피](/recipes/macrodroid-card-alert-gmail)로 모은 월 합계나 [Gmail 영수증 시트 레시피](/recipes/gmail-receipts-apps-script-sheet)의 시트 합계를 표 형식에 맞춰 붙여 넣으세요. 이 레시피는 합계를 모으지 않고, 붙여 넣은 값으로 계산만 합니다.
+7. 월 합계는 이전 레시피의 결과를 씁니다. [MacroDroid 카드 알림 레시피](/guides/macrodroid-card-alert-gmail)로 모은 월 합계나 [Gmail 영수증 시트 레시피](/guides/gmail-receipts-apps-script-sheet)의 시트 합계를 표 형식에 맞춰 붙여 넣으세요. 이 레시피는 합계를 모으지 않고, 붙여 넣은 값으로 계산만 합니다.
 8. 매달 말 월말 점검 프롬프트를 실행하고, 약관이 바뀌었는지 분기마다 확인해 `약관 확인일`을 갱신합니다.
 
 ### Gemini 사용 시 알아 둘 변경

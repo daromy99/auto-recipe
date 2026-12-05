@@ -35,4 +35,20 @@ describe('buildLlmsTxt', () => {
   it('입력으로 받은 레시피 순서를 유지한다', () => {
     expect(txt.indexOf('레시피 A')).toBeLessThan(txt.indexOf('레시피 B'));
   });
+
+  it('시작하기·입문 가이드·English 구역을 내보낸다', () => {
+    const full = buildLlmsTxt({
+      ...input,
+      start: [{ name: '화면 꾸미기', desc: '완성 파일', href: '/decorate' }],
+      guides: [{ title: '가이드 G', description: '설명 G', path: '/guides/g', level: '복붙 10분', tools: [] }],
+      english: [{ name: 'Guide G', desc: 'Desc', href: '/en/guides/g' }],
+    });
+    expect(full).toContain('## 시작하기');
+    expect(full).toContain('- [화면 꾸미기](https://llms-check.test/decorate): 완성 파일');
+    expect(full).toContain('## 입문 가이드');
+    expect(full).toContain('(https://llms-check.test/guides/g)');
+    expect(full).toContain('## 레시피 (개발자용)');
+    expect(full).toContain('## English');
+    expect(full).toContain('(https://llms-check.test/en/guides/g)');
+  });
 });

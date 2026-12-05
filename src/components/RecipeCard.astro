@@ -1,17 +1,21 @@
 ---
 import ReviewBadge from './ReviewBadge.astro';
 import LevelBadge from './LevelBadge.astro';
-import { TOOL_LABELS } from '../lib/taxonomy';
+import { toolLabel } from '../lib/taxonomy';
+import { recipePath } from '../lib/routes';
+import { t } from '../i18n/ui';
+import type { Lang } from '../i18n';
 import { searchHaystack } from '../lib/filter';
 import type { Recipe } from '../lib/schema';
 
 interface Props {
   slug: string;
   recipe: Recipe;
-  /** true 면 필터용 data-* 속성을 붙인다 (/recipes 목록) */
+  /** true 면 필터용 data-* 속성을 붙인다 (/dev 목록) */
   filterable?: boolean;
+  lang?: Lang;
 }
-const { slug, recipe, filterable = false } = Astro.props;
+const { slug, recipe, filterable = false, lang = 'ko' } = Astro.props;
 const dataAttrs = filterable
   ? {
       'data-recipe-card': '',
@@ -24,12 +28,12 @@ const dataAttrs = filterable
 ---
 
 <li class="card" {...dataAttrs}>
-  <h3 class="card__title"><a href={`/recipes/${slug}`}>{recipe.title}</a></h3>
+  <h3 class="card__title"><a href={recipePath(slug, recipe.track, lang)}>{recipe.title}</a></h3>
   <p class="card__meta">{recipe.description}</p>
   <div class="card__tags">
-    <ReviewBadge reviewStatus={recipe.reviewStatus} verifiedAt={recipe.verifiedAt} />
-    <LevelBadge level={recipe.level} />
-    {recipe.tools.map((t) => <span class="tag">{TOOL_LABELS[t]}</span>)}
-    {recipe.estimatedMinutes && <span class="tag">약 {recipe.estimatedMinutes}분</span>}
+    <ReviewBadge reviewStatus={recipe.reviewStatus} verifiedAt={recipe.verifiedAt} lang={lang} />
+    <LevelBadge level={recipe.level} lang={lang} />
+    {recipe.tools.map((tool) => <span class="tag">{toolLabel(lang, tool)}</span>)}
+    {recipe.estimatedMinutes && <span class="tag">{t(lang, 'recipe.minutesTag', { n: recipe.estimatedMinutes })}</span>}
   </div>
 </li>

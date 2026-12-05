@@ -1,31 +1,5 @@
 ---
-import BaseLayout from '../../layouts/BaseLayout.astro';
-import Breadcrumbs from '../../components/Breadcrumbs.astro';
-import { breadcrumbLd } from '../../lib/jsonld';
-import { FREE_TOOLS } from '../../data/free-tools';
-
-const tools = FREE_TOOLS;
+import ToolsIndexView from '../../views/ToolsIndexView.astro';
 ---
 
-<BaseLayout
-  title="무료 툴"
-  description="AI API 비용 계산기, 토큰 계산기, robots.txt 생성기, KST→UTC Cron 변환기 등 무료 툴 4종. 가입 없이 브라우저에서 바로 쓰는 무료 자동화 도우미입니다."
-  path="/tools"
-  jsonLd={[breadcrumbLd([{ name: '홈', path: '/' }, { name: '무료 툴', path: '/tools' }])]}
->
-  <Breadcrumbs items={[{ name: '홈', href: '/' }, { name: '무료 툴' }]} />
-  <main class="container-x py-6">
-    <h1 class="text-2xl font-extrabold">무료 툴</h1>
-    <p class="mt-2 text-muted">가입 없이 바로 쓰고, 입력한 값은 서버로 전송하지 않습니다.</p>
-    <ul class="card-list mt-5">
-      {
-        tools.map((t) => (
-          <li class="card">
-            <h2 class="card__title"><a href={t.href}>{t.name}</a></h2>
-            <p class="card__meta">{t.desc}</p>
-          </li>
-        ))
-      }
-    </ul>
-  </main>
-</BaseLayout>
+<ToolsIndexView lang="ko" />

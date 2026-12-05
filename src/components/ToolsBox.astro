@@ -1,6 +1,8 @@
 ---
 import toolsData from '../data/tools.json';
-import { TOOL_LABELS, type Tool } from '../lib/taxonomy';
+import { toolLabel, type Tool } from '../lib/taxonomy';
+import { t } from '../i18n/ui';
+import type { Lang } from '../i18n';
 
 interface ToolEntry {
   name: string;
@@ -13,8 +15,9 @@ interface ToolEntry {
 interface Props {
   tools: Tool[];
   variant: 'compact' | 'cards';
+  lang?: Lang;
 }
-const { tools, variant } = Astro.props;
+const { tools, variant, lang = 'ko' } = Astro.props;
 const table = toolsData as Record<string, ToolEntry>;
 const items = tools
   .map((id) => ({ id, entry: table[id] }))
@@ -25,13 +28,13 @@ const rel = (a: boolean) => (a ? 'sponsored nofollow noopener' : 'noopener');
 
 {
   items.length > 0 && variant === 'compact' && (
-    <div class="tools-compact" aria-label="사용된 도구">
-      <span class="tools-compact__label">사용된 도구</span>
+    <div class="tools-compact" aria-label={t(lang, 'recipe.usedTools')}>
+      <span class="tools-compact__label">{t(lang, 'recipe.usedTools')}</span>
       <ul class="tools-compact__list">
         {items.map(({ id, entry }) => (
           <li>
             <a class="tools-chip" href={entry.url} target="_blank" rel={rel(entry.isAffiliate)}>
-              {entry.name || TOOL_LABELS[id]}
+              {entry.name || toolLabel(lang, id)}
             </a>
           </li>
         ))}
@@ -41,7 +44,7 @@ const rel = (a: boolean) => (a ? 'sponsored nofollow noopener' : 'noopener');
 }
 
 {
-  items.length > 0 && variant === 'cards' && (
+  items.length > 0 && variant === 'cards' && lang === 'ko' && (
     <section class="my-8" aria-labelledby="used-tools">
       <h2 id="used-tools" class="section-title">사용된 도구</h2>
       <ul class="tools-grid">

@@ -34,7 +34,7 @@ featured: false
 ## ② 준비물
 
 - GitHub 저장소. Settings에서 Actions와 Issues가 켜져 있어야 합니다.
-- 로컬에서 `npm run build` 가 성공하고 결과가 `dist/` 에 생기는 정적 사이트. 구축 방법은 [Astro + Cloudflare 정적 사이트 레시피](/recipes/astro-cloudflare-workers-static-site)를 참고하세요.
+- 로컬에서 `npm run build` 가 성공하고 결과가 `dist/` 에 생기는 정적 사이트. 구축 방법은 [Astro + Cloudflare 정적 사이트 레시피](/dev/astro-cloudflare-workers-static-site)를 참고하세요.
 - 별도의 시크릿은 필요 없습니다. 워크플로가 기본 제공하는 `GITHUB_TOKEN` 만 씁니다.
 - 사이트 주소는 `PUBLIC_SITE_URL` 저장소 Variable에 넣어 두면 좋습니다. 예시는 `https://example.com` 입니다. 없어도 아래 워크플로는 기본값으로 동작합니다.
 
@@ -216,4 +216,4 @@ wc -l urls.txt
 - lychee, `gh` CLI, 이슈 기능에는 별도 요금이 없습니다. 추가 유료 서비스도 쓰지 않습니다.
 - 한도와 정책은 바뀔 수 있으므로 운영 전에 위 과금 문서를 다시 확인하세요.
 
-AI를 쓰지 않는 레시피라 모델 비용은 없습니다. AI 요약을 함께 돌리고 싶다면 [GitHub Actions + Gemini 일일 업데이트 레시피](/recipes/github-actions-gemini-daily-update)와 [AI 비용 계산기](/tools/ai-cost-calculator)를 참고하세요.
+AI를 쓰지 않는 레시피라 모델 비용은 없습니다. AI 요약을 함께 돌리고 싶다면 [GitHub Actions + Gemini 일일 업데이트 레시피](/dev/github-actions-gemini-daily-update)와 [AI 비용 계산기](/tools/ai-cost-calculator)를 참고하세요.

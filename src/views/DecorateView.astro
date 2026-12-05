@@ -1,0 +1,166 @@
+---
+// 1안: AI로 내 바탕화면·위젯·화면 꾸미기 (완성 파일 + 적용 프롬프트).
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import AiPromptButton from '../components/AiPromptButton.astro';
+import { breadcrumbLd } from '../lib/jsonld';
+import { buildAllTargets, buildApplyPrompt } from '../lib/ai-prompt';
+import { DECORATE_ITEMS, HTML_FILES, HTML_FILE_NAMES, PALETTES, wallpaperFileName } from '../data/decorate';
+import { localePath, type Lang } from '../i18n';
+import { t } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const ko = lang === 'ko';
+const path = localePath(lang, '/decorate');
+
+const C = {
+  ko: {
+    title: 'AI로 내 화면 꾸미기',
+    desc: '바탕화면, 오늘 위젯, 시작 페이지 완성 파일을 무료로 받고, 적용 프롬프트를 복사해 내 AI(Claude·ChatGPT·Gemini)에게 취향대로 고쳐 달라고 하세요.',
+    lead: '완성된 파일을 받아서 바로 쓰고, 더 바꾸고 싶을 때만 AI에게 부탁하세요. 코드를 몰라도 괜찮아요.',
+    howTitle: '이렇게 쓰세요',
+    how: ['마음에 드는 완성 파일을 내려받아요.', '더블클릭하거나 사진 앱·배경화면 설정에서 적용해요.', '바꾸고 싶은 점이 있으면 “적용 프롬프트”를 복사해 내 AI에 붙여넣어요.'],
+    dlDesktop: '컴퓨터용',
+    dlPhone: '폰용',
+    dlFile: '파일 받기',
+    preview: '미리 보기',
+    previewTitle: '미리 보기 화면',
+    uses: '이렇게 쓸 수 있어요',
+    steps: '적용 방법',
+    applyTitle: '더 바꾸고 싶다면: 적용 프롬프트',
+    applyDesc: '내 AI 앱을 고르고 복사한 뒤, 맨 아래 “내가 바꾸고 싶은 점”을 내 말로 고쳐서 보내세요.',
+    note: '주의',
+    safeTitle: '안전하게 쓰는 법',
+    safe: ['이 파일들은 서버로 어떤 정보도 보내지 않아요(시작 페이지의 검색 버튼은 검색어를 내가 고른 검색 사이트로 보냅니다).', 'AI에게 비밀번호·카드번호·신분증 번호는 절대 보내지 마세요.', '파일을 열기 전에 출처를 확인하세요. 이 사이트에서 받은 파일만 믿고, 모르는 곳의 HTML 파일은 열지 마세요.'],
+    next: '다음으로 AI 말투·지침 세트도 해 보세요',
+    nextHref: '/starter',
+  },
+  en: {
+    title: 'Decorate your screen with AI',
+    desc: 'Get free ready-made files for wallpapers, a Today widget and a start page, then copy the apply prompt and ask your own AI (Claude, ChatGPT or Gemini) to adjust them to your taste.',
+    lead: 'Grab a finished file and use it right away. Ask an AI only when you want changes. No coding needed.',
+    howTitle: 'How it works',
+    how: ['Download a finished file you like.', 'Double-click it, or apply it from your photos app or wallpaper settings.', 'If you want changes, copy the “apply prompt” and paste it into your AI.'],
+    dlDesktop: 'Desktop',
+    dlPhone: 'Phone',
+    dlFile: 'Download file',
+    preview: 'Preview',
+    previewTitle: 'Live preview',
+    uses: 'What you can do',
+    steps: 'How to apply it',
+    applyTitle: 'Want more changes? Use the apply prompt',
+    applyDesc: 'Pick your AI app, copy, then edit the “What I want changed” line at the bottom in your own words before sending.',
+    note: 'Note',
+    safeTitle: 'Using these safely',
+    safe: ['These files do not send any information to a server (the start page’s search button sends your query to the search site you chose).', 'Never send passwords, card numbers or ID numbers to an AI.', 'Check where a file comes from before opening it. Trust files from this site only; do not open HTML files from unknown sources.'],
+    next: 'Next, try the AI tone and instruction packs',
+    nextHref: '/starter',
+  },
+}[lang];
+
+const items = DECORATE_ITEMS.map((it) => {
+  const prompts = buildAllTargets((target) =>
+    buildApplyPrompt({
+      lang,
+      target,
+      mode: 'edit',
+      goal: it.goal[lang],
+      payloadLabel: it.payloadLabel[lang],
+      payload: HTML_FILES[it.id],
+      wishHint: it.wish[lang],
+    }),
+  );
+  return { it, prompts, file: `/downloads/${HTML_FILE_NAMES[it.id]}` };
+});
+---
+
+<BaseLayout
+  title={C.title}
+  description={C.desc}
+  path={path}
+  lang={lang}
+  alternates={{ ko: '/decorate', en: '/en/decorate' }}
+  jsonLd={[breadcrumbLd([{ name: t(lang, 'nav.home'), path: localePath(lang, '/') }, { name: C.title, path }])]}
+>
+  <Breadcrumbs items={[{ name: t(lang, 'nav.home'), href: localePath(lang, '/') }, { name: C.title }]} />
+  <main class="container-x py-6">
+    <h1 class="text-2xl sm:text-3xl font-extrabold">{C.title}</h1>
+    <p class="mt-2 max-w-2xl text-muted">{C.lead}</p>
+
+    <section class="mt-5 rounded-xl border border-line bg-surface p-4" aria-labelledby="how-title">
+      <h2 id="how-title" class="section-title">{C.howTitle}</h2>
+      <ol class="step-list">{C.how.map((s) => <li>{s}</li>)}</ol>
+    </section>
+
+    {
+      items.map(({ it, prompts, file }) => (
+        <section class="item-card mt-6" id={it.id} aria-labelledby={`${it.id}-title`}>
+          <h2 id={`${it.id}-title`} class="text-xl font-extrabold">
+            <span aria-hidden="true">{it.icon}</span> {it.title[lang]}
+          </h2>
+          <p class="mt-2 text-muted">{it.summary[lang]}</p>
+
+          {it.id === 'wallpaper' ? (
+            <>
+              <div class="thumb-row">
+                {PALETTES.map((p) => (
+                  <figure>
+                    <img src={`/downloads/${wallpaperFileName(p, 'thumb')}`} width="640" height="360" loading="lazy" alt={`${p.name[lang]} ${C.preview}`} />
+                    <figcaption>{p.name[lang]}</figcaption>
+                  </figure>
+                ))}
+              </div>
+              <ul class="mt-2 grid gap-2 sm:grid-cols-3">
+                {PALETTES.map((p) => (
+                  <li class="rounded-lg border border-line p-2">
+                    <p class="font-bold">{p.name[lang]}</p>
+                    <div class="dl-row">
+                      <a class="btn btn-secondary" href={`/downloads/${wallpaperFileName(p, 'desktop')}`} download>{C.dlDesktop} PNG</a>
+                      <a class="btn btn-secondary" href={`/downloads/${wallpaperFileName(p, 'phone')}`} download>{C.dlPhone} PNG</a>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+              <div class="dl-row">
+                <a class="btn btn-primary" href={file} download>{ko ? '“바탕화면 만들기” 파일 받기' : 'Get the “wallpaper maker” file'}</a>
+              </div>
+            </>
+          ) : (
+            <>
+              <iframe class="preview-frame mt-3" src={file} title={`${it.title[lang]} — ${C.previewTitle}`} loading="lazy" sandbox="allow-scripts"></iframe>
+              <div class="dl-row">
+                <a class="btn btn-primary" href={file} download>{C.dlFile} (.html)</a>
+              </div>
+            </>
+          )}
+
+          <div class="mt-3 grid gap-4 md:grid-cols-2">
+            <div>
+              <h3 class="font-extrabold">{C.uses}</h3>
+              <ul class="mt-1 list-disc pl-5 space-y-1">{it.uses[lang].map((u) => <li>{u}</li>)}</ul>
+            </div>
+            <div>
+              <h3 class="font-extrabold">{C.steps}</h3>
+              <ol class="step-list">{it.steps[lang].map((s) => <li>{s}</li>)}</ol>
+            </div>
+          </div>
+          <p class="notice mt-3" role="note"><strong>{C.note}.</strong> {it.caution[lang]}</p>
+
+          <h3 class="mt-5 font-extrabold">{C.applyTitle}</h3>
+          <p class="text-sm text-muted">{C.applyDesc}</p>
+          <AiPromptButton prompts={prompts} lang={lang} id={it.id} defaultTarget="claude-app" />
+        </section>
+      ))
+    }
+
+    <section class="mt-8 notice notice--info" aria-labelledby="safe-title" role="note">
+      <h2 id="safe-title" class="font-extrabold">{C.safeTitle}</h2>
+      <ul class="mt-1 list-disc pl-5 space-y-1">{C.safe.map((s) => <li>{s}</li>)}</ul>
+    </section>
+
+    <p class="mt-6"><a class="btn btn-secondary" href={localePath(lang, C.nextHref)}>{C.next} →</a></p>
+  </main>
+</BaseLayout>

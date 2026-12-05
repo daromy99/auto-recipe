@@ -1,0 +1,105 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import RecipeCard from '../components/RecipeCard.astro';
+import { loadRecipes, loadGuidesEn, pickFeatured } from '../lib/recipes';
+import { FREE_TOOLS } from '../data/free-tools';
+import { TARGET_INFO, AI_TARGETS } from '../lib/ai-prompt';
+import { localePath, type Lang } from '../i18n';
+import { t } from '../i18n/ui';
+import { siteName } from '../lib/site';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const ko = lang === 'ko';
+const guidesAll = ko ? await loadRecipes('beginner') : await loadGuidesEn();
+const guides = pickFeatured<(typeof guidesAll)[number]>(guidesAll, 5);
+const devCount = (await loadRecipes('dev')).length;
+const L = (p: string) => localePath(lang, p);
+---
+
+<BaseLayout
+  title={siteName(lang)}
+  description={t(lang, 'site.desc')}
+  path={L('/')}
+  lang={lang}
+  alternates={{ ko: '/', en: '/en' }}
+  isHome
+>
+  <main>
+    <section class="hero">
+      <div class="container-x py-12 sm:py-16">
+        <p class="text-sm font-bold text-brand-700">{t(lang, 'home.eyebrow')}</p>
+        <h1 class="mt-2 text-3xl sm:text-4xl font-extrabold leading-tight text-brand-900">{t(lang, 'home.title')}</h1>
+        <p class="mt-4 max-w-2xl text-muted">{t(lang, 'home.lead')}</p>
+        <div class="mt-6 flex flex-wrap gap-2">
+          <a class="btn btn-primary" href={L('/decorate')}>{t(lang, 'home.ctaDecorate')}</a>
+          <a class="btn btn-secondary" href={L('/starter')}>{t(lang, 'home.ctaStarter')}</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="container-x pt-10" aria-labelledby="path-title">
+      <h2 class="section-title" id="path-title">{t(lang, 'home.pathTitle')}</h2>
+      <div class="path-grid mt-3">
+        <article class="path-card">
+          <span class="path-card__icon" aria-hidden="true">🎨</span>
+          <h3>{t(lang, 'home.decorateTitle')}</h3>
+          <p>{t(lang, 'home.decorateDesc')}</p>
+          <a class="btn btn-primary" href={L('/decorate')}>{t(lang, 'home.decorateCta')}</a>
+        </article>
+        <article class="path-card">
+          <span class="path-card__icon" aria-hidden="true">🧩</span>
+          <h3>{t(lang, 'home.starterTitle')}</h3>
+          <p>{t(lang, 'home.starterDesc')}</p>
+          <a class="btn btn-primary" href={L('/starter')}>{t(lang, 'home.starterCta')}</a>
+        </article>
+      </div>
+    </section>
+
+    <section class="container-x pt-10" aria-labelledby="apps-title">
+      <h2 class="section-title" id="apps-title">{t(lang, 'home.appsTitle')}</h2>
+      <p class="text-muted">{t(lang, 'home.appsDesc')}</p>
+      <ul class="mt-3 flex flex-wrap gap-2">
+        {AI_TARGETS.map((k) => <li class="tag" style="font-size:0.9rem;padding:0.25rem 0.75rem">{TARGET_INFO[lang][k].label}</li>)}
+      </ul>
+    </section>
+
+    <section class="container-x pt-10" aria-labelledby="guides-title">
+      <h2 class="section-title" id="guides-title">{t(lang, 'home.guidesTitle')}</h2>
+      <p class="text-sm text-muted">{t(lang, 'home.guidesDesc')}</p>
+      {
+        guides.length > 0 && (
+          <ul class="card-list mt-3">
+            {guides.map((r) => <RecipeCard slug={r.id} recipe={r.data} lang={lang} />)}
+          </ul>
+        )
+      }
+      <p class="mt-4"><a class="btn btn-secondary" href={L('/guides')}>{t(lang, 'home.guidesAll')}</a></p>
+    </section>
+
+    <section class="container-x pt-10" aria-labelledby="tools-title">
+      <h2 class="section-title" id="tools-title">{t(lang, 'home.toolsTitle')}</h2>
+      {!ko && <p class="text-sm text-muted">{t(lang, 'tools.koOnly')}</p>}
+      <ul class="card-list mt-3">
+        {
+          FREE_TOOLS.map((tool) => (
+            <li class="card">
+              <h3 class="card__title"><a href={tool.href}>{ko ? tool.name : tool.nameEn}</a></h3>
+              <p class="card__meta">{ko ? tool.desc : tool.descEn}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <section class="container-x py-10" aria-labelledby="dev-title">
+      <div class="notice notice--info">
+        <h2 class="font-extrabold" id="dev-title">{t(lang, 'home.devTitle')}</h2>
+        <p class="mt-1">{t(lang, 'home.devDesc').replace('14', String(devCount))}</p>
+        <p class="mt-3"><a class="btn btn-secondary" href={L('/dev')}>{t(lang, 'home.devCta')}</a></p>
+      </div>
+    </section>
+  </main>
+</BaseLayout>

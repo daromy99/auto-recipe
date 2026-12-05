@@ -61,6 +61,9 @@ jobs:
           PUBLIC_CONTACT_EMAIL: ${{ vars.PUBLIC_CONTACT_EMAIL || secrets.PUBLIC_CONTACT_EMAIL }}
         run: npm run build
 
+      - name: Check internal links
+        run: npm run check:links
+
       - name: Deploy to Cloudflare Workers
         if: env.HAS_CF_TOKEN == 'true' && env.HAS_SITE_URL == 'true'
         uses: cloudflare/wrangler-action@v4

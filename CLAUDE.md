@@ -2,6 +2,17 @@
 
 Astro 7 정적 사이트(Cloudflare Workers Static Assets) + `/api/*` 전용 Worker 스크립트(피드백). AI 자동화 레시피 + 무료 툴 4종(AI 비용 계산기, Cron 변환기, 토큰 카운터, robots.txt 생성기). 원본 기획서는 `docs/PRD.md`·`docs/PRD-v2.md`(둘 다 수정 금지), 구현 결정은 `docs/IMPLEMENTATION_PLAN.md`.
 
+## v2 구조 (대중형 + 개발자용 + ko/en)
+- 대상: AI 입문자(메인) + 개발자(`/dev`). 메인은 ① `/decorate`(바탕화면·위젯·시작 페이지 완성 파일 + 적용 프롬프트) ② `/starter`(말투·지침·스킬 세트 비교, ZIP·지시문) ③ `/guides`(입문 가이드 5편).
+- 레시피 frontmatter의 `track: beginner | dev`(기본 dev)가 경로를 정한다: beginner → `/guides/<slug>`, dev → `/dev/<slug>`. 경로 규칙은 `src/lib/routes.ts` 한 곳이다(카드·llms·사이트맵·리다이렉트가 공유).
+- 옛 `/recipes/*` 는 빌드 때 `dist/_redirects`(301)로 새 주소에 연결된다(`astro.config.mjs`의 `legacy-recipes-redirects`). 새 레시피를 추가해도 자동 반영된다.
+- 언어: 한국어가 기본(접두사 없음), 영어는 `/en/...`. UI 문구는 `src/i18n/ui.ts`(ko·en 키가 같아야 함, `tests/i18n.test.ts`), 화면은 `src/views/*View.astro`가 `lang` 속성으로 한 벌을 공유하고 `src/pages`(ko)·`src/pages/en`(en)은 얇은 래퍼다. 영어 입문 가이드는 `src/content/recipes-en/<slug>.md`(slug는 한국어와 같음). `/dev` 레시피와 툴 화면은 한국어 원문만이다.
+- hreflang은 두 언어 페이지가 모두 `verified`일 때만 내보낸다(`BaseLayout`의 `hreflang`). 언어 전환 링크는 짝 페이지가 있으면 그곳으로, 없으면 반대 언어 홈으로 간다.
+- `AiPromptButton`은 대상 앱(Claude 앱 / Claude Code / ChatGPT / Gemini)을 고르면 그 앱용 지시문을 복사한다(`src/lib/ai-prompt.ts`의 `buildAiPrompt`·`buildApplyPrompt`). 선택은 localStorage(`ar.aiTarget`)에 기억한다.
+- 다운로드 파일은 저장소에 바이너리를 두지 않고 빌드 때 만든다: ZIP(`src/lib/zip.ts`, `src/data/starter.ts`·`downloads.ts`), 바탕화면 PNG(sharp), HTML 완성 파일(`src/data/decorate.ts`). `/downloads/*`.
+- 입문 가이드 5편(한국어)과 영어 가이드 5편은 개조 후 `draft`였으나, 2026-12-05 운영자가 명시적으로 지시해 `reviewApproved: true` + `verified`(`verifiedAt: 2026-12-05`)로 승격했다. 이후 내용을 크게 바꾸면 `draft`로 되돌리고 `verified` 전환은 아래 규칙만 따른다.
+- 빌드 후 `npm run check:links`로 내부 링크·앵커를 검사한다.
+
 ## 절대 원칙 (콘텐츠 안전)
 - 레시피·페이지·코드·문서에 **개인·투자·가족 정보**, 실제 도메인·계정 ID·API 키·이메일·전화번호·개인 경로(`C:\Users\<이름>`)를 넣지 않는다. 예시는 플레이스홀더만 쓴다.
 - 이 규칙은 `tests/content-safety.test.ts`와 `src/data/forbidden-words.json`이 강제한다(검사 로직은 `src/lib/content-safety.ts` 공유). 테스트를 약화하거나 우회하지 않는다.
@@ -27,8 +38,8 @@ Astro 7 정적 사이트(Cloudflare Workers Static Assets) + `/api/*` 전용 Wor
 - 토큰 카운터(`src/lib/tokens.ts`)는 **추정치**다. 정확하다고 표기하지 않는다.
 
 ## 레시피 frontmatter 규칙
-- 위치 `src/content/recipes/<slug>.md`. **slug = 파일명 = ASCII 고정**(제목이 바뀌어도 URL 유지).
-- frontmatter는 **flat YAML**(중첩 객체 없음): title, description(≤160자), tools[], level, goals[], reviewStatus, verifiedAt?, **reviewApproved?**(운영자 승격 승인, boolean), updatedAt, estimatedMinutes?, prerequisites[], **monthlyCost**(문자열, ≤20자, ⑦ 비용 섹션과 일치), **alwaysOnPc**(boolean, 자동화가 돌려면 PC를 24시간 켜 둬야 하는지), **requiredAccounts**(문자열 배열, 1개 이상), featured. `affiliates` 필드는 없다.
+- 위치 `src/content/recipes/<slug>.md`(영어 입문 가이드는 `src/content/recipes-en/<slug>.md`). **slug = 파일명 = ASCII 고정**(제목이 바뀌어도 URL 유지).
+- frontmatter는 **flat YAML**(중첩 객체 없음): title, description(≤160자), tools[], level, goals[], reviewStatus, verifiedAt?, **reviewApproved?**(운영자 승격 승인, boolean), updatedAt, estimatedMinutes?, prerequisites[], **monthlyCost**(문자열, ≤20자, ⑦ 비용 섹션과 일치), **alwaysOnPc**(boolean, 자동화가 돌려면 PC를 24시간 켜 둬야 하는지), **requiredAccounts**(문자열 배열, 1개 이상), featured, **track**(`beginner`|`dev`, 생략 시 dev). `affiliates` 필드는 없다.
 - title은 **"결과 중심 앞 20자 + (도구명)"** 규칙을 따른다(예: `설계부터 테스트까지 MVP 한 번에 (Claude Code Plan Mode)`).
 - taxonomy 값은 `src/lib/taxonomy.ts`의 enum만 사용(tools: claude-code, gemini, obsidian, github-actions, cloudflare, public-data, context7, playwright, python, telegram, youtube, notion, gmail, apps-script, search-console, macrodroid / level: copy10, setup, pipeline / goals: website, docs-notes, collect-summarize, zero-cost, ai-coding, alerts, content, daily-life). 도구 id를 추가하면 `tools.json`에도 같은 키로 공식 URL을 넣는다. 잠정이며 `npm run content:report` 집계 후 확정.
 - 본문 고정 섹션: ① 한눈에 요약 ② 준비물 ③ 폴더 구조 ④ 복붙 설정 파일 ⑤ 단계 ⑥ 자주 나는 에러·해결 ⑦ 비용.
@@ -43,7 +54,7 @@ Astro 7 정적 사이트(Cloudflare Workers Static Assets) + `/api/*` 전용 Wor
 - 인기 레시피 TOP 5는 `src/data/popularity.json`(`npm run popularity`가 Worker `/api/stats`에서 받음)로 만들고, verified만·최소 3개 미만이면 숨긴다.
 
 ## 명령
-- `npm run dev` / `npm test` / `npm run check` / `npm run build` / `npm run preview` / `npm run content:report` / `npm run og`
+- `npm run dev` / `npm test` / `npm run check` / `npm run check:links`(빌드 후) / `npm run build` / `npm run preview` / `npm run content:report` / `npm run og`
 - `npm run verify:recipes [-- --offline | --promote] [-- --report <path>]` / `npm run self-heal` / `npm run popularity`
 - `/api/*`(Worker) 확인: 먼저 `npm run build` 후 `npx wrangler dev`. `astro dev`·`preview`에는 `/api`가 없다.
 - `build.format: 'file'`이므로 preview에서는 `.html` 주소로 접근한다(`/recipes.html`).

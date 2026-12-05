@@ -1,15 +1,18 @@
 ---
 import { formatDotted } from '../lib/date';
+import { t } from '../i18n/ui';
+import type { Lang } from '../i18n';
 
 interface Props {
   reviewStatus: 'draft' | 'verified';
   /** YYYY-MM-DD (verified 일 때) */
   verifiedAt?: string;
   large?: boolean;
+  lang?: Lang;
 }
-const { reviewStatus, verifiedAt, large = false } = Astro.props;
+const { reviewStatus, verifiedAt, large = false, lang = 'ko' } = Astro.props;
 const verified = reviewStatus === 'verified';
-const label = verified ? `검수 완료${verifiedAt ? ` · ${formatDotted(verifiedAt)}` : ''}` : '초안(검수 중)';
+const label = verified ? `${t(lang, 'badge.verified')}${verifiedAt ? ` · ${formatDotted(verifiedAt)}` : ''}` : t(lang, 'badge.draft');
 ---
 
 <span class:list={['status-badge', { 'status-badge--lg': large }]} data-tone={verified ? 'verified' : 'draft'}>{label}</span>

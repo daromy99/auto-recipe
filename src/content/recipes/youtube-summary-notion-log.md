@@ -334,4 +334,4 @@ __pycache__/
 - Notion API: 요청 한도는 연결당 요금제에 따라 분당 180회(평균 초당 3회) 또는 600회이고, 초과하면 429가 옵니다([요청 한도 문서](https://developers.notion.com/reference/request-limits), 2026-11-29 확인). 한 영상당 요청은 데이터베이스 조회 1회와 페이지 생성 1회라 개인 사용에서는 여유가 있습니다. 같은 문서에 따르면 `rich_text` 텍스트 한 덩어리는 2000자, 한 요청의 본문은 500KB가 상한이며, 코드는 여유를 두고 1900자씩 나눠 보냅니다.
 - 이 스크립트는 직접 실행할 때만 돌고 서버가 필요 없어 월 비용은 0원입니다(무료 한도 내).
 
-한도를 넘기거나 유료 등급을 쓸 때의 비용은 [AI 비용 계산기](/tools/ai-cost-calculator)에서 직접 숫자를 넣어 보세요. 요약 결과를 매일 모으는 자동 실행은 [GitHub Actions + Gemini 일일 업데이트](/recipes/github-actions-gemini-daily-update)의 호출 제한 처리 방식을 참고하세요.
+한도를 넘기거나 유료 등급을 쓸 때의 비용은 [AI 비용 계산기](/tools/ai-cost-calculator)에서 직접 숫자를 넣어 보세요. 요약 결과를 매일 모으는 자동 실행은 [GitHub Actions + Gemini 일일 업데이트](/dev/github-actions-gemini-daily-update)의 호출 제한 처리 방식을 참고하세요.
