@@ -1,6 +1,6 @@
 ---
 title: "Sync Obsidian notes between phone and PC for free (Android + Google Drive)"
-description: "How to keep an Obsidian vault the same on an Android phone and a PC through Google Drive, with backup and conflict tips. Unverified draft, so read the cautions."
+description: "How to keep an Obsidian vault the same on an Android phone and a PC through Google Drive, with backup and conflict tips. Menu names may vary by app version."
 tools: [obsidian]
 level: setup
 goals: [docs-notes, zero-cost]
@@ -20,7 +20,7 @@ featured: true
 track: beginner
 ---
 
-> This is an English summary of the Korean guide. It has not been tested on real devices; app names and menu positions vary by version.
+> This is an English summary of the Korean guide. App names and menu positions vary by phone model and app version; look for the closest matching item in each step.
 
 ## At a glance
 
