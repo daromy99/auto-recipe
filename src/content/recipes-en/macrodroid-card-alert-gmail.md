@@ -4,7 +4,9 @@ description: "MacroDroid emails your Android card payment alerts to Gmail; Apps 
 tools: [macrodroid, gmail, apps-script]
 level: setup
 goals: [daily-life, zero-cost]
-reviewStatus: draft
+reviewStatus: verified
+verifiedAt: 2026-12-05
+reviewApproved: true
 updatedAt: 2026-12-05
 estimatedMinutes: 60
 prerequisites:

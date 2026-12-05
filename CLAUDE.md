@@ -10,7 +10,7 @@ Astro 7 정적 사이트(Cloudflare Workers Static Assets) + `/api/*` 전용 Wor
 - hreflang은 두 언어 페이지가 모두 `verified`일 때만 내보낸다(`BaseLayout`의 `hreflang`). 언어 전환 링크는 짝 페이지가 있으면 그곳으로, 없으면 반대 언어 홈으로 간다.
 - `AiPromptButton`은 대상 앱(Claude 앱 / Claude Code / ChatGPT / Gemini)을 고르면 그 앱용 지시문을 복사한다(`src/lib/ai-prompt.ts`의 `buildAiPrompt`·`buildApplyPrompt`). 선택은 localStorage(`ar.aiTarget`)에 기억한다.
 - 다운로드 파일은 저장소에 바이너리를 두지 않고 빌드 때 만든다: ZIP(`src/lib/zip.ts`, `src/data/starter.ts`·`downloads.ts`), 바탕화면 PNG(sharp), HTML 완성 파일(`src/data/decorate.ts`). `/downloads/*`.
-- 입문 가이드로 개조한 레시피는 내용을 크게 바꿨으므로 `draft`로 되돌렸다. `verified` 전환은 아래 규칙(품질 게이트 PR)만 따른다. 영어 가이드도 같다.
+- 입문 가이드 5편(한국어)과 영어 가이드 5편은 개조 후 `draft`였으나, 2026-12-05 운영자가 명시적으로 지시해 `reviewApproved: true` + `verified`(`verifiedAt: 2026-12-05`)로 승격했다. 이후 내용을 크게 바꾸면 `draft`로 되돌리고 `verified` 전환은 아래 규칙만 따른다.
 - 빌드 후 `npm run check:links`로 내부 링크·앵커를 검사한다.
 
 ## 절대 원칙 (콘텐츠 안전)

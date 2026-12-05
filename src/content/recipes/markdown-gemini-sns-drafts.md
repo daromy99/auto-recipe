@@ -4,7 +4,9 @@ description: "마크다운 원고 하나를 Gemini에 한 번 보내 블로그 �
 tools: [gemini, python]
 level: setup
 goals: [content, zero-cost]
-reviewStatus: draft
+reviewStatus: verified
+verifiedAt: 2026-12-05
+reviewApproved: true
 updatedAt: 2026-12-05
 estimatedMinutes: 40
 prerequisites:

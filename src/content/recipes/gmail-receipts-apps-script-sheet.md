@@ -4,7 +4,9 @@ description: "Gmail 검색 쿼리로 영수증·결제 메일을 찾아 Apps Scr
 tools: [gmail, apps-script, gemini]
 level: setup
 goals: [daily-life, docs-notes, zero-cost]
-reviewStatus: draft
+reviewStatus: verified
+verifiedAt: 2026-12-05
+reviewApproved: true
 updatedAt: 2026-12-05
 estimatedMinutes: 40
 prerequisites:

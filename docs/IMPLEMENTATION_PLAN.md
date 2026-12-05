@@ -147,7 +147,7 @@
 ## v2 개편: 대중형 + 개발자용 + ko/en (2026-12-05)
 - 정보 구조: `/`(메인) · `/decorate` · `/starter` · `/guides`(+`/guides/<slug>` 5편) · `/dev`(+`/dev/<slug>` 14편) · `/tools/*` · 영어 `/en/...`(한국어는 접두사 없음).
 - 레시피 `track: beginner|dev`로 경로를 정하고(`src/lib/routes.ts`), 옛 `/recipes/*`는 빌드 때 `dist/_redirects` 301로 새 주소에 연결한다.
-- 입문 가이드 5편(card-benefit-ai-rules, android-gdrive-obsidian-sync, gmail-receipts-apps-script-sheet, macrodroid-card-alert-gmail, markdown-gemini-sns-drafts)은 내용을 크게 바꿔 `draft`로 되돌렸다. 영어 가이드도 `draft`. 승격은 품질 게이트 PR(`reviewApproved`) 또는 운영자 지시로만 한다.
+- 입문 가이드 5편(card-benefit-ai-rules, android-gdrive-obsidian-sync, gmail-receipts-apps-script-sheet, macrodroid-card-alert-gmail, markdown-gemini-sns-drafts)은 개조 후 `draft`였다가 2026-12-05 운영자 지시로 한국어·영어 10편 모두 `reviewApproved: true` + `verified`로 승격했다(영어 가이드 포함). 이후 승격은 품질 게이트 PR(`reviewApproved`) 또는 운영자 지시로만 한다.
 - i18n: `src/i18n/*`(사전·경로), `src/views/*View.astro`(언어 공용 화면), `src/pages/en/*`(얇은 래퍼). `/dev`·툴 화면은 한국어 원문만이다. hreflang은 두 언어가 모두 verified일 때만 낸다.
 - `AiPromptButton`: 대상 앱(Claude 앱/Claude Code/ChatGPT/Gemini)별 지시문. 선택은 `ar.aiTarget`에 저장.
 - 다운로드는 빌드 때 생성(`/downloads/*`): ZIP(`src/lib/zip.ts`), PNG(sharp), HTML 완성 파일. 저장소에 바이너리를 두지 않는다.

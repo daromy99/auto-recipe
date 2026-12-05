@@ -4,7 +4,9 @@ description: "Write each card's spending requirement, monthly perk cap and exclu
 tools: [gemini, claude-code]
 level: copy10
 goals: [daily-life, zero-cost]
-reviewStatus: draft
+reviewStatus: verified
+verifiedAt: 2026-12-05
+reviewApproved: true
 updatedAt: 2026-12-05
 estimatedMinutes: 20
 prerequisites:

@@ -4,7 +4,9 @@ description: "How to keep an Obsidian vault the same on an Android phone and a P
 tools: [obsidian]
 level: setup
 goals: [docs-notes, zero-cost]
-reviewStatus: draft
+reviewStatus: verified
+verifiedAt: 2026-12-05
+reviewApproved: true
 updatedAt: 2026-12-05
 estimatedMinutes: 40
 prerequisites:
