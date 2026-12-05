@@ -20,7 +20,7 @@ featured: true
 track: beginner
 ---
 
-> This is an English summary of the Korean guide. **The full Apps Script (about 130 lines) is in the Korean guide**; its alert format and comments are Korean, so you will adapt one small part (see Steps). The guide is not tested on real devices yet.
+> This is an English summary of the Korean guide. **The full Apps Script (about 130 lines) is in the Korean guide**; its alert format and comments are Korean, so you will adapt one small part (see Steps). Menu names and alert wording vary by phone maker, Android version and app version; look for the closest matching item in each step.
 
 ## At a glance
 
