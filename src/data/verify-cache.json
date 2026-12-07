@@ -8,11 +8,11 @@
     "reviewerVersion": "2"
   },
   "android-gdrive-obsidian-sync": {
-    "hash": "f6e6ca16ddfe222a6ce4317ac2e451cc62458f9c9946b6f478441f34662ac142",
+    "hash": "d74df8af6a199dc676515067d878049af4249db21b161052ce22647700eb75dc",
     "aiPass": true,
     "issues": [],
     "model": "gemini-3.5-flash-lite",
-    "checkedAt": "2026-12-02T02:41:35.650Z",
+    "checkedAt": "2026-12-07T01:55:56.939Z",
     "reviewerVersion": "2"
   },
   "astro-cloudflare-workers-static-site": {
@@ -24,11 +24,11 @@
     "reviewerVersion": "2"
   },
   "card-benefit-ai-rules": {
-    "hash": "c06880ad9bee90a5eba783d0349b6458cb7b3c9f449ac749d95289dd75a82701",
+    "hash": "513a215e5312c26620e4ae34e95413f96bbcca78a1b68dd9419d17dc53bffeca",
     "aiPass": true,
     "issues": [],
     "model": "gemini-3.5-flash-lite",
-    "checkedAt": "2026-12-02T02:41:50.399Z",
+    "checkedAt": "2026-12-07T01:56:04.591Z",
     "reviewerVersion": "2"
   },
   "claude-code-plan-mode-mvp": {
@@ -40,27 +40,27 @@
     "reviewerVersion": "2"
   },
   "claude-gemini-hybrid-token-saving": {
-    "hash": "c73037e2e94e3981a57b00b6ddcfeb9bc868cddb7d1841a231aba8235a6ece78",
+    "hash": "2d15a4005299d7d60826cdca5218f7b049a2ce3de36885a764881aee27001eb4",
     "aiPass": true,
     "issues": [],
     "model": "gemini-3.5-flash-lite",
-    "checkedAt": "2026-12-02T02:42:05.534Z",
+    "checkedAt": "2026-12-07T01:56:11.984Z",
     "reviewerVersion": "2"
   },
   "context7-mcp-claude-code-docs": {
-    "hash": "d34dcf907c51960869ae36e4ff55807e4300cbc9aae0ca126087af6aefd92e29",
+    "hash": "adec6071ef944b9bf30e3dd1339c501fd6bcd40208c74cb53490dcc6392f0553",
     "aiPass": true,
     "issues": [],
     "model": "gemini-3.5-flash-lite",
-    "checkedAt": "2026-12-02T02:42:12.907Z",
+    "checkedAt": "2026-12-07T01:56:19.255Z",
     "reviewerVersion": "2"
   },
   "github-actions-broken-link-check": {
-    "hash": "c127e9c8aeae8c9d9f63dbe738c4361810583d90fa2fc745c719715fba542a08",
+    "hash": "5e5a0a9ba7ac6a20f51694deccfc813afd7c4ff687784be8f00ea2a532a07b3e",
     "aiPass": true,
     "issues": [],
     "model": "gemini-3.5-flash-lite",
-    "checkedAt": "2026-12-02T02:42:20.597Z",
+    "checkedAt": "2026-12-07T01:56:26.929Z",
     "reviewerVersion": "2"
   },
   "github-actions-gemini-daily-update": {
@@ -72,83 +72,83 @@
     "reviewerVersion": "2"
   },
   "github-actions-gemini-pr-review": {
-    "hash": "1d908ed797b3b6f57a3ba048c0fbab0ae2d288bc7c09dda3598bcaf0412cd716",
+    "hash": "45c701b81f3a704a2fd2b910e10f1cb2742e64212b074954c54cb2ffeff59fdb",
     "aiPass": true,
     "issues": [],
     "model": "gemini-3.5-flash-lite",
-    "checkedAt": "2026-12-02T02:42:35.428Z",
+    "checkedAt": "2026-12-07T01:56:34.492Z",
     "reviewerVersion": "2"
   },
   "gmail-receipts-apps-script-sheet": {
-    "hash": "4fc7d24708514410476a4da58aa6cd762f6b23df1c434223473c35bd8a029664",
+    "hash": "13da99f011e603136dca95ac76290862bbc3699e825780c98ddf8c00debf790a",
     "aiPass": true,
     "issues": [],
     "model": "gemini-3.5-flash-lite",
-    "checkedAt": "2026-12-02T02:42:42.853Z",
+    "checkedAt": "2026-12-07T01:56:49.441Z",
     "reviewerVersion": "2"
   },
   "macrodroid-card-alert-gmail": {
-    "hash": "42e67417ba68e0e10dc4d8ff922c3726b391ea5fa9835fc4cd36c0e47e69ac1f",
+    "hash": "6d9fca35b3089e99cee8f721a397cb659c0fa87b1578bfdc062479c5a441cdc6",
     "aiPass": true,
     "issues": [],
     "model": "gemini-3.5-flash-lite",
-    "checkedAt": "2026-12-02T02:42:50.484Z",
+    "checkedAt": "2026-12-07T01:56:56.938Z",
     "reviewerVersion": "2"
   },
   "markdown-gemini-sns-drafts": {
-    "hash": "10a4b6430be42ff5b605c1e6e9c81a4a182a61d7117241bb5d564e92c29d6726",
+    "hash": "e853e59e855f441f35395b077e1ec4c5d4679ef6853a8efddcdce967b50e1dd8",
     "aiPass": true,
     "issues": [],
     "model": "gemini-3.5-flash-lite",
-    "checkedAt": "2026-12-02T02:42:57.861Z",
+    "checkedAt": "2026-12-07T01:57:04.439Z",
     "reviewerVersion": "2"
   },
   "playwright-mcp-browser-check": {
-    "hash": "abe4245d9c941a1fddacaafecbda51609744503e154dae4d276d8b99461be46a",
+    "hash": "dfcb49cf75e2de03e6d328c785ca44a282aebecc051e30263960bd923f8b5259",
     "aiPass": true,
     "issues": [],
     "model": "gemini-3.5-flash-lite",
-    "checkedAt": "2026-12-02T02:43:05.635Z",
+    "checkedAt": "2026-12-07T01:57:12.053Z",
     "reviewerVersion": "2"
   },
   "public-data-api-dedupe-typescript": {
-    "hash": "5a35fc2fd59174513121f11fc0a6fc1a9d5d4f70dad29e93f450eed924d31c73",
+    "hash": "de391f8a4716b8590f54aebebb73d533f64c638d9f34bd1c185f4f3e1ad4e20a",
     "aiPass": true,
     "issues": [],
     "model": "gemini-3.5-flash-lite",
-    "checkedAt": "2026-12-02T02:43:12.936Z",
+    "checkedAt": "2026-12-07T01:57:19.374Z",
     "reviewerVersion": "2"
   },
   "public-data-bid-telegram-alert": {
-    "hash": "28f9bb501ebbf93bba6e09910facd970696f21ab3afc49910ee34795797345bf",
+    "hash": "cd59c17fd4cf41f6d2ea587f529ae12349c32cd77cfc6d16ae0d9b8cf35c52c2",
     "aiPass": true,
     "issues": [],
     "model": "gemini-3.5-flash-lite",
-    "checkedAt": "2026-12-02T02:43:20.627Z",
+    "checkedAt": "2026-12-07T01:57:26.908Z",
     "reviewerVersion": "2"
   },
   "rss-gemini-telegram-digest": {
-    "hash": "61fa078a5b4807ce51f57e9c8ba3a1dfc52956b4af4d0dd211f641aa9ca8ec20",
+    "hash": "1b595846ae527f6200136050f9f4079da2a8ee044bdb29f3de671853cb428940",
     "aiPass": true,
     "issues": [],
     "model": "gemini-3.5-flash-lite",
-    "checkedAt": "2026-12-02T02:43:27.938Z",
+    "checkedAt": "2026-12-07T01:57:34.395Z",
     "reviewerVersion": "2"
   },
   "search-console-index-weekly-report": {
-    "hash": "88fb3ed15651e8d3dfc4b035c9a980f957ccac05539acd859d12073b63fa8fd2",
+    "hash": "e1d1e3c49abdb6ba012285583f38cc38969d886c30d74504285dd2265a193b6e",
     "aiPass": true,
     "issues": [],
     "model": "gemini-3.5-flash-lite",
-    "checkedAt": "2026-12-02T02:43:35.552Z",
+    "checkedAt": "2026-12-07T01:57:41.878Z",
     "reviewerVersion": "2"
   },
   "youtube-summary-notion-log": {
-    "hash": "3b94d1819dafc8ea32ce2f07c0e5f506c6e767f0686bd67638fcadd58c3b8f2a",
+    "hash": "fbd55ad7a2049db141341d583a61f788d4930a969be164d53f0840989aa912fa",
     "aiPass": true,
     "issues": [],
     "model": "gemini-3.5-flash-lite",
-    "checkedAt": "2026-12-02T02:43:42.982Z",
+    "checkedAt": "2026-12-07T01:57:49.491Z",
     "reviewerVersion": "2"
   }
 }
