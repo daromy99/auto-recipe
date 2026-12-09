@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
-import { CONTACT_EMAIL, OPERATOR_NAME, OPERATOR_NAME_EN } from '../lib/site';
+import { CONTACT_EMAIL, OPERATOR_NAME, OPERATOR_NAME_EN, OPERATOR_REPRESENTATIVE } from '../lib/site';
 import { localePath, type Lang } from '../i18n';
 import { t } from '../i18n/ui';
 
@@ -26,8 +26,11 @@ const ko = lang === 'ko';
       ko ? (
         <>
           <p>가이드 오류 제보, 수정·삭제 요청, 제휴 문의는 아래 이메일로 보내 주세요. 영업일 기준 3일 이내 회신을 목표로 합니다.</p>
-          <p><strong>운영:</strong> {OPERATOR_NAME} ({OPERATOR_NAME_EN})</p>
-          <p><strong>이메일:</strong> <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></p>
+          <ul>
+            <li><strong>법인명:</strong> {OPERATOR_NAME} ({OPERATOR_NAME_EN})</li>
+            <li><strong>대표자:</strong> {OPERATOR_REPRESENTATIVE}</li>
+            <li><strong>문의 이메일:</strong> <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></li>
+          </ul>
           <h2>이런 문의를 받습니다</h2>
           <ul>
             <li>가이드·툴의 오류 제보와 정정 요청</li>
@@ -46,8 +49,11 @@ const ko = lang === 'ko';
       ) : (
         <>
           <p>Send mistake reports, edit or removal requests and partnership questions to the email below. We aim to reply within three business days.</p>
-          <p><strong>Operated by:</strong> {OPERATOR_NAME_EN} ({OPERATOR_NAME})</p>
-          <p><strong>Email:</strong> <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></p>
+          <ul>
+            <li><strong>Company:</strong> {OPERATOR_NAME_EN} ({OPERATOR_NAME})</li>
+            <li><strong>Representative:</strong> {OPERATOR_REPRESENTATIVE}</li>
+            <li><strong>Contact email:</strong> <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></li>
+          </ul>
           <h2>What you can write to us about</h2>
           <ul>
             <li>Mistakes in a guide or tool, and correction requests</li>

@@ -4,7 +4,9 @@ description: "흩어진 영수증 내용과 메모를 붙여넣으면 AI가 날�
 tools: [claude-app, chatgpt, gemini-app]
 level: copy10
 goals: [docs-notes, daily-life]
-reviewStatus: draft
+reviewStatus: verified
+verifiedAt: 2026-12-10
+reviewApproved: true
 updatedAt: 2026-12-10
 estimatedMinutes: 20
 prerequisites:

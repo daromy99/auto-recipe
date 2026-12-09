@@ -4,7 +4,9 @@ description: "AI가 내 상황을 알고 답하게 하는 ‘나 소개’ 한 �
 tools: [claude-app, chatgpt, gemini-app]
 level: copy10
 goals: [daily-life, zero-cost]
-reviewStatus: draft
+reviewStatus: verified
+verifiedAt: 2026-12-10
+reviewApproved: true
 updatedAt: 2026-12-10
 estimatedMinutes: 15
 prerequisites:

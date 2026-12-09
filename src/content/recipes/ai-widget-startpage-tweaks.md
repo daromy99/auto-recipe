@@ -4,7 +4,9 @@ description: "화면 꾸미기에서 받은 완성 파일의 색·문구·칸을
 tools: [claude-app, chatgpt, gemini-app]
 level: copy10
 goals: [content, zero-cost]
-reviewStatus: draft
+reviewStatus: verified
+verifiedAt: 2026-12-10
+reviewApproved: true
 updatedAt: 2026-12-10
 estimatedMinutes: 20
 prerequisites:

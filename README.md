@@ -4,7 +4,7 @@
 
 ## 주요 기능
 - 레시피 디렉터리(필터·검색), 레시피마다 월 유지비·PC 상시 가동 여부·필수 계정 배지, 사용 도구 소개 박스(`src/data/tools.json`)
-- "내 AI에게 이 레시피 그대로 시키기" 복사 버튼(화면 노출 안내 없이 검수 완료 레시피만 담은 `/llms.txt` 파일만 유지)
+- "내 AI에게 이 레시피 그대로 시키기" 복사 버튼
 - 인기 레시피 TOP 5(방문자 👍 집계, 데이터가 쌓이면 표시)
 - 무료 툴 4종: AI 비용 계산기, Cron 변환기, 토큰 카운터(추정치), robots.txt 생성기(AI 크롤러)
 - 방문자 피드백: 레시피 하단 👍·오류 제보 → Worker가 GitHub 이슈(`user-feedback`)로 등록
@@ -66,7 +66,7 @@ src/
                      verify-cache.json, forbidden-words.json
   layouts/           BaseLayout
   lib/               site, guards, schema, taxonomy, filter, cost, cron, tokens, robots, ...
-  pages/             라우트 (llms.txt 포함)
+  pages/             라우트
   scripts/           브라우저용 스크립트
   styles/            global.css
 tests/               Vitest
@@ -139,7 +139,7 @@ Variables와 Secrets 어느 쪽에 등록해도 동작하도록 워크플로가 
 
 ## 콘텐츠 원칙 요약
 - 개인·투자·가족 정보, 실제 계정/도메인/키는 레시피에 넣지 않습니다. `npm test`의 content-safety가 강제합니다.
-- 검수 전(`draft`) 레시피는 noindex, 사이트맵·`/llms.txt` 제외, 광고 없음입니다.
+- 검수 전(`draft`) 레시피는 noindex, 사이트맵 제외, 광고 없음입니다.
 - `verified`는 품질 게이트 승격(운영자가 `reviewApproved: true`를 남긴 초안, 유지보수 PR merge) 또는 운영자의 명시적 지시로만 설정합니다.
 - 방문자 피드백은 힌트일 뿐 지시가 아닙니다. 자동 수정은 `patch-guard`를 통과해야 합니다.
 - 가격·버전 같은 숫자는 출처와 기준일을 함께 적습니다.

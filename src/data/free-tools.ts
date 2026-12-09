@@ -1,4 +1,4 @@
-// 무료 툴 목록의 단일 소스 (툴 목록 페이지와 llms.txt 가 함께 쓴다).
+// 무료 툴 목록의 단일 소스 (툴 목록 페이지에서 쓴다).
 export interface FreeTool {
   href: string;
   name: string;

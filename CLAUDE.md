@@ -4,7 +4,7 @@ Astro 7 정적 사이트(Cloudflare Workers Static Assets) + `/api/*` 전용 Wor
 
 ## v2 구조 (대중형 + 개발자용 + ko/en)
 - 대상: AI 입문자(메인) + 개발자(`/dev`). 메인은 ① `/decorate`(바탕화면·위젯·시작 페이지 완성 파일 + 적용 프롬프트) ② `/starter`(말투·지침·스킬 세트 비교, ZIP·지시문) ③ `/guides`(입문 가이드 5편).
-- 레시피 frontmatter의 `track: beginner | dev`(기본 dev)가 경로를 정한다: beginner → `/guides/<slug>`, dev → `/dev/<slug>`. 경로 규칙은 `src/lib/routes.ts` 한 곳이다(카드·llms·사이트맵·리다이렉트가 공유).
+- 레시피 frontmatter의 `track: beginner | dev`(기본 dev)가 경로를 정한다: beginner → `/guides/<slug>`, dev → `/dev/<slug>`. 경로 규칙은 `src/lib/routes.ts` 한 곳이다(카드·사이트맵·리다이렉트가 공유).
 - 옛 `/recipes/*` 는 빌드 때 `dist/_redirects`(301)로 새 주소에 연결된다(`astro.config.mjs`의 `legacy-recipes-redirects`). 새 레시피를 추가해도 자동 반영된다.
 - 언어: 한국어가 기본(접두사 없음), 영어는 `/en/...`. UI 문구는 `src/i18n/ui.ts`(ko·en 키가 같아야 함, `tests/i18n.test.ts`), 화면은 `src/views/*View.astro`가 `lang` 속성으로 한 벌을 공유하고 `src/pages`(ko)·`src/pages/en`(en)은 얇은 래퍼다. 영어 입문 가이드는 `src/content/recipes-en/<slug>.md`(slug는 한국어와 같음). `/dev` 레시피와 툴 화면은 한국어 원문만이다.
 - hreflang은 두 언어 페이지가 모두 `verified`일 때만 내보낸다(`BaseLayout`의 `hreflang`). 언어 전환 링크는 짝 페이지가 있으면 그곳으로, 없으면 반대 언어 홈으로 간다.
@@ -12,9 +12,9 @@ Astro 7 정적 사이트(Cloudflare Workers Static Assets) + `/api/*` 전용 Wor
 - 다운로드 파일은 저장소에 바이너리를 두지 않고 빌드 때 만든다: ZIP(`src/lib/zip.ts`, `src/data/starter.ts`·`downloads.ts`), 바탕화면 PNG(sharp), HTML 완성 파일(`src/data/decorate.ts`). `/downloads/*`.
 - 입문 가이드 5편(한국어)과 영어 가이드 5편은 개조 후 `draft`였으나, 2026-12-05 운영자가 명시적으로 지시해 `reviewApproved: true` + `verified`(`verifiedAt: 2026-12-05`)로 승격했다. 이후 내용을 크게 바꾸면 `draft`로 되돌리고 `verified` 전환은 아래 규칙만 따른다.
 - 빌드 후 `npm run check:links`로 내부 링크·앵커를 검사한다.
-- 2026-12-10 대중형 가이드 보강: 한국어 9편(`ai-*`)·영어 5편을 **`draft`로** 추가했다(운영자가 `reviewApproved: true`를 남기면 `--promote`가 승격). 태그는 `claude-app`·`chatgpt`·`gemini-app`. 나라장터 알리미(`public-data-bid-telegram-alert`)는 운영자 지시로 같은 날 `verified` 승격했다.
-- 운영 주체는 `src/lib/site.ts`의 `OPERATOR_NAME`(도도 주식회사)·`OPERATOR_NAME_EN`(DODO INC)이 단일 소스다. 소개·문의·개인정보처리방침·이용약관·푸터에 표기하며(`tests/adsense-prep.test.ts`), 주소·등록번호는 코드에 넣지 않는다. 프로덕션 빌드에서 `PUBLIC_CONTACT_EMAIL`이 비면 경고가 난다.
-- 화면(소개·푸터·툴)에는 llms.txt 안내·복사 버튼을 두지 않는다(`tests/no-llms-ui.test.ts`). `/llms.txt` 파일만 유지한다.
+- 2026-12-10 대중형 가이드 보강: 한국어 9편(`ai-*`)·영어 5편을 추가해 운영자 명시 지시로 `reviewApproved: true` + `verified`(`verifiedAt: 2026-12-10`)로 승격했다. 태그는 `claude-app`·`chatgpt`·`gemini-app`. 나라장터 알리미(`public-data-bid-telegram-alert`)는 실제 API 호출 검증을 못 해 운영자 지시로 `draft`로 두었다.
+- 운영 주체는 `src/lib/site.ts`의 `OPERATOR_NAME`(도도 주식회사)·`OPERATOR_NAME_EN`(DODO INC)·`OPERATOR_REPRESENTATIVE`가 단일 소스다. 소개·문의·개인정보처리방침·이용약관·푸터에 표기하며(`tests/adsense-prep.test.ts`), 사업자번호·주소는 운영자가 확정하면 추가한다. 문의 이메일은 운영자 지시로 `CONTACT_EMAIL` 기본값에 두었고 `PUBLIC_CONTACT_EMAIL`로 덮어쓸 수 있다. `public/ads.txt`에는 운영자가 준 애드센스 게시자 ID가 들어 있다.
+- llms.txt는 운영자 지시로 완전히 제거했다(라우트·`<head>` 링크·화면 안내 모두 없음, `tests/no-llms-ui.test.ts`가 재발을 막는다). 되살리지 않는다.
 
 ## 절대 원칙 (콘텐츠 안전)
 - 레시피·페이지·코드·문서에 **개인·투자·가족 정보**, 실제 도메인·계정 ID·API 키·이메일·전화번호·개인 경로(`C:\Users\<이름>`)를 넣지 않는다. 예시는 플레이스홀더만 쓴다.
@@ -23,16 +23,16 @@ Astro 7 정적 사이트(Cloudflare Workers Static Assets) + `/api/*` 전용 Wor
 - 사이트 전체에서 '한국형' 표기를 쓰지 않는다(`tests/branding.test.ts`).
 
 ## noindex / 광고 규칙
-- `reviewStatus !== 'verified'`인 레시피는 `noindex, follow`, 사이트맵·`/llms.txt` 제외, **AdSlot 렌더 금지**, "초안" 배지.
+- `reviewStatus !== 'verified'`인 레시피는 `noindex, follow`, 사이트맵 제외, **AdSlot 렌더 금지**, "초안" 배지.
 - `SITE_ENV !== 'production'`이면 전 페이지 `noindex, nofollow`.
 - `verified`에는 `verifiedAt: YYYY-MM-DD`가 필수다.
 - **verified 전환 (Phase 2에서 변경)**: AI는 임의로 `verified`로 바꾸지 않는다. `verified`는 ① 주간 유지보수 PR 안의 품질 게이트(`npm run verify:recipes -- --promote`)가 **운영자가 `reviewApproved: true`를 남긴** draft를 승격하고 운영자가 그 PR을 merge할 때, 또는 ② 운영자가 명시적으로 지시했을 때만 설정한다. `reviewApproved` 없는 초안은 게이트를 통과해도 승격되지 않는다(코드 안전장치). (이전 규칙: "운영자 검수 후에만")
 - 광고는 Auto ads를 쓰지 않고 `AdSlot`만 쓴다(CLS 방지 min-height).
 
 ## 사이트 URL
-- `PUBLIC_SITE_URL`이 **단일 소스**다(`src/lib/site.ts`의 `SITE_URL`, `absoluteUrl()`). 도메인 하드코딩 금지(`/llms.txt`도 `absoluteUrl()`).
+- `PUBLIC_SITE_URL`이 **단일 소스**다(`src/lib/site.ts`의 `SITE_URL`, `absoluteUrl()`). 도메인 하드코딩 금지.
 - `SITE_ENV=production`에서 미설정/example이면 빌드가 실패한다(`src/lib/guards.ts`). 이 가드를 제거하지 않는다.
-- 이메일은 `PUBLIC_CONTACT_EMAIL`로만 주입한다. 피드백 저장소는 코드에 쓰지 않고 `GITHUB_REPO` var(`OWNER/REPO` 플레이스홀더, 배포 시 주입)로만 받는다.
+- 이메일은 `src/lib/site.ts`의 `CONTACT_EMAIL`(환경변수 `PUBLIC_CONTACT_EMAIL` 우선)로만 쓰고 뷰·레시피에 직접 적지 않는다. 피드백 저장소는 코드에 쓰지 않고 `GITHUB_REPO` var(`OWNER/REPO` 플레이스홀더, 배포 시 주입)로만 받는다.
 
 ## 가격·숫자 원천 원칙
 - 가격·버전·수치는 기억으로 쓰지 않는다. `src/data/ai-pricing.json`과 `src/data/ai-crawlers.json`의 모든 항목은 `sourceUrl` + `verifiedAt`을 가진다. 공식 페이지로 확인하지 못한 모델·크롤러는 넣지 않는다.

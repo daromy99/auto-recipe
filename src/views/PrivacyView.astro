@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
-import { CONTACT_EMAIL, OPERATOR_NAME, OPERATOR_NAME_EN, SITE_NAME, siteName } from '../lib/site';
+import { CONTACT_EMAIL, OPERATOR_NAME, OPERATOR_NAME_EN, OPERATOR_REPRESENTATIVE, SITE_NAME, siteName } from '../lib/site';
 import { localePath, type Lang } from '../i18n';
 import { t } from '../i18n/ui';
 
@@ -65,7 +65,7 @@ const name = siteName(lang);
     </ul>
 
     <h2>8. 개인정보 처리 책임과 문의</h2>
-    <p>개인정보 처리 주체는 운영사 {OPERATOR_NAME}입니다. 열람·정정·삭제 요청과 그 밖의 개인정보 관련 문의는 <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> 또는 <a href="/contact">문의 페이지</a>로 보내 주세요. 요청을 확인한 뒤 지체 없이 처리합니다.</p>
+    <p>개인정보 처리 주체는 운영사 {OPERATOR_NAME}(대표자 {OPERATOR_REPRESENTATIVE})입니다. 열람·정정·삭제 요청과 그 밖의 개인정보 관련 문의는 <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> 또는 <a href="/contact">문의 페이지</a>로 보내 주세요. 요청을 확인한 뒤 지체 없이 처리합니다.</p>
 
     <h2>9. 방침의 변경</h2>
     <p>이 방침이 바뀌면 이 페이지에 변경 내용과 시행일을 게시합니다.</p>
@@ -112,7 +112,7 @@ const name = siteName(lang);
     </ul>
 
     <h2>8. Who is responsible, and how to reach us</h2>
-    <p>The data controller is the operator, {OPERATOR_NAME_EN}. Send access, correction or deletion requests and any other privacy questions to <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> or the <a href="/en/contact">contact page</a>. We act on a request without undue delay once we have confirmed it.</p>
+    <p>The data controller is the operator, {OPERATOR_NAME_EN} (representative: {OPERATOR_REPRESENTATIVE}). Send access, correction or deletion requests and any other privacy questions to <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> or the <a href="/en/contact">contact page</a>. We act on a request without undue delay once we have confirmed it.</p>
 
     <h2>9. Changes to this policy</h2>
     <p>If this policy changes, we post the change and its effective date on this page.</p>

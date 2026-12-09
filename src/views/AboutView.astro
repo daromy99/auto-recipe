@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
-import { OPERATOR_NAME, OPERATOR_NAME_EN, siteName } from '../lib/site';
+import { CONTACT_EMAIL, OPERATOR_NAME, OPERATOR_NAME_EN, OPERATOR_REPRESENTATIVE, siteName } from '../lib/site';
 import { localePath, type Lang } from '../i18n';
 import { t } from '../i18n/ui';
 
@@ -46,6 +46,11 @@ const L = (p: string) => localePath(lang, p);
           <p>
             {name}는 {OPERATOR_NAME}(DODO INC)가 운영합니다. 가이드 내용에 대한 문의·정정 요청, 광고·제휴 문의, 개인정보 관련 문의는 <a href="/contact">문의 페이지</a>에서 안내하는 이메일로 받습니다.
           </p>
+          <ul>
+            <li><strong>법인명:</strong> {OPERATOR_NAME} ({OPERATOR_NAME_EN})</li>
+            <li><strong>대표자:</strong> {OPERATOR_REPRESENTATIVE}</li>
+            <li><strong>문의 이메일:</strong> <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></li>
+          </ul>
           <h2>무료 툴</h2>
           <p>
             AI API 비용 계산기, KST→UTC Cron 변환기, 토큰 계산기, robots.txt 생성기 4종을 제공합니다. 모든 툴은 입력한 값을 브라우저 안에서만 계산하며 서버로 보내지 않습니다. <a href="/tools">무료 툴 보러 가기</a>
@@ -72,6 +77,11 @@ const L = (p: string) => localePath(lang, p);
           <p>
             {name} is operated by {OPERATOR_NAME_EN} ({OPERATOR_NAME}). Corrections, advertising or partnership questions and privacy requests all go to the email listed on the <a href="/en/contact">contact page</a>.
           </p>
+          <ul>
+            <li><strong>Company:</strong> {OPERATOR_NAME_EN} ({OPERATOR_NAME})</li>
+            <li><strong>Representative:</strong> {OPERATOR_REPRESENTATIVE}</li>
+            <li><strong>Contact email:</strong> <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></li>
+          </ul>
           <h2>Free tools</h2>
           <p>
             Four tools: AI API cost calculator, KST→UTC cron converter, token counter and robots.txt generator. Everything is calculated inside your browser and never sent to a server. The tool screens are in Korean only for now. <a href="/en/tools">See the tools</a>

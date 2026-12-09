@@ -4,7 +4,9 @@ description: "AI에게 말투·호칭·답변 길이를 한 번만 알려 두면
 tools: [claude-app, chatgpt, gemini-app]
 level: copy10
 goals: [daily-life, zero-cost]
-reviewStatus: draft
+reviewStatus: verified
+verifiedAt: 2026-12-10
+reviewApproved: true
 updatedAt: 2026-12-10
 estimatedMinutes: 15
 prerequisites:

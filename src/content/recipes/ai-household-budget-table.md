@@ -4,7 +4,9 @@ description: "쓴 내역을 항목별로 붙여넣으면 AI가 분류 표와 합
 tools: [claude-app, chatgpt, gemini-app]
 level: copy10
 goals: [daily-life, zero-cost]
-reviewStatus: draft
+reviewStatus: verified
+verifiedAt: 2026-12-10
+reviewApproved: true
 updatedAt: 2026-12-10
 estimatedMinutes: 20
 prerequisites:
