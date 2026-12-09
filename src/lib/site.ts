@@ -10,6 +10,10 @@ function env(name: string): string | undefined {
 
 export const SITE_NAME = env('PUBLIC_SITE_NAME') ?? '오토레시피';
 export const SITE_NAME_EN = 'Auto Recipe';
+// 사이트 운영 주체(소개·문의·개인정보처리방침·이용약관·푸터에 표기). 법인명·대표자만 둔다. 사업자번호·주소는 확정되면 여기에 추가한다.
+export const OPERATOR_NAME = '도도 주식회사';
+export const OPERATOR_NAME_EN = 'DODO INC';
+export const OPERATOR_REPRESENTATIVE = '이지영';
 export const SITE_TAGLINE = 'AI 입문자를 위한 쉬운 AI 활용 가이드';
 export const SITE_TAGLINE_EN = 'Easy AI guides for beginners';
 export const SITE_DESCRIPTION =
@@ -24,7 +28,8 @@ export const ADSENSE_SLOT_LIST = env('PUBLIC_ADSENSE_SLOT_LIST') ?? null;
 // Cloudflare Web Analytics 토큰. 페이지 소스에 그대로 노출되는 공개값이다(비밀값 아님).
 // 토큰을 교체할 때만 PUBLIC_CF_ANALYTICS_TOKEN 로 덮어쓴다.
 export const CF_ANALYTICS_TOKEN = env('PUBLIC_CF_ANALYTICS_TOKEN') ?? 'b753eaf241494d59b0327d649de37433';
-export const CONTACT_EMAIL = env('PUBLIC_CONTACT_EMAIL') ?? 'contact@example.com';
+// 운영자가 지정한 공식 문의 주소가 기본값이다. 배포 환경에서 PUBLIC_CONTACT_EMAIL 로 덮어쓸 수 있다.
+export const CONTACT_EMAIL = env('PUBLIC_CONTACT_EMAIL') ?? 'dodoinc.kr@gmail.com';
 
 /** 언어별 사이트 이름. */
 export function siteName(lang: 'ko' | 'en'): string {

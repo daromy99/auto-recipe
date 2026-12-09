@@ -1,7 +1,7 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
-import { DEFAULT_SITE_URL, assertProductionSiteUrl } from './src/lib/guards.ts';
+import { DEFAULT_SITE_URL, assertProductionSiteUrl, isPlaceholderContactEmail } from './src/lib/guards.ts';
 import { readdirSync, readFileSync, existsSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -49,6 +49,10 @@ const productionGuard = {
   hooks: {
     'astro:config:setup': () => {
       assertProductionSiteUrl(process.env.SITE_ENV, process.env.PUBLIC_SITE_URL);
+      // 빌드는 막지 않고 경고만 한다(애드센스 심사 전에 PUBLIC_CONTACT_EMAIL 을 실제 주소로 주입해야 한다).
+      if (process.env.SITE_ENV === 'production' && isPlaceholderContactEmail(process.env.PUBLIC_CONTACT_EMAIL)) {
+        console.warn('[production guard] PUBLIC_CONTACT_EMAIL 이 비었거나 example 기본값입니다. 문의 페이지에 실제 이메일이 보이도록 설정하세요.');
+      }
     },
   },
 };

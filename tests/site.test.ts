@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { absoluteUrl, SITE_URL } from '../src/lib/site';
-import { assertProductionSiteUrl, isPlaceholderSiteUrl, DEFAULT_SITE_URL } from '../src/lib/guards';
+import { assertProductionSiteUrl, isPlaceholderSiteUrl, isPlaceholderContactEmail, DEFAULT_SITE_URL } from '../src/lib/guards';
 import { normalizePath, shouldIncludeInSitemap } from '../src/lib/indexing';
 
 describe('absoluteUrl', () => {
@@ -68,5 +68,16 @@ describe('sitemap 포함 판정', () => {
     expect(normalizePath('https://x.test/a/b/')).toBe('/a/b');
     expect(normalizePath('https://x.test/')).toBe('/');
     expect(normalizePath('/a.html')).toBe('/a');
+  });
+});
+
+describe('문의 이메일 플레이스홀더 판정', () => {
+  it('미설정·example 도메인은 플레이스홀더', () => {
+    expect(isPlaceholderContactEmail(undefined)).toBe(true);
+    expect(isPlaceholderContactEmail('')).toBe(true);
+    expect(isPlaceholderContactEmail('contact@example.com')).toBe(true);
+  });
+  it('실제 도메인은 플레이스홀더가 아니다', () => {
+    expect(isPlaceholderContactEmail('hello@mail.test')).toBe(false);
   });
 });

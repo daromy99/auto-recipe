@@ -17,7 +17,7 @@ const extra: Array<{ label: string; path: string }> = [
 
 describe('content safety: 레시피 원문 스캔', () => {
   it('레시피 파일이 하나 이상 있다', () => expect(files.length).toBeGreaterThan(0));
-  it('영어 가이드가 5편 있다', () => expect(extra.filter((e) => e.label.startsWith('en/'))).toHaveLength(5));
+  it('영어 가이드가 10편 있다', () => expect(extra.filter((e) => e.label.startsWith('en/'))).toHaveLength(10));
 
   for (const { label, path } of extra) {
     const text = readFileSync(path, 'utf8');

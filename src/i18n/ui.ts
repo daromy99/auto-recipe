@@ -22,9 +22,9 @@ const ko = {
   'footer.contact': '문의',
   'footer.privacy': '개인정보처리방침',
   'footer.terms': '이용약관·면책',
+  'footer.operator': '운영:',
   'footer.draftNote': 'AI가 작성한 초안 가이드에는 ‘초안(검수 중)’ 표시가 붙습니다.',
   'footer.disclaimer': '의 코드와 설정은 참고용입니다. 실행하기 전에 내용을 직접 읽어 보고, 실행 결과에 대한 책임은 사용자에게 있습니다.',
-  'footer.llms': '🤖 AI로 활용하기',
 
   'badge.verified': '검수 완료',
   'badge.draft': '초안(검수 중)',
@@ -135,9 +135,9 @@ const en: Record<keyof typeof ko, string> = {
   'footer.contact': 'Contact',
   'footer.privacy': 'Privacy policy',
   'footer.terms': 'Terms & disclaimer',
+  'footer.operator': 'Operated by',
   'footer.draftNote': 'Guides drafted with AI carry a “Draft (under review)” badge.',
   'footer.disclaimer': ' code and settings are for reference only. Read them before you run anything; you are responsible for the results.',
-  'footer.llms': '🤖 Use this site with AI',
 
   'badge.verified': 'Reviewed',
   'badge.draft': 'Draft (under review)',

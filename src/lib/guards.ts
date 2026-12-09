@@ -13,6 +13,13 @@ export function isPlaceholderSiteUrl(url: string | undefined | null): boolean {
   }
 }
 
+/** 문의 이메일이 미설정이거나 example.* 기본값이면 true. 애드센스 심사는 실제 연락처가 보이는 문의 페이지를 본다. */
+export function isPlaceholderContactEmail(email: string | undefined | null): boolean {
+  if (!email || email.trim() === '') return true;
+  const domain = email.split('@')[1]?.toLowerCase() ?? '';
+  return domain === '' || domain === 'example.com' || domain.endsWith('.example.com') || domain === 'example.org';
+}
+
 /** SITE_ENV=production 인데 PUBLIC_SITE_URL 이 비었거나 기본값이면 예외를 던진다. */
 export function assertProductionSiteUrl(siteEnv: string | undefined, siteUrl: string | undefined): void {
   if (siteEnv !== 'production') return;

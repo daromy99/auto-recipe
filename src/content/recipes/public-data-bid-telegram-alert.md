@@ -5,7 +5,7 @@ tools: [public-data, github-actions, telegram, python]
 level: pipeline
 goals: [alerts, collect-summarize, zero-cost]
 reviewStatus: draft
-updatedAt: 2026-11-29
+updatedAt: 2026-12-10
 estimatedMinutes: 90
 prerequisites:
   - 공공데이터포털 회원가입과 조달청 나라장터 입찰공고정보서비스 활용 신청
@@ -28,6 +28,7 @@ featured: false
 - 이미 보낸 공고는 `data/sent.json` 에 기록하고, 워크플로가 이 파일을 저장소에 커밋합니다. 같은 공고가 두 번 오지 않습니다.
 - 실행 시각은 한국 시간 평일 08:37쯤입니다. GitHub cron은 UTC 기준이라 `37 23 * * 0-4`(일~목 23:37 UTC)로 적고, 정각은 피합니다.
 - 오퍼레이션 이름과 응답 필드 이름(`bidNtceNo`, `bidNtceNm`, `bidClseDt` 등)은 데이터셋 페이지에 실린 API 명세에서 확인했습니다(2026-11-29). 2026-11-10부터 모든 오퍼레이션의 조회 기간이 최대 7일로 줄었습니다.
+- 스크립트는 가짜 응답으로 조회→키워드 필터→전송→중복 방지 흐름을 시험했습니다. 실제 API·텔레그램 호출은 개인 키가 있어야 하므로 ⑤ 단계 6~8번에서 직접 확인합니다.
 
 > 2026-11 기준 설명입니다. 조회 기간 제한, 호출 한도, 오퍼레이션 이름은 바뀔 수 있으니 [데이터셋 페이지](https://www.data.go.kr/data/15129394/openapi.do)와 활용가이드를 확인하세요.
 

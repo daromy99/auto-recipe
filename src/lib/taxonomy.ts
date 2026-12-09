@@ -17,6 +17,9 @@ export const TOOLS = [
   'apps-script',
   'search-console',
   'macrodroid',
+  'claude-app',
+  'chatgpt',
+  'gemini-app',
 ] as const;
 export const LEVELS = ['copy10', 'setup', 'pipeline'] as const;
 export const GOALS = ['website', 'docs-notes', 'collect-summarize', 'zero-cost', 'ai-coding', 'alerts', 'content', 'daily-life'] as const;
@@ -42,6 +45,9 @@ export const TOOL_LABELS: Record<Tool, string> = {
   'apps-script': 'Apps Script',
   'search-console': '서치콘솔',
   macrodroid: 'MacroDroid',
+  'claude-app': 'Claude 앱',
+  chatgpt: 'ChatGPT',
+  'gemini-app': 'Gemini 앱',
 };
 
 export const LEVEL_LABELS: Record<Level, string> = {
@@ -79,6 +85,9 @@ export const TOOL_LABELS_EN: Record<Tool, string> = {
   'apps-script': 'Apps Script',
   'search-console': 'Search Console',
   macrodroid: 'MacroDroid',
+  'claude-app': 'Claude app',
+  chatgpt: 'ChatGPT',
+  'gemini-app': 'Gemini app',
 };
 
 export const LEVEL_LABELS_EN: Record<Level, string> = {
