@@ -10,6 +10,9 @@ function env(name: string): string | undefined {
 
 export const SITE_NAME = env('PUBLIC_SITE_NAME') ?? '오토레시피';
 export const SITE_NAME_EN = 'Auto Recipe';
+// 사이트 운영 주체(소개·문의·개인정보처리방침·이용약관·푸터에 표기). 상호만 둔다. 주소·등록번호 등은 코드에 넣지 않는다.
+export const OPERATOR_NAME = '도도 주식회사';
+export const OPERATOR_NAME_EN = 'DODO INC';
 export const SITE_TAGLINE = 'AI 입문자를 위한 쉬운 AI 활용 가이드';
 export const SITE_TAGLINE_EN = 'Easy AI guides for beginners';
 export const SITE_DESCRIPTION =

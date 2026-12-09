@@ -12,6 +12,9 @@ Astro 7 정적 사이트(Cloudflare Workers Static Assets) + `/api/*` 전용 Wor
 - 다운로드 파일은 저장소에 바이너리를 두지 않고 빌드 때 만든다: ZIP(`src/lib/zip.ts`, `src/data/starter.ts`·`downloads.ts`), 바탕화면 PNG(sharp), HTML 완성 파일(`src/data/decorate.ts`). `/downloads/*`.
 - 입문 가이드 5편(한국어)과 영어 가이드 5편은 개조 후 `draft`였으나, 2026-12-05 운영자가 명시적으로 지시해 `reviewApproved: true` + `verified`(`verifiedAt: 2026-12-05`)로 승격했다. 이후 내용을 크게 바꾸면 `draft`로 되돌리고 `verified` 전환은 아래 규칙만 따른다.
 - 빌드 후 `npm run check:links`로 내부 링크·앵커를 검사한다.
+- 2026-12-10 대중형 가이드 보강: 한국어 9편(`ai-*`)·영어 5편을 **`draft`로** 추가했다(운영자가 `reviewApproved: true`를 남기면 `--promote`가 승격). 태그는 `claude-app`·`chatgpt`·`gemini-app`. 나라장터 알리미(`public-data-bid-telegram-alert`)는 운영자 지시로 같은 날 `verified` 승격했다.
+- 운영 주체는 `src/lib/site.ts`의 `OPERATOR_NAME`(도도 주식회사)·`OPERATOR_NAME_EN`(DODO INC)이 단일 소스다. 소개·문의·개인정보처리방침·이용약관·푸터에 표기하며(`tests/adsense-prep.test.ts`), 주소·등록번호는 코드에 넣지 않는다. 프로덕션 빌드에서 `PUBLIC_CONTACT_EMAIL`이 비면 경고가 난다.
+- 화면(소개·푸터·툴)에는 llms.txt 안내·복사 버튼을 두지 않는다(`tests/no-llms-ui.test.ts`). `/llms.txt` 파일만 유지한다.
 
 ## 절대 원칙 (콘텐츠 안전)
 - 레시피·페이지·코드·문서에 **개인·투자·가족 정보**, 실제 도메인·계정 ID·API 키·이메일·전화번호·개인 경로(`C:\Users\<이름>`)를 넣지 않는다. 예시는 플레이스홀더만 쓴다.

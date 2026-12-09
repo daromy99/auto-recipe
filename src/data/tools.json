@@ -110,5 +110,26 @@
     "pricing": "무료 티어 있음",
     "url": "https://www.macrodroid.com",
     "isAffiliate": false
+  },
+  "claude-app": {
+    "name": "Claude 앱",
+    "summary": "Anthropic의 AI 채팅 앱. 웹·데스크톱·모바일에서 글쓰기·정리·질문에 쓴다",
+    "pricing": "무료 티어 있음",
+    "url": "https://claude.ai",
+    "isAffiliate": false
+  },
+  "chatgpt": {
+    "name": "ChatGPT",
+    "summary": "OpenAI의 AI 채팅 앱. 웹·모바일에서 글쓰기·정리·질문에 쓴다",
+    "pricing": "무료 티어 있음",
+    "url": "https://chatgpt.com",
+    "isAffiliate": false
+  },
+  "gemini-app": {
+    "name": "Gemini 앱",
+    "summary": "Google의 AI 채팅 앱. 웹·모바일에서 글쓰기·정리·질문에 쓴다",
+    "pricing": "무료 티어 있음",
+    "url": "https://gemini.google.com",
+    "isAffiliate": false
   }
 }

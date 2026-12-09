@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
-import { CONTACT_EMAIL, SITE_NAME, siteName } from '../lib/site';
+import { CONTACT_EMAIL, OPERATOR_NAME, OPERATOR_NAME_EN, SITE_NAME, siteName } from '../lib/site';
 import { localePath, type Lang } from '../i18n';
 import { t } from '../i18n/ui';
 
@@ -26,7 +26,7 @@ const name = siteName(lang);
       ko ? (
         <>
     <h1>개인정보처리방침</h1>
-    <p>{SITE_NAME}(이하 &lsquo;사이트&rsquo;)는 이용자의 개인정보를 소중히 다루며, 회원가입 없이 이용할 수 있습니다. 시행일: 2026년 11월 29일</p>
+    <p>{SITE_NAME}(이하 &lsquo;사이트&rsquo;)는 {OPERATOR_NAME}({OPERATOR_NAME_EN}, 이하 &lsquo;운영사&rsquo;)가 운영하며, 이용자의 개인정보를 소중히 다루고 회원가입 없이 이용할 수 있습니다. 시행일: 2026년 11월 29일</p>
 
     <h2>1. 직접 수집하는 정보</h2>
     <p>사이트는 회원가입·로그인 기능이 없으며 이름, 연락처 등 개인정보를 직접 수집하지 않습니다. 문의 메일을 보내시면 회신을 위해 이메일 주소와 문의 내용이 처리되며 목적 달성 후 지체 없이 파기합니다.</p>
@@ -64,13 +64,16 @@ const name = siteName(lang);
       <li><strong>브라우저 저장소</strong>: 같은 레시피에 &lsquo;잘 돌아가요&rsquo;를 다시 누르지 않도록 이용자 기기의 localStorage에 표시를 남깁니다.</li>
     </ul>
 
-    <h2>8. 문의</h2>
-    <p>개인정보 관련 문의: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></p>
+    <h2>8. 개인정보 처리 책임과 문의</h2>
+    <p>개인정보 처리 주체는 운영사 {OPERATOR_NAME}입니다. 열람·정정·삭제 요청과 그 밖의 개인정보 관련 문의는 <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> 또는 <a href="/contact">문의 페이지</a>로 보내 주세요. 요청을 확인한 뒤 지체 없이 처리합니다.</p>
+
+    <h2>9. 방침의 변경</h2>
+    <p>이 방침이 바뀌면 이 페이지에 변경 내용과 시행일을 게시합니다.</p>
         </>
       ) : (
         <>
     <h1>Privacy policy</h1>
-    <p>{name} (the “site”) treats your personal information with care, and you can use it without signing up. Effective date: November 29, 2026.</p>
+    <p>{name} (the “site”) is operated by {OPERATOR_NAME_EN} ({OPERATOR_NAME}, the “operator”), which treats your personal information with care; you can use the site without signing up. Effective date: November 29, 2026.</p>
 
     <h2>1. Information we collect directly</h2>
     <p>The site has no sign-up or log-in and does not directly collect personal information such as your name or contact details. If you email us, your email address and message are processed so that we can reply, and are deleted without delay once that purpose is met.</p>
@@ -108,8 +111,11 @@ const name = siteName(lang);
       <li><strong>Browser storage</strong>: a mark is kept in your device’s localStorage so you do not press “it works” twice on the same guide.</li>
     </ul>
 
-    <h2>8. Contact</h2>
-    <p>Privacy questions: <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></p>
+    <h2>8. Who is responsible, and how to reach us</h2>
+    <p>The data controller is the operator, {OPERATOR_NAME_EN}. Send access, correction or deletion requests and any other privacy questions to <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> or the <a href="/en/contact">contact page</a>. We act on a request without undue delay once we have confirmed it.</p>
+
+    <h2>9. Changes to this policy</h2>
+    <p>If this policy changes, we post the change and its effective date on this page.</p>
         </>
       )
     }

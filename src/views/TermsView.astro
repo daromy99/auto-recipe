@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
-import { SITE_NAME, siteName } from '../lib/site';
+import { OPERATOR_NAME, OPERATOR_NAME_EN, SITE_NAME, siteName } from '../lib/site';
 import { localePath, type Lang } from '../i18n';
 import { t } from '../i18n/ui';
 
@@ -29,7 +29,7 @@ const name = siteName(lang);
     <p class="notice notice--danger"><strong>레시피의 코드와 설정은 참고용입니다.</strong> 실행하기 전에 내용을 직접 확인하고, 실행 결과에 대한 책임은 사용자에게 있습니다.</p>
 
     <h2>1. 서비스의 성격</h2>
-    <p>{SITE_NAME}는 AI 자동화 방법을 정리한 레시피와 무료 툴을 제공하는 정보 서비스입니다. 특정 제품·서비스 회사와 제휴하거나 그 공식 사이트임을 나타내지 않습니다.</p>
+    <p>{SITE_NAME}는 {OPERATOR_NAME}({OPERATOR_NAME_EN})가 운영하는, AI 활용 가이드와 무료 툴을 제공하는 정보 서비스입니다. 특정 제품·서비스 회사와 제휴하거나 그 공식 사이트임을 나타내지 않습니다.</p>
 
     <h2>2. 코드와 설정의 사용</h2>
     <ul>
@@ -55,7 +55,7 @@ const name = siteName(lang);
     <p>사이트가 작성한 글과 디자인의 저작권은 운영자에게 있습니다. 레시피의 코드 예시는 출처를 밝히는 조건으로 개인 프로젝트에서 자유롭게 참고할 수 있습니다. 내려받는 완성 파일(바탕화면, 위젯·시작 페이지 파일, 지침 세트)은 개인 용도로 자유롭게 쓰고 고칠 수 있습니다.</p>
 
     <h2>8. 약관의 변경</h2>
-    <p>약관은 필요 시 변경될 수 있으며 변경 내용은 이 페이지에 게시합니다.</p>
+    <p>약관은 필요 시 변경될 수 있으며 변경 내용은 이 페이지에 게시합니다. 문의는 <a href="/contact">문의 페이지</a>로 보내 주세요.</p>
         </>
       ) : (
         <>
@@ -63,7 +63,7 @@ const name = siteName(lang);
     <p class="notice notice--danger"><strong>Code and settings in the guides are for reference only.</strong> Read them before you run anything; you are responsible for the results.</p>
 
     <h2>1. Nature of the service</h2>
-    <p>{name} is an information service offering guides on using AI, automation recipes and free tools. It is not affiliated with any product or service company and does not claim to be their official site.</p>
+    <p>{name} is an information service run by {OPERATOR_NAME_EN} ({OPERATOR_NAME}), offering guides on using AI, automation recipes and free tools. It is not affiliated with any product or service company and does not claim to be their official site.</p>
 
     <h2>2. Using code, files and settings</h2>
     <ul>
@@ -89,7 +89,7 @@ const name = siteName(lang);
     <p>Copyright in the text and design of the site belongs to the operator. Code examples in the guides may be freely referred to in personal projects if you credit the source. Ready-made files offered for download (wallpapers, widget and start page files, instruction packs) may be used and edited for personal use.</p>
 
     <h2>8. Changes to these terms</h2>
-    <p>The terms may change when necessary; changes are posted on this page.</p>
+    <p>The terms may change when necessary; changes are posted on this page. Questions go to the <a href="/en/contact">contact page</a>.</p>
         </>
       )
     }
