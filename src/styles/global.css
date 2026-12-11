@@ -170,6 +170,20 @@
   border-radius: 0.9rem;
   background: #fff;
 }
+/* 함께 보면 좋은 레시피: 제목 링크 + 한 줄 이유 */
+.related-link {
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--color-line);
+  border-radius: 0.9rem;
+  background: #fff;
+}
+.related-link:hover {
+  border-color: var(--color-brand-500);
+}
+.related-link__title {
+  font-weight: 700;
+  color: var(--color-ink);
+}
 .card:hover {
   border-color: var(--color-brand-500);
   box-shadow: 0 2px 10px rgb(11 95 89 / 0.1);
