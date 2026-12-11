@@ -15,6 +15,7 @@ import { absoluteUrl } from '../lib/site';
 import { breadcrumbLd, techArticleLd } from '../lib/jsonld';
 import { formatDate } from '../lib/date';
 import { relatedRecipes } from '../lib/recipes';
+import { curatedRelated } from '../data/related-guides';
 import { buildAiPrompt, buildAllTargets } from '../lib/ai-prompt';
 import { goalLabel, toolLabel } from '../lib/taxonomy';
 import { recipePath, trackIndexPath } from '../lib/routes';
@@ -38,6 +39,15 @@ const path = recipePath(entry.id, r.track, lang);
 const indexPath = trackIndexPath(r.track, lang);
 const sectionName = r.track === 'beginner' ? t(lang, 'crumb.guides') : t(lang, 'crumb.dev');
 const related = relatedRecipes(all, entry, 3);
+// 서치콘솔 유입이 있는 입문 가이드끼리 주제로 이어지는 내부 링크(데이터 파일 고정).
+// 같은 언어에 짝 글이 실제로 있을 때만 링크한다(영어 가이드가 없는 한국어 전용 글은 제외).
+const curated = curatedRelated(entry.id, 3).flatMap((c) => {
+  const target = all.find((x: any) => x.id === c.slug);
+  if (!target || target.id === entry.id) return [];
+  return [{ slug: target.id, title: target.data.title, track: target.data.track, reason: c.reason }];
+});
+const curatedIds = new Set(curated.map((c) => c.slug));
+const toolRelated = related.filter((r: any) => !curatedIds.has(r.id));
 const prompts = buildAllTargets((target) =>
   buildAiPrompt(
     {
@@ -122,11 +132,27 @@ const alternates = alternatePath ? ({ [lang]: path, [lang === 'ko' ? 'en' : 'ko'
     </article>
 
     {
-      related.length > 0 && (
+      curated.length > 0 && (
         <section class="mx-auto mt-10 max-w-3xl" aria-labelledby="related">
           <h2 id="related" class="section-title">{t(lang, 'recipe.related')}</h2>
           <ul class="card-list">
-            {related.map((x: any) => <RecipeCard slug={x.id} recipe={x.data} lang={lang} />)}
+            {curated.map((c) => (
+              <li class="related-link">
+                <a class="related-link__title" href={recipePath(c.slug, c.track, lang)}>{c.title}</a>
+                <p class="related-link__reason mt-1 text-sm text-muted">{lang === 'ko' ? c.reason : t(lang, 'recipe.relatedReason')}</p>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )
+    }
+
+    {
+      toolRelated.length > 0 && (
+        <section class="mx-auto mt-10 max-w-3xl" aria-labelledby="related-tools">
+          <h2 id="related-tools" class="section-title">{t(lang, 'recipe.relatedTools')}</h2>
+          <ul class="card-list">
+            {toolRelated.map((x: any) => <RecipeCard slug={x.id} recipe={x.data} lang={lang} />)}
           </ul>
         </section>
       )

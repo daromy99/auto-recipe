@@ -23,15 +23,33 @@ export interface RedirectItem {
   track: Track;
 }
 
+export interface RedirectRule {
+  from: string;
+  to: string;
+}
+
+/** Cloudflare _redirects 매칭에서 동적(splat·placeholder) 규칙인가. */
+function isDynamicRule(from: string): boolean {
+  return /[*:]/.test(from);
+}
+
 /**
  * Cloudflare Workers Static Assets 의 _redirects 본문(영구 이동 301).
  * 옛 /recipes/<slug> → 새 경로, /recipes → /dev. 형식: "<원본> <대상> <상태>".
+ *
+ * extra(서치콘솔 404 정리용 옛 경로)·splat 규칙을 함께 넣을 수 있다.
+ * _redirects 는 위에서부터 먼저 맞는 규칙이 적용되고, 정적 규칙을 동적 규칙보다 먼저 써야 하므로
+ * `정적 extra → /recipes 규칙 → 동적 extra → splat` 순서로 쓴다.
  */
-export function buildRedirects(items: RedirectItem[]): string {
-  const lines = ['/recipes /dev 301'];
+export function buildRedirects(items: RedirectItem[], extra: RedirectRule[] = [], splat: RedirectRule[] = []): string {
+  const rule = (r: RedirectRule) => `${r.from} ${r.to} 301`;
+  const staticExtra = extra.filter((r) => !isDynamicRule(r.from)).map(rule);
+  const dynamicExtra = extra.filter((r) => isDynamicRule(r.from)).map(rule);
+  const recipeLines = ['/recipes /dev 301'];
   for (const it of [...items].sort((a, b) => a.slug.localeCompare(b.slug))) {
-    lines.push(`${legacyRecipePath(it.slug)} ${recipePath(it.slug, it.track)} 301`);
+    recipeLines.push(`${legacyRecipePath(it.slug)} ${recipePath(it.slug, it.track)} 301`);
   }
+  const lines = [...staticExtra, ...recipeLines, ...dynamicExtra, ...splat.map(rule)];
   return `${lines.join('\n')}\n`;
 }
 

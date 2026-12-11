@@ -1,0 +1,93 @@
+// 입문 가이드(verified 14편) 사이의 주제 기반 내부 링크.
+//
+// 도구 태그가 같은 글(relatedRecipes)만으로는 "영수증 정리 → 가계부", "카드 알림 → 카드 혜택 규칙"처럼
+// 실제로 이어 읽는 흐름이 드러나지 않는다. 서치콘솔에서 노출은 있는데 클릭이 없는 글들이
+// 서로를 받쳐 주도록, 주제가 이어지는 짝과 그 이유(앵커 문장)를 여기에 고정한다.
+//
+// - slug 는 src/content/recipes 의 파일명(= URL)과 같다.
+// - reason 은 링크 옆에 붙는 한 줄 설명이다(앵커 텍스트는 글 제목).
+// - 새 가이드를 넣으면 tests/seo-internal-links.test.ts 가 짝이 2개 이상인지 검사한다.
+
+export interface CuratedRelated {
+  slug: string;
+  reason: string;
+}
+
+/** 한국어 입문 가이드 기준 짝. 영어 가이드는 같은 slug 의 영어 본문이 있으면 그쪽으로 연결된다. */
+export const RELATED_GUIDES: Record<string, CuratedRelated[]> = {
+  'ai-about-me-one-page': [
+    { slug: 'ai-persona-tone-assistant', reason: '소개글에 이어 말투·지침까지 정하면 AI 답변이 내 문장처럼 바뀝니다.' },
+    { slug: 'ai-message-reply-drafts', reason: '내 소개와 상황을 넣어 두면 메일·메시지 답장 초안이 훨씬 정확해집니다.' },
+    { slug: 'ai-widget-startpage-tweaks', reason: '정리한 소개글을 시작 페이지에 띄워 두는 방법으로 이어집니다.' },
+  ],
+  'ai-persona-tone-assistant': [
+    { slug: 'ai-about-me-one-page', reason: 'AI에게 알려 줄 내 정보를 한 장으로 먼저 정리해 두면 좋습니다.' },
+    { slug: 'ai-message-reply-drafts', reason: '정해 둔 말투를 실제 답장 초안에 적용하는 예시가 이어집니다.' },
+    { slug: 'markdown-gemini-sns-drafts', reason: '같은 말투 설정을 SNS 글 초안에 쓰는 방법으로 이어집니다.' },
+  ],
+  'ai-message-reply-drafts': [
+    { slug: 'ai-persona-tone-assistant', reason: '답장 문체를 고정하려면 말투 지침서를 먼저 만들어 두세요.' },
+    { slug: 'markdown-gemini-sns-drafts', reason: '메일 답장뿐 아니라 게시글 초안까지 같은 방식으로 만들 수 있습니다.' },
+    { slug: 'ai-reading-notes-template', reason: '받은 메일에서 남길 내용만 노트로 정리하는 흐름으로 이어집니다.' },
+  ],
+  'ai-household-budget-table': [
+    { slug: 'ai-receipt-memo-cleanup', reason: '영수증·결제 메모를 먼저 정리해 두면 표에 붙여 넣을 값이 줄어듭니다.' },
+    { slug: 'gmail-receipts-apps-script-sheet', reason: '메일 영수증을 시트에 자동으로 쌓아 월 합계를 만들 수 있습니다.' },
+    { slug: 'ai-weekly-plan-table', reason: '같은 표 형식으로 한 주 계획을 정리하는 방법도 있습니다.' },
+  ],
+  'ai-receipt-memo-cleanup': [
+    { slug: 'ai-household-budget-table', reason: '정리한 결제 내역을 가계부 표로 바로 넘길 수 있습니다.' },
+    { slug: 'gmail-receipts-apps-script-sheet', reason: '손으로 모으는 대신 메일 영수증을 자동으로 시트에 쌓는 방법입니다.' },
+    { slug: 'card-benefit-ai-rules', reason: '카드 실적·혜택을 함께 보고 싶다면 규칙 정리 가이드로 이어집니다.' },
+  ],
+  'ai-weekly-plan-table': [
+    { slug: 'ai-household-budget-table', reason: '표로 정리하는 요령은 가계부 가이드에서 같은 방식으로 쓰입니다.' },
+    { slug: 'ai-reading-notes-template', reason: '한 주 기록을 노트 템플릿으로 남기는 방법도 있습니다.' },
+    { slug: 'android-gdrive-obsidian-sync', reason: '계획과 노트를 폰에서도 같이 보려면 무료 동기화가 필요합니다.' },
+  ],
+  'ai-reading-notes-template': [
+    { slug: 'ai-about-me-one-page', reason: '내 기록 기준을 한 장으로 정리하는 소개글 가이드와 함께 보면 좋습니다.' },
+    { slug: 'android-gdrive-obsidian-sync', reason: '노트를 폰과 PC에서 같이 보려면 무료 동기화 방법이 필요합니다.' },
+    { slug: 'ai-weekly-plan-table', reason: '읽은 내용을 한 주 계획 표로 묶는 방법으로 이어집니다.' },
+  ],
+  'ai-wallpaper-image-prompts': [
+    { slug: 'ai-widget-startpage-tweaks', reason: '바탕화면에 이어 위젯·시작 페이지까지 맞추는 방법입니다.' },
+    { slug: 'ai-about-me-one-page', reason: '화면에 띄울 소개 문구를 AI로 다듬는 가이드입니다.' },
+    { slug: 'markdown-gemini-sns-drafts', reason: '만든 이미지를 알리는 글 초안을 쓰는 방법으로 이어집니다.' },
+  ],
+  'ai-widget-startpage-tweaks': [
+    { slug: 'ai-wallpaper-image-prompts', reason: '바탕화면 그림부터 만들고 싶다면 이미지 프롬프트 가이드를 먼저 보세요.' },
+    { slug: 'ai-weekly-plan-table', reason: '시작 페이지에 띄울 이번 주 계획을 표로 정리할 수 있습니다.' },
+    { slug: 'ai-about-me-one-page', reason: '화면에 넣을 내 소개 문구를 AI로 정리하는 방법입니다.' },
+  ],
+  'android-gdrive-obsidian-sync': [
+    { slug: 'ai-reading-notes-template', reason: '동기화한 노트에 어떤 형식으로 기록할지 정하는 가이드입니다.' },
+    { slug: 'gmail-receipts-apps-script-sheet', reason: '구글 계정으로 메일 영수증을 시트에 모으는 방법도 같은 계정에서 시작합니다.' },
+    { slug: 'ai-weekly-plan-table', reason: '노트에 흩어진 할 일을 한 주 표로 묶는 방법으로 이어집니다.' },
+  ],
+  'card-benefit-ai-rules': [
+    { slug: 'macrodroid-card-alert-gmail', reason: '카드 결제 알림을 모으는 단계가 먼저 필요합니다.' },
+    { slug: 'gmail-receipts-apps-script-sheet', reason: '메일 영수증 합계를 시트로 만들어 표에 붙여 넣을 수 있습니다.' },
+    { slug: 'ai-receipt-memo-cleanup', reason: '결제 메모를 정리해 두면 실적 계산이 쉬워집니다.' },
+  ],
+  'gmail-receipts-apps-script-sheet': [
+    { slug: 'macrodroid-card-alert-gmail', reason: '메일이 아니라 폰 알림부터 모으는 방법도 있습니다.' },
+    { slug: 'card-benefit-ai-rules', reason: '모은 합계로 카드 실적·혜택 규칙을 정리하는 다음 단계입니다.' },
+    { slug: 'ai-household-budget-table', reason: '시트 합계를 가계부 표로 옮기는 방법입니다.' },
+  ],
+  'macrodroid-card-alert-gmail': [
+    { slug: 'card-benefit-ai-rules', reason: '모은 결제 내역으로 카드 실적·혜택을 판단하는 다음 단계입니다.' },
+    { slug: 'gmail-receipts-apps-script-sheet', reason: '알림이 쌓인 메일을 시트로 자동 정리하는 방법입니다.' },
+    { slug: 'ai-receipt-memo-cleanup', reason: '결제 메모를 AI로 정리하는 가이드와 함께 쓰면 좋습니다.' },
+  ],
+  'markdown-gemini-sns-drafts': [
+    { slug: 'ai-persona-tone-assistant', reason: '글마다 말투가 흔들린다면 말투 지침서를 먼저 만드세요.' },
+    { slug: 'ai-message-reply-drafts', reason: '짧은 답장 초안을 만드는 방법도 같은 방식입니다.' },
+    { slug: 'ai-wallpaper-image-prompts', reason: '글에 쓸 이미지를 함께 만들고 싶다면 이 가이드로 이어집니다.' },
+  ],
+};
+
+/** 이 글에서 함께 보여 줄 짝(최대 n개). 목록에 없는 글은 빈 배열. */
+export function curatedRelated(slug: string, n = 3): CuratedRelated[] {
+  return (RELATED_GUIDES[slug] ?? []).slice(0, n);
+}

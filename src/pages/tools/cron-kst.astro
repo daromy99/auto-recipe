@@ -2,7 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import AdSlot from '../../components/AdSlot.astro';
-import { breadcrumbLd, webAppLd } from '../../lib/jsonld';
+import { breadcrumbLd, faqLd, webAppLd } from '../../lib/jsonld';
 import { describeSpec, explainUtcCron, kstToUtcCron, type CronSpec } from '../../lib/cron';
 
 const PATH = '/tools/cron-kst';
@@ -34,6 +34,10 @@ const presets = [
 
 const faqs = [
   {
+    q: 'KST UTC 변환은 어떻게 하나요?',
+    a: '한국 시간(KST)은 UTC보다 9시간 빠릅니다. 그래서 KST 시각에서 9시간을 빼면 UTC 시각이 되고, 한국 시간이 오전 9시보다 이르면 날짜도 하루 전으로 넘어갑니다. 한국은 서머타임을 쓰지 않아 이 차이는 1년 내내 같습니다. 아래 변환기가 이 계산과 요일·날짜 이동을 대신해 줍니다.',
+  },
+  {
     q: '왜 UTC로 바꿔야 하나요?',
     a: 'GitHub Actions의 schedule은 항상 UTC 기준으로 동작합니다. 한국 시간(KST)은 UTC보다 9시간 빠르므로, 한국 시간 오전 6시에 돌리려면 전날 21시(UTC)로 써야 합니다. 이 변환기는 그 계산과 요일·날짜 이동을 대신해 줍니다.',
   },
@@ -57,19 +61,20 @@ const faqs = [
 ---
 
 <BaseLayout
-  title="KST → UTC Cron 변환기 (GitHub Actions 스케줄)"
-  description="한국 시간 기준 실행 일정을 GitHub Actions의 UTC cron 식과 YAML 스니펫으로 바꿔 주고, 다음 실행 시각을 KST로 미리 보여 줍니다. 입력값은 브라우저 밖으로 나가지 않습니다."
+  title="KST UTC 변환 · Cron 변환기 (GitHub Actions 스케줄)"
+  description="KST UTC 변환을 바로 해 주는 무료 도구입니다. 한국 시간 실행 일정을 GitHub Actions UTC cron 식과 YAML로 바꾸고, 다음 실행 시각을 KST로 미리 보여 줍니다. 입력값은 브라우저 밖으로 나가지 않습니다."
   path={PATH}
   jsonLd={[
     breadcrumbLd([{ name: '홈', path: '/' }, { name: '무료 툴', path: '/tools' }, { name: 'KST → UTC Cron 변환기', path: PATH }]),
     webAppLd({ name: 'KST → UTC Cron 변환기', description: '한국 시간 실행 일정을 GitHub Actions UTC cron 식으로 바꿔 주는 무료 변환기' }, PATH),
+    faqLd(faqs),
   ]}
 >
   <Breadcrumbs items={[{ name: '홈', href: '/' }, { name: '무료 툴', href: '/tools' }, { name: 'KST → UTC Cron 변환기' }]} />
   <main class="container-x py-6">
     <h1 class="text-2xl font-extrabold">KST → UTC Cron 변환기</h1>
     <p class="mt-2 text-muted">
-      &ldquo;매일 아침 6시&rdquo; 같은 한국 시간 일정을 GitHub Actions에 붙여 넣을 UTC cron 식으로 바꿔 줍니다. 입력값은 서버로 전송되지 않습니다.
+      &ldquo;매일 아침 6시&rdquo; 같은 한국 시간 일정을 GitHub Actions에 붙여 넣을 UTC cron 식으로 바꿔 줍니다. KST UTC 변환은 한국이 서머타임을 쓰지 않아 항상 9시간 차이입니다. 입력값은 서버로 전송되지 않습니다.
     </p>
 
     <section class="mt-5" aria-labelledby="gen-title">

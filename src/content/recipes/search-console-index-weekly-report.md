@@ -1,12 +1,12 @@
 ---
-title: "구글 서치콘솔 색인 현황 주간 리포트 받기 (Python + Search Console API)"
-description: "매주 월요일 GitHub Actions가 사이트맵 URL의 색인 상태와 지난주 상위 페이지를 Search Console API로 모아 GitHub 이슈로 남기는 구성을 정리했습니다."
+title: "구글 서치콘솔 API 데이터 조회를 매주 자동으로 (Python + Search Console API)"
+description: "구글 서치콘솔 API로 색인 상태와 검색어·페이지 실적 데이터를 조회하는 방법. 서비스 계정 준비부터 쿼리 코드, 호출 한도와 흔한 오류까지 매주 자동 리포트 구성으로 정리했습니다."
 tools: [search-console, python, github-actions]
 level: pipeline
 goals: [website, alerts]
 reviewStatus: verified
 verifiedAt: 2026-11-29
-updatedAt: 2026-11-29
+updatedAt: 2026-12-12
 estimatedMinutes: 90
 prerequisites:
   - Search Console에 등록·소유 확인이 끝난 사이트와 sitemap.xml
@@ -22,6 +22,15 @@ featured: false
 ## ① 한눈에 요약
 
 매주 월요일 아침, 사이트의 색인 상태 점검 결과가 GitHub 이슈로 도착하게 만드는 구성입니다.
+
+**구글 서치콘솔 API 데이터 조회 — 무엇을 어디서 받나**
+
+| 알고 싶은 것 | 조회 방법 | 이 글에서 쓰는 곳 |
+| --- | --- | --- |
+| URL 하나가 색인됐는지, 어떤 상태인지 | URL Inspection API (`urlInspection.index.inspect`) | ⑤ 사이트맵 URL 표본 점검 |
+| 검색어·페이지별 클릭·노출 | Search Analytics API (`searchanalytics.query`) | ⑤ 지난주 상위 페이지 표 |
+| 색인된 페이지 총수·제외 사유별 합계 | 공식 API 확인 안 됨 — 화면 보고서("페이지 색인 생성")로 확인 | ✗ (이 글의 한계로 명시) |
+| 데이터를 파일로 받기 | 화면의 내보내기(CSV·Excel) 또는 API 응답(JSON) | 참고 |
 
 - 사이트맵에서 URL 목록을 읽고, 한 번에 정한 개수(기본 50개)만 URL Inspection API로 점검합니다.
 - Search Analytics API로 지난 7일 클릭·노출 상위 페이지를 받습니다.
@@ -337,3 +346,25 @@ jobs:
 - Google Cloud: 서비스 계정 생성과 이 API 호출에 별도 과금 항목은 공식 문서에서 확인하지 못했습니다. 프로젝트에 다른 유료 서비스를 켜지 않았는지만 점검하세요.
 
 모든 한도와 정책은 바뀔 수 있으므로 운영 전에 공식 문서를 확인하세요. AI 요약을 덧붙이려면 [AI 비용 계산기](/tools/ai-cost-calculator)로 비용을 먼저 가늠해 보세요.
+
+## 자주 묻는 질문 (구글 서치콘솔 API 데이터 조회)
+
+### 구글 서치콘솔 API 데이터 조회는 무료인가요?
+
+요금이 아니라 할당량으로 제한됩니다. [사용량 한도 페이지](https://developers.google.com/webmaster-tools/limits)(2026-11-29 확인) 기준으로 URL Inspection API는 사이트당 하루 2,000회·분당 600회, Search Analytics API는 사이트당 분당 1,200회입니다. Google Cloud 쪽 과금 항목은 공식 문서에서 확인하지 못했으니, 프로젝트에 다른 유료 서비스를 켜지 않았는지만 점검하세요. 이 레시피는 주 1회 50회 안팎만 호출합니다.
+
+### 색인된 페이지 수 전체를 API로 받을 수 있나요?
+
+이 글을 쓸 때(2026-11 기준) 공식 문서에서 그런 집계 API를 확인하지 못했습니다. URL Inspection API는 URL을 하나씩 점검하는 방식이라 전체 합계가 아니라 표본 점검입니다. 전체 수치와 제외 사유별 개수는 Search Console 화면의 "페이지 색인 생성" 보고서에서 확인하고, 자동 리포트에는 표본 결과와 상위 페이지 실적을 담는 쪽이 현실적입니다.
+
+### 서비스 계정과 OAuth 중 무엇을 쓰면 되나요?
+
+서버·GitHub Actions처럼 사람이 앉아 있지 않은 실행에는 서비스 계정이 맞습니다. 서비스 계정 이메일을 Search Console 속성의 사용자로 추가하고 JSON 키는 Secret에만 둡니다. 브라우저에서 사람이 로그인한 상태로 쓰는 도구라면 OAuth 2.0이 자연스럽습니다. 두 경우 모두 읽기 전용 범위 `webmasters.readonly` 하나면 됩니다.
+
+### 검색어·페이지 데이터를 엑셀이나 스프레드시트로 받을 수 있나요?
+
+화면의 실적 보고서에서 내보내기로 CSV·Excel을 받을 수 있습니다. API를 쓰면 응답이 JSON이므로, 시트로 옮기려면 CSV로 바꿔 쓰거나 Apps Script·Python에서 시트에 직접 쓰는 편이 낫습니다.
+
+### 최근 며칠 데이터가 비어 있는데 오류인가요?
+
+실적 데이터는 확정까지 시간이 걸려 최근 며칠이 늦게 채워지는 경우가 많습니다. 빈 표가 나오면 조회 기간을 조금 과거로 옮겨 확인하고, 새 사이트라면 며칠 기다리세요. `HTTP 403`·`429` 같은 오류가 함께 보이면 ⑥의 표를 확인합니다.

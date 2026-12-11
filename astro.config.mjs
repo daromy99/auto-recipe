@@ -7,6 +7,7 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { isRecipeIndexable, shouldIncludeInSitemap } from './src/lib/indexing.ts';
 import { buildRedirects, recipePath, trackFromRaw } from './src/lib/routes.ts';
+import { buildLegacyRedirectRules } from './src/lib/legacy-redirects.ts';
 
 const site = process.env.PUBLIC_SITE_URL || DEFAULT_SITE_URL;
 const isProduction = process.env.SITE_ENV === 'production';
@@ -38,7 +39,10 @@ const legacyRedirects = {
   name: 'legacy-recipes-redirects',
   hooks: {
     'astro:build:done': ({ dir }) => {
-      writeFileSync(join(fileURLToPath(dir), '_redirects'), buildRedirects(redirectItems), 'utf8');
+      // 서치콘솔 404 로 남은 옛 경로(코드 경로 문자열 등)도 같은 파일에서 301 로 정리한다.
+      const legacy = buildLegacyRedirectRules();
+      const text = buildRedirects(redirectItems, [...legacy.static, ...legacy.dynamic], legacy.splat);
+      writeFileSync(join(fileURLToPath(dir), '_redirects'), text, 'utf8');
     },
   },
 };

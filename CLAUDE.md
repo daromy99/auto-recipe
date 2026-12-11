@@ -6,6 +6,8 @@ Astro 7 정적 사이트(Cloudflare Workers Static Assets) + `/api/*` 전용 Wor
 - 대상: AI 입문자(메인) + 개발자(`/dev`). 메인은 ① `/decorate`(바탕화면·위젯·시작 페이지 완성 파일 + 적용 프롬프트) ② `/starter`(말투·지침·스킬 세트 비교, ZIP·지시문) ③ `/guides`(입문 가이드 5편).
 - 레시피 frontmatter의 `track: beginner | dev`(기본 dev)가 경로를 정한다: beginner → `/guides/<slug>`, dev → `/dev/<slug>`. 경로 규칙은 `src/lib/routes.ts` 한 곳이다(카드·사이트맵·리다이렉트가 공유).
 - 옛 `/recipes/*` 는 빌드 때 `dist/_redirects`(301)로 새 주소에 연결된다(`astro.config.mjs`의 `legacy-recipes-redirects`). 새 레시피를 추가해도 자동 반영된다.
+- 서치콘솔에 404로 남은 옛 경로(본문 코드 블록의 파일 경로가 상대 링크로 해석된 것 등)는 `src/lib/legacy-redirects.ts`의 표에 적고, 같은 `_redirects`에 정적 → 동적(placeholder) → splat 순서로 함께 쓴다. 15건 이상 쌓이면 서치콘솔 → 색인 생성 → 찾을 수 없음(404)을 다시 확인해 표를 갱신한다.
+- 입문 가이드끼리의 주제 기반 내부 링크("함께 보면 좋은 레시피")는 `src/data/related-guides.ts`가 단일 소스다. 가이드를 추가하면 짝을 2개 이상 넣고 `tests/seo-ranking.test.ts`(짝·유입 수 검사)를 통과시킨다.
 - 언어: 한국어가 기본(접두사 없음), 영어는 `/en/...`. UI 문구는 `src/i18n/ui.ts`(ko·en 키가 같아야 함, `tests/i18n.test.ts`), 화면은 `src/views/*View.astro`가 `lang` 속성으로 한 벌을 공유하고 `src/pages`(ko)·`src/pages/en`(en)은 얇은 래퍼다. 영어 입문 가이드는 `src/content/recipes-en/<slug>.md`(slug는 한국어와 같음). `/dev` 레시피와 툴 화면은 한국어 원문만이다.
 - hreflang은 두 언어 페이지가 모두 `verified`일 때만 내보낸다(`BaseLayout`의 `hreflang`). 언어 전환 링크는 짝 페이지가 있으면 그곳으로, 없으면 반대 언어 홈으로 간다.
 - `AiPromptButton`은 대상 앱(Claude 앱 / Claude Code / ChatGPT / Gemini)을 고르면 그 앱용 지시문을 복사한다(`src/lib/ai-prompt.ts`의 `buildAiPrompt`·`buildApplyPrompt`). 선택은 localStorage(`ar.aiTarget`)에 기억한다.

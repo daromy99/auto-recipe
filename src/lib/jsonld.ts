@@ -81,3 +81,20 @@ export function webAppLd(tool: WebAppLdInput, path: string): Json {
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'KRW' },
   };
 }
+
+/**
+ * 화면의 자주 묻는 질문을 구조화 데이터로도 알린다. 검색 결과에 붙는 리치 결과는
+ * 정책에 따라 달라지지만, 본문과 같은 문답을 기계가 읽을 수 있는 형태로 함께 두는 편이 안전하다.
+ */
+export function faqLd(items: Array<{ q: string; a: string }>): Json | null {
+  if (!items.length) return null;
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: items.map((it) => ({
+      '@type': 'Question',
+      name: it.q,
+      acceptedAnswer: { '@type': 'Answer', text: it.a },
+    })),
+  };
+}

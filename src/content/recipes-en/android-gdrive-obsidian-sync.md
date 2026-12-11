@@ -1,13 +1,13 @@
 ---
-title: "Sync Obsidian notes between phone and PC for free (Android + Google Drive)"
-description: "How to keep an Obsidian vault the same on an Android phone and a PC through Google Drive, with backup and conflict tips. Menu names may vary by app version."
+title: "How to sync Obsidian for free with Google Drive (Android + PC)"
+description: "Sync Obsidian for free with Google Drive on an Android phone and a PC: back up first, pick a sync method, and avoid conflict copies."
 tools: [obsidian]
 level: setup
 goals: [docs-notes, zero-cost]
 reviewStatus: verified
 verifiedAt: 2026-12-05
 reviewApproved: true
-updatedAt: 2026-12-05
+updatedAt: 2026-12-12
 estimatedMinutes: 40
 prerequisites:
   - A Google account (free Drive storage)
@@ -26,10 +26,13 @@ track: beginner
 
 > 🔰 **New to this?** Obsidian notes are just text files in a folder. “Syncing” simply means keeping that folder the same on your PC and your phone. No coding. The most important step is a **backup before you start**. About 40 minutes.
 
+**Short answer:** yes, you can sync Obsidian with Google Drive for free. Obsidian notes are plain files, so the job is keeping one folder the same on the PC and the phone. Put the vault in Drive, let a folder-sync app on the phone follow it, and keep a backup before the first sync. Obsidian's own sync service is a paid alternative.
+
 | Way | Idea | Good | Watch out |
 | --- | --- | --- | --- |
 | A. Folder-sync app | Install an app on the phone that syncs a Drive folder with your vault folder | Nearly automatic once set up | Each app works differently; learn how it handles conflicts first |
 | B. Manual upload and download | Upload to Drive and download when needed | No extra app; simple | Easy to forget and overwrite |
+| C. Obsidian Sync (paid) | Obsidian's official sync service | Conflict handling and device settings are handled for you | Paid subscription; check current features and price on Obsidian's site |
 
 Rules for both:
 
@@ -86,3 +89,29 @@ Tip: for the `.obsidian` folder, sync only the notes at first and set up each de
 - Folder-sync apps range from free to paid, and terms change; check price, ads and permissions before installing.
 - For Obsidian’s own terms and its official sync pricing, see Obsidian’s website.
 - There is a time cost too: untangling conflicts and checking backups.
+
+## FAQ
+
+### Is syncing Obsidian with Google Drive free?
+
+Yes. Google Drive has free storage per account and text notes use very little of it. The folder-sync app you install on the phone may be free or paid, so check its price, ads and permissions first. Obsidian's official sync service is a separate paid option.
+
+### How do I sync Obsidian to Google Drive on Android?
+
+Keep the vault folder on the PC, put it in Google Drive, then point a folder-sync app on the phone at that Drive folder. Choose one “source of truth” device, test with a practice vault, and only then apply it to your real notes. The steps above walk through this in order.
+
+### Do I need to pay for Obsidian Sync to use Obsidian on two devices?
+
+No. Obsidian itself is free to use on your own devices, and Google Drive plus a folder-sync app covers basic two-device syncing. Obsidian Sync is worth comparing if you want the service to handle conflicts and settings for you and are fine paying for it.
+
+### What happens if I edit the same note on both devices?
+
+Depending on the app, you may get a duplicate “conflict” copy or one side may overwrite the other. That is why step 5 has you create a conflict on purpose in a practice vault. If copies appear, open both, merge by hand, confirm your backup, then delete the extras.
+
+### Does this guide work on an iPhone?
+
+This guide covers Android phones and a PC, because Android lets a folder-sync app watch a folder in the file system. On iPhone the file access model differs and app options change more often, so check the app's own iOS instructions rather than assuming the same steps.
+
+### How do I check that syncing actually worked?
+
+Write one line on the PC and look for it on the phone, then edit on the phone and confirm it comes back. To spot duplicates, search the vault folder for file names containing “conflict” or “copy”.
