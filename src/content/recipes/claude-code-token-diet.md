@@ -4,7 +4,8 @@ description: "CLAUDE.md를 짧게 줄이고, /context·/usage로 새는 지점�
 tools: [claude-code]
 level: setup
 goals: [ai-coding, zero-cost]
-reviewStatus: draft
+reviewStatus: verified
+verifiedAt: 2026-12-14
 updatedAt: 2026-12-14
 estimatedMinutes: 45
 prerequisites:

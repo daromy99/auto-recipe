@@ -4,7 +4,8 @@ description: "statusLine으로 모델·컨텍스트·5시간 한도를 상태줄
 tools: [claude-code, telegram]
 level: setup
 goals: [alerts, ai-coding]
-reviewStatus: draft
+reviewStatus: verified
+verifiedAt: 2026-12-14
 updatedAt: 2026-12-14
 estimatedMinutes: 30
 prerequisites:

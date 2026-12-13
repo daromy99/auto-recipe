@@ -4,7 +4,8 @@ description: "ccusage로 로컬 기록에서 5시간·주간 사용량을 읽어
 tools: [claude-code, codex]
 level: setup
 goals: [ai-coding]
-reviewStatus: draft
+reviewStatus: verified
+verifiedAt: 2026-12-14
 updatedAt: 2026-12-14
 estimatedMinutes: 40
 prerequisites:
