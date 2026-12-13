@@ -23,6 +23,7 @@ const ko = {
   'footer.privacy': '개인정보처리방침',
   'footer.terms': '이용약관·면책',
   'footer.operator': '운영:',
+  'footer.madeBy': '만든 곳: 도도넥스트',
   'footer.draftNote': 'AI가 작성한 초안 가이드에는 ‘초안(검수 중)’ 표시가 붙습니다.',
   'footer.disclaimer': '의 코드와 설정은 참고용입니다. 실행하기 전에 내용을 직접 읽어 보고, 실행 결과에 대한 책임은 사용자에게 있습니다.',
 
@@ -138,6 +139,7 @@ const en: Record<keyof typeof ko, string> = {
   'footer.privacy': 'Privacy policy',
   'footer.terms': 'Terms & disclaimer',
   'footer.operator': 'Operated by',
+  'footer.madeBy': 'Made by DODO NEXT',
   'footer.draftNote': 'Guides drafted with AI carry a “Draft (under review)” badge.',
   'footer.disclaimer': ' code and settings are for reference only. Read them before you run anything; you are responsible for the results.',
 
