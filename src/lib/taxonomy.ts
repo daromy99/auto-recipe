@@ -2,6 +2,7 @@
 
 export const TOOLS = [
   'claude-code',
+  'codex',
   'gemini',
   'obsidian',
   'github-actions',
@@ -30,6 +31,7 @@ export type Goal = (typeof GOALS)[number];
 
 export const TOOL_LABELS: Record<Tool, string> = {
   'claude-code': 'Claude Code',
+  codex: 'Codex CLI',
   gemini: 'Gemini',
   obsidian: 'Obsidian',
   'github-actions': 'GitHub Actions',
@@ -70,6 +72,7 @@ export const GOAL_LABELS: Record<Goal, string> = {
 // 영어 라벨 (영어 가이드 화면용).
 export const TOOL_LABELS_EN: Record<Tool, string> = {
   'claude-code': 'Claude Code',
+  codex: 'Codex CLI',
   gemini: 'Gemini',
   obsidian: 'Obsidian',
   'github-actions': 'GitHub Actions',

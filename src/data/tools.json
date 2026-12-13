@@ -6,6 +6,13 @@
     "url": "https://claude.com/product/claude-code",
     "isAffiliate": false
   },
+  "codex": {
+    "name": "Codex CLI",
+    "summary": "터미널에서 코드를 읽고 고치고 실행하는 OpenAI의 AI 코딩 에이전트",
+    "pricing": "무료 티어 있음",
+    "url": "https://developers.openai.com/codex",
+    "isAffiliate": false
+  },
   "gemini": {
     "name": "Gemini API",
     "summary": "Google AI Studio에서 키를 발급받아 쓰는 생성형 AI API",
