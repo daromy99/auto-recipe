@@ -13,6 +13,8 @@ prerequisites:
   - 터미널에서 claude 명령을 실행할 수 있는 환경
   - Context7 무료 계정(API 키 발급용, 권장)
 monthlyCost: "0원(무료 한도 내)"
+accessCost: paid
+accessNote: "Claude Code 구독 또는 Anthropic API 키가 필요하고, Context7 MCP 서버는 무료입니다."
 alwaysOnPc: false
 requiredAccounts: ["Claude 구독 또는 Anthropic API", "Context7(무료)"]
 featured: false
