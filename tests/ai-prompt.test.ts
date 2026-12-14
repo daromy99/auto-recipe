@@ -59,7 +59,7 @@ import { AI_TARGETS, TARGET_INFO, buildAllTargets, buildApplyPrompt, isAiTarget 
 describe('buildAiPrompt: 대상 앱별', () => {
   it('claude-code 는 Plan Mode, 채팅 앱은 쉬운 말·한 단계씩', () => {
     expect(buildAiPrompt(base, 'claude-code')).toContain('Plan Mode');
-    for (const t of ['claude-app', 'chatgpt', 'gemini'] as const) {
+    for (const t of ['claude-app', 'chatgpt', 'gemini', 'allai'] as const) {
       const p = buildAiPrompt(base, t);
       expect(p, t).not.toContain('Plan Mode');
       expect(p, t).toContain('한 단계씩');
@@ -75,10 +75,10 @@ describe('buildAiPrompt: 대상 앱별', () => {
     expect(p).toContain('- PC always on: not required');
     expect(p).not.toContain('레시피');
   });
-  it('네 대상 모두 만든다', () => {
+  it('모든 대상을 만든다', () => {
     const all = buildAllTargets((t) => buildAiPrompt(base, t));
     expect(Object.keys(all)).toEqual([...AI_TARGETS]);
-    expect(new Set(Object.values(all)).size).toBe(4);
+    expect(new Set(Object.values(all)).size).toBe(AI_TARGETS.length);
   });
   it('대상 정보: 언어별 라벨·안내가 있고 코드는 열기 주소가 없다', () => {
     for (const lang of ['ko', 'en'] as const) {
@@ -90,6 +90,8 @@ describe('buildAiPrompt: 대상 앱별', () => {
     expect(TARGET_INFO.ko['claude-code'].openUrl).toBeNull();
     expect(TARGET_INFO.ko.chatgpt.openUrl?.startsWith('https://')).toBe(true);
     expect(isAiTarget('gemini')).toBe(true);
+    expect(isAiTarget('allai')).toBe(true);
+    expect(TARGET_INFO.ko.allai.openUrl).toBe('https://ai4all.go.kr/');
     expect(isAiTarget('bard')).toBe(false);
   });
 });

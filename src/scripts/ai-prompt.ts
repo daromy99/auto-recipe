@@ -1,5 +1,6 @@
 // AiPromptButton 동작: 대상 AI 앱 선택(기억·페이지 안 동기화) + 선택한 앱용 지시문 복사.
 import { copyText } from './clipboard';
+import { buildShortPrompt, isAiTarget, type BlankField } from '../lib/ai-prompt';
 
 interface TargetCfg {
   label: string;
@@ -9,8 +10,19 @@ interface TargetCfg {
 }
 interface Config {
   lang: string;
+  short?: { title: string; fields: BlankField[] };
   targets: Record<string, TargetCfg>;
-  ui: { copy: string; copied: string; failed: string; okStatus: string; failStatus: string; open: string };
+  ui: {
+    copy: string;
+    copied: string;
+    failed: string;
+    okStatus: string;
+    failStatus: string;
+    open: string;
+    shortCopy: string;
+    shortCopied: string;
+    shortCount: string;
+  };
 }
 
 const STORE_KEY = 'ar.aiTarget';
@@ -50,6 +62,39 @@ function setup(root: HTMLElement): void {
   let current = radios.find((r) => r.checked)?.value ?? radios[0].value;
   let timer: number | undefined;
 
+  // 짧은 문장: 입력값은 화면 메모리에만 두고 저장·전송하지 않는다(개인정보).
+  const shortBox = root.querySelector<HTMLElement>('[data-aipb-short]');
+  const shortPreview = root.querySelector<HTMLElement>('[data-aipb-short-preview]');
+  const shortCount = root.querySelector<HTMLElement>('[data-aipb-short-count]');
+  const shortBtn = root.querySelector<HTMLButtonElement>('[data-aipb-short-copy]');
+  const shortStatus = root.querySelector<HTMLElement>('[data-aipb-short-status]');
+  const shortInputs = shortBox ? [...shortBox.querySelectorAll<HTMLInputElement>('input[data-aipb-field]')] : [];
+  const lang = cfg.lang === 'en' ? 'en' : 'ko';
+  const shortText = (): string => {
+    if (!cfg.short) return '';
+    const fills: Record<string, string> = {};
+    for (const inp of shortInputs) fills[inp.dataset.aipbField ?? ''] = inp.value;
+    const target = isAiTarget(current) ? current : 'claude-app';
+    return buildShortPrompt(cfg.short, target, lang, fills);
+  };
+  const renderShort = () => {
+    if (!shortPreview || !shortCount) return;
+    const text = shortText();
+    shortPreview.textContent = text;
+    shortCount.textContent = fill(cfg.ui.shortCount, { n: String(text.length) });
+  };
+  for (const inp of shortInputs) inp.addEventListener('input', renderShort);
+  let shortTimer: number | undefined;
+  shortBtn?.addEventListener('click', async () => {
+    const ok = await copyText(shortText());
+    if (shortStatus) shortStatus.textContent = ok ? '' : cfg.ui.failStatus;
+    shortBtn.textContent = ok ? cfg.ui.shortCopied : cfg.ui.failed;
+    window.clearTimeout(shortTimer);
+    shortTimer = window.setTimeout(() => {
+      shortBtn.textContent = cfg.ui.shortCopy;
+    }, 2500);
+  });
+
   const apply = (target: string, announce = false) => {
     const tc = cfg.targets[target];
     if (!tc) return;
@@ -66,6 +111,7 @@ function setup(root: HTMLElement): void {
       open.hidden = true;
     }
     if (!announce) status.textContent = '';
+    renderShort();
   };
 
   const saved = readSaved();

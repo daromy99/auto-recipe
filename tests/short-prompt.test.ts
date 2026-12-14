@@ -1,0 +1,82 @@
+import { readFileSync, readdirSync } from 'node:fs';
+import { describe, expect, it } from 'vitest';
+import { buildShortPrompt, extractBlanks } from '../src/lib/ai-prompt';
+
+const dir = 'src/content/recipes';
+const body = (f: string) => readFileSync(`${dir}/${f}`, 'utf-8').replace(/^---[\s\S]*?\n---\n/, '');
+
+describe('extractBlanks', () => {
+  it('실제 레시피에서 3~4개를 뽑고 label 을 정리한다', () => {
+    const b = extractBlanks(body('ai-message-reply-drafts.md'), 'ko');
+    expect(b.length).toBeGreaterThanOrEqual(3);
+    expect(b.length).toBeLessThanOrEqual(4);
+    expect(b[0].label).toBe('나와 상대의 관계');
+    expect(b[0].example).toBe('직장 선배 / 친구 / 처음 연락한 고객');
+  });
+  it('링크·이미지·빈 빈칸·중첩은 제외한다', () => {
+    const md = '[링크](https://x.test)\n![그림](a.png)\n빈칸: [ ]\n빈칸2: []\n중첩: [a [b] c]\n이름: [예: 홍길동]';
+    expect(extractBlanks(md, 'ko')).toEqual([{ label: '이름', example: '홍길동' }]);
+  });
+  it('label 정리: 목록 기호·굵게·번호·→, 비면 빈칸 N', () => {
+    const md = '- **받는 사람**: [한 줄]\n1. 주제 → [e.g. 여행]\n[그냥]';
+    const b = extractBlanks(md, 'ko');
+    expect(b.map((x) => x.label)).toEqual(['받는 사람', '주제', '빈칸 3']);
+    expect(b[1].example).toBe('여행');
+    expect(extractBlanks('[x]', 'en')[0].label).toBe('Blank 1');
+  });
+  it('중복 제거와 최대 8개', () => {
+    expect(extractBlanks('a: [1]\na: [2]', 'ko')).toHaveLength(1);
+    const many = Array.from({ length: 12 }, (_, i) => `항목${i}: [값]`).join('\n');
+    expect(extractBlanks(many, 'ko')).toHaveLength(8);
+  });
+  it('label 은 30자로 자른다', () => {
+    expect(extractBlanks(`${'가'.repeat(50)}: [x]`, 'ko')[0].label.length).toBeLessThanOrEqual(30);
+  });
+});
+
+describe('buildShortPrompt', () => {
+  const fields = [
+    { label: '나와 상대의 관계', example: '직장 선배' },
+    { label: '내가 전하고 싶은 말', example: '한두 줄' },
+    { label: '셋째', example: '' },
+  ];
+  const title = '어려운 메일·메시지 답장을 초안으로 쓰기 (Claude 앱·ChatGPT·Gemini)';
+  it('제목 끝 괄호를 떼고 채운 값을 최대 2개 넣는다', () => {
+    const p = buildShortPrompt({ title, fields }, 'allai', 'ko', {
+      '나와 상대의 관계': '직장 선배',
+      '내가 전하고 싶은 말': '다음 주는 어렵다고 정중히 거절',
+      셋째: '넣지 않음',
+    });
+    expect(p).toBe('「어려운 메일·메시지 답장을 초안으로 쓰기」를 도와줘. 내 상황: 나와 상대의 관계 직장 선배 / 내가 전하고 싶은 말 다음 주는 어렵다고 정중히 거절. 한 번에 하나씩, 쉬운 말로 알려 줘.');
+    expect(p).not.toContain('넣지 않음');
+  });
+  it('채운 값이 없어도 완성된 문장이고 코드펜스·URL 이 없다', () => {
+    const p = buildShortPrompt({ title, fields }, 'chatgpt', 'ko');
+    expect(p).not.toContain('내 상황');
+    expect(p).toContain('쉬운 말로 알려 줘.');
+    expect(p).not.toMatch(/```|https?:|①/);
+  });
+  it('값은 60자로 자르고 240자를 넘기지 않는다', () => {
+    const long = '가'.repeat(200);
+    const p = buildShortPrompt({ title: '나'.repeat(300), fields }, 'gemini', 'ko', { 나와상대: long, '나와 상대의 관계': long });
+    expect(p.length).toBeLessThanOrEqual(240);
+    const q = buildShortPrompt({ title: '제목', fields }, 'gemini', 'ko', { '나와 상대의 관계': long });
+    expect(q).toContain('가'.repeat(60));
+    expect(q).not.toContain('가'.repeat(61));
+  });
+  it('en 도 같은 구조', () => {
+    const p = buildShortPrompt({ title: 'Reply drafts (Claude app)', fields: [{ label: 'Who', example: '' }] }, 'allai', 'en', { Who: 'my boss' });
+    expect(p).toBe('Help me with “Reply drafts”. My situation: Who my boss. One step at a time, in plain words.');
+  });
+  it('입문 가이드 본문으로도 240자 이하(회귀 방지)', () => {
+    const files = readdirSync(dir).filter((f) => /^ai-.*\.md$/.test(f));
+    expect(files.length).toBeGreaterThanOrEqual(3);
+    for (const f of files) {
+      const fs = extractBlanks(body(f), 'ko');
+      const fills = Object.fromEntries(fs.map((x) => [x.label, '가'.repeat(60)]));
+      const title = /^title:\s*(.+)$/m.exec(readFileSync(`${dir}/${f}`, 'utf-8'))?.[1].replace(/^["']|["']$/g, '') ?? f;
+      const p = buildShortPrompt({ title, fields: fs }, 'allai', 'ko', fills);
+      expect(p.length, f).toBeLessThanOrEqual(240);
+    }
+  });
+});

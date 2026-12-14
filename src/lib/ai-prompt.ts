@@ -2,7 +2,7 @@
 // 대상 AI 앱(Claude 앱 / Claude Code / ChatGPT / Gemini)마다 말투와 안내가 달라진다.
 import type { Lang } from '../i18n';
 
-export const AI_TARGETS = ['claude-app', 'claude-code', 'chatgpt', 'gemini'] as const;
+export const AI_TARGETS = ['claude-app', 'chatgpt', 'gemini', 'allai', 'claude-code'] as const;
 export type AiTarget = (typeof AI_TARGETS)[number];
 export const DEFAULT_TARGET: AiTarget = 'claude-code';
 
@@ -36,6 +36,11 @@ export const TARGET_INFO: Record<Lang, Record<AiTarget, TargetInfo>> = {
       where: 'Gemini 새 대화창에 붙여넣으세요. 계속 쓰려면 Gemini의 스킬(예전 이름 Gem)에 지침으로 넣어 둘 수 있어요. 메뉴 이름은 업데이트로 바뀔 수 있습니다.',
       openUrl: 'https://gemini.google.com/app',
     },
+    allai: {
+      label: '모두의 AI',
+      where: '카카오톡에서 ‘톡톡박사’를 찾아 대화창에 붙여넣으세요. 전화·문자로는 ‘에이닷올’, TV·다음에서는 ‘이음큐브’로도 부를 수 있어요. 프로젝트·스킬 같은 설정 없이 대화창에 붙여넣기만 하면 됩니다.',
+      openUrl: 'https://ai4all.go.kr/',
+    },
   },
   en: {
     'claude-app': {
@@ -57,6 +62,11 @@ export const TARGET_INFO: Record<Lang, Record<AiTarget, TargetInfo>> = {
       label: 'Gemini',
       where: 'Paste it into a new Gemini chat. To keep it, add it as the instructions of a Gemini skill (formerly Gems). Menu names may change with updates.',
       openUrl: 'https://gemini.google.com/app',
+    },
+    allai: {
+      label: 'Modu AI (모두의 AI)',
+      where: 'Paste it into ‘톡톡박사’ (search it in KakaoTalk). You can also call ‘에이닷올’ by phone or text and ‘이음큐브’ on TV and Daum. There is no project or skill to set up — just paste it into the chat.',
+      openUrl: 'https://ai4all.go.kr/',
     },
   },
 };
@@ -93,12 +103,14 @@ const FORMAT_LINE: Record<Lang, Record<AiTarget, string>> = {
     'claude-code': '- 파일은 작업 폴더에 직접 만들고, 무엇을 만들었는지 목록으로 알려 줘.',
     chatgpt: '- 코드나 파일 내용은 한 덩어리 코드 블록으로 줘서 내가 한 번에 복사할 수 있게 해 줘.',
     gemini: '- 코드나 파일 내용은 한 덩어리 코드 블록으로 주고, 필요하면 Canvas를 써도 좋아.',
+    allai: '- 코드나 긴 글은 한 덩어리로 줘서 내가 복사할 수 있게 해 줘.',
   },
   en: {
     'claude-app': '- When you make files or code, give them as an artifact or a code block so I can copy or download them right away.',
     'claude-code': '- Create files directly in the working folder and list what you made.',
     chatgpt: '- Give code or file contents as one code block so I can copy it in one go.',
     gemini: '- Give code or file contents as one code block; feel free to use Canvas if it helps.',
+    allai: '- Give code or long text in one piece so I can copy it.',
   },
 };
 
@@ -185,7 +197,7 @@ function buildEn(i: AiPromptInput, target: AiTarget): string {
   return lines.join('\n');
 }
 
-/** 네 가지 대상 모두의 지시문을 한 번에 만든다. */
+/** 모든 대상의 지시문을 한 번에 만든다. */
 export function buildAllTargets(make: (target: AiTarget) => string): Record<AiTarget, string> {
   return Object.fromEntries(AI_TARGETS.map((t) => [t, make(t)])) as Record<AiTarget, string>;
 }
@@ -211,12 +223,14 @@ const EDIT_OUTPUT: Record<Lang, Record<AiTarget, string>> = {
     'claude-code': '현재 폴더에 파일로 직접 저장하고, 저장한 파일 이름을 알려 줘.',
     chatgpt: '결과는 완성된 코드 한 덩어리로 줘. 캔버스를 쓸 수 있으면 캔버스에 만들어 줘.',
     gemini: '결과는 완성된 코드 한 덩어리로 줘. Canvas를 쓸 수 있으면 Canvas에 만들어 줘.',
+    allai: '결과는 완성된 코드 한 덩어리로 줘. 앱에 파일로 저장할 수 없으면 그대로 복사할 수 있게 해 줘.',
   },
   en: {
     'claude-app': 'Give me the result as a single HTML file I can download (an artifact or one code block).',
     'claude-code': 'Save the result as a file in the current folder and tell me the file name.',
     chatgpt: 'Give me the finished code in one block. If you can use canvas, build it there.',
     gemini: 'Give me the finished code in one block. If you can use Canvas, build it there.',
+    allai: 'Give me the finished code in one block. If you cannot save it as a file, make it easy to copy as it is.',
   },
 };
 
@@ -226,12 +240,14 @@ const ADOPT_OUTPUT: Record<Lang, Record<AiTarget, string>> = {
     'claude-code': '현재 프로젝트 폴더의 CLAUDE.md에 아래 지침을 저장해 줘. 이미 파일이 있으면 기존 내용은 지우지 말고 끝에 덧붙이고, 저장하기 전에 바뀌는 내용을 보여 준 뒤 내 확인을 받아.',
     chatgpt: '지금부터 이 대화에서 아래 지침을 따라 줘. 맞춤 설정(Custom instructions)에 넣기 좋게 짧게 줄인 버전도 마지막에 만들어 줘.',
     gemini: '지금부터 이 대화에서 아래 지침을 따라 줘. Gemini 스킬의 지침 칸에 넣기 좋게 짧게 줄인 버전도 마지막에 만들어 줘.',
+    allai: '지금부터 이 대화에서 아래 지침을 따라 줘. 대화가 길어지면 새 대화를 열어 아래 지침을 한 번 더 붙여넣으면 돼.',
   },
   en: {
     'claude-app': 'From now on, follow the instructions below in this chat. Also tell me in one line where to save them so they stick (for example, a Project’s instructions).',
     'claude-code': 'Save the instructions below into CLAUDE.md in the current project folder. If the file already exists, do not delete what is there; append instead, and show me what will change and get my OK before saving.',
     chatgpt: 'From now on, follow the instructions below in this chat. At the end, also write a shorter version that fits in Custom instructions.',
     gemini: 'From now on, follow the instructions below in this chat. At the end, also write a shorter version that fits in a Gemini skill’s instruction box.',
+    allai: 'From now on, follow the instructions below in this chat. If the chat gets long, open a new chat and paste the instructions below once more.',
   },
 };
 
@@ -262,4 +278,95 @@ export function buildApplyPrompt(i: ApplyPromptInput): string {
   }
   lines.push('', `--- ${i.payloadLabel} ${en ? 'start' : '시작'} ---`, i.payload.trim(), `--- ${i.payloadLabel} ${en ? 'end' : '끝'} ---`, '');
   return lines.join('\n');
+}
+
+// ───────────── 빈칸 추출 + 짧은 문장 ─────────────
+
+export interface BlankField {
+  label: string;
+  example: string;
+}
+export interface ShortPromptInput {
+  title: string;
+  fields: BlankField[];
+}
+
+const MAX_BLANKS = 8;
+const MAX_LABEL = 30;
+const MAX_VALUE = 60;
+const SHORT_LIMIT = 240;
+const SHORT_CUT = 200;
+
+function cleanLabel(before: string): string {
+  let t = before.replace(/`/g, '').replace(/\*\*/g, '');
+  t = t.replace(/^\s*(?:#+\s*|[-*+]\s+|\d+[.)]\s*)+/, '');
+  const cut = Math.max(t.lastIndexOf(':'), t.lastIndexOf('：'), t.lastIndexOf('→'));
+  if (cut >= 0) t = t.slice(0, cut);
+  return t.trim().slice(0, MAX_LABEL).trim();
+}
+
+/** 본문에서 `[ ... ]` 빈칸을 찾는다. 링크·이미지·빈 대괄호·중첩은 제외한다. */
+export function extractBlanks(body: string, lang: Lang): BlankField[] {
+  const out: BlankField[] = [];
+  const seen = new Set<string>();
+  let n = 0;
+  for (const line of body.split('\n')) {
+    let i = 0;
+    while (i < line.length) {
+      if (line[i] !== '[') {
+        i++;
+        continue;
+      }
+      // 짝이 되는 ] 를 찾는다(깊이 계산). 안에 또 [ 가 있으면 중첩이라 통째로 건너뛴다.
+      let depth = 0;
+      let nested = false;
+      let j = i;
+      for (; j < line.length; j++) {
+        if (line[j] === '[') {
+          depth++;
+          if (depth > 1) nested = true;
+        } else if (line[j] === ']' && --depth === 0) break;
+      }
+      if (j >= line.length) break; // 닫히지 않은 대괄호
+      const inner = line.slice(i + 1, j);
+      const isLink = line[j + 1] === '(' || line[j + 1] === '[';
+      const isImage = i > 0 && line[i - 1] === '!';
+      const start = i;
+      i = j + 1;
+      if (nested || isLink || isImage || inner.trim() === '') continue;
+      n++;
+      const label = cleanLabel(line.slice(0, start)) || (lang === 'en' ? `Blank ${n}` : `빈칸 ${n}`);
+      if (seen.has(label)) continue;
+      seen.add(label);
+      out.push({ label, example: inner.replace(/^\s*(?:예시|예|e\.g\.)\s*[:：]?\s*/i, '').trim() });
+      if (out.length >= MAX_BLANKS) return out;
+    }
+  }
+  return out;
+}
+
+const stripTrailingParen = (title: string) => title.replace(/\s*[(（][^()（）]*[)）]\s*$/, '').trim();
+
+/**
+ * 빈칸을 채운 1~2문장짜리 짧은 문장. 카톡·문자 같은 짧은 입력창용이다.
+ * 240자 이하를 보장한다(넘으면 값 → 상황 문장 순으로 줄이고, 그래도 넘으면 200자에서 …).
+ */
+export function buildShortPrompt(i: ShortPromptInput, _target: AiTarget, lang: Lang, fills: Record<string, string> = {}): string {
+  const en = lang === 'en';
+  const title = stripTrailingParen(i.title);
+  const filled = i.fields
+    .map((f) => ({ label: f.label, value: (fills[f.label] ?? '').replace(/\s+/g, ' ').trim().slice(0, MAX_VALUE) }))
+    .filter((f) => f.value !== '');
+  const make = (count: number) => {
+    const head = en ? `Help me with “${title}”.` : `「${title}」를 도와줘.`;
+    const used = filled.slice(0, count);
+    const situation = used.length > 0 ? `${en ? ' My situation: ' : ' 내 상황: '}${used.map((f) => `${f.label} ${f.value}`).join(' / ')}.` : '';
+    const tail = en ? ' One step at a time, in plain words.' : ' 한 번에 하나씩, 쉬운 말로 알려 줘.';
+    return head + situation + tail;
+  };
+  for (const count of [2, 1, 0]) {
+    const s = make(count);
+    if (s.length <= SHORT_LIMIT) return s;
+  }
+  return `${make(0).slice(0, SHORT_CUT - 1).trimEnd()}…`;
 }
