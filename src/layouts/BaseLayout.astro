@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import Header from '../components/Header.astro';
+import FreeStrip from '../components/FreeStrip.astro';
 import Footer from '../components/Footer.astro';
 import { websiteLd } from '../lib/jsonld';
 import { ADSENSE_CLIENT, CF_ANALYTICS_TOKEN, IS_PRODUCTION, SITE_DESCRIPTION, SITE_DESCRIPTION_EN, SITE_TAGLINE, SITE_TAGLINE_EN, absoluteUrl, siteName } from '../lib/site';
@@ -101,6 +102,7 @@ const ldItems = [websiteLd(lang), ...jsonLd].filter(Boolean);
   <body class="min-h-screen flex flex-col">
     <a class="skip-link" href="#main">{lang === 'en' ? 'Skip to content' : '본문 바로가기'}</a>
     <Header lang={lang} path={path} switchHref={switchHref} />
+    <FreeStrip lang={lang} />
     <div id="main" class="flex-1" tabindex="-1">
       <slot />
     </div>

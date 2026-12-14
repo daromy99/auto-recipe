@@ -1,20 +1,35 @@
 ---
 import { t } from '../i18n/ui';
 import type { Lang } from '../i18n';
+import CostBadge from './CostBadge.astro';
+import { accessForRecipe, type AccessTier } from '../lib/access';
+import type { Tool } from '../lib/taxonomy';
 
 interface Props {
   monthlyCost: string;
   alwaysOnPc: boolean;
   requiredAccounts: string[];
+  tools: Tool[];
+  /** frontmatter 의 accessCost (없으면 도구로 유추) */
+  accessCost?: AccessTier;
   lang?: Lang;
 }
-const { monthlyCost, alwaysOnPc, requiredAccounts, lang = 'ko' } = Astro.props;
+const { monthlyCost, alwaysOnPc, requiredAccounts, tools, accessCost, lang = 'ko' } = Astro.props;
+const access = accessForRecipe({ tools, accessCost });
 ---
 
 <dl class="spec-strip" aria-label={t(lang, 'spec.aria')}>
   <div class="spec-strip__item">
+    <dt>{t(lang, 'spec.view')}</dt>
+    <dd>{t(lang, 'spec.viewValue')}</dd>
+  </div>
+  <div class="spec-strip__item">
     <dt>{t(lang, 'spec.cost')}</dt>
     <dd>{monthlyCost}</dd>
+  </div>
+  <div class="spec-strip__item">
+    <dt>{t(lang, 'spec.run')}</dt>
+    <dd><CostBadge tier={access.tier} lang={lang} /></dd>
   </div>
   <div class="spec-strip__item">
     <dt>{t(lang, 'spec.pc')}</dt>

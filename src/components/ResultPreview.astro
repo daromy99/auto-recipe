@@ -1,0 +1,101 @@
+---
+// 레시피 결과물 미리보기. 표·캘린더·알림·초안 네 형태를 실제 화면처럼 작게 그린다.
+// 예시 데이터는 src/data/result-previews.ts 한 곳에서 온다.
+import { t } from '../i18n/ui';
+import type { Lang } from '../i18n';
+import { previewContent, type PreviewSpec } from '../data/result-previews';
+
+interface Props {
+  preview: PreviewSpec;
+  lang?: Lang;
+  /** 캡션(무엇이 나오는지 한 줄)을 카드 안에 함께 보여 줄지 */
+  showCaption?: boolean;
+}
+const { preview, lang = 'ko', showCaption = true } = Astro.props;
+const { content } = previewContent(preview, lang);
+const kind = preview.kind;
+---
+
+<figure class="result-preview" data-kind={kind}>
+  <div class="result-frame">
+    <div class="result-frame__bar">
+      <span class="result-frame__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span class="result-frame__title">{content.title}</span>
+      <span class="result-frame__label">{t(lang, 'preview.label')}</span>
+    </div>
+
+    <div class="result-body">
+      {
+        kind === 'table' && content.table && (
+          <table class="result-table">
+            <thead>
+              <tr>{content.table.columns.map((c) => <th scope="col">{c}</th>)}</tr>
+            </thead>
+            <tbody>
+              {content.table.rows.map((row) => (
+                <tr>
+                  {row.map((cell, i) => (
+                    <td class:list={[i === 0 && 'result-table__lead', cell.startsWith('+') && 'result-table__plus']}>{cell}</td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        )
+      }
+
+      {
+        kind === 'table' && content.table?.footer && <p class="result-footer">{content.table.footer}</p>
+      }
+
+      {
+        kind === 'calendar' && content.calendar && (
+          <div class="result-cal" style={`--cols:${content.calendar.dow.length}`}>
+            {content.calendar.dow.map((d) => (
+              <span class="result-cal__dow">{d}</span>
+            ))}
+            {content.calendar.cells.map((cell) => (
+              <div class="result-cal__cell">
+                {cell.map((item) => (
+                  <span class="result-cal__item">{item}</span>
+                ))}
+              </div>
+            ))}
+          </div>
+        )
+      }
+
+      {
+        kind === 'alert' && content.alert && (
+          <div class="result-alert">
+            <p class="result-alert__sender">{content.alert.sender}</p>
+            {content.alert.items.map((item) => (
+              <div class="result-alert__bubble">
+                <p class="result-alert__meta">{item.time}</p>
+                <p class="result-alert__title">{item.title}</p>
+                {item.body.map((line) => (
+                  <p class="result-alert__line">{line}</p>
+                ))}
+              </div>
+            ))}
+          </div>
+        )
+      }
+
+      {
+        kind === 'draft' && content.draft && (
+          <ul class="result-drafts">
+            {content.draft.items.map((item) => (
+              <li class="result-draft">
+                <span class="result-draft__label">{item.label}</span>
+                <p class="result-draft__text">{item.text}</p>
+              </li>
+            ))}
+          </ul>
+        )
+      }
+    </div>
+  </div>
+
+  {showCaption && <figcaption class="result-caption">{content.caption}</figcaption>}
+</figure>
