@@ -490,6 +490,7 @@ dl.facts dd {
   font-size: 0.75rem;
   font-weight: 700;
   color: var(--color-muted);
+  white-space: nowrap;
 }
 .spec-strip dd {
   font-weight: 700;
@@ -928,4 +929,366 @@ dl.facts dd {
 }
 .step-list li {
   margin: 0.3rem 0;
+}
+
+/* ---------- 무료 표기 스트립 (전 페이지) ---------- */
+.free-strip {
+  border-bottom: 1px solid var(--color-brand-100);
+  background: var(--color-brand-50);
+  color: #0b4a45;
+  font-size: 0.82rem;
+}
+.free-strip__inner {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding-block: 0.35rem;
+}
+.free-strip__label {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.05rem;
+  height: 1.05rem;
+  border-radius: 50%;
+  background: #0f766e;
+  color: #fff;
+  font-size: 0.68rem;
+  font-weight: 900;
+  line-height: 1;
+}
+.free-strip__text {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-weight: 600;
+  line-height: 1.35;
+}
+.free-strip__link {
+  flex: none;
+  font-weight: 700;
+  color: #0b4a45;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+@media (max-width: 480px) {
+  .free-strip {
+    font-size: 0.74rem;
+  }
+  .free-strip__text {
+    font-weight: 500;
+  }
+}
+
+/* ---------- 비용 등급 배지 ---------- */
+.cost-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.05rem 0.5rem;
+  border-radius: 999px;
+  border: 1px solid;
+  font-size: 0.76rem;
+  font-weight: 800;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+.cost-badge--lg {
+  font-size: 0.9rem;
+  padding: 0.15rem 0.7rem;
+}
+.cost-badge[data-tier='free'] {
+  background: #e7f7ef;
+  border-color: #a8dfc2;
+  color: #0b5a2b;
+}
+.cost-badge[data-tier='paid'] {
+  background: #fff9e6;
+  border-color: #f1d28a;
+  color: #6b4e00;
+}
+/* "열람·복사 무료"는 등급과 헷갈리지 않게 중립색으로 둔다. */
+.cost-badge--view {
+  background: #f8fafc;
+  border-color: #dbe3ea;
+  color: #475569;
+}
+
+/* ---------- 상세 비용 안내 ---------- */
+.cost-notice {
+  margin-top: 1rem;
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--color-line);
+  border-radius: 0.75rem;
+  background: #fff;
+}
+.cost-notice__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+}
+.cost-notice__title {
+  font-size: 0.98rem;
+  font-weight: 800;
+  margin-right: 0.15rem;
+}
+.cost-notice__line {
+  margin-top: 0.45rem;
+  font-size: 0.9rem;
+  color: #34414d;
+  line-height: 1.5;
+}
+.cost-notice__tools {
+  margin-top: 0.3rem;
+  font-size: 0.85rem;
+  color: #34414d;
+  line-height: 1.5;
+}
+.cost-notice__tools strong {
+  color: var(--color-muted);
+  font-size: 0.8rem;
+  margin-right: 0.15rem;
+}
+.cost-notice__foot {
+  margin-top: 0.55rem;
+  padding-top: 0.5rem;
+  border-top: 1px dashed var(--color-line);
+  font-size: 0.78rem;
+  color: var(--color-muted);
+  line-height: 1.45;
+}
+
+/* ---------- 결과물 미리보기 ---------- */
+.result-preview {
+  margin: 0;
+  padding: 0.75rem;
+  border: 1px solid var(--color-line);
+  border-radius: 1rem;
+  background: #fff;
+}
+.result-preview[data-kind='table'] {
+  border-top: 3px solid #0f766e;
+}
+.result-preview[data-kind='calendar'] {
+  border-top: 3px solid #1d4ed8;
+}
+.result-preview[data-kind='alert'] {
+  border-top: 3px solid #9a3412;
+}
+.result-preview[data-kind='draft'] {
+  border-top: 3px solid #7c3aed;
+}
+.result-frame {
+  overflow: hidden;
+  border: 1px solid #e3e8ee;
+  border-radius: 0.7rem;
+  background: #fbfcfd;
+  box-shadow: 0 4px 14px rgb(15 23 42 / 0.06);
+}
+.result-frame__bar {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.35rem 0.55rem;
+  border-bottom: 1px solid #e3e8ee;
+  background: #f1f5f9;
+}
+.result-frame__dots {
+  display: flex;
+  gap: 3px;
+}
+.result-frame__dots i {
+  display: block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #cbd5e1;
+}
+.result-frame__title {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: #475569;
+}
+.result-frame__label {
+  flex: none;
+  font-size: 0.62rem;
+  font-weight: 700;
+  color: #64748b;
+  border: 1px solid #dbe3ea;
+  border-radius: 999px;
+  padding: 0 0.35rem;
+  background: #fff;
+}
+.result-body {
+  padding: 0.55rem 0.6rem 0.65rem;
+}
+.result-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.72rem;
+  table-layout: fixed;
+}
+.result-table th {
+  padding: 0.25rem 0.3rem;
+  text-align: left;
+  font-size: 0.64rem;
+  font-weight: 800;
+  color: #64748b;
+  border-bottom: 1px solid #e2e8f0;
+  background: #f8fafc;
+}
+.result-table td {
+  padding: 0.3rem;
+  border-bottom: 1px solid #eef2f6;
+  color: #1f2937;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.result-table th:first-child,
+.result-table td:first-child {
+  width: 3.1rem;
+}
+.result-table th:last-child,
+.result-table td:last-child {
+  width: 5.8rem;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.result-table__lead {
+  color: #64748b;
+}
+.result-table__plus {
+  color: #0b5a2b;
+  font-weight: 700;
+}
+.result-footer {
+  margin-top: 0.45rem;
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: #0b4a45;
+}
+.result-cal {
+  display: grid;
+  grid-template-columns: repeat(var(--cols, 7), minmax(0, 1fr));
+  gap: 3px;
+  font-size: 0.6rem;
+}
+.result-cal__dow {
+  padding-bottom: 0.15rem;
+  text-align: center;
+  font-weight: 800;
+  color: #64748b;
+}
+.result-cal__cell {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-height: 2.6rem;
+  padding: 0.15rem;
+  border: 1px solid #eef2f6;
+  border-radius: 0.3rem;
+  background: #fff;
+}
+.result-cal__item {
+  display: block;
+  padding: 0.1rem 0.2rem;
+  border-radius: 0.25rem;
+  background: #e8effc;
+  color: #1e3a8a;
+  font-weight: 700;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+.result-alert {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+.result-alert__sender {
+  font-size: 0.62rem;
+  font-weight: 800;
+  color: #64748b;
+}
+.result-alert__bubble {
+  padding: 0.4rem 0.5rem;
+  border-radius: 0.55rem 0.55rem 0.55rem 0.15rem;
+  background: #eef7f6;
+  border: 1px solid #cfe9e4;
+}
+.result-alert__meta {
+  font-size: 0.58rem;
+  font-weight: 700;
+  color: #64748b;
+}
+.result-alert__title {
+  margin-top: 0.1rem;
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: #0b4a45;
+}
+.result-alert__line {
+  font-size: 0.66rem;
+  color: #334155;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+.result-drafts {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.result-draft {
+  padding: 0.4rem 0.5rem;
+  border: 1px solid #e9e2fb;
+  border-radius: 0.5rem;
+  background: #faf7ff;
+}
+.result-draft__label {
+  display: inline-block;
+  margin-bottom: 0.15rem;
+  padding: 0 0.35rem;
+  border-radius: 999px;
+  background: #ede9fe;
+  color: #5b21b6;
+  font-size: 0.6rem;
+  font-weight: 800;
+}
+.result-draft__text {
+  font-size: 0.68rem;
+  color: #334155;
+  line-height: 1.4;
+}
+.result-caption {
+  margin-top: 0.5rem;
+  font-size: 0.82rem;
+  color: var(--color-muted);
+  line-height: 1.4;
+}
+.result-grid {
+  display: grid;
+  gap: 0.85rem;
+  grid-template-columns: 1fr;
+  align-items: start;
+}
+@media (min-width: 900px) {
+  /* 가운데(캘린더)를 조금 넓게 둬서 요일 칸 안의 글자가 한 줄에 들어가게 한다. */
+  .result-grid {
+    grid-template-columns: 1fr 1.3fr 1fr;
+  }
+}
+.result-link {
+  display: inline-block;
+  margin-top: 0.5rem;
+  font-size: 0.82rem;
+  font-weight: 700;
+  line-height: 1.4;
 }

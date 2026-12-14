@@ -44,7 +44,10 @@ Astro 7 정적 사이트(Cloudflare Workers Static Assets) + `/api/*` 전용 Wor
 
 ## 레시피 frontmatter 규칙
 - 위치 `src/content/recipes/<slug>.md`(영어 입문 가이드는 `src/content/recipes-en/<slug>.md`). **slug = 파일명 = ASCII 고정**(제목이 바뀌어도 URL 유지).
-- frontmatter는 **flat YAML**(중첩 객체 없음): title, description(≤160자), tools[], level, goals[], reviewStatus, verifiedAt?, **reviewApproved?**(운영자 승격 승인, boolean), updatedAt, estimatedMinutes?, prerequisites[], **monthlyCost**(문자열, ≤20자, ⑦ 비용 섹션과 일치), **alwaysOnPc**(boolean, 자동화가 돌려면 PC를 24시간 켜 둬야 하는지), **requiredAccounts**(문자열 배열, 1개 이상), featured, **track**(`beginner`|`dev`, 생략 시 dev). `affiliates` 필드는 없다.
+- frontmatter는 **flat YAML**(중첩 객체 없음): title, description(≤160자), tools[], level, goals[], reviewStatus, verifiedAt?, **reviewApproved?**(운영자 승격 승인, boolean), updatedAt, estimatedMinutes?, prerequisites[], **monthlyCost**(문자열, ≤20자, ⑦ 비용 섹션과 일치), **accessCost**?(`free`|`paid`, 실행 비용 등급 예외), **accessNote**?(≤120자, 그 레시피만의 비용 예외 설명), **alwaysOnPc**(boolean, 자동화가 돌려면 PC를 24시간 켜 둬야 하는지), **requiredAccounts**(문자열 배열, 1개 이상), featured, **track**(`beginner`|`dev`, 생략 시 dev). `affiliates` 필드는 없다.
+- 실행 비용 등급(`free`|`paid`)은 `src/lib/access.ts`가 `src/data/tools.json`의 `pricing`으로 정한다. 유료 도구가 섞여 있어도 실제로는 무료 티어로 돌아가는 레시피처럼 유추가 틀리는 경우에만 frontmatter `accessCost`로 덮는다. 카드·목록·상세의 배지와 상세 '비용 안내'가 모두 이 함수를 쓴다(`tests/access.test.ts`).
+- 레시피 '결과물 미리보기'(표·캘린더·알림·초안)는 `src/data/result-previews.ts`가 단일 소스다. 키는 레시피 slug(파일명)이고, 영어 콘텐츠는 영어 가이드가 있을 때만 넣는다(`tests/result-preview.test.ts`가 슬러그·모양을 검사). 화면은 `src/components/ResultPreview.astro`, 홈은 `homePreviews()`가 고른 3개를 쓴다.
+- 사이트 전체 무료 표기는 `src/components/FreeStrip.astro`(모든 페이지 머리말 아래)와 `src/components/CostNotice.astro`(상세 상단)가 맡는다. 문구는 `src/i18n/ui.ts`의 `cost.*`·`preview.*`키만 쓴다.
 - title은 **"결과 중심 앞 20자 + (도구명)"** 규칙을 따른다(예: `설계부터 테스트까지 MVP 한 번에 (Claude Code Plan Mode)`).
 - taxonomy 값은 `src/lib/taxonomy.ts`의 enum만 사용(tools: claude-code, gemini, obsidian, github-actions, cloudflare, public-data, context7, playwright, python, telegram, youtube, notion, gmail, apps-script, search-console, macrodroid / level: copy10, setup, pipeline / goals: website, docs-notes, collect-summarize, zero-cost, ai-coding, alerts, content, daily-life). 도구 id를 추가하면 `tools.json`에도 같은 키로 공식 URL을 넣는다. 잠정이며 `npm run content:report` 집계 후 확정.
 - 본문 고정 섹션: ① 한눈에 요약 ② 준비물 ③ 폴더 구조 ④ 복붙 설정 파일 ⑤ 단계 ⑥ 자주 나는 에러·해결 ⑦ 비용.

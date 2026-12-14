@@ -13,6 +13,8 @@ prerequisites:
   - Claude Code가 설치되어 있고 로그인된 상태
   - "로컬에서 띄울 수 있는 웹 프로젝트 (예: http://localhost:4321)"
 monthlyCost: "0원(MCP 서버 무료)"
+accessCost: paid
+accessNote: "Claude Code 구독 또는 Anthropic API 키가 필요하고, Playwright MCP 서버는 무료입니다."
 alwaysOnPc: false
 requiredAccounts: ["Claude 구독 또는 Anthropic API"]
 featured: false

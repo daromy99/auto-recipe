@@ -1,0 +1,16 @@
+---
+// 레시피 실행 비용 등급 배지. 값은 src/lib/access.ts 가 정한다.
+import { t } from '../i18n/ui';
+import type { Lang } from '../i18n';
+import { accessTierLabelKey, type AccessTier } from '../lib/access';
+
+interface Props {
+  tier: AccessTier;
+  lang?: Lang;
+  /** true 면 카드보다 큰 글씨 (상세 상단) */
+  large?: boolean;
+}
+const { tier, lang = 'ko', large = false } = Astro.props;
+---
+
+<span class:list={['cost-badge', large && 'cost-badge--lg']} data-tier={tier}>{t(lang, accessTierLabelKey(tier))}</span>

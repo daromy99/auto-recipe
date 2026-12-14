@@ -13,6 +13,8 @@ prerequisites:
   - Node.js 18 이상과 npx
   - Codex까지 함께 보려면 ChatGPT 로그인 상태의 codex CLI (선택)
 monthlyCost: "무료(로컬 실행)"
+accessCost: paid
+accessNote: "이미 쓰고 있는 Claude Code·Codex 기록을 읽기만 하므로 추가 결제는 없습니다(도구 구독은 별도)."
 alwaysOnPc: false
 requiredAccounts: ["Claude", "ChatGPT"]
 featured: false

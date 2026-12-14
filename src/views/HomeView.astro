@@ -1,7 +1,10 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import RecipeCard from '../components/RecipeCard.astro';
+import ResultPreview from '../components/ResultPreview.astro';
 import { loadRecipes, loadGuidesEn, pickFeatured } from '../lib/recipes';
+import { recipePath } from '../lib/routes';
+import { homePreviews } from '../data/result-previews';
 import { FREE_TOOLS } from '../data/free-tools';
 import { TARGET_INFO, AI_TARGETS } from '../lib/ai-prompt';
 import { localePath, type Lang } from '../i18n';
@@ -15,7 +18,19 @@ const { lang } = Astro.props;
 const ko = lang === 'ko';
 const guidesAll = ko ? await loadRecipes('beginner') : await loadGuidesEn();
 const guides = pickFeatured<(typeof guidesAll)[number]>(guidesAll, 5);
-const devCount = (await loadRecipes('dev')).length;
+const allKo = await loadRecipes();
+const devCount = allKo.filter((r) => r.data.track === 'dev').length;
+// 결과물 미리보기: 데이터에 등록된 슬러그를 실제 레시피와 이어 링크한다.
+// 본문·제목은 한국어 원문이 기준이고, 영어 화면은 영어 가이드의 제목·주소를 쓴다.
+const enGuides = ko ? [] : guidesAll;
+const previews = homePreviews(lang).flatMap((spec) => {
+  const enEntry = enGuides.find((g) => g.id === spec.slug);
+  if (enEntry) {
+    return [{ spec, title: enEntry.data.title, href: recipePath(enEntry.id, enEntry.data.track, 'en') }];
+  }
+  const recipe = allKo.find((r) => r.id === spec.slug);
+  return recipe ? [{ spec, title: recipe.data.title, href: recipePath(recipe.id, recipe.data.track, lang) }] : [];
+});
 const L = (p: string) => localePath(lang, p);
 ---
 
@@ -33,6 +48,10 @@ const L = (p: string) => localePath(lang, p);
         <p class="text-sm font-bold text-brand-700">{t(lang, 'home.eyebrow')}</p>
         <h1 class="mt-2 text-3xl sm:text-4xl font-extrabold leading-tight text-brand-900">{t(lang, 'home.title')}</h1>
         <p class="mt-4 max-w-2xl text-muted">{t(lang, 'home.lead')}</p>
+        <p class="mt-3 flex flex-wrap items-center gap-2 text-sm text-muted">
+          <span class="cost-badge cost-badge--view">{t(lang, 'cost.viewFree')}</span>
+          <span>{t(lang, 'cost.heroNote')}</span>
+        </p>
         <div class="mt-6 flex flex-wrap gap-2">
           <a class="btn btn-primary" href={L('/decorate')}>{t(lang, 'home.ctaDecorate')}</a>
           <a class="btn btn-secondary" href={L('/starter')}>{t(lang, 'home.ctaStarter')}</a>
@@ -78,6 +97,24 @@ const L = (p: string) => localePath(lang, p);
       }
       <p class="mt-4"><a class="btn btn-secondary" href={L('/guides')}>{t(lang, 'home.guidesAll')}</a></p>
     </section>
+
+    {
+      previews.length > 0 && (
+        <section class="container-x pt-10" aria-labelledby="preview-title">
+          <h2 class="section-title" id="preview-title">{t(lang, 'preview.title')}</h2>
+          <p class="text-sm text-muted">{t(lang, 'preview.desc')}</p>
+          <div class="result-grid mt-3">
+            {previews.map(({ spec, title, href }) => (
+              <div>
+                <ResultPreview preview={spec} lang={lang} />
+                <a class="result-link" href={href}>{title}</a>
+              </div>
+            ))}
+          </div>
+          <p class="mt-3 text-xs text-muted">{t(lang, 'preview.note')}</p>
+        </section>
+      )
+    }
 
     <section class="container-x pt-10" aria-labelledby="tools-title">
       <h2 class="section-title" id="tools-title">{t(lang, 'home.toolsTitle')}</h2>

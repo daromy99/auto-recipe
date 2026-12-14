@@ -14,6 +14,8 @@ prerequisites:
   - Gemini 또는 Claude 계정 (웹에서 대화할 수 있으면 충분)
   - 이번 달 카드별 사용 합계 (카드사 앱이나 이전 레시피의 시트 합계)
 monthlyCost: "0원(무료 AI 사용 시)"
+accessCost: free
+accessNote: "Claude Code는 선택이고, Gemini 무료 계정만으로도 충분합니다."
 alwaysOnPc: false
 requiredAccounts: ["Google 계정 또는 Claude 계정"]
 featured: true

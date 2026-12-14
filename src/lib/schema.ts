@@ -22,6 +22,11 @@ export const RecipeSchema = z
     estimatedMinutes: z.number().int().positive().optional(),
     prerequisites: z.array(z.string()).default([]),
     monthlyCost: z.string().min(1).max(20),
+    // 실행 비용 등급. 도구 목록(src/data/tools.json)으로 유추한 값이 실제와 다를 때만 적는다.
+    // 없으면 src/lib/access.ts 가 도구 pricing 으로 정한다.
+    accessCost: z.enum(['free', 'paid']).optional(),
+    // 이 레시피만의 비용 예외 설명 (예: "Claude Code 구독이 이미 있어야 합니다").
+    accessNote: z.string().min(1).max(120).optional(),
     alwaysOnPc: z.boolean(),
     requiredAccounts: z.array(z.string().min(1)).min(1),
     featured: z.boolean().default(false),

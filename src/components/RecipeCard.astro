@@ -1,6 +1,8 @@
 ---
 import ReviewBadge from './ReviewBadge.astro';
 import LevelBadge from './LevelBadge.astro';
+import CostBadge from './CostBadge.astro';
+import { accessForRecipe } from '../lib/access';
 import { toolLabel } from '../lib/taxonomy';
 import { recipePath } from '../lib/routes';
 import { t } from '../i18n/ui';
@@ -16,6 +18,8 @@ interface Props {
   lang?: Lang;
 }
 const { slug, recipe, filterable = false, lang = 'ko' } = Astro.props;
+// 카드에서도 "열람·복사는 무료"와 "실행에 유료가 필요한지"를 바로 보이게 한다.
+const access = accessForRecipe(recipe);
 const dataAttrs = filterable
   ? {
       'data-recipe-card': '',
@@ -32,6 +36,8 @@ const dataAttrs = filterable
   <p class="card__meta">{recipe.description}</p>
   <div class="card__tags">
     <ReviewBadge reviewStatus={recipe.reviewStatus} verifiedAt={recipe.verifiedAt} lang={lang} />
+    <span class="cost-badge cost-badge--view">{t(lang, 'cost.viewFree')}</span>
+    <CostBadge tier={access.tier} lang={lang} />
     <LevelBadge level={recipe.level} lang={lang} />
     {recipe.tools.map((tool) => <span class="tag">{toolLabel(lang, tool)}</span>)}
     {recipe.estimatedMinutes && <span class="tag">{t(lang, 'recipe.minutesTag', { n: recipe.estimatedMinutes })}</span>}

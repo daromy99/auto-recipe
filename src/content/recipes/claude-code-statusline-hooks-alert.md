@@ -13,6 +13,8 @@ prerequisites:
   - 훅에서 쓸 jq (JSON 처리 도구)
   - 알림을 폰으로 받으려면 텔레그램 계정과 봇 토큰
 monthlyCost: "무료(텔레그램 봇)"
+accessCost: paid
+accessNote: "Claude Code 구독이 있어야 하고, 알림에 쓰는 텔레그램 봇은 무료입니다."
 alwaysOnPc: false
 requiredAccounts: ["Claude", "Telegram"]
 featured: false
