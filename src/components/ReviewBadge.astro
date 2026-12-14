@@ -8,11 +8,13 @@ interface Props {
   /** YYYY-MM-DD (verified 일 때) */
   verifiedAt?: string;
   large?: boolean;
+  /** false 면 날짜를 빼고 상태만 적는다(카드에서 '검수일'을 따로 보여 줄 때). */
+  showDate?: boolean;
   lang?: Lang;
 }
-const { reviewStatus, verifiedAt, large = false, lang = 'ko' } = Astro.props;
+const { reviewStatus, verifiedAt, large = false, showDate = true, lang = 'ko' } = Astro.props;
 const verified = reviewStatus === 'verified';
-const label = verified ? `${t(lang, 'badge.verified')}${verifiedAt ? ` · ${formatDotted(verifiedAt)}` : ''}` : t(lang, 'badge.draft');
+const label = verified ? `${t(lang, 'badge.verified')}${verifiedAt && showDate ? ` · ${formatDotted(verifiedAt)}` : ''}` : t(lang, 'badge.draft');
 ---
 
 <span class:list={['status-badge', { 'status-badge--lg': large }]} data-tone={verified ? 'verified' : 'draft'}>{label}</span>

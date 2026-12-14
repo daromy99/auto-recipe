@@ -1,4 +1,4 @@
-// /dev 필터. 카드는 서버에서 전부 렌더되어 있고, JS 는 hidden 토글과 URL 동기화만 한다.
+// 목록 필터(/dev·/guides). 카드는 서버에서 전부 렌더되어 있고, JS 는 hidden 토글과 URL 동기화만 한다.
 import {
   EMPTY_FILTER,
   isEmptyFilter,
@@ -18,6 +18,9 @@ const resetBtn = document.querySelector<HTMLElement>('[data-reset]');
 const qInput = document.querySelector<HTMLInputElement>('[data-q]');
 const chips = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-chip]'));
 const ads = Array.from(document.querySelectorAll<HTMLElement>('[data-list-ad]'));
+
+// 목록 이름(레시피·가이드)은 화면이 정한다.
+const unit = bar?.dataset.unit || '레시피';
 
 const split = (s: string | undefined) => (s ? s.split(',') : []);
 
@@ -43,7 +46,7 @@ function render(): void {
   const filtering = !isEmptyFilter(state);
   for (const ad of ads) ad.hidden = filtering;
   if (empty) empty.hidden = visible > 0;
-  if (countEl) countEl.textContent = filtering ? `${visible}개 레시피 (전체 ${cards.length}개)` : `총 ${cards.length}개 레시피`;
+  if (countEl) countEl.textContent = filtering ? `${visible}개 ${unit} (전체 ${cards.length}개)` : `총 ${unit} ${cards.length}개`;
   if (resetBtn) resetBtn.hidden = !filtering;
   for (const chip of chips) {
     const group = chip.dataset.group as FilterGroup;
@@ -58,6 +61,10 @@ function init(): void {
   if (!bar) return;
   bar.hidden = false;
   state = parseQuery(location.search);
+  // 화면에 없는 그룹의 URL 값은 무시한다(예: 가이드 목록의 ?tool=...).
+  for (const group of ['tools', 'levels', 'goals'] as const) {
+    if (!chips.some((chip) => chip.dataset.group === group)) state[group] = [];
+  }
   for (const chip of chips) {
     chip.addEventListener('click', () => {
       state = toggleChip(state, chip.dataset.group as FilterGroup, chip.dataset.value ?? '');

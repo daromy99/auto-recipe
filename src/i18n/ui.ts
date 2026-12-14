@@ -16,6 +16,7 @@ const ko = {
   'nav.toKo': '한국어',
   'nav.toEn': 'English',
   'nav.homeLabel': '홈으로',
+  'nav.menu': '메뉴',
 
   'footer.nav': '하단 메뉴',
   'footer.about': '소개',
@@ -110,6 +111,8 @@ const ko = {
   'guides.desc': '코드를 몰라도 따라 할 수 있게 쉬운 말로 풀어 쓴 AI 활용 가이드 모음.',
   'guides.intro': '어려운 용어는 풀어서 설명하고, 막히기 쉬운 곳은 미리 알려 드려요. 가이드마다 “내 AI에게 시키기” 버튼이 있습니다.',
   'guides.empty': '아직 등록된 가이드가 없습니다.',
+  'guides.reviewedOn': '검수일 {date}',
+  'guides.notReviewed': '검수 전',
   'guides.notTranslated': '일부 가이드는 영어로 먼저 요약만 제공합니다. 전체 코드는 한국어 원문을 보세요.',
 
   'dev.title': '개발자용 레시피',
@@ -158,6 +161,7 @@ const en: Record<keyof typeof ko, string> = {
   'nav.toKo': '한국어',
   'nav.toEn': 'English',
   'nav.homeLabel': 'Go to home',
+  'nav.menu': 'Menu',
 
   'footer.nav': 'Footer menu',
   'footer.about': 'About',
@@ -252,6 +256,8 @@ const en: Record<keyof typeof ko, string> = {
   'guides.desc': 'Plain-language AI how-tos you can follow without knowing how to code.',
   'guides.intro': 'Hard words are explained and the usual trouble spots are flagged up front. Each guide has an “ask my AI” button.',
   'guides.empty': 'No guides yet.',
+  'guides.reviewedOn': 'Review date {date}',
+  'guides.notReviewed': 'Not reviewed yet',
   'guides.notTranslated': 'Some guides are summarized in English first. For the full code, see the Korean original.',
 
   'dev.title': 'Developer recipes',

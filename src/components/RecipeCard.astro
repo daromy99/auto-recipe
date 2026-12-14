@@ -5,6 +5,7 @@ import CostBadge from './CostBadge.astro';
 import { accessForRecipe } from '../lib/access';
 import { toolLabel } from '../lib/taxonomy';
 import { recipePath } from '../lib/routes';
+import { reviewDateLabel } from '../lib/review-date';
 import { t } from '../i18n/ui';
 import type { Lang } from '../i18n';
 import { searchHaystack } from '../lib/filter';
@@ -13,11 +14,13 @@ import type { Recipe } from '../lib/schema';
 interface Props {
   slug: string;
   recipe: Recipe;
-  /** true 면 필터용 data-* 속성을 붙인다 (/dev 목록) */
+  /** true 면 필터용 data-* 속성을 붙인다 (/dev·/guides 목록) */
   filterable?: boolean;
+  /** true 면 배지 옆에 frontmatter verifiedAt 그대로 '검수일'을 적는다. */
+  withReviewDate?: boolean;
   lang?: Lang;
 }
-const { slug, recipe, filterable = false, lang = 'ko' } = Astro.props;
+const { slug, recipe, filterable = false, withReviewDate = false, lang = 'ko' } = Astro.props;
 // 카드에서도 "열람·복사는 무료"와 "실행에 유료가 필요한지"를 바로 보이게 한다.
 const access = accessForRecipe(recipe);
 const dataAttrs = filterable
@@ -29,17 +32,20 @@ const dataAttrs = filterable
       'data-search': searchHaystack(recipe),
     }
   : {};
+// 검수일은 frontmatter 값만 쓴다. 초안이면 날짜를 지어내지 않고 '검수 전'이라고 적는다.
+const reviewDate = reviewDateLabel(recipe, lang);
 ---
 
 <li class="card" {...dataAttrs}>
   <h3 class="card__title"><a href={recipePath(slug, recipe.track, lang)}>{recipe.title}</a></h3>
   <p class="card__meta">{recipe.description}</p>
   <div class="card__tags">
-    <ReviewBadge reviewStatus={recipe.reviewStatus} verifiedAt={recipe.verifiedAt} lang={lang} />
+    <ReviewBadge reviewStatus={recipe.reviewStatus} verifiedAt={recipe.verifiedAt} showDate={!withReviewDate} lang={lang} />
     <span class="cost-badge cost-badge--view">{t(lang, 'cost.viewFree')}</span>
     <CostBadge tier={access.tier} lang={lang} />
     <LevelBadge level={recipe.level} lang={lang} />
     {recipe.tools.map((tool) => <span class="tag">{toolLabel(lang, tool)}</span>)}
     {recipe.estimatedMinutes && <span class="tag">{t(lang, 'recipe.minutesTag', { n: recipe.estimatedMinutes })}</span>}
+    {withReviewDate && <span class="tag tag--review-date">{reviewDate}</span>}
   </div>
 </li>
