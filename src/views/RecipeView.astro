@@ -57,7 +57,8 @@ const curated = curatedRelated(entry.id, 3).flatMap((c) => {
 });
 const curatedIds = new Set(curated.map((c) => c.slug));
 const toolRelated = related.filter((r: any) => !curatedIds.has(r.id));
-const blanks = extractBlanks(entry.body ?? '', lang);
+// 짧은 문장 복사는 입문 가이드에서만 — 개발자용 레시피의 대괄호는 코드·YAML 배열이라 입력칸이 방해가 된다.
+const blanks = r.track === 'beginner' ? extractBlanks(entry.body ?? '') : [];
 const prompts = buildAllTargets((target) =>
   buildAiPrompt(
     {
@@ -111,7 +112,7 @@ const alternates = alternatePath ? ({ [lang]: path, [lang === 'ko' ? 'en' : 'ko'
         <ToolsBox tools={r.tools} variant="compact" lang={lang} />
       </header>
 
-      <AiPromptButton prompts={prompts} lang={lang} short={{ title: r.title, fields: blanks }} defaultTarget={r.track === 'beginner' ? 'claude-app' : 'claude-code'} />
+      <AiPromptButton prompts={prompts} lang={lang} short={r.track === 'beginner' ? { title: r.title, fields: blanks } : undefined} defaultTarget={r.track === 'beginner' ? 'claude-app' : 'claude-code'} />
 
       <CostNotice access={access} monthlyCost={r.monthlyCost} note={r.accessNote} lang={lang} />
 

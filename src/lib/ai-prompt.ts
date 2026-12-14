@@ -297,6 +297,12 @@ const MAX_VALUE = 60;
 const SHORT_LIMIT = 240;
 const SHORT_CUT = 200;
 
+// 안내문이 아닌 코드 블록(스크립트·설정)은 빈칸 후보에서 통째로 건너뛴다.
+const CODE_LANGS =
+  /^(bash|sh|shell|zsh|console|powershell|ps1|ts|tsx|js|jsx|mjs|cjs|json|jsonc|yaml|yml|toml|ini|html|css|scss|python|py|diff|patch|sql|http)$/i;
+// 코드·식별자에서 나오는 대괄호(배열 인덱스, 셸 테스트)의 라벨을 거른다.
+const CODE_LABEL = /[()[\]{}|=;$`"\\<>]/;
+
 function cleanLabel(before: string): string {
   let t = before.replace(/`/g, '').replace(/\*\*/g, '');
   t = t.replace(/^\s*(?:#+\s*|[-*+]\s+|\d+[.)]\s*)+/, '');
@@ -305,12 +311,41 @@ function cleanLabel(before: string): string {
   return t.trim().slice(0, MAX_LABEL).trim();
 }
 
-/** 본문에서 `[ ... ]` 빈칸을 찾는다. 링크·이미지·빈 대괄호·중첩은 제외한다. */
-export function extractBlanks(body: string, lang: Lang): BlankField[] {
+/** 입력칸 라벨로 내놓아도 되는가. 코드 조각·문장은 빈칸이 아니다. */
+function isFieldLabel(label: string): boolean {
+  if (label.length < 2) return false;
+  if (CODE_LABEL.test(label)) return false;
+  if (/\.\s|\.["’”)]?$/.test(label)) return false;
+  if (label.split(/\s+/).length > 6) return false;
+  return true;
+}
+
+/** 대괄호 안이 사람이 채울 값처럼 보이는가. 배열 원소·코드 토큰은 제외한다. */
+function isHumanValue(inner: string): boolean {
+  const s = inner.trim();
+  if (s === '') return false;
+  if (/[$`]|=>|==|\];|\{\s*$|^-n\s|^\d+$/.test(s)) return false;
+  // 한글도 공백도 없는 한 토큰(`main`, `sitemap()`, `i`)은 값이 아니라 코드다.
+  return /[가-힣]/.test(s) || /\s/.test(s);
+}
+
+/**
+ * 본문에서 `[ ... ]` 빈칸을 찾는다. 링크·이미지·빈 대괄호·중첩·코드 블록·표 행은 제외하고,
+ * 라벨이 없는 대괄호(장식용 표식)도 넣지 않는다 — 화면에 `빈칸 1` 같은 입력칸이 생기면 오히려 방해다.
+ */
+export function extractBlanks(body: string): BlankField[] {
   const out: BlankField[] = [];
   const seen = new Set<string>();
-  let n = 0;
+  let codeFence: string | null = null;
   for (const line of body.split('\n')) {
+    const fence = line.match(/^\s*(```+|~~~+)\s*([\w-]*)/);
+    if (fence) {
+      if (codeFence === null) codeFence = fence[2] || 'text';
+      else codeFence = null;
+      continue;
+    }
+    if (codeFence !== null && CODE_LANGS.test(codeFence)) continue;
+    if (/^\s*\|/.test(line)) continue; // 표 행(예: | A카드 | [금액] |)
     let i = 0;
     while (i < line.length) {
       if (line[i] !== '[') {
@@ -334,8 +369,8 @@ export function extractBlanks(body: string, lang: Lang): BlankField[] {
       const start = i;
       i = j + 1;
       if (nested || isLink || isImage || inner.trim() === '') continue;
-      n++;
-      const label = cleanLabel(line.slice(0, start)) || (lang === 'en' ? `Blank ${n}` : `빈칸 ${n}`);
+      const label = cleanLabel(line.slice(0, start));
+      if (!isFieldLabel(label) || !isHumanValue(inner)) continue;
       if (seen.has(label)) continue;
       seen.add(label);
       out.push({ label, example: inner.replace(/^\s*(?:예시|예|e\.g\.)\s*[:：]?\s*/i, '').trim() });

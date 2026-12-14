@@ -7,7 +7,7 @@ const body = (f: string) => readFileSync(`${dir}/${f}`, 'utf-8').replace(/^---[\
 
 describe('extractBlanks', () => {
   it('실제 레시피에서 3~4개를 뽑고 label 을 정리한다', () => {
-    const b = extractBlanks(body('ai-message-reply-drafts.md'), 'ko');
+    const b = extractBlanks(body('ai-message-reply-drafts.md'));
     expect(b.length).toBeGreaterThanOrEqual(3);
     expect(b.length).toBeLessThanOrEqual(4);
     expect(b[0].label).toBe('나와 상대의 관계');
@@ -15,22 +15,34 @@ describe('extractBlanks', () => {
   });
   it('링크·이미지·빈 빈칸·중첩은 제외한다', () => {
     const md = '[링크](https://x.test)\n![그림](a.png)\n빈칸: [ ]\n빈칸2: []\n중첩: [a [b] c]\n이름: [예: 홍길동]';
-    expect(extractBlanks(md, 'ko')).toEqual([{ label: '이름', example: '홍길동' }]);
+    expect(extractBlanks(md)).toEqual([{ label: '이름', example: '홍길동' }]);
   });
-  it('label 정리: 목록 기호·굵게·번호·→, 비면 빈칸 N', () => {
+  it('label 정리: 목록 기호·굵게·번호·→ 를 떼고, 라벨이 없으면 넣지 않는다', () => {
     const md = '- **받는 사람**: [한 줄]\n1. 주제 → [e.g. 여행]\n[그냥]';
-    const b = extractBlanks(md, 'ko');
-    expect(b.map((x) => x.label)).toEqual(['받는 사람', '주제', '빈칸 3']);
+    const b = extractBlanks(md);
+    expect(b.map((x) => x.label)).toEqual(['받는 사람', '주제']);
     expect(b[1].example).toBe('여행');
-    expect(extractBlanks('[x]', 'en')[0].label).toBe('Blank 1');
+  });
+  it('코드 블록·표 행·코드 토큰은 빈칸이 아니다', () => {
+    const md = [
+      '```ts',
+      'const fromProc = typeof process[name];',
+      '```',
+      '| A카드 | [금액] |',
+      '설정: [integrations] sitemap()',
+      '분기: [branches] main',
+      '실행: [i]',
+      '할 일: [장보기]',
+    ].join('\n');
+    expect(extractBlanks(md)).toEqual([{ label: '할 일', example: '장보기' }]);
   });
   it('중복 제거와 최대 8개', () => {
-    expect(extractBlanks('a: [1]\na: [2]', 'ko')).toHaveLength(1);
+    expect(extractBlanks('항목: [가]\n항목: [나]')).toHaveLength(1);
     const many = Array.from({ length: 12 }, (_, i) => `항목${i}: [값]`).join('\n');
-    expect(extractBlanks(many, 'ko')).toHaveLength(8);
+    expect(extractBlanks(many)).toHaveLength(8);
   });
   it('label 은 30자로 자른다', () => {
-    expect(extractBlanks(`${'가'.repeat(50)}: [x]`, 'ko')[0].label.length).toBeLessThanOrEqual(30);
+    expect(extractBlanks(`${'가'.repeat(50)}: [값]`)[0].label.length).toBeLessThanOrEqual(30);
   });
 });
 
@@ -72,7 +84,7 @@ describe('buildShortPrompt', () => {
     const files = readdirSync(dir).filter((f) => /^ai-.*\.md$/.test(f));
     expect(files.length).toBeGreaterThanOrEqual(3);
     for (const f of files) {
-      const fs = extractBlanks(body(f), 'ko');
+      const fs = extractBlanks(body(f));
       const fills = Object.fromEntries(fs.map((x) => [x.label, '가'.repeat(60)]));
       const title = /^title:\s*(.+)$/m.exec(readFileSync(`${dir}/${f}`, 'utf-8'))?.[1].replace(/^["']|["']$/g, '') ?? f;
       const p = buildShortPrompt({ title, fields: fs }, 'allai', 'ko', fills);
