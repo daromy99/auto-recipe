@@ -10,7 +10,8 @@ Astro 7 정적 사이트(Cloudflare Workers Static Assets) + `/api/*` 전용 Wor
 - 입문 가이드끼리의 주제 기반 내부 링크("함께 보면 좋은 레시피")는 `src/data/related-guides.ts`가 단일 소스다. 가이드를 추가하면 짝을 2개 이상 넣고 `tests/seo-ranking.test.ts`(짝·유입 수 검사)를 통과시킨다.
 - 언어: 한국어가 기본(접두사 없음), 영어는 `/en/...`. UI 문구는 `src/i18n/ui.ts`(ko·en 키가 같아야 함, `tests/i18n.test.ts`), 화면은 `src/views/*View.astro`가 `lang` 속성으로 한 벌을 공유하고 `src/pages`(ko)·`src/pages/en`(en)은 얇은 래퍼다. 영어 입문 가이드는 `src/content/recipes-en/<slug>.md`(slug는 한국어와 같음). `/dev` 레시피와 툴 화면은 한국어 원문만이다.
 - hreflang은 두 언어 페이지가 모두 `verified`일 때만 내보낸다(`BaseLayout`의 `hreflang`). 언어 전환 링크는 짝 페이지가 있으면 그곳으로, 없으면 반대 언어 홈으로 간다.
-- `AiPromptButton`은 대상 앱(Claude 앱 / Claude Code / ChatGPT / Gemini)을 고르면 그 앱용 지시문을 복사한다(`src/lib/ai-prompt.ts`의 `buildAiPrompt`·`buildApplyPrompt`). 선택은 localStorage(`ar.aiTarget`)에 기억한다.
+- `AiPromptButton`은 대상 앱(Claude 앱 / ChatGPT / Gemini / 모두의 AI, 보조 줄에 개발자용 Claude Code)을 고르면 그 앱용 지시문을 복사한다(`src/lib/ai-prompt.ts`의 `buildAiPrompt`·`buildApplyPrompt`). 선택은 localStorage(`ar.aiTarget`)에 기억한다.
+  - 입문 가이드 상세(`short` prop)는 `extractBlanks`로 뽑은 `[ ]` 빈칸을 채워 240자 이하 `buildShortPrompt` 문장을 복사하는 블록을 위에 둔다(개발자용·코드 블록·표 행의 대괄호는 빈칸이 아니다). 입력값은 저장·전송하지 않는다.
 - 다운로드 파일은 저장소에 바이너리를 두지 않고 빌드 때 만든다: ZIP(`src/lib/zip.ts`, `src/data/starter.ts`·`downloads.ts`), 바탕화면 PNG(sharp), HTML 완성 파일(`src/data/decorate.ts`). `/downloads/*`.
 - 입문 가이드 5편(한국어)과 영어 가이드 5편은 개조 후 `draft`였으나, 2026-12-05 운영자가 명시적으로 지시해 `reviewApproved: true` + `verified`(`verifiedAt: 2026-12-05`)로 승격했다. 이후 내용을 크게 바꾸면 `draft`로 되돌리고 `verified` 전환은 아래 규칙만 따른다.
 - 빌드 후 `npm run check:links`로 내부 링크·앵커를 검사한다.

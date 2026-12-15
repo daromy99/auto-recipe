@@ -1,7 +1,7 @@
 ---
 // 대상 AI 앱(Claude 앱 / Claude Code / ChatGPT / Gemini)을 고르면 그 앱에 맞는 지시문이 복사되는 버튼.
 // 지시문은 빌드 때 앱별로 모두 만들어 JSON 으로 넣고, 브라우저는 고른 것만 복사한다.
-import { AI_TARGETS, TARGET_INFO, type AiTarget } from '../lib/ai-prompt';
+import { AI_TARGETS, TARGET_INFO, buildShortPrompt, type AiTarget, type ShortPromptInput } from '../lib/ai-prompt';
 import { t, type UiKey } from '../i18n/ui';
 import type { Lang } from '../i18n';
 
@@ -14,13 +14,17 @@ interface Props {
   heading?: string;
   /** 처음 선택돼 있을 앱. 저장된 선택이 있으면 그것이 우선한다. */
   defaultTarget?: AiTarget;
+  /** 있으면 빈칸을 채워 짧은 문장을 복사하는 블록을 긴 지시문 위에 둔다(가이드 상세 전용). */
+  short?: ShortPromptInput;
 }
-const { prompts, lang = 'ko', id = 'main', heading, defaultTarget = 'claude-app' } = Astro.props;
+const { prompts, lang = 'ko', id = 'main', heading, defaultTarget = 'claude-app', short } = Astro.props;
 const info = TARGET_INFO[lang];
 const ui = (k: UiKey) => t(lang, k);
 
+const mainTargets = AI_TARGETS.filter((k) => k !== 'claude-code');
 const config = {
   lang,
+  short: short ? { title: short.title, fields: short.fields } : undefined,
   targets: Object.fromEntries(AI_TARGETS.map((k) => [k, { ...info[k], prompt: prompts[k] }])),
   ui: {
     copy: ui('target.copy'),
@@ -29,6 +33,9 @@ const config = {
     okStatus: ui('target.okStatus'),
     failStatus: ui('target.failStatus'),
     open: ui('target.open'),
+    shortCopy: ui('target.shortCopy'),
+    shortCopied: ui('target.shortCopied'),
+    shortCount: ui('target.shortCount'),
   },
 };
 const first = defaultTarget;
@@ -39,7 +46,7 @@ const first = defaultTarget;
     <legend class="ai-prompt__lead">{heading ?? ui('target.lead')}</legend>
     <div class="ai-prompt__chips">
       {
-        AI_TARGETS.map((k) => (
+        mainTargets.map((k) => (
           <label class="ai-target">
             <input type="radio" name={`ai-target-${id}`} value={k} checked={k === first} />
             <span>{info[k].label}</span>
@@ -47,7 +54,32 @@ const first = defaultTarget;
         ))
       }
     </div>
+    <label class="ai-target-dev">
+      <input type="radio" name={`ai-target-${id}`} value="claude-code" checked={first === 'claude-code'} />
+      <span>{ui('target.devOnly')}: ({info['claude-code'].label})</span>
+    </label>
+    {short && <p class="ai-prompt__other">{ui('target.otherNote')}</p>}
   </fieldset>
+  {
+    short && (
+      <div class="ai-short" data-aipb-short role="group" aria-label={ui('target.shortAria')}>
+        <h3 class="ai-short__title">{ui('target.shortTitle')}</h3>
+        <p class="ai-short__lead">{ui('target.shortLead')}</p>
+        {short.fields.length === 0 && <p class="ai-short__lead">{ui('target.shortEmpty')}</p>}
+        {short.fields.map((f) => (
+          <label class="ai-short__field">
+            <span>{f.label}</span>
+            <input type="text" maxlength="60" inputmode="text" autocomplete="off" data-aipb-field={f.label} placeholder={f.example || ui('target.shortFieldHint')} />
+          </label>
+        ))}
+        <p class="ai-short__preview" data-aipb-short-preview aria-live="polite">{buildShortPrompt(short, first, lang)}</p>
+        <p class="ai-short__count" data-aipb-short-count>{t(lang, 'target.shortCount', { n: buildShortPrompt(short, first, lang).length })}</p>
+        <button type="button" class="ai-prompt__btn" data-aipb-short-copy>{ui('target.shortCopy')}</button>
+        <p class="ai-prompt__guide">{ui('target.shortWhere')}</p>
+        <p class="ai-prompt__status" role="status" aria-live="polite" data-aipb-short-status />
+      </div>
+    )
+  }
   <button type="button" class="ai-prompt__btn" data-aipb-copy>🤖 {t(lang, 'target.copy', { target: info[first].label })}</button>
   <p class="ai-prompt__guide" data-aipb-where>{info[first].where}</p>
   <p class="ai-prompt__open"><a href="#" data-aipb-open target="_blank" rel="noopener noreferrer" hidden></a></p>
