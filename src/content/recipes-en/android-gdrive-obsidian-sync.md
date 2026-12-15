@@ -4,6 +4,8 @@ description: "Sync Obsidian for free with Google Drive on an Android phone and a
 tools: [obsidian]
 level: setup
 goals: [docs-notes, zero-cost]
+topics: [ai]
+series: desktop
 reviewStatus: verified
 verifiedAt: 2026-12-05
 reviewApproved: true

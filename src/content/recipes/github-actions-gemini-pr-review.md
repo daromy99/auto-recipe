@@ -4,6 +4,7 @@ description: "PR이 열리거나 갱신될 때 GitHub Actions가 diff를 Gemini�
 tools: [github-actions, gemini]
 level: pipeline
 goals: [ai-coding, zero-cost]
+topics: [ai]
 reviewStatus: verified
 verifiedAt: 2026-11-29
 updatedAt: 2026-11-29

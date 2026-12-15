@@ -4,6 +4,7 @@ description: "dedupe(중복 제거) 뜻부터 정리합니다. 공공데이터�
 tools: [public-data, github-actions]
 level: pipeline
 goals: [collect-summarize]
+topics: [news]
 reviewStatus: verified
 verifiedAt: 2026-11-29
 updatedAt: 2026-12-12

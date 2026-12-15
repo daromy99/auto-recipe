@@ -4,6 +4,8 @@ description: "Tell an AI your tone, form of address and answer length once, and 
 tools: [claude-app, chatgpt, gemini-app, allai]
 level: copy10
 goals: [daily-life, zero-cost]
+topics: [ai]
+series: persona
 reviewStatus: verified
 verifiedAt: 2026-12-10
 reviewApproved: true

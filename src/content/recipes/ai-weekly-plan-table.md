@@ -4,6 +4,7 @@ description: "머릿속 할 일을 그대로 적어 붙여넣으면 AI가 요일
 tools: [claude-app, chatgpt, gemini-app, allai]
 level: copy10
 goals: [daily-life, zero-cost]
+topics: [life]
 reviewStatus: verified
 verifiedAt: 2026-12-10
 reviewApproved: true

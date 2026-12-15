@@ -1,0 +1,12 @@
+---
+import TopicHubView from '../../views/TopicHubView.astro';
+import { TOPICS } from '../../lib/taxonomy';
+
+// 한국어는 레시피가 0편인 주제도 허브를 만든다.
+export function getStaticPaths() {
+  return TOPICS.map((topic) => ({ params: { topic }, props: { topic } }));
+}
+const { topic } = Astro.props;
+---
+
+<TopicHubView lang="ko" topic={topic} />

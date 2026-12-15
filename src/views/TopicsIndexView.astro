@@ -1,0 +1,50 @@
+---
+// 전체 주제 목록. 영어는 영어 가이드가 있는 주제만 보여 준다.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { breadcrumbLd } from '../lib/jsonld';
+import { countByTopic } from '../lib/filter';
+import { loadRecipes, loadGuidesEn } from '../lib/recipes';
+import { TOPICS, TOPIC_ICONS, TOPIC_SUMMARY, topicLabel } from '../lib/taxonomy';
+import { topicIndexPath, topicPath } from '../lib/routes';
+import { localePath, type Lang } from '../i18n';
+import { t } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const pool = lang === 'ko' ? await loadRecipes() : await loadGuidesEn();
+const counts = countByTopic(pool.map((r) => r.data));
+const topics = lang === 'ko' ? [...TOPICS] : TOPICS.filter((k) => counts[k] > 0);
+const path = topicIndexPath(lang);
+const home = { name: t(lang, 'nav.home'), path: localePath(lang, '/') };
+---
+
+<BaseLayout
+  title={t(lang, 'topics.title')}
+  description={t(lang, 'topics.desc')}
+  path={path}
+  lang={lang}
+  alternates={{ ko: '/topics', en: '/en/topics' }}
+  jsonLd={[breadcrumbLd([home, { name: t(lang, 'topics.title'), path }])]}
+>
+  <Breadcrumbs items={[{ name: home.name, href: home.path }, { name: t(lang, 'topics.title') }]} />
+  <main class="container-x py-6">
+    <h1 class="text-2xl font-extrabold">{t(lang, 'topics.title')}</h1>
+    <p class="mt-2 text-muted">{t(lang, 'topics.intro')}</p>
+    <ul class="card-list mt-4">
+      {
+        topics.map((k) => (
+          <li class="card">
+            <h2 class="card__title">
+              <a href={topicPath(k, lang)}>{TOPIC_ICONS[k]} {topicLabel(lang, k)}</a>
+            </h2>
+            <p class="card__meta">{TOPIC_SUMMARY[k][lang]}</p>
+            <div class="card__tags"><span class="tag">{t(lang, 'home.topicCount', { n: counts[k] })}</span></div>
+          </li>
+        ))
+      }
+    </ul>
+  </main>
+</BaseLayout>

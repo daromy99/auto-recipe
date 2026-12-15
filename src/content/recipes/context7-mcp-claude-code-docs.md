@@ -4,6 +4,7 @@ description: "Claude Code에 Context7 MCP 서버를 연결해 최신 공식 문�
 tools: [claude-code, context7]
 level: setup
 goals: [ai-coding]
+topics: [ai]
 reviewStatus: verified
 verifiedAt: 2026-11-29
 updatedAt: 2026-11-29

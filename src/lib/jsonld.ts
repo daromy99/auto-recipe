@@ -36,6 +36,35 @@ export function breadcrumbLd(items: Array<{ name: string; path: string }>): Json
   };
 }
 
+export interface CollectionPageLdInput {
+  name: string;
+  description: string;
+  path: string;
+  items: Array<{ name: string; path: string }>;
+}
+
+/** 주제 허브용 CollectionPage + ItemList. */
+export function collectionPageLd(input: CollectionPageLdInput, lang: Lang = 'ko'): Json {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: input.name,
+    description: input.description,
+    url: absoluteUrl(input.path),
+    inLanguage: LD_LANG[lang],
+    mainEntity: {
+      '@type': 'ItemList',
+      numberOfItems: input.items.length,
+      itemListElement: input.items.map((it, i) => ({
+        '@type': 'ListItem',
+        position: i + 1,
+        name: it.name,
+        url: absoluteUrl(it.path),
+      })),
+    },
+  };
+}
+
 export interface RecipeLdInput {
   title: string;
   description: string;

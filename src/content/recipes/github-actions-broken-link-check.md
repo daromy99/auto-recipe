@@ -4,6 +4,7 @@ description: "GitHub Actions 예약 실행과 lychee로 사이트의 깨진 링�
 tools: [github-actions]
 level: setup
 goals: [website, zero-cost]
+topics: [ai]
 reviewStatus: verified
 verifiedAt: 2026-11-29
 updatedAt: 2026-11-29

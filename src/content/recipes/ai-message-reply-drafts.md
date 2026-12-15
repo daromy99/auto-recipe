@@ -4,6 +4,8 @@ description: "받은 메일과 내 의도를 적으면 AI가 정중한 답장 �
 tools: [claude-app, chatgpt, gemini-app, allai]
 level: copy10
 goals: [content, daily-life]
+topics: [work]
+series: writing
 reviewStatus: verified
 verifiedAt: 2026-12-10
 reviewApproved: true

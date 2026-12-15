@@ -4,6 +4,8 @@ description: "매일 새벽 GitHub Actions가 데이터를 모으고 Gemini로 �
 tools: [github-actions, gemini, cloudflare]
 level: pipeline
 goals: [collect-summarize, zero-cost, website]
+topics: [news]
+series: digest
 reviewStatus: verified
 verifiedAt: 2026-11-29
 updatedAt: 2026-11-29

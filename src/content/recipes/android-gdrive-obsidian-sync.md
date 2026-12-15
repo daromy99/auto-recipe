@@ -4,6 +4,8 @@ description: "옵시디언 노트를 안드로이드 폰과 PC에서 무료로 �
 tools: [obsidian]
 level: setup
 goals: [docs-notes, zero-cost]
+topics: [ai]
+series: desktop
 reviewStatus: verified
 verifiedAt: 2026-12-05
 reviewApproved: true

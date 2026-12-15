@@ -16,11 +16,11 @@ import RecipeCard from '../components/RecipeCard.astro';
 import { absoluteUrl } from '../lib/site';
 import { breadcrumbLd, techArticleLd } from '../lib/jsonld';
 import { formatDate } from '../lib/date';
-import { relatedRecipes } from '../lib/recipes';
+import { relatedRecipes, sortRecipes } from '../lib/recipes';
 import { curatedRelated } from '../data/related-guides';
 import { buildAiPrompt, buildAllTargets, extractBlanks } from '../lib/ai-prompt';
-import { goalLabel, toolLabel } from '../lib/taxonomy';
-import { recipePath, trackIndexPath } from '../lib/routes';
+import { goalLabel, toolLabel, topicLabel } from '../lib/taxonomy';
+import { recipePath, topicPath, trackIndexPath } from '../lib/routes';
 import { accessForRecipe } from '../lib/access';
 import { previewFor } from '../data/result-previews';
 import { localePath, type Lang } from '../i18n';
@@ -43,6 +43,11 @@ const path = recipePath(entry.id, r.track, lang);
 const indexPath = trackIndexPath(r.track, lang);
 const sectionName = r.track === 'beginner' ? t(lang, 'crumb.guides') : t(lang, 'crumb.dev');
 const related = relatedRecipes(all, entry, 3);
+// 같은 series(같은 트랙) 안에서 정렬 순서상 다음 것, 없으면 이전 것 하나. series 가 없으면 렌더하지 않는다.
+const seriesPeers: any[] = r.series ? sortRecipes(all.filter((x: any) => x.data.series === r.series && x.data.track === r.track)) : [];
+const seriesIdx = seriesPeers.findIndex((x) => x.id === entry.id);
+const seriesNext = seriesPeers.length > 1 ? (seriesPeers[seriesIdx + 1] ?? seriesPeers[seriesIdx - 1]) : undefined;
+const primaryTopic = r.topics[0];
 const access = accessForRecipe(r);
 // 결과물 미리보기: src/data/result-previews.ts 에 등록된 글만 상단에 보여 준다.
 // 영어 화면은 영어 콘텐츠가 있는 미리보기만 띄운다(없으면 한국어 예시가 섞이므로 생략).
@@ -104,6 +109,10 @@ const alternates = alternatePath ? ({ [lang]: path, [lang === 'ko' ? 'en' : 'ko'
           {r.goals.map((g: any) => <span class="tag">{goalLabel(lang, g)}</span>)}
         </div>
         <h1 class="mt-3 text-2xl sm:text-3xl font-extrabold leading-tight">{r.title}</h1>
+        <p class="mt-1 text-sm">
+          <span class="text-muted">{t(lang, 'recipe.topicLabel')}:</span>
+          <a href={topicPath(primaryTopic, lang)}>{topicLabel(lang, primaryTopic)}</a>
+        </p>
         <p class="mt-2 text-muted">{r.description}</p>
         <p class="mt-2 text-sm text-muted">
           {t(lang, 'recipe.updated')} {formatDate(lang, r.updatedAt)}{r.estimatedMinutes ? ` · ${t(lang, 'recipe.minutes', { n: r.estimatedMinutes })}` : ''}
@@ -153,6 +162,19 @@ const alternates = alternatePath ? ({ [lang]: path, [lang === 'ko' ? 'en' : 'ko'
 
       {verified && <AdSlot variant="recipe" slot="recipe-bottom" />}
     </article>
+
+    {
+      seriesNext && (
+        <section class="mx-auto mt-10 max-w-3xl" aria-labelledby="series-next">
+          <h2 id="series-next" class="section-title">{t(lang, 'recipe.seriesNext')}</h2>
+          <ul class="card-list">
+            <li class="related-link">
+              <a class="related-link__title" href={recipePath(seriesNext.id, seriesNext.data.track, lang)}>{seriesNext.data.title}</a>
+            </li>
+          </ul>
+        </section>
+      )
+    }
 
     {
       curated.length > 0 && (

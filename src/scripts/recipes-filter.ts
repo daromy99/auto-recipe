@@ -25,8 +25,10 @@ const unit = bar?.dataset.unit || '레시피';
 const split = (s: string | undefined) => (s ? s.split(',') : []);
 
 function cardMatches(card: HTMLElement, s: FilterState): boolean {
+  const topics = split(card.dataset.topics);
   const tools = split(card.dataset.tools);
   const goals = split(card.dataset.goals);
+  if (s.topics.length && !topics.some((p) => s.topics.includes(p))) return false;
   if (s.tools.length && !tools.some((t) => s.tools.includes(t))) return false;
   if (s.levels.length && !s.levels.includes(card.dataset.level ?? '')) return false;
   if (s.goals.length && !goals.some((g) => s.goals.includes(g))) return false;
@@ -62,7 +64,7 @@ function init(): void {
   bar.hidden = false;
   state = parseQuery(location.search);
   // 화면에 없는 그룹의 URL 값은 무시한다(예: 가이드 목록의 ?tool=...).
-  for (const group of ['tools', 'levels', 'goals'] as const) {
+  for (const group of ['topics', 'tools', 'levels', 'goals'] as const) {
     if (!chips.some((chip) => chip.dataset.group === group)) state[group] = [];
   }
   for (const chip of chips) {

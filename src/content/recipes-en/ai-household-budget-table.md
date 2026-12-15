@@ -4,6 +4,8 @@ description: "Paste what you spent and an AI sorts it into categories and totals
 tools: [claude-app, chatgpt, gemini-app, allai]
 level: copy10
 goals: [daily-life, zero-cost]
+topics: [money]
+series: budget
 reviewStatus: verified
 verifiedAt: 2026-12-10
 reviewApproved: true

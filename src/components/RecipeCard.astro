@@ -3,7 +3,7 @@ import ReviewBadge from './ReviewBadge.astro';
 import LevelBadge from './LevelBadge.astro';
 import CostBadge from './CostBadge.astro';
 import { accessForRecipe } from '../lib/access';
-import { toolLabel } from '../lib/taxonomy';
+import { toolLabel, topicLabel } from '../lib/taxonomy';
 import { recipePath } from '../lib/routes';
 import { reviewDateLabel } from '../lib/review-date';
 import { t } from '../i18n/ui';
@@ -26,6 +26,7 @@ const access = accessForRecipe(recipe);
 const dataAttrs = filterable
   ? {
       'data-recipe-card': '',
+      'data-topics': recipe.topics.join(','),
       'data-tools': recipe.tools.join(','),
       'data-level': recipe.level,
       'data-goals': recipe.goals.join(','),
@@ -44,6 +45,7 @@ const reviewDate = reviewDateLabel(recipe, lang);
     <span class="cost-badge cost-badge--view">{t(lang, 'cost.viewFree')}</span>
     <CostBadge tier={access.tier} lang={lang} />
     <LevelBadge level={recipe.level} lang={lang} />
+    <span class="tag">{topicLabel(lang, recipe.topics[0])}</span>
     {recipe.tools.map((tool) => <span class="tag">{toolLabel(lang, tool)}</span>)}
     {recipe.estimatedMinutes && <span class="tag">{t(lang, 'recipe.minutesTag', { n: recipe.estimatedMinutes })}</span>}
     {withReviewDate && <span class="tag tag--review-date">{reviewDate}</span>}

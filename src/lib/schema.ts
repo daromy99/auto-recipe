@@ -1,5 +1,5 @@
 import { z } from 'astro/zod';
-import { GOALS, LEVELS, TOOLS } from './taxonomy';
+import { GOALS, LEVELS, TOOLS, TOPICS } from './taxonomy';
 
 // YAML 은 따옴표 없는 2026-11-29 를 Date 로 파싱하므로 문자열로 되돌린 뒤 검증한다.
 const ymd = z.preprocess(
@@ -14,6 +14,10 @@ export const RecipeSchema = z
     tools: z.array(z.enum(TOOLS)).min(1),
     level: z.enum(LEVELS),
     goals: z.array(z.enum(GOALS)).min(1),
+    // 사용자 언어 기준 주제(여러 개 허용). 첫 번째가 대표 주제다.
+    topics: z.array(z.enum(TOPICS)).min(1),
+    // 같은 흐름의 레시피 묶음(budget·card·writing·persona·desktop·digest). 2편 이상인 묶음만 쓴다.
+    series: z.string().min(1).max(40).optional(),
     reviewStatus: z.enum(['draft', 'verified']),
     verifiedAt: ymd.optional(),
     // 운영자가 "이 초안은 내가 검수했으니 자동 승격해도 된다"고 남기는 표시. 없으면 승격되지 않는다.

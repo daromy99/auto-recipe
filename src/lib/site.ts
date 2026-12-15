@@ -14,12 +14,12 @@ export const SITE_NAME_EN = 'Auto Recipe';
 export const OPERATOR_NAME = '도도 주식회사';
 export const OPERATOR_NAME_EN = 'DODO INC';
 export const OPERATOR_REPRESENTATIVE = '이지영';
-export const SITE_TAGLINE = 'AI 입문자를 위한 쉬운 AI 활용 가이드';
-export const SITE_TAGLINE_EN = 'Easy AI guides for beginners';
+export const SITE_TAGLINE = '돈·영어·주식·뉴스, 생활·실무 AI 레시피';
+export const SITE_TAGLINE_EN = 'Everyday AI recipes for money, English, stocks and news';
 export const SITE_DESCRIPTION =
-  'AI를 처음 쓰는 분도 복사 버튼 한 번으로 따라 할 수 있는 가이드. 내 화면 꾸미기(바탕화면·위젯), AI 말투·지침 세트, 쉬운 자동화 입문 가이드와 무료 툴, 개발자용 자동화 레시피를 모았습니다.';
+  '가계부·영어 회화·오픽·주식·뉴스 정리를 복사 한 번으로 끝내는 AI 레시피. 빈칸 몇 개를 채우면 표·카드 같은 결과물이 나오고, 화면 꾸미기·말투 세트는 ‘AI 다루기’에 모았습니다.';
 export const SITE_DESCRIPTION_EN =
-  'Beginner-friendly AI guides you can follow with one copy button: decorate your desktop and widgets, ready-made AI tone and instruction packs, simple automation walkthroughs, free tools, and developer recipes.';
+  'AI recipes that turn a budget, speaking practice, stock facts and news reading into a clean table or card with one copy. Screen decoration and tone packs live under AI & automation.';
 export const SITE_URL = (env('PUBLIC_SITE_URL') ?? DEFAULT_SITE_URL).replace(/\/$/, '');
 export const IS_PRODUCTION = env('SITE_ENV') === 'production';
 export const ADSENSE_CLIENT = env('PUBLIC_ADSENSE_CLIENT') ?? null;
@@ -42,10 +42,9 @@ export function absoluteUrl(path: string): string {
 
 /** 헤더 메뉴. label 은 src/i18n/ui.ts 의 키. href 는 한국어 기준 경로(영어는 localePath 로 변환). */
 export const NAV_LINKS = [
-  { href: '/decorate', key: 'nav.decorate' },
-  { href: '/starter', key: 'nav.starter' },
+  { href: '/topics', key: 'nav.topics' },
   { href: '/guides', key: 'nav.guides' },
-  { href: '/dev', key: 'nav.dev' },
   { href: '/tools', key: 'nav.tools' },
+  { href: '/dev', key: 'nav.dev' },
   { href: '/about', key: 'nav.about' },
 ] as const;

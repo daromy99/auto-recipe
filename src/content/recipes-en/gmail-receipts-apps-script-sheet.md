@@ -4,6 +4,8 @@ description: "Find unprocessed receipt emails with a Gmail search, let Apps Scri
 tools: [gmail, apps-script, gemini]
 level: setup
 goals: [daily-life, docs-notes, zero-cost]
+topics: [money]
+series: budget
 reviewStatus: verified
 verifiedAt: 2026-12-05
 reviewApproved: true

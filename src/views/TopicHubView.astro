@@ -1,0 +1,93 @@
+---
+// 주제 하나의 허브. 한국어(/topics/<key>)와 영어(/en/topics/<key>)가 함께 쓴다.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import RecipeCard from '../components/RecipeCard.astro';
+import { breadcrumbLd, collectionPageLd } from '../lib/jsonld';
+import { loadRecipes, loadGuidesEn } from '../lib/recipes';
+import { TOPICS, TOPIC_ICONS, TOPIC_SUMMARY, topicLabel, type Topic } from '../lib/taxonomy';
+import { recipePath, topicIndexPath, topicPath, trackIndexPath } from '../lib/routes';
+import { localePath, type Lang } from '../i18n';
+import { t } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+  topic: Topic;
+}
+const { lang, topic } = Astro.props;
+const ko = lang === 'ko';
+const koAll = await loadRecipes();
+const enAll = await loadGuidesEn();
+const pool = ko ? koAll : enAll;
+const recipes = pool.filter((r) => (r.data.topics as string[]).includes(topic));
+// 영어 허브는 영어 가이드가 1편 이상 있는 주제만 만든다. 다른 주제 링크도 그 범위 안에서만 건다.
+const enTopics = TOPICS.filter((k) => enAll.some((r) => (r.data.topics as string[]).includes(k)));
+const shownTopics = ko ? [...TOPICS] : enTopics;
+const otherTopics = shownTopics.filter((k) => k !== topic);
+const latest = recipes.reduce((max, r) => (r.data.updatedAt > max ? r.data.updatedAt : max), '');
+const label = topicLabel(lang, topic);
+const title = `${TOPIC_ICONS[topic]} ${label}`;
+const summary = TOPIC_SUMMARY[topic][lang];
+const path = topicPath(topic, lang);
+// 짝 허브(영어)가 있는 주제만 alternates 를 넘긴다.
+const alternates = enTopics.includes(topic) ? { ko: topicPath(topic, 'ko'), en: topicPath(topic, 'en') } : undefined;
+const home = { name: t(lang, 'nav.home'), path: localePath(lang, '/') };
+const index = { name: t(lang, 'topics.title'), path: topicIndexPath(lang) };
+---
+
+<BaseLayout
+  title={`${label} · ${t(lang, 'topics.title')}`}
+  description={summary}
+  path={path}
+  lang={lang}
+  alternates={alternates}
+  noindex={recipes.length === 0}
+  jsonLd={[
+    collectionPageLd(
+      {
+        name: label,
+        description: summary,
+        path,
+        items: recipes.map((r) => ({ name: r.data.title, path: recipePath(r.id, r.data.track, lang) })),
+      },
+      lang,
+    ),
+    breadcrumbLd([home, index, { name: label, path }]),
+  ]}
+>
+  <Breadcrumbs items={[{ name: home.name, href: home.path }, { name: index.name, href: index.path }, { name: label }]} />
+  <main class="container-x py-6">
+    <h1 class="text-2xl font-extrabold">{title}</h1>
+    <p class="mt-2 text-muted">{summary}</p>
+    <p class="mt-2 text-sm text-muted">
+      {t(lang, 'topics.total', { n: recipes.length })}
+      {latest && <span> · {t(lang, 'topics.updated', { date: latest })}</span>}
+    </p>
+
+    {
+      recipes.length > 0 ? (
+        <ul class="card-list mt-4">
+          {recipes.map((r) => <RecipeCard slug={r.id} recipe={r.data} lang={lang} withReviewDate />)}
+        </ul>
+      ) : (
+        <p class="mt-6 rounded-xl border border-line bg-surface p-4 text-muted">{t(lang, 'topics.empty')}</p>
+      )
+    }
+
+    <section class="mt-10" aria-labelledby="other-topics">
+      <h2 class="section-title" id="other-topics">{t(lang, 'topics.other')}</h2>
+      <ul class="mt-3 flex flex-wrap gap-2">
+        {
+          otherTopics.map((k) => (
+            <li>
+              <a class="tag" style="font-size:0.9rem;padding:0.25rem 0.75rem" href={topicPath(k, lang)}>
+                {TOPIC_ICONS[k]} {topicLabel(lang, k)}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      <p class="mt-4"><a class="btn btn-secondary" href={trackIndexPath('beginner', lang)}>{t(lang, 'topics.all')}</a></p>
+    </section>
+  </main>
+</BaseLayout>
