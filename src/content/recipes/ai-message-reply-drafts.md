@@ -1,21 +1,21 @@
 ---
-title: "어려운 메일·메시지 답장을 초안으로 쓰기 (Claude 앱·ChatGPT·Gemini)"
+title: "어려운 메일·메시지 답장을 초안으로 쓰기 (Claude 앱·ChatGPT·Gemini·모두의 AI)"
 description: "받은 메일과 내 의도를 적으면 AI가 정중한 답장 초안을 세 가지 톤으로 써 줍니다. 보내기 전 확인할 점과 개인정보 가리기를 함께 담았습니다."
-tools: [claude-app, chatgpt, gemini-app]
+tools: [claude-app, chatgpt, gemini-app, allai]
 level: copy10
 goals: [content, daily-life]
 reviewStatus: verified
 verifiedAt: 2026-12-10
 reviewApproved: true
-updatedAt: 2026-12-10
+updatedAt: 2026-12-15
 estimatedMinutes: 15
 prerequisites:
-  - Claude 앱, ChatGPT, Gemini 중 하나의 계정
+  - Claude 앱, ChatGPT, Gemini 계정 또는 모두의 AI(카톡·전화) 중 하나
   - 답장해야 할 메일이나 메시지 내용 (이름·연락처는 지운 것)
   - 내가 전하고 싶은 말의 핵심 (한두 줄)
 monthlyCost: "0원(무료 AI 사용 시)"
 alwaysOnPc: false
-requiredAccounts: ["Claude, ChatGPT 또는 Google 계정 중 하나"]
+requiredAccounts: ["Claude, ChatGPT, Google 계정 또는 모두의 AI(카톡·전화 등) 중 하나"]
 featured: false
 track: beginner
 ---
@@ -115,5 +115,5 @@ track: beginner
 ## ⑦ 비용
 
 - 무료 AI 계정으로 따라 할 수 있습니다. 월 비용은 0원(무료 AI 사용 시)으로 잡았습니다.
-- 사용량 한도와 요금은 앱과 시기마다 다릅니다(2026-12 기준). [Claude](https://claude.ai), [ChatGPT](https://chatgpt.com), [Gemini](https://gemini.google.com)의 공식 안내에서 확인하세요.
+- 사용량 한도와 요금은 앱과 시기마다 다릅니다(2026-12 기준). [Claude](https://claude.ai), [ChatGPT](https://chatgpt.com), [Gemini](https://gemini.google.com)의 공식 안내에서 확인하세요. 모두의 AI는 무료로 쓸 수 있습니다([ai4all.go.kr](https://ai4all.go.kr)).
 - 메일 한 통은 짧아서 사용량 부담이 적습니다. 긴 메일 묶음은 [토큰 카운터](/tools/token-counter)로 어림해 보세요(추정치입니다).

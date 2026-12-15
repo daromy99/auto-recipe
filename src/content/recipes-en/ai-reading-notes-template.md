@@ -1,21 +1,21 @@
 ---
-title: "Turn a finished book into a one-page reading note (Claude app, ChatGPT, Gemini)"
+title: "Turn a finished book into a one-page reading note (Claude app, ChatGPT, Gemini, Modu AI)"
 description: "Paste the book title and your own notes and an AI tidies them into a one-page reading note with a summary, a favorite line, takeaways and a verdict."
-tools: [claude-app, chatgpt, gemini-app]
+tools: [claude-app, chatgpt, gemini-app, allai]
 level: copy10
 goals: [docs-notes, zero-cost]
 reviewStatus: verified
 verifiedAt: 2026-12-10
 reviewApproved: true
-updatedAt: 2026-12-10
+updatedAt: 2026-12-15
 estimatedMinutes: 15
 prerequisites:
-  - An account with the Claude app, ChatGPT or Gemini
+  - An account with the Claude app, ChatGPT or Gemini, or Modu AI (KakaoTalk, phone or TV)
   - A book you finished and a few lines of your own notes
   - A notes app or a text file to collect the notes
 monthlyCost: "$0 (free AI tier)"
 alwaysOnPc: false
-requiredAccounts: ["Claude, ChatGPT or Google account"]
+requiredAccounts: ["Claude, ChatGPT or Google account, or Modu AI (KakaoTalk, phone)"]
 featured: false
 track: beginner
 ---
@@ -101,4 +101,4 @@ Below are the reading notes I wrote this month. Using only what I pasted:
 ## Cost
 
 - The steps work with a free AI account, so the monthly cost is $0 (free AI tier).
-- Free limits and features differ by app and change over time (as of 2026-12). Check the official pages for [Claude](https://claude.ai), [ChatGPT](https://chatgpt.com) and [Gemini](https://gemini.google.com).
+- Free limits and features differ by app and change over time (as of 2026-12). Check the official pages for [Claude](https://claude.ai), [ChatGPT](https://chatgpt.com) and [Gemini](https://gemini.google.com). Modu AI is free ([ai4all.go.kr](https://ai4all.go.kr)).

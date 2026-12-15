@@ -1,5 +1,5 @@
 // 가이드·꾸미기 파일·지침 세트를 사용자의 AI 앱에 붙여넣을 지시문으로 만든다 (순수 함수).
-// 대상 AI 앱(Claude 앱 / Claude Code / ChatGPT / Gemini)마다 말투와 안내가 달라진다.
+// 대상 AI 앱(Claude 앱 / Claude Code / ChatGPT / Gemini / 모두의 AI)마다 말투와 안내가 달라진다.
 import type { Lang } from '../i18n';
 
 export const AI_TARGETS = ['claude-app', 'chatgpt', 'gemini', 'allai', 'claude-code'] as const;

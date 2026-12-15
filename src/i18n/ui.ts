@@ -92,7 +92,7 @@ const ko = {
   'target.shortWhere': '카카오톡을 열어 ‘톡톡박사’를 찾고 대화창을 길게 눌러 붙여넣으세요. 전화·문자는 ‘에이닷올’에 그대로 말해도 됩니다.',
   'target.shortAria': '짧은 문장 만들기',
   'target.otherNote': '기타 AI(피클·뮤즈 등)를 써도 됩니다. 아래 ‘짧은 문장 복사’는 어느 AI 대화창에나 그대로 붙여넣을 수 있어요.',
-  'target.prepNote': '카카오톡(톡톡박사)이나 전화·문자(에이닷올), TV·다음(이음큐브)처럼 이미 쓰는 창구에서 AI를 부를 수 있어요. 준비물에 Claude·ChatGPT·Gemini 계정이 적혀 있어도, 내가 쓰는 AI 대화창에 붙여넣으면 됩니다.',
+  'target.prepNote': '카카오톡(톡톡박사)이나 전화·문자(에이닷올), TV·다음(이음큐브)처럼 이미 쓰는 창구에서 AI를 부를 수 있어요. 준비물에 어떤 AI 계정이 적혀 있어도, 내가 쓰는 AI 대화창에 붙여넣으면 됩니다.',
   'target.devOnly': '개발자용',
   'target.shortEmpty': '이 가이드에는 채울 빈칸이 없어요 — 아래 짧은 문장을 그대로 복사하세요.',
 
@@ -249,7 +249,7 @@ const en: Record<keyof typeof ko, string> = {
   'target.shortWhere': 'Open KakaoTalk, find ‘톡톡박사’, then long-press the chat box to paste. By phone or text you can also say it to ‘에이닷올’.',
   'target.shortAria': 'Build a short sentence',
   'target.otherNote': 'You can use other AIs too. The short sentence below can be pasted into any AI chat as it is.',
-  'target.prepNote': 'You can call an AI from a window you already use: KakaoTalk (톡톡박사), phone or text (에이닷올), TV and Daum (이음큐브). Even if the prerequisites name Claude, ChatGPT or Gemini accounts, you can paste into whichever AI chat you use.',
+  'target.prepNote': 'You can call an AI from a window you already use: KakaoTalk (톡톡박사), phone or text (에이닷올), TV and Daum (이음큐브). Whatever AI account the prerequisites name, you can paste into whichever AI chat you use.',
   'target.devOnly': 'For developers',
   'target.shortEmpty': 'This guide has no blanks to fill — just copy the short sentence below.',
 

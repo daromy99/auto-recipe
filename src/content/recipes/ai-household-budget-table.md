@@ -1,21 +1,21 @@
 ---
-title: "한 달 지출을 표로 정리하는 가계부 만들기 (Claude 앱·ChatGPT·Gemini)"
+title: "한 달 지출을 표로 정리하는 가계부 만들기 (Claude 앱·ChatGPT·Gemini·모두의 AI)"
 description: "쓴 내역을 항목별로 붙여넣으면 AI가 분류 표와 합계를 만들어 줍니다. 계좌·카드 번호 없이 쓰는 안전한 가계부 양식과 점검 방법을 담았습니다."
-tools: [claude-app, chatgpt, gemini-app]
+tools: [claude-app, chatgpt, gemini-app, allai]
 level: copy10
 goals: [daily-life, zero-cost]
 reviewStatus: verified
 verifiedAt: 2026-12-10
 reviewApproved: true
-updatedAt: 2026-12-10
+updatedAt: 2026-12-15
 estimatedMinutes: 20
 prerequisites:
-  - Claude 앱, ChatGPT, Gemini 중 하나의 계정
+  - Claude 앱, ChatGPT, Gemini 계정 또는 모두의 AI(카톡·전화) 중 하나
   - 이번 달에 쓴 내역 (날짜·내용·금액 정도. 직접 적은 메모나 영수증 내용이면 충분)
   - 표를 저장할 스프레드시트 앱이나 메모장 (선택)
 monthlyCost: "0원(무료 AI 사용 시)"
 alwaysOnPc: false
-requiredAccounts: ["Claude, ChatGPT 또는 Google 계정 중 하나"]
+requiredAccounts: ["Claude, ChatGPT, Google 계정 또는 모두의 AI(카톡·전화 등) 중 하나"]
 featured: false
 track: beginner
 ---
@@ -125,5 +125,5 @@ track: beginner
 ## ⑦ 비용
 
 - 무료 AI 계정으로 따라 할 수 있습니다. 월 비용은 0원(무료 AI 사용 시)으로 잡았습니다.
-- 사용량 한도와 요금은 앱과 시기마다 다릅니다(2026-12 기준). [Claude](https://claude.ai), [ChatGPT](https://chatgpt.com), [Gemini](https://gemini.google.com)의 공식 안내에서 확인하세요.
+- 사용량 한도와 요금은 앱과 시기마다 다릅니다(2026-12 기준). [Claude](https://claude.ai), [ChatGPT](https://chatgpt.com), [Gemini](https://gemini.google.com)의 공식 안내에서 확인하세요. 모두의 AI는 무료로 쓸 수 있습니다([ai4all.go.kr](https://ai4all.go.kr)).
 - 내역이 많을수록 글이 길어집니다. 한 번에 보내는 양이 걱정되면 [토큰 카운터](/tools/token-counter)로 어림해 보고, 반으로 나눠 보내세요(추정치입니다).

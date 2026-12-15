@@ -1,21 +1,21 @@
 ---
-title: "영수증·메모를 깔끔한 목록으로 정리하기 (Claude 앱·ChatGPT·Gemini)"
+title: "영수증·메모를 깔끔한 목록으로 정리하기 (Claude 앱·ChatGPT·Gemini·모두의 AI)"
 description: "흩어진 영수증 내용과 메모를 붙여넣으면 AI가 날짜·항목·금액 목록과 할 일로 정리합니다. 개인정보를 가리는 방법과 검산 순서를 함께 담았습니다."
-tools: [claude-app, chatgpt, gemini-app]
+tools: [claude-app, chatgpt, gemini-app, allai]
 level: copy10
 goals: [docs-notes, daily-life]
 reviewStatus: verified
 verifiedAt: 2026-12-10
 reviewApproved: true
-updatedAt: 2026-12-10
+updatedAt: 2026-12-15
 estimatedMinutes: 20
 prerequisites:
-  - Claude 앱, ChatGPT, Gemini 중 하나의 계정
+  - Claude 앱, ChatGPT, Gemini 계정 또는 모두의 AI(카톡·전화) 중 하나
   - 정리할 영수증 내용이나 메모 (직접 타이핑하거나 복사한 글)
   - 영수증을 찍은 사진을 쓰려면 사진 올리기가 되는 앱 (앱 안에서 확인)
 monthlyCost: "0원(무료 AI 사용 시)"
 alwaysOnPc: false
-requiredAccounts: ["Claude, ChatGPT 또는 Google 계정 중 하나"]
+requiredAccounts: ["Claude, ChatGPT, Google 계정 또는 모두의 AI(카톡·전화 등) 중 하나"]
 featured: false
 track: beginner
 ---
@@ -118,5 +118,5 @@ track: beginner
 ## ⑦ 비용
 
 - 무료 AI 계정으로 따라 할 수 있습니다. 월 비용은 0원(무료 AI 사용 시)으로 잡았습니다.
-- 사진 올리기, 사용량 한도, 요금은 앱과 시기마다 다릅니다(2026-12 기준). [Claude](https://claude.ai), [ChatGPT](https://chatgpt.com), [Gemini](https://gemini.google.com)의 공식 안내에서 확인하세요.
+- 사진 올리기, 사용량 한도, 요금은 앱과 시기마다 다릅니다(2026-12 기준). [Claude](https://claude.ai), [ChatGPT](https://chatgpt.com), [Gemini](https://gemini.google.com)의 공식 안내에서 확인하세요. 모두의 AI는 무료로 쓸 수 있습니다([ai4all.go.kr](https://ai4all.go.kr)).
 - 많은 내용을 한꺼번에 보내면 길어집니다. 걱정되면 [토큰 카운터](/tools/token-counter)로 어림해 보고 나눠 보내세요(추정치입니다).

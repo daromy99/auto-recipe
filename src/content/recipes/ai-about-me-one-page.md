@@ -1,20 +1,20 @@
 ---
-title: "AI에게 나를 안전하게 소개하는 한 장 만들기 (Claude 앱·ChatGPT·Gemini)"
+title: "AI에게 나를 안전하게 소개하는 한 장 만들기 (Claude 앱·ChatGPT·Gemini·모두의 AI)"
 description: "AI가 내 상황을 알고 답하게 하는 ‘나 소개’ 한 장을 만듭니다. 무엇을 쓰고 무엇은 절대 쓰지 말아야 하는지 기준과 복붙 양식을 담았습니다."
-tools: [claude-app, chatgpt, gemini-app]
+tools: [claude-app, chatgpt, gemini-app, allai]
 level: copy10
 goals: [daily-life, zero-cost]
 reviewStatus: verified
 verifiedAt: 2026-12-10
 reviewApproved: true
-updatedAt: 2026-12-10
+updatedAt: 2026-12-15
 estimatedMinutes: 15
 prerequisites:
-  - Claude 앱, ChatGPT, Gemini 중 하나의 계정
+  - Claude 앱, ChatGPT, Gemini 계정 또는 모두의 AI(카톡·전화) 중 하나
   - 메모장이나 메모 앱
 monthlyCost: "0원(무료 AI 사용 시)"
 alwaysOnPc: false
-requiredAccounts: ["Claude, ChatGPT 또는 Google 계정 중 하나"]
+requiredAccounts: ["Claude, ChatGPT, Google 계정 또는 모두의 AI(카톡·전화 등) 중 하나"]
 featured: false
 track: beginner
 ---
@@ -118,5 +118,5 @@ AI에게 소개글을 검사해 달라고 할 때 씁니다. 개인정보가 있
 ## ⑦ 비용
 
 - 무료 AI 계정으로 만들 수 있습니다. 월 비용은 0원(무료 AI 사용 시)으로 잡았습니다.
-- 사용량 한도와 요금은 앱과 시기마다 다릅니다(2026-12 기준). [Claude](https://claude.ai), [ChatGPT](https://chatgpt.com), [Gemini](https://gemini.google.com)의 공식 안내에서 확인하세요.
+- 사용량 한도와 요금은 앱과 시기마다 다릅니다(2026-12 기준). [Claude](https://claude.ai), [ChatGPT](https://chatgpt.com), [Gemini](https://gemini.google.com)의 공식 안내에서 확인하세요. 모두의 AI는 무료로 쓸 수 있습니다([ai4all.go.kr](https://ai4all.go.kr)).
 - 소개글은 짧을수록 좋습니다. 대략 얼마나 긴지는 [토큰 카운터](/tools/token-counter)로 어림해 볼 수 있습니다(추정치입니다).

@@ -1,21 +1,21 @@
 ---
-title: "받은 위젯·시작 페이지를 내 취향대로 고치기 (Claude 앱·ChatGPT·Gemini)"
+title: "받은 위젯·시작 페이지를 내 취향대로 고치기 (Claude 앱·ChatGPT·Gemini·모두의 AI)"
 description: "화면 꾸미기에서 받은 완성 파일의 색·문구·칸을 AI에게 부탁해 바꾸는 방법입니다. 파일 한 개를 붙여넣고 말로 요청한 뒤 안전하게 확인하는 순서를 담았습니다."
-tools: [claude-app, chatgpt, gemini-app]
+tools: [claude-app, chatgpt, gemini-app, allai]
 level: copy10
 goals: [content, zero-cost]
 reviewStatus: verified
 verifiedAt: 2026-12-10
 reviewApproved: true
-updatedAt: 2026-12-10
+updatedAt: 2026-12-15
 estimatedMinutes: 20
 prerequisites:
-  - Claude 앱, ChatGPT, Gemini 중 하나의 계정
+  - Claude 앱, ChatGPT, Gemini 계정 또는 모두의 AI(카톡·전화) 중 하나
   - 화면 꾸미기 페이지에서 받은 완성 파일 하나 (오늘 위젯 또는 시작 페이지)
   - 파일을 열어 볼 웹 브라우저
 monthlyCost: "0원(무료 AI 사용 시)"
 alwaysOnPc: false
-requiredAccounts: ["Claude, ChatGPT 또는 Google 계정 중 하나"]
+requiredAccounts: ["Claude, ChatGPT, Google 계정 또는 모두의 AI(카톡·전화 등) 중 하나"]
 featured: false
 track: beginner
 ---
@@ -120,5 +120,5 @@ track: beginner
 ## ⑦ 비용
 
 - 무료 AI 계정으로 따라 할 수 있습니다. 월 비용은 0원(무료 AI 사용 시)으로 잡았습니다.
-- 사용량 한도와 요금은 앱과 시기마다 다릅니다(2026-12 기준). [Claude](https://claude.ai), [ChatGPT](https://chatgpt.com), [Gemini](https://gemini.google.com)의 공식 안내에서 확인하세요.
+- 사용량 한도와 요금은 앱과 시기마다 다릅니다(2026-12 기준). [Claude](https://claude.ai), [ChatGPT](https://chatgpt.com), [Gemini](https://gemini.google.com)의 공식 안내에서 확인하세요. 모두의 AI는 무료로 쓸 수 있습니다([ai4all.go.kr](https://ai4all.go.kr)).
 - 파일이 길수록 한 번에 쓰는 양이 늘어납니다. 길이가 궁금하면 [토큰 카운터](/tools/token-counter)로 어림해 보세요(추정치입니다).

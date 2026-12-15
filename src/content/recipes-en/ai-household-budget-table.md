@@ -1,21 +1,21 @@
 ---
-title: "Turn a month of spending into a simple budget table (Claude app, ChatGPT, Gemini)"
+title: "Turn a month of spending into a simple budget table (Claude app, ChatGPT, Gemini, Modu AI)"
 description: "Paste what you spent and an AI sorts it into categories and totals. A safe budget template with no card or account numbers, and a way to check the sums."
-tools: [claude-app, chatgpt, gemini-app]
+tools: [claude-app, chatgpt, gemini-app, allai]
 level: copy10
 goals: [daily-life, zero-cost]
 reviewStatus: verified
 verifiedAt: 2026-12-10
 reviewApproved: true
-updatedAt: 2026-12-10
+updatedAt: 2026-12-15
 estimatedMinutes: 20
 prerequisites:
-  - An account with the Claude app, ChatGPT or Gemini
+  - An account with the Claude app, ChatGPT or Gemini, or Modu AI (KakaoTalk, phone or TV)
   - This month's spending as date, item and amount (your own notes or receipts are enough)
   - A spreadsheet app or a text file to save the table (optional)
 monthlyCost: "$0 (free AI tier)"
 alwaysOnPc: false
-requiredAccounts: ["Claude, ChatGPT or Google account"]
+requiredAccounts: ["Claude, ChatGPT or Google account, or Modu AI (KakaoTalk, phone)"]
 featured: false
 track: beginner
 ---
@@ -108,4 +108,4 @@ Using only the table above, tell me:
 ## Cost
 
 - The steps work with a free AI account, so the monthly cost is $0 (free AI tier).
-- Free limits and features differ by app and change over time (as of 2026-12). Check the official pages for [Claude](https://claude.ai), [ChatGPT](https://chatgpt.com) and [Gemini](https://gemini.google.com).
+- Free limits and features differ by app and change over time (as of 2026-12). Check the official pages for [Claude](https://claude.ai), [ChatGPT](https://chatgpt.com) and [Gemini](https://gemini.google.com). Modu AI is free ([ai4all.go.kr](https://ai4all.go.kr)).

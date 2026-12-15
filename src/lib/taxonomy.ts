@@ -21,6 +21,7 @@ export const TOOLS = [
   'claude-app',
   'chatgpt',
   'gemini-app',
+  'allai',
 ] as const;
 export const LEVELS = ['copy10', 'setup', 'pipeline'] as const;
 export const GOALS = ['website', 'docs-notes', 'collect-summarize', 'zero-cost', 'ai-coding', 'alerts', 'content', 'daily-life'] as const;
@@ -50,6 +51,7 @@ export const TOOL_LABELS: Record<Tool, string> = {
   'claude-app': 'Claude 앱',
   chatgpt: 'ChatGPT',
   'gemini-app': 'Gemini 앱',
+  allai: '모두의 AI',
 };
 
 export const LEVEL_LABELS: Record<Level, string> = {
@@ -91,6 +93,7 @@ export const TOOL_LABELS_EN: Record<Tool, string> = {
   'claude-app': 'Claude app',
   chatgpt: 'ChatGPT',
   'gemini-app': 'Gemini app',
+  allai: 'Modu AI',
 };
 
 export const LEVEL_LABELS_EN: Record<Level, string> = {
