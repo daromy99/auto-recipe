@@ -1,20 +1,20 @@
 ---
-title: "Make an AI assistant that sounds like you (Claude app, ChatGPT, Gemini)"
+title: "Make an AI assistant that sounds like you (Claude app, ChatGPT, Gemini, Modu AI)"
 description: "Tell an AI your tone, form of address and answer length once, and it answers the same way every time. Answer six questions, then copy and paste a tone page."
-tools: [claude-app, chatgpt, gemini-app]
+tools: [claude-app, chatgpt, gemini-app, allai]
 level: copy10
 goals: [daily-life, zero-cost]
 reviewStatus: verified
 verifiedAt: 2026-12-10
 reviewApproved: true
-updatedAt: 2026-12-10
+updatedAt: 2026-12-15
 estimatedMinutes: 15
 prerequisites:
-  - An account with the Claude app, ChatGPT or Gemini (chatting in the browser is enough)
+  - An account with the Claude app, ChatGPT or Gemini, or Modu AI (KakaoTalk, phone or TV) (chatting in the browser is enough)
   - Two or three short texts you wrote yourself, with personal details removed
 monthlyCost: "$0 (free AI tier)"
 alwaysOnPc: false
-requiredAccounts: ["Claude, ChatGPT or Google account"]
+requiredAccounts: ["Claude, ChatGPT or Google account, or Modu AI (KakaoTalk, phone)"]
 featured: false
 track: beginner
 ---
@@ -39,7 +39,7 @@ Menu names change; this is how things looked in 2026-12. If you get stuck, searc
 
 ## What you need
 
-- One AI account: the Claude app, ChatGPT or Gemini.
+- One AI account: the Claude app, ChatGPT, Gemini or Modu AI.
 - Two or three texts **you wrote**, such as a message to a friend or a draft announcement. Remove names, phone numbers and addresses before pasting.
 - Never type passwords, card numbers, ID numbers or other people’s personal information.
 
@@ -106,4 +106,4 @@ Test questions to try after you apply it:
 ## Cost
 
 - The steps work with a free AI account, so the monthly cost is $0 (free AI tier).
-- Free limits and features differ by app and change over time (as of 2026-12). Check the official pages for [Claude](https://claude.ai), [ChatGPT](https://chatgpt.com) and [Gemini](https://gemini.google.com).
+- Free limits and features differ by app and change over time (as of 2026-12). Check the official pages for [Claude](https://claude.ai), [ChatGPT](https://chatgpt.com) and [Gemini](https://gemini.google.com). Modu AI is free ([ai4all.go.kr](https://ai4all.go.kr)).

@@ -1,21 +1,21 @@
 ---
-title: "Tidy receipts and scattered notes into clean lists (Claude app, ChatGPT, Gemini)"
+title: "Tidy receipts and scattered notes into clean lists (Claude app, ChatGPT, Gemini, Modu AI)"
 description: "Paste receipt details and notes and an AI turns them into a date, item and amount list plus a to-do list. How to mask personal details and check the sums."
-tools: [claude-app, chatgpt, gemini-app]
+tools: [claude-app, chatgpt, gemini-app, allai]
 level: copy10
 goals: [docs-notes, daily-life]
 reviewStatus: verified
 verifiedAt: 2026-12-10
 reviewApproved: true
-updatedAt: 2026-12-10
+updatedAt: 2026-12-15
 estimatedMinutes: 20
 prerequisites:
-  - An account with the Claude app, ChatGPT or Gemini
+  - An account with the Claude app, ChatGPT or Gemini, or Modu AI (KakaoTalk, phone or TV)
   - Receipt details or notes typed or copied as text
   - For photos of receipts, an app that accepts image uploads (check in the app)
 monthlyCost: "$0 (free AI tier)"
 alwaysOnPc: false
-requiredAccounts: ["Claude, ChatGPT or Google account"]
+requiredAccounts: ["Claude, ChatGPT or Google account, or Modu AI (KakaoTalk, phone)"]
 featured: false
 track: beginner
 ---
@@ -105,4 +105,4 @@ Compare the table's amounts with my original details line by line and tell me ab
 ## Cost
 
 - The steps work with a free AI account, so the monthly cost is $0 (free AI tier).
-- Photo upload, usage limits and prices differ by app and change over time (as of 2026-12). Check the official pages for [Claude](https://claude.ai), [ChatGPT](https://chatgpt.com) and [Gemini](https://gemini.google.com).
+- Photo upload, usage limits and prices differ by app and change over time (as of 2026-12). Check the official pages for [Claude](https://claude.ai), [ChatGPT](https://chatgpt.com) and [Gemini](https://gemini.google.com). Modu AI is free ([ai4all.go.kr](https://ai4all.go.kr)).

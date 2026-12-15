@@ -1,20 +1,20 @@
 ---
-title: "내 말투를 닮은 맞춤 AI 비서 만들기 (Claude 앱·ChatGPT·Gemini)"
+title: "내 말투를 닮은 맞춤 AI 비서 만들기 (Claude 앱·ChatGPT·Gemini·모두의 AI)"
 description: "AI에게 말투·호칭·답변 길이를 한 번만 알려 두면 매번 같은 분위기로 답해 줍니다. 질문 6개에 답하고 복사해 붙여넣는 말투 지침서 만들기입니다."
-tools: [claude-app, chatgpt, gemini-app]
+tools: [claude-app, chatgpt, gemini-app, allai]
 level: copy10
 goals: [daily-life, zero-cost]
 reviewStatus: verified
 verifiedAt: 2026-12-10
 reviewApproved: true
-updatedAt: 2026-12-10
+updatedAt: 2026-12-15
 estimatedMinutes: 15
 prerequisites:
-  - Claude 앱, ChatGPT, Gemini 중 하나의 계정 (웹에서 대화할 수 있으면 충분)
+  - Claude 앱, ChatGPT, Gemini 계정 또는 모두의 AI(카톡·전화) 중 하나 (웹에서 대화할 수 있으면 충분)
   - 내가 평소에 쓰는 말투가 드러나는 짧은 글 두세 개 (내가 쓴 메시지나 메모, 개인정보는 지운 것)
 monthlyCost: "0원(무료 AI 사용 시)"
 alwaysOnPc: false
-requiredAccounts: ["Claude, ChatGPT 또는 Google 계정 중 하나"]
+requiredAccounts: ["Claude, ChatGPT, Google 계정 또는 모두의 AI(카톡·전화 등) 중 하나"]
 featured: false
 track: beginner
 ---
@@ -43,7 +43,7 @@ track: beginner
 
 ## ② 준비물
 
-- AI 앱 계정 하나. Claude 앱, ChatGPT, Gemini 중 편한 것을 고르세요.
+- AI 앱 계정 하나. Claude 앱, ChatGPT, Gemini, 모두의 AI 중 편한 것을 고르세요.
 - 내가 직접 쓴 짧은 글 두세 개. 친구에게 보낸 메시지, 공지 초안, 일기 한 토막 등 **내 말투가 드러나는 글**이면 됩니다. 이름·전화번호·주소 같은 개인정보는 지우고 붙여넣으세요.
 - 입력하지 않을 것: 비밀번호, 카드번호, 신분증 번호, 다른 사람의 개인 정보.
 
@@ -127,5 +127,5 @@ track: beginner
 ## ⑦ 비용
 
 - 이 가이드는 무료 AI 계정으로 따라 할 수 있도록 구성했습니다. 월 비용은 0원(무료 AI 사용 시)으로 잡았습니다.
-- 무료로 쓸 수 있는 사용량과 기능은 앱과 시기마다 다릅니다. 2026-12 기준이며, 정확한 한도와 요금은 [Claude](https://claude.ai), [ChatGPT](https://chatgpt.com), [Gemini](https://gemini.google.com)의 공식 요금 안내에서 확인하세요.
+- 무료로 쓸 수 있는 사용량과 기능은 앱과 시기마다 다릅니다. 2026-12 기준이며, 정확한 한도와 요금은 [Claude](https://claude.ai), [ChatGPT](https://chatgpt.com), [Gemini](https://gemini.google.com)의 공식 요금 안내에서 확인하세요. 모두의 AI는 무료로 쓸 수 있습니다([ai4all.go.kr](https://ai4all.go.kr)).
 - 지침서는 짧을수록 좋습니다. 글이 얼마나 긴지 궁금하다면 [토큰 카운터](/tools/token-counter)로 어림해 볼 수 있습니다(추정치입니다).

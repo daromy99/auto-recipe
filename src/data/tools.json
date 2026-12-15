@@ -138,5 +138,12 @@
     "pricing": "무료 티어 있음",
     "url": "https://gemini.google.com",
     "isAffiliate": false
+  },
+  "allai": {
+    "name": "모두의 AI",
+    "summary": "카카오톡(톡톡박사)·전화·문자(에이닷올)·TV·다음(이음큐브)에서 부르는 무료 AI",
+    "pricing": "무료",
+    "url": "https://ai4all.go.kr/",
+    "isAffiliate": false
   }
 }

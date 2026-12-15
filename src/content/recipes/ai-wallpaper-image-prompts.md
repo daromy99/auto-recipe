@@ -1,21 +1,21 @@
 ---
-title: "내 취향대로 AI 이미지 바탕화면 만들기 (Claude 앱·ChatGPT·Gemini)"
+title: "내 취향대로 AI 이미지 바탕화면 만들기 (Claude 앱·ChatGPT·Gemini·모두의 AI)"
 description: "원하는 분위기를 말로 적으면 AI가 이미지 생성용 문장을 다듬어 줍니다. 바탕화면 크기 맞추기와 저작권·안전 확인법까지 담은 복붙 양식입니다."
-tools: [claude-app, chatgpt, gemini-app]
+tools: [claude-app, chatgpt, gemini-app, allai]
 level: copy10
 goals: [content, zero-cost]
 reviewStatus: verified
 verifiedAt: 2026-12-10
 reviewApproved: true
-updatedAt: 2026-12-10
+updatedAt: 2026-12-15
 estimatedMinutes: 20
 prerequisites:
-  - Claude 앱, ChatGPT, Gemini 중 하나의 계정
+  - Claude 앱, ChatGPT, Gemini 계정 또는 모두의 AI(카톡·전화) 중 하나
   - 이미지를 만들 수 있는 AI 서비스 (내가 쓰는 앱에 이미지 생성 기능이 있는지는 앱 안에서 확인)
   - 내 화면 크기 (컴퓨터 설정의 디스플레이 화면에서 확인)
 monthlyCost: "0원(무료 이용 범위 내)"
 alwaysOnPc: false
-requiredAccounts: ["Claude, ChatGPT 또는 Google 계정 중 하나"]
+requiredAccounts: ["Claude, ChatGPT, Google 계정 또는 모두의 AI(카톡·전화 등) 중 하나"]
 featured: false
 track: beginner
 ---
@@ -117,5 +117,5 @@ track: beginner
 ## ⑦ 비용
 
 - 프롬프트 다듬기는 무료 계정으로도 됩니다. 이미지 생성은 앱과 요금제에 따라 무료 한도가 다르거나 유료일 수 있어, 월 비용은 0원(무료 이용 범위 내)으로 잡았습니다.
-- 한도와 요금은 자주 바뀝니다(2026-12 기준). [Claude](https://claude.ai), [ChatGPT](https://chatgpt.com), [Gemini](https://gemini.google.com)의 공식 안내에서 이미지 생성 제공 여부와 한도를 확인하세요.
+- 한도와 요금은 자주 바뀝니다(2026-12 기준). [Claude](https://claude.ai), [ChatGPT](https://chatgpt.com), [Gemini](https://gemini.google.com)의 공식 안내에서 이미지 생성 제공 여부와 한도를 확인하세요. 모두의 AI는 무료로 쓸 수 있습니다([ai4all.go.kr](https://ai4all.go.kr)).
 - 만든 이미지의 사용 조건(상업 이용 가능 여부 등)은 서비스마다 다릅니다. 개인 바탕화면으로만 쓴다면 문제가 적지만, 공유·판매할 때는 서비스의 이용약관을 확인하세요.

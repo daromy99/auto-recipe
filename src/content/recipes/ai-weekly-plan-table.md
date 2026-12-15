@@ -1,21 +1,21 @@
 ---
-title: "해야 할 일을 요일별로 나누는 주간 계획표 만들기 (Claude 앱·ChatGPT·Gemini)"
+title: "해야 할 일을 요일별로 나누는 주간 계획표 만들기 (Claude 앱·ChatGPT·Gemini·모두의 AI)"
 description: "머릿속 할 일을 그대로 적어 붙여넣으면 AI가 요일별 계획표로 나눠 줍니다. 시간이 넘치지 않게 조절하는 규칙과 복붙 양식입니다."
-tools: [claude-app, chatgpt, gemini-app]
+tools: [claude-app, chatgpt, gemini-app, allai]
 level: copy10
 goals: [daily-life, zero-cost]
 reviewStatus: verified
 verifiedAt: 2026-12-10
 reviewApproved: true
-updatedAt: 2026-12-10
+updatedAt: 2026-12-15
 estimatedMinutes: 15
 prerequisites:
-  - Claude 앱, ChatGPT, Gemini 중 하나의 계정
+  - Claude 앱, ChatGPT, Gemini 계정 또는 모두의 AI(카톡·전화) 중 하나
   - 이번 주에 해야 할 일 목록 (정리 안 된 메모 그대로 괜찮음)
   - 고정 일정 (출근·수업·약속 등. 상세 내용 없이 시간대만)
 monthlyCost: "0원(무료 AI 사용 시)"
 alwaysOnPc: false
-requiredAccounts: ["Claude, ChatGPT 또는 Google 계정 중 하나"]
+requiredAccounts: ["Claude, ChatGPT, Google 계정 또는 모두의 AI(카톡·전화 등) 중 하나"]
 featured: false
 track: beginner
 ---
@@ -124,5 +124,5 @@ track: beginner
 ## ⑦ 비용
 
 - 무료 AI 계정으로 따라 할 수 있습니다. 월 비용은 0원(무료 AI 사용 시)으로 잡았습니다.
-- 사용량 한도와 요금은 앱과 시기마다 다릅니다(2026-12 기준). [Claude](https://claude.ai), [ChatGPT](https://chatgpt.com), [Gemini](https://gemini.google.com)의 공식 안내에서 확인하세요.
+- 사용량 한도와 요금은 앱과 시기마다 다릅니다(2026-12 기준). [Claude](https://claude.ai), [ChatGPT](https://chatgpt.com), [Gemini](https://gemini.google.com)의 공식 안내에서 확인하세요. 모두의 AI는 무료로 쓸 수 있습니다([ai4all.go.kr](https://ai4all.go.kr)).
 - 할 일 목록은 짧아서 사용량 부담이 적습니다. 길이가 궁금하면 [토큰 카운터](/tools/token-counter)로 어림해 볼 수 있습니다(추정치입니다).

@@ -1,21 +1,21 @@
 ---
-title: "읽은 책을 한 장으로 남기는 독서노트 만들기 (Claude 앱·ChatGPT·Gemini)"
+title: "읽은 책을 한 장으로 남기는 독서노트 만들기 (Claude 앱·ChatGPT·Gemini·모두의 AI)"
 description: "책 제목과 내 메모를 붙여넣으면 AI가 한 장짜리 독서노트로 정리합니다. 요약·인상 깊은 문장·다음에 할 일 칸이 있는 복붙 양식입니다."
-tools: [claude-app, chatgpt, gemini-app]
+tools: [claude-app, chatgpt, gemini-app, allai]
 level: copy10
 goals: [docs-notes, zero-cost]
 reviewStatus: verified
 verifiedAt: 2026-12-10
 reviewApproved: true
-updatedAt: 2026-12-10
+updatedAt: 2026-12-15
 estimatedMinutes: 15
 prerequisites:
-  - Claude 앱, ChatGPT, Gemini 중 하나의 계정
+  - Claude 앱, ChatGPT, Gemini 계정 또는 모두의 AI(카톡·전화) 중 하나
   - 읽은 책 한 권과 내가 적어 둔 짧은 메모 (몇 줄이면 충분)
   - 노트를 모아 둘 메모장이나 노트 앱
 monthlyCost: "0원(무료 AI 사용 시)"
 alwaysOnPc: false
-requiredAccounts: ["Claude, ChatGPT 또는 Google 계정 중 하나"]
+requiredAccounts: ["Claude, ChatGPT, Google 계정 또는 모두의 AI(카톡·전화 등) 중 하나"]
 featured: false
 track: beginner
 ---
@@ -116,5 +116,5 @@ track: beginner
 ## ⑦ 비용
 
 - 무료 AI 계정으로 따라 할 수 있습니다. 월 비용은 0원(무료 AI 사용 시)으로 잡았습니다.
-- 사용량 한도와 요금은 앱과 시기마다 다릅니다(2026-12 기준). [Claude](https://claude.ai), [ChatGPT](https://chatgpt.com), [Gemini](https://gemini.google.com)의 공식 안내에서 확인하세요.
+- 사용량 한도와 요금은 앱과 시기마다 다릅니다(2026-12 기준). [Claude](https://claude.ai), [ChatGPT](https://chatgpt.com), [Gemini](https://gemini.google.com)의 공식 안내에서 확인하세요. 모두의 AI는 무료로 쓸 수 있습니다([ai4all.go.kr](https://ai4all.go.kr)).
 - 노트 한 장은 짧아서 사용량 부담이 거의 없지만, 한 달치를 한꺼번에 붙여넣으면 길어질 수 있습니다. 길이가 궁금하면 [토큰 카운터](/tools/token-counter)로 어림해 보세요(추정치입니다).

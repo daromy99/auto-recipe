@@ -1,21 +1,21 @@
 ---
-title: "Split your to-dos across the week with a weekly planner (Claude app, ChatGPT, Gemini)"
+title: "Split your to-dos across the week with a weekly planner (Claude app, ChatGPT, Gemini, Modu AI)"
 description: "Write down everything on your mind and an AI spreads it across the days without overloading any of them. Rules and a copy-paste request included."
-tools: [claude-app, chatgpt, gemini-app]
+tools: [claude-app, chatgpt, gemini-app, allai]
 level: copy10
 goals: [daily-life, zero-cost]
 reviewStatus: verified
 verifiedAt: 2026-12-10
 reviewApproved: true
-updatedAt: 2026-12-10
+updatedAt: 2026-12-15
 estimatedMinutes: 15
 prerequisites:
-  - An account with the Claude app, ChatGPT or Gemini
+  - An account with the Claude app, ChatGPT or Gemini, or Modu AI (KakaoTalk, phone or TV)
   - This week's to-do list (a messy list is fine)
   - Your fixed commitments as time slots only, without details
 monthlyCost: "$0 (free AI tier)"
 alwaysOnPc: false
-requiredAccounts: ["Claude, ChatGPT or Google account"]
+requiredAccounts: ["Claude, ChatGPT or Google account, or Modu AI (KakaoTalk, phone)"]
 featured: false
 track: beginner
 ---
@@ -110,4 +110,4 @@ Turn the unfinished tasks into next week's candidates and name three common reas
 ## Cost
 
 - The steps work with a free AI account, so the monthly cost is $0 (free AI tier).
-- Free limits and features differ by app and change over time (as of 2026-12). Check the official pages for [Claude](https://claude.ai), [ChatGPT](https://chatgpt.com) and [Gemini](https://gemini.google.com).
+- Free limits and features differ by app and change over time (as of 2026-12). Check the official pages for [Claude](https://claude.ai), [ChatGPT](https://chatgpt.com) and [Gemini](https://gemini.google.com). Modu AI is free ([ai4all.go.kr](https://ai4all.go.kr)).
