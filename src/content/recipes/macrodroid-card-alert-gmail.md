@@ -4,6 +4,8 @@ description: "폰에 온 카드 결제 알림을 MacroDroid가 내 Gmail로 보�
 tools: [macrodroid, gmail, apps-script]
 level: setup
 goals: [daily-life, zero-cost]
+topics: [money]
+series: card
 reviewStatus: verified
 verifiedAt: 2026-12-05
 reviewApproved: true

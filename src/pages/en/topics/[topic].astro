@@ -1,0 +1,17 @@
+---
+import TopicHubView from '../../../views/TopicHubView.astro';
+import { loadGuidesEn } from '../../../lib/recipes';
+import { TOPICS } from '../../../lib/taxonomy';
+
+// 영어 허브는 영어 가이드가 1편 이상 있는 주제만 만든다.
+export async function getStaticPaths() {
+  const en = await loadGuidesEn();
+  return TOPICS.filter((topic) => en.some((r) => (r.data.topics as string[]).includes(topic))).map((topic) => ({
+    params: { topic },
+    props: { topic },
+  }));
+}
+const { topic } = Astro.props;
+---
+
+<TopicHubView lang="en" topic={topic} />

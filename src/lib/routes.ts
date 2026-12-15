@@ -18,6 +18,16 @@ export function trackIndexPath(track: Track, lang: Lang = 'ko'): string {
   return localePath(lang, track === 'beginner' ? '/guides' : '/dev');
 }
 
+/** 주제 허브 목록 경로. */
+export function topicIndexPath(lang: Lang = 'ko'): string {
+  return localePath(lang, '/topics');
+}
+
+/** 주제 하나의 허브 경로. */
+export function topicPath(key: string, lang: Lang = 'ko'): string {
+  return localePath(lang, `/topics/${key}`);
+}
+
 export interface RedirectItem {
   slug: string;
   track: Track;

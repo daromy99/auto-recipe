@@ -4,6 +4,7 @@ description: "구글 서치콘솔 API로 색인 상태와 검색어·페이지 �
 tools: [search-console, python, github-actions]
 level: pipeline
 goals: [website, alerts]
+topics: [ai]
 reviewStatus: verified
 verifiedAt: 2026-11-29
 updatedAt: 2026-12-12

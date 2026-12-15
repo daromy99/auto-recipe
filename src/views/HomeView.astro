@@ -2,8 +2,11 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import RecipeCard from '../components/RecipeCard.astro';
 import ResultPreview from '../components/ResultPreview.astro';
-import { loadRecipes, loadGuidesEn, pickFeatured } from '../lib/recipes';
-import { recipePath } from '../lib/routes';
+import { loadRecipes, loadGuidesEn } from '../lib/recipes';
+import { recipePath, topicPath } from '../lib/routes';
+import { countByTopic } from '../lib/filter';
+import { TOPICS, TOPIC_ICONS, topicLabel } from '../lib/taxonomy';
+import { HOME_PICKS } from '../data/home-curation';
 import { homePreviews } from '../data/result-previews';
 import { FREE_TOOLS } from '../data/free-tools';
 import { TARGET_INFO, AI_TARGETS } from '../lib/ai-prompt';
@@ -17,8 +20,12 @@ interface Props {
 const { lang } = Astro.props;
 const ko = lang === 'ko';
 const guidesAll = ko ? await loadRecipes('beginner') : await loadGuidesEn();
-const guides = pickFeatured<(typeof guidesAll)[number]>(guidesAll, 5);
+// 이번 주 추천은 편집 목록(HOME_PICKS) 기준. 영어 홈은 영어 가이드가 있는 것만 남는다.
+const picks = HOME_PICKS.flatMap((slug) => guidesAll.filter((g) => g.id === slug));
 const allKo = await loadRecipes();
+// 주제 타일: 한국어는 0편 주제도 보이고, 영어는 영어 가이드가 있는 주제만 보인다.
+const topicCounts = countByTopic((ko ? allKo : guidesAll).map((r) => r.data));
+const tileTopics = ko ? [...TOPICS] : TOPICS.filter((k) => topicCounts[k] > 0);
 const devCount = allKo.filter((r) => r.data.track === 'dev').length;
 // 결과물 미리보기: 데이터에 등록된 슬러그를 실제 레시피와 이어 링크한다.
 // 본문·제목은 한국어 원문이 기준이고, 영어 화면은 영어 가이드의 제목·주소를 쓴다.
@@ -53,10 +60,28 @@ const L = (p: string) => localePath(lang, p);
           <span>{t(lang, 'cost.heroNote')}</span>
         </p>
         <div class="mt-6 flex flex-wrap gap-2">
-          <a class="btn btn-primary" href={L('/decorate')}>{t(lang, 'home.ctaDecorate')}</a>
-          <a class="btn btn-secondary" href={L('/starter')}>{t(lang, 'home.ctaStarter')}</a>
+          <a class="btn btn-primary" href={L('/topics')}>{t(lang, 'home.ctaTopics')}</a>
+          <a class="btn btn-secondary" href={L('/guides')}>{t(lang, 'home.ctaGuides')}</a>
         </div>
       </div>
+    </section>
+
+    <section class="container-x pt-8" aria-labelledby="topics-title">
+      <h2 class="section-title" id="topics-title">{t(lang, 'home.topicsTitle')}</h2>
+      <p class="text-sm text-muted">{t(lang, 'home.topicsDesc')}</p>
+      <ul class="topic-grid mt-3">
+        {
+          tileTopics.map((k) => (
+            <li>
+              <a class="topic-tile" href={topicPath(k, lang)}>
+                <span class="topic-tile__icon" aria-hidden="true">{TOPIC_ICONS[k]}</span>
+                <span class="topic-tile__label">{topicLabel(lang, k)}</span>
+                <span class="topic-tile__count">{t(lang, topicCounts[k] === 1 ? 'home.topicCountOne' : 'home.topicCount', { n: topicCounts[k] })}</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
     </section>
 
     {
@@ -77,21 +102,28 @@ const L = (p: string) => localePath(lang, p);
       )
     }
 
-    <section class="container-x pt-10" aria-labelledby="path-title">
-      <h2 class="section-title" id="path-title">{t(lang, 'home.pathTitle')}</h2>
-      <div class="path-grid mt-3">
-        <article class="path-card">
-          <span class="path-card__icon" aria-hidden="true">🎨</span>
-          <h3>{t(lang, 'home.decorateTitle')}</h3>
-          <p>{t(lang, 'home.decorateDesc')}</p>
-          <a class="btn btn-primary" href={L('/decorate')}>{t(lang, 'home.decorateCta')}</a>
-        </article>
-        <article class="path-card">
-          <span class="path-card__icon" aria-hidden="true">🧩</span>
-          <h3>{t(lang, 'home.starterTitle')}</h3>
-          <p>{t(lang, 'home.starterDesc')}</p>
-          <a class="btn btn-primary" href={L('/starter')}>{t(lang, 'home.starterCta')}</a>
-        </article>
+    {
+      picks.length > 0 && (
+        <section class="container-x pt-10" aria-labelledby="picks-title">
+          <h2 class="section-title" id="picks-title">{t(lang, 'home.picksTitle')}</h2>
+          <p class="text-sm text-muted">{t(lang, 'home.picksDesc')}</p>
+          <ul class="card-list mt-3">
+            {picks.map((r) => <RecipeCard slug={r.id} recipe={r.data} lang={lang} />)}
+          </ul>
+          <p class="mt-4"><a class="btn btn-secondary" href={L('/guides')}>{t(lang, 'home.ctaGuides')}</a></p>
+        </section>
+      )
+    }
+
+    <section class="container-x pt-10" aria-labelledby="ai-title">
+      <div class="path-card">
+        <h2 class="section-title" id="ai-title">{t(lang, 'home.aiTitle')}</h2>
+        <p>{t(lang, 'home.aiDesc')}</p>
+        <div class="flex flex-wrap gap-2">
+          <a class="btn btn-primary" href={L('/decorate')}>{t(lang, 'home.aiDecorate')}</a>
+          <a class="btn btn-primary" href={L('/starter')}>{t(lang, 'home.aiStarter')}</a>
+          <a class="btn btn-secondary" href={topicPath('ai', lang)}>{t(lang, 'home.aiTopic')}</a>
+        </div>
       </div>
     </section>
 
@@ -101,19 +133,6 @@ const L = (p: string) => localePath(lang, p);
       <ul class="mt-3 flex flex-wrap gap-2">
         {AI_TARGETS.map((k) => <li class="tag" style="font-size:0.9rem;padding:0.25rem 0.75rem">{TARGET_INFO[lang][k].label}</li>)}
       </ul>
-    </section>
-
-    <section class="container-x pt-10" aria-labelledby="guides-title">
-      <h2 class="section-title" id="guides-title">{t(lang, 'home.guidesTitle')}</h2>
-      <p class="text-sm text-muted">{t(lang, 'home.guidesDesc')}</p>
-      {
-        guides.length > 0 && (
-          <ul class="card-list mt-3">
-            {guides.map((r) => <RecipeCard slug={r.id} recipe={r.data} lang={lang} />)}
-          </ul>
-        )
-      }
-      <p class="mt-4"><a class="btn btn-secondary" href={L('/guides')}>{t(lang, 'home.guidesAll')}</a></p>
     </section>
 
     <section class="container-x pt-10" aria-labelledby="tools-title">

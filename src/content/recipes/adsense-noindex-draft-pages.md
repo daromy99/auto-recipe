@@ -4,6 +4,7 @@ description: "검수 전 초안 페이지를 noindex·사이트맵 제외·광�
 tools: [cloudflare]
 level: setup
 goals: [website, zero-cost]
+topics: [ai]
 reviewStatus: verified
 verifiedAt: 2026-11-29
 updatedAt: 2026-11-29

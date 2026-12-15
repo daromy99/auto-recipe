@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { buildRedirects, recipePath, trackFromRaw, trackIndexPath } from '../src/lib/routes';
+import { buildRedirects, recipePath, topicIndexPath, topicPath, trackFromRaw, trackIndexPath } from '../src/lib/routes';
 
 describe('routes', () => {
   it('recipePath: 트랙·언어별 경로', () => {
@@ -9,6 +9,13 @@ describe('routes', () => {
     expect(recipePath('a', 'dev', 'en')).toBe('/dev/a'); // 개발자용은 한국어 원문만
     expect(trackIndexPath('dev')).toBe('/dev');
     expect(trackIndexPath('beginner', 'en')).toBe('/en/guides');
+  });
+  it('topicIndexPath / topicPath: 언어별 주제 경로', () => {
+    expect(topicIndexPath('ko')).toBe('/topics');
+    expect(topicIndexPath('en')).toBe('/en/topics');
+    expect(topicPath('money', 'ko')).toBe('/topics/money');
+    expect(topicPath('money', 'en')).toBe('/en/topics/money');
+    expect(topicPath('ai')).toBe('/topics/ai');
   });
   it('trackFromRaw: 기본은 dev, beginner 만 인식', () => {
     expect(trackFromRaw('---\ntitle: x\n---\n')).toBe('dev');

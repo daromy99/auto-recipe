@@ -4,6 +4,7 @@ description: "Write down everything on your mind and an AI spreads it across the
 tools: [claude-app, chatgpt, gemini-app, allai]
 level: copy10
 goals: [daily-life, zero-cost]
+topics: [life]
 reviewStatus: verified
 verifiedAt: 2026-12-10
 reviewApproved: true

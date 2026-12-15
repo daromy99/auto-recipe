@@ -14,10 +14,10 @@ interface Props {
 }
 const { lang } = Astro.props;
 const guides = lang === 'ko' ? await loadRecipes('beginner') : await loadGuidesEn();
-// 카테고리 칩은 가이드의 goals(목적)를 쓴다. 영어 화면은 번역 목록이 아직 없어 필터 없이 보여 준다.
+// 칩은 가이드의 topics(주제)와 level(난이도)을 쓴다. 영어 화면은 번역 목록이 아직 없어 필터 없이 보여 준다.
 const ko = lang === 'ko';
 const counts = countByChip(guides.map((g) => g.data));
-const guideGroups = ['goals'] as const;
+const guideGroups = ['topics', 'levels'] as const;
 const path = localePath(lang, '/guides');
 ---
 
@@ -43,7 +43,7 @@ const path = localePath(lang, '/guides');
             total={guides.length}
             groups={guideGroups}
             unit="가이드"
-            goalLegend="카테고리"
+            topicLegend="주제"
             placeholder="가이드 제목·설명에서 찾기"
             emptyChipTitle="해당하는 가이드가 아직 없습니다"
             hideEmptyChips
@@ -53,7 +53,7 @@ const path = localePath(lang, '/guides');
     }
 
     {guides.length === 0 && <p class="mt-6 text-muted">{t(lang, 'guides.empty')}</p>}
-    {ko && <p class="mt-6 text-muted" data-empty hidden>조건에 맞는 가이드가 없습니다. 검색어를 지우거나 다른 카테고리를 골라 보세요.</p>}
+    {ko && <p class="mt-6 text-muted" data-empty hidden>조건에 맞는 가이드가 없습니다. 검색어를 지우거나 다른 주제를 골라 보세요.</p>}
     <ul class="card-list mt-4">
       {guides.map((r) => <RecipeCard slug={r.id} recipe={r.data} filterable={ko} withReviewDate lang={lang} />)}
     </ul>

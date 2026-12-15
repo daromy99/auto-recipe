@@ -4,6 +4,7 @@ description: "나라장터 입찰공고 API를 평일 아침 GitHub Actions로 �
 tools: [public-data, github-actions, telegram, python]
 level: pipeline
 goals: [alerts, collect-summarize, zero-cost]
+topics: [news]
 reviewStatus: draft
 updatedAt: 2026-12-10
 estimatedMinutes: 90

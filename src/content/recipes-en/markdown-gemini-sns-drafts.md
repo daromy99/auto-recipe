@@ -4,6 +4,8 @@ description: "Paste one article into an AI chat to get a blog intro, a Threads d
 tools: [gemini, python]
 level: setup
 goals: [content, zero-cost]
+topics: [work]
+series: writing
 reviewStatus: verified
 verifiedAt: 2026-12-05
 reviewApproved: true

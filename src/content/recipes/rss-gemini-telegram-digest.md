@@ -4,6 +4,8 @@ description: "feeds.txt에 적은 RSS 피드의 지난 24시간 새 글을 매�
 tools: [python, gemini, telegram, github-actions]
 level: setup
 goals: [collect-summarize, alerts, zero-cost]
+topics: [news]
+series: digest
 reviewStatus: verified
 verifiedAt: 2026-11-29
 updatedAt: 2026-11-29

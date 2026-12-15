@@ -1,4 +1,5 @@
 // 사이트맵 포함 여부 판정. astro.config.mjs 의 sitemap filter 와 테스트가 함께 사용한다.
+import { TOPICS } from './taxonomy';
 
 /** 항상 사이트맵에서 제외하는 경로. */
 export const ALWAYS_EXCLUDED = ['/404'] as const;
@@ -42,4 +43,31 @@ export function isRecipeIndexable(rawMarkdown: string): boolean {
   const fm = /^﻿?---\r?\n([\s\S]*?)\r?\n---/.exec(rawMarkdown);
   if (!fm) return false;
   return /^reviewStatus:[ \t]*(?:"verified"|'verified'|verified)[ \t]*(?:#.*)?$/m.test(fm[1]);
+}
+
+/**
+ * 레시피 원문에서 topics 배열을 읽는다(같은 이유로 zod 이전의 가벼운 판정).
+ * `topics: [money]` 인라인 배열과 `topics:` 블록 리스트를 모두 받는다.
+ */
+export function topicsFromRaw(rawMarkdown: string): string[] {
+  const fm = /^﻿?---\r?\n([\s\S]*?)\r?\n---/.exec(rawMarkdown);
+  if (!fm) return [];
+  const inline = /^topics:[ \t]*\[(.*)\][ \t]*(?:#.*)?$/m.exec(fm[1]);
+  if (inline) {
+    return inline[1]
+      .split(',')
+      .map((s) => s.trim().replace(/^["']|["']$/g, ''))
+      .filter(Boolean);
+  }
+  const block = /^topics:[ \t]*(?:#.*)?$\n((?:[ \t]*-[ \t]*\S.*\n?)*)/m.exec(fm[1]);
+  if (!block) return [];
+  return Array.from(block[1].matchAll(/^[ \t]*-[ \t]*(\S.*)$/gm), (m) => m[1].trim().replace(/^["']|["']$/g, '')).filter(Boolean);
+}
+
+/**
+ * 레시피가 0편이라 화면을 noindex 로 내는 한국어 주제 허브 경로.
+ * 색인도 사이트맵도 되지 않게 astro.config.mjs 가 extraExcluded 에 더한다.
+ */
+export function emptyTopicHubPaths(topicCounts: Record<string, number>): string[] {
+  return TOPICS.filter((t) => (topicCounts[t] ?? 0) === 0).map((t) => `/topics/${t}`);
 }

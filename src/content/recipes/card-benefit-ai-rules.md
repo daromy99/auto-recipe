@@ -4,6 +4,8 @@ description: "카드별 전월실적 조건, 월 혜택 한도, 실적 제외 �
 tools: [gemini, claude-code]
 level: copy10
 goals: [daily-life, zero-cost]
+topics: [money]
+series: card
 reviewStatus: verified
 verifiedAt: 2026-12-05
 reviewApproved: true

@@ -4,6 +4,8 @@ description: "Paste receipt details and notes and an AI turns them into a date, 
 tools: [claude-app, chatgpt, gemini-app, allai]
 level: copy10
 goals: [docs-notes, daily-life]
+topics: [money]
+series: budget
 reviewStatus: verified
 verifiedAt: 2026-12-10
 reviewApproved: true

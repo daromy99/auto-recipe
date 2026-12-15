@@ -4,6 +4,7 @@ description: "책 제목과 내 메모를 붙여넣으면 AI가 한 장짜리 �
 tools: [claude-app, chatgpt, gemini-app, allai]
 level: copy10
 goals: [docs-notes, zero-cost]
+topics: [study]
 reviewStatus: verified
 verifiedAt: 2026-12-10
 reviewApproved: true

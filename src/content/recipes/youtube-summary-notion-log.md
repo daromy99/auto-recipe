@@ -4,6 +4,8 @@ description: "공개 유튜브 영상 URL을 Gemini에 넘겨 요약과 핵심 �
 tools: [youtube, notion, gemini, python]
 level: pipeline
 goals: [docs-notes, collect-summarize]
+topics: [news]
+series: digest
 reviewStatus: verified
 verifiedAt: 2026-11-29
 updatedAt: 2026-11-29

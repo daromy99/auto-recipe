@@ -4,6 +4,8 @@ description: "AI가 내 상황을 알고 답하게 하는 ‘나 소개’ 한 �
 tools: [claude-app, chatgpt, gemini-app, allai]
 level: copy10
 goals: [daily-life, zero-cost]
+topics: [ai]
+series: persona
 reviewStatus: verified
 verifiedAt: 2026-12-10
 reviewApproved: true

@@ -4,6 +4,7 @@ description: "기획서(PRD) 파일을 주고 Plan Mode로 계획을 세운 뒤,
 tools: [claude-code]
 level: setup
 goals: [website]
+topics: [ai]
 reviewStatus: verified
 verifiedAt: 2026-11-29
 updatedAt: 2026-11-29

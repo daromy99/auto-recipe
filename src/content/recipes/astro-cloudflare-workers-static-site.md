@@ -4,6 +4,7 @@ description: "Astro 정적 빌드를 Cloudflare Workers Static Assets에 올리�
 tools: [cloudflare, github-actions]
 level: copy10
 goals: [website, zero-cost]
+topics: [ai]
 reviewStatus: verified
 verifiedAt: 2026-11-29
 updatedAt: 2026-11-29

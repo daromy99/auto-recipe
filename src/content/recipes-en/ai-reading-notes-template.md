@@ -4,6 +4,7 @@ description: "Paste the book title and your own notes and an AI tidies them into
 tools: [claude-app, chatgpt, gemini-app, allai]
 level: copy10
 goals: [docs-notes, zero-cost]
+topics: [study]
 reviewStatus: verified
 verifiedAt: 2026-12-10
 reviewApproved: true

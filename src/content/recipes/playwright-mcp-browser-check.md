@@ -4,6 +4,7 @@ description: "Claude Code에 Playwright MCP를 연결해 로컬 개발 서버를
 tools: [claude-code, playwright]
 level: setup
 goals: [ai-coding, website]
+topics: [ai]
 reviewStatus: verified
 verifiedAt: 2026-11-29
 updatedAt: 2026-11-29

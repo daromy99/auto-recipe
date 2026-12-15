@@ -182,6 +182,12 @@ describe('캐시 해시', () => {
     const b = contentHash({ updatedAt: '2027-01-01', verifiedAt: '2027-01-02', reviewStatus: 'verified', tools: ['gemini'], title: 'T' }, '본문');
     expect(a).toBe(b);
   });
+  it('topics / series 만 바뀌면 해시는 같다(분류 필드라 재검수하지 않는다)', () => {
+    const a = contentHash(fm, '본문');
+    expect(contentHash({ ...fm, topics: ['money'] }, '본문')).toBe(a);
+    expect(contentHash({ ...fm, topics: ['ai'], series: 'desktop' }, '본문')).toBe(a);
+    expect(contentHash({ ...fm, topics: ['money'], series: 'budget' }, '본문')).toBe(contentHash({ ...fm, topics: ['life'] }, '본문'));
+  });
   it('본문이나 다른 필드가 바뀌면 해시가 바뀐다', () => {
     const a = contentHash(fm, '본문');
     expect(contentHash(fm, '본문 수정')).not.toBe(a);

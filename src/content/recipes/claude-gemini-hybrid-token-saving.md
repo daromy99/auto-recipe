@@ -4,6 +4,7 @@ description: "설계·코드·검증은 Claude Code로, 대량 요약은 파이�
 tools: [claude-code, gemini]
 level: setup
 goals: [collect-summarize, zero-cost]
+topics: [ai]
 reviewStatus: verified
 verifiedAt: 2026-11-29
 updatedAt: 2026-11-29

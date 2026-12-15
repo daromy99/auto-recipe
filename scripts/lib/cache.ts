@@ -25,8 +25,11 @@ export interface CacheSelector {
   model?: string;
 }
 
-/** 검수 결과와 무관한 필드. 승격(promote)이 이 필드들만 바꾸므로 해시에서 뺀다. */
-export const HASH_IGNORED_KEYS = ['reviewStatus', 'verifiedAt', 'updatedAt'] as const;
+/**
+ * 검수 결과와 무관한 필드. 승격(promote)이 이 필드들만 바꾸므로 해시에서 뺀다.
+ * topics·series 는 본문 품질과 무관한 분류 필드라, 분류만 바꿔도 Gemini 재검수가 돌지 않게 뺀다.
+ */
+export const HASH_IGNORED_KEYS = ['reviewStatus', 'verifiedAt', 'updatedAt', 'topics', 'series'] as const;
 
 function sortKeys(v: unknown): unknown {
   if (Array.isArray(v)) return v.map(sortKeys);

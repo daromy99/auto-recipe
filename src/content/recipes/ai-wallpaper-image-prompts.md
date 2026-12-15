@@ -4,6 +4,8 @@ description: "원하는 분위기를 말로 적으면 AI가 이미지 생성용 
 tools: [claude-app, chatgpt, gemini-app, allai]
 level: copy10
 goals: [content, zero-cost]
+topics: [ai]
+series: desktop
 reviewStatus: verified
 verifiedAt: 2026-12-10
 reviewApproved: true
