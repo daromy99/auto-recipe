@@ -8,9 +8,9 @@ const DIR = join(process.cwd(), 'src/content/recipes');
 const TOOL_SETUP = ['android-gdrive-obsidian-sync', 'gmail-receipts-apps-script-sheet', 'macrodroid-card-alert-gmail'];
 
 describe('홈 추천 편집 목록', () => {
-  it('3편이고 중복이 없다', () => {
-    expect(HOME_PICKS).toHaveLength(3);
-    expect(new Set(HOME_PICKS).size).toBe(3);
+  it('4편이고 중복이 없다', () => {
+    expect(HOME_PICKS).toHaveLength(4);
+    expect(new Set(HOME_PICKS).size).toBe(4);
   });
   for (const slug of HOME_PICKS) {
     it(`${slug}: 실제 입문 가이드(verified)이다`, () => {
@@ -23,5 +23,10 @@ describe('홈 추천 편집 목록', () => {
   }
   it('도구 세팅 계열 글은 홈 추천에 없다', () => {
     for (const slug of TOOL_SETUP) expect((HOME_PICKS as readonly string[]).includes(slug)).toBe(false);
+  });
+  it('영어 홈에서도 3편 이상 보인다(영어 가이드가 있는 추천)', () => {
+    const EN = join(process.cwd(), 'src/content/recipes-en');
+    const withEn = HOME_PICKS.filter((slug) => existsSync(join(EN, `${slug}.md`)));
+    expect(withEn.length).toBeGreaterThanOrEqual(3);
   });
 });

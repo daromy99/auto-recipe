@@ -106,7 +106,8 @@ const alternates = alternatePath ? ({ [lang]: path, [lang === 'ko' ? 'en' : 'ko'
           <ReviewBadge reviewStatus={r.reviewStatus} verifiedAt={r.verifiedAt} large lang={lang} />
           <LevelBadge level={r.level} lang={lang} />
           {r.tools.map((x: any) => <span class="tag">{toolLabel(lang, x)}</span>)}
-          {r.goals.map((g: any) => <span class="tag">{goalLabel(lang, g)}</span>)}
+          {/* zero-cost 는 상단 비용 배지(CostBadge)가 이미 보여 주므로 태그로 반복하지 않는다. */}
+          {r.goals.filter((g: any) => g !== 'zero-cost').map((g: any) => <span class="tag">{goalLabel(lang, g)}</span>)}
         </div>
         <h1 class="mt-3 text-2xl sm:text-3xl font-extrabold leading-tight">{r.title}</h1>
         <p class="mt-1 text-sm">

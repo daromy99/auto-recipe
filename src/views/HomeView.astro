@@ -76,7 +76,7 @@ const L = (p: string) => localePath(lang, p);
               <a class="topic-tile" href={topicPath(k, lang)}>
                 <span class="topic-tile__icon" aria-hidden="true">{TOPIC_ICONS[k]}</span>
                 <span class="topic-tile__label">{topicLabel(lang, k)}</span>
-                <span class="topic-tile__count">{t(lang, 'home.topicCount', { n: topicCounts[k] })}</span>
+                <span class="topic-tile__count">{t(lang, topicCounts[k] === 1 ? 'home.topicCountOne' : 'home.topicCount', { n: topicCounts[k] })}</span>
               </a>
             </li>
           ))

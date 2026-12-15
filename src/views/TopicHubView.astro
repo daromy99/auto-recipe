@@ -60,7 +60,7 @@ const index = { name: t(lang, 'topics.title'), path: topicIndexPath(lang) };
     <h1 class="text-2xl font-extrabold">{title}</h1>
     <p class="mt-2 text-muted">{summary}</p>
     <p class="mt-2 text-sm text-muted">
-      {t(lang, 'topics.total', { n: recipes.length })}
+      {t(lang, recipes.length === 1 ? 'topics.totalOne' : 'topics.total', { n: recipes.length })}
       {latest && <span> · {t(lang, 'topics.updated', { date: latest })}</span>}
     </p>
 

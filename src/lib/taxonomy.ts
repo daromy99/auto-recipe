@@ -165,7 +165,7 @@ export const TOPIC_SUMMARY: Record<Topic, { ko: string; en: string }> = {
     en: 'Replies, email, reports and social drafts you can use at work.',
   },
   invest: {
-    ko: '재무 숫자와 공시를 사실과 해석으로 나눠 정리합니다. 매수·매도 판단은 하지 않습니다.',
+    ko: '재무 숫자와 공시를 사실과 해석으로 나눠 정리합니다. 사고파는 판단은 하지 않습니다.',
     en: 'Financial numbers and filings, split into facts and interpretations — never buy or sell advice.',
   },
   news: {

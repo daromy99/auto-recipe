@@ -14,12 +14,12 @@ export const SITE_NAME_EN = 'Auto Recipe';
 export const OPERATOR_NAME = '도도 주식회사';
 export const OPERATOR_NAME_EN = 'DODO INC';
 export const OPERATOR_REPRESENTATIVE = '이지영';
-export const SITE_TAGLINE = '돈·영어·주식·뉴스, 생활·실무 AI 레시피';
-export const SITE_TAGLINE_EN = 'Everyday AI recipes for money, English, stocks and news';
+export const SITE_TAGLINE = '돈·영어·투자·뉴스, 생활·실무 AI 레시피';
+export const SITE_TAGLINE_EN = 'Everyday AI recipes for money, English, investing and news';
 export const SITE_DESCRIPTION =
-  '가계부·영어 회화·오픽·주식·뉴스 정리를 복사 한 번으로 끝내는 AI 레시피. 빈칸 몇 개를 채우면 표·카드 같은 결과물이 나오고, 화면 꾸미기·말투 세트는 ‘AI 다루기’에 모았습니다.';
+  '가계부·영어 회화·오픽·투자·뉴스 정리를 복사 한 번으로 끝내는 AI 레시피. 빈칸 몇 개를 채우면 표·카드 같은 결과물이 나오고, 화면 꾸미기·말투 세트는 ‘AI 다루기’에 모았습니다.';
 export const SITE_DESCRIPTION_EN =
-  'AI recipes that turn a budget, speaking practice, stock facts and news reading into a clean table or card with one copy. Screen decoration and tone packs live under AI & automation.';
+  'AI recipes that turn a budget, speaking practice, investment notes and news reading into a clean table or card with one copy. Screen decoration and tone packs live under AI & automation.';
 export const SITE_URL = (env('PUBLIC_SITE_URL') ?? DEFAULT_SITE_URL).replace(/\/$/, '');
 export const IS_PRODUCTION = env('SITE_ENV') === 'production';
 export const ADSENSE_CLIENT = env('PUBLIC_ADSENSE_CLIENT') ?? null;

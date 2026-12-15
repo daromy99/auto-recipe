@@ -41,7 +41,7 @@ const home = { name: t(lang, 'nav.home'), path: localePath(lang, '/') };
               <a href={topicPath(k, lang)}>{TOPIC_ICONS[k]} {topicLabel(lang, k)}</a>
             </h2>
             <p class="card__meta">{TOPIC_SUMMARY[k][lang]}</p>
-            <div class="card__tags"><span class="tag">{t(lang, 'home.topicCount', { n: counts[k] })}</span></div>
+            <div class="card__tags"><span class="tag">{t(lang, counts[k] === 1 ? 'home.topicCountOne' : 'home.topicCount', { n: counts[k] })}</span></div>
           </li>
         ))
       }

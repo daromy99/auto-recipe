@@ -5,7 +5,8 @@ import { DEFAULT_SITE_URL, assertProductionSiteUrl, isPlaceholderContactEmail } 
 import { readdirSync, readFileSync, existsSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { isRecipeIndexable, shouldIncludeInSitemap } from './src/lib/indexing.ts';
+import { isRecipeIndexable, shouldIncludeInSitemap, topicsFromRaw, emptyTopicHubPaths } from './src/lib/indexing.ts';
+import { TOPICS } from './src/lib/taxonomy.ts';
 import { buildRedirects, recipePath, trackFromRaw } from './src/lib/routes.ts';
 import { buildLegacyRedirectRules } from './src/lib/legacy-redirects.ts';
 
@@ -18,6 +19,8 @@ const recipesDir = join(process.cwd(), 'src/content/recipes');
 const recipesEnDir = join(process.cwd(), 'src/content/recipes-en');
 const extraExcluded = new Set();
 const redirectItems = [];
+// 주제 허브 사이트맵 판정용: 레시피가 0편인 주제 허브는 화면을 noindex 로 내므로 사이트맵에서도 뺀다.
+const topicCounts = Object.fromEntries(TOPICS.map((t) => [t, 0]));
 if (existsSync(recipesDir)) {
   for (const f of readdirSync(recipesDir).filter((x) => x.endsWith('.md'))) {
     const slug = f.replace(/\.md$/, '');
@@ -25,8 +28,10 @@ if (existsSync(recipesDir)) {
     const track = trackFromRaw(raw);
     redirectItems.push({ slug, track });
     if (!isRecipeIndexable(raw)) extraExcluded.add(recipePath(slug, track));
+    for (const t of topicsFromRaw(raw)) if (t in topicCounts) topicCounts[t] += 1;
   }
 }
+for (const p of emptyTopicHubPaths(topicCounts)) extraExcluded.add(p);
 if (existsSync(recipesEnDir)) {
   for (const f of readdirSync(recipesEnDir).filter((x) => x.endsWith('.md'))) {
     const slug = f.replace(/\.md$/, '');

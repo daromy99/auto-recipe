@@ -1,8 +1,8 @@
 // 사이트 UI 문구 사전. ko 와 en 의 키는 항상 같아야 한다(tests/i18n.test.ts).
 const ko = {
-  'site.tagline': '돈·영어·주식·뉴스, 생활·실무 AI 레시피',
+  'site.tagline': '돈·영어·투자·뉴스, 생활·실무 AI 레시피',
   'site.desc':
-    '가계부·영어 회화·오픽·주식·뉴스 정리를 복사 한 번으로 끝내는 AI 레시피. 빈칸 몇 개를 채우면 표·카드 같은 결과물이 나오고, 화면 꾸미기·말투 세트는 ‘AI 다루기’에 모았습니다.',
+    '가계부·영어 회화·오픽·투자·뉴스 정리를 복사 한 번으로 끝내는 AI 레시피. 빈칸 몇 개를 채우면 표·카드 같은 결과물이 나오고, 화면 꾸미기·말투 세트는 ‘AI 다루기’에 모았습니다.',
 
   'nav.main': '주요 메뉴',
   'nav.home': '홈',
@@ -98,16 +98,17 @@ const ko = {
   'target.shortEmpty': '이 가이드에는 채울 빈칸이 없어요 — 아래 짧은 문장을 그대로 복사하세요.',
 
   'home.eyebrow': '생활·실무 주제로 찾는 AI 레시피',
-  'home.title': '돈·영어·주식·뉴스, 오늘 바로 쓰는 AI 레시피',
+  'home.title': '돈·영어·투자·뉴스, 오늘 바로 쓰는 AI 레시피',
   'home.lead':
-    '가계부·영어 회화·오픽·주식·뉴스 정리를 AI로 합니다. 빈칸 몇 개만 채우면 깔끔한 표·카드가 나오고, 복사 한 번으로 내 AI에 붙여넣으면 끝. 화면 꾸미기와 말투 세트는 ‘AI 다루기’에 모아 두었습니다.',
+    '가계부·영어 회화·오픽·투자·뉴스 정리를 AI로 합니다. 빈칸 몇 개만 채우면 깔끔한 표·카드가 나오고, 복사 한 번으로 내 AI에 붙여넣으면 끝. 화면 꾸미기와 말투 세트는 ‘AI 다루기’에 모아 두었습니다.',
   'home.ctaTopics': '주제로 찾기',
   'home.ctaGuides': '입문 가이드 전체',
   'home.topicsTitle': '무엇을 하고 싶으세요?',
   'home.topicsDesc': '하고 싶은 일을 고르면 그 주제의 레시피만 모아 보여 드립니다.',
   'home.topicCount': '{n}편',
+  'home.topicCountOne': '{n}편',
   'home.picksTitle': '이번 주 추천',
-  'home.picksDesc': '처음이면 이 셋부터. 복사 버튼 한 번이면 끝납니다.',
+  'home.picksDesc': '처음이면 이 중 하나부터. 복사 버튼 한 번이면 끝납니다.',
   'home.aiTitle': '화면 꾸미기·말투 세트는 AI 다루기에서',
   'home.aiDesc': '바탕화면·위젯·시작 화면 완성 파일과 친절한 길잡이·간결한 요약가·꼼꼼한 검수자 지침 세트는 ‘AI 다루기’ 주제 안에 있습니다.',
   'home.aiDecorate': '꾸미기 파일 보기',
@@ -119,6 +120,7 @@ const ko = {
   'topics.desc': '돈·영어·일·투자·뉴스·공부·생활·AI 다루기 여덟 주제로 레시피를 모았습니다.',
   'topics.intro': '주제를 고르면 그 주제의 레시피와 함께 보면 좋은 글이 나옵니다.',
   'topics.total': '총 {n}편',
+  'topics.totalOne': '총 {n}편',
   'topics.updated': '최근 업데이트 {date}',
   'topics.other': '다른 주제',
   'topics.all': '전체 레시피 보기',
@@ -169,9 +171,9 @@ const ko = {
 } as const;
 
 const en: Record<keyof typeof ko, string> = {
-  'site.tagline': 'Everyday AI recipes for money, English, stocks and news',
+  'site.tagline': 'Everyday AI recipes for money, English, investing and news',
   'site.desc':
-    'AI recipes that turn a budget, speaking practice, stock facts and news reading into a clean table or card with one copy. Screen decoration and tone packs live under AI & automation.',
+    'AI recipes that turn a budget, speaking practice, investment notes and news reading into a clean table or card with one copy. Screen decoration and tone packs live under AI & automation.',
 
   'nav.main': 'Main menu',
   'nav.home': 'Home',
@@ -267,16 +269,17 @@ const en: Record<keyof typeof ko, string> = {
   'target.shortEmpty': 'This guide has no blanks to fill — just copy the short sentence below.',
 
   'home.eyebrow': 'Everyday AI recipes, sorted by what you need',
-  'home.title': 'Money, English, stocks, news — AI recipes for today',
+  'home.title': 'Money, English, investing, news — AI recipes for today',
   'home.lead':
-    'Use AI for budgets, speaking practice, OPIC prep, stock facts and news reading. Fill in a few blanks, get a clean table or card, and paste it into your AI with one copy. Screen decoration and tone packs now live under AI & automation.',
+    'Use AI for budgets, speaking practice, OPIC prep, investing and news reading. Fill in a few blanks, get a clean table or card, and paste it into your AI with one copy. Screen decoration and tone packs now live under AI & automation.',
   'home.ctaTopics': 'Browse by topic',
   'home.ctaGuides': 'All beginner guides',
   'home.topicsTitle': 'What do you want to do?',
   'home.topicsDesc': 'Pick a topic and you only see recipes in it.',
   'home.topicCount': '{n} recipes',
+  'home.topicCountOne': '{n} recipe',
   'home.picksTitle': 'This week’s picks',
-  'home.picksDesc': 'New here? Start with these three — one copy button is all it takes.',
+  'home.picksDesc': 'New here? Pick one of these — one copy button is all it takes.',
   'home.aiTitle': 'Screen decoration and tone packs moved to AI & automation',
   'home.aiDesc': 'Finished wallpaper, widget and start-page files, plus the three instruction packs, sit inside the AI & automation topic.',
   'home.aiDecorate': 'Get the files',
@@ -285,9 +288,10 @@ const en: Record<keyof typeof ko, string> = {
   'home.appsTitle': 'Works with any AI app',
   'home.appsDesc': 'Every copy button lets you pick the app you use, and the text is adjusted for it.',
   'topics.title': 'Recipes by topic',
-  'topics.desc': 'Eight topics: money, English, work, investing, news, study, home and AI.',
+  'topics.desc': 'Everyday AI recipes, grouped by what you want to do.',
   'topics.intro': 'Pick a topic to see its recipes and what to read next.',
   'topics.total': '{n} recipes in total',
+  'topics.totalOne': '{n} recipe in total',
   'topics.updated': 'Last updated {date}',
   'topics.other': 'Other topics',
   'topics.all': 'See all recipes',
