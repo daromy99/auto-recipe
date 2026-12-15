@@ -20,7 +20,7 @@ permissions:
 
 jobs:
   maintain:
-    runs-on: self-hosted
+    runs-on: ubuntu-latest
     timeout-minutes: 45
     env:
       # Variables 우선, 없으면 같은 이름의 Secret 도 읽는다.
