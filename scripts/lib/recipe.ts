@@ -104,11 +104,28 @@ export function extractH2(body: string): string[] {
     .map((m) => m[1].replace(/\s+/g, ' '));
 }
 
+/** 표준 9요소 템플릿(`template: nine`)의 H2 섹션. */
+export const NINE_ELEMENT_SECTIONS = [
+  '① 해결할 문제',
+  '② 예상 결과',
+  '③ 준비물',
+  '④ 개인정보 보호 팁',
+  '⑤ 복붙 실행 프롬프트',
+  '⑥ 실제 결과 예시',
+  '⑦ 결과가 마음에 안 들 때 다시 시키는 프롬프트',
+  '⑧ 한계·주의사항',
+  '⑨ 관련 레시피',
+] as const;
+
+/** 본문에 `① 해결할 문제` H2가 있으면 9요소, 없으면 기존 7섹션으로 검사한다. */
 export function checkSections(body: string): Check[] {
   const headings = extractH2(body);
   const errors: Check[] = [];
+  const first = NINE_ELEMENT_SECTIONS[0];
+  const isNine = headings.some((h) => h === first || h.startsWith(`${first} `));
+  const required: readonly string[] = isNine ? NINE_ELEMENT_SECTIONS : REQUIRED_SECTIONS;
   let last = -1;
-  for (const name of REQUIRED_SECTIONS) {
+  for (const name of required) {
     const idx = headings.findIndex((h) => h === name || h.startsWith(`${name} `));
     if (idx === -1) {
       errors.push({ check: 'sections', message: `필수 섹션 누락: ## ${name}` });

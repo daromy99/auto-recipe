@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { checkFences, checkRecipeText, checkSections, extractFences, extractH2, REQUIRED_SECTIONS } from '../scripts/lib/recipe';
+import { checkFences, checkRecipeText, checkSections, extractFences, extractH2, NINE_ELEMENT_SECTIONS, REQUIRED_SECTIONS } from '../scripts/lib/recipe';
 import { checkLink, checkLinks, extractLinks } from '../scripts/lib/links';
 import { buildReviewPrompt, parseReviewResponse } from '../scripts/lib/ai-review';
 import { contentHash, lookupCache } from '../scripts/lib/cache';
@@ -20,6 +20,22 @@ describe('필수 섹션', () => {
   it('순서가 틀리면 잡는다', () => {
     const body = ['## ② 준비물', '## ① 한눈에 요약', ...REQUIRED_SECTIONS.slice(2).map((s) => `## ${s}`)].join('\n\n');
     const errors = checkSections(body);
+    expect(errors.some((e) => e.message.includes('순서'))).toBe(true);
+  });
+  it('9요소 섹션이 순서대로 있으면 통과', () => {
+    const body = NINE_ELEMENT_SECTIONS.map((s) => `## ${s}\n\n내용\n`).join('\n');
+    expect(checkSections(body)).toEqual([]);
+  });
+  it('9요소 섹션 누락을 잡는다', () => {
+    const body = NINE_ELEMENT_SECTIONS.filter((s) => !s.startsWith('⑧')).map((s) => `## ${s}\n`).join('\n');
+    const errors = checkSections(body);
+    expect(errors).toHaveLength(1);
+    expect(errors[0].message).toContain('⑧ 한계·주의사항');
+  });
+  it('9요소 섹션 순서 오류를 잡는다', () => {
+    const list = [...NINE_ELEMENT_SECTIONS];
+    [list[1], list[2]] = [list[2], list[1]];
+    const errors = checkSections(list.map((s) => `## ${s}\n`).join('\n'));
     expect(errors.some((e) => e.message.includes('순서'))).toBe(true);
   });
   it('코드 펜스 안의 ## 는 제목으로 보지 않는다', () => {
