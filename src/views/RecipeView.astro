@@ -133,7 +133,7 @@ const alternates = alternatePath ? ({ [lang]: path, [lang === 'ko' ? 'en' : 'ko'
 
       <AiPromptButton prompts={prompts} lang={lang} short={r.track === 'beginner' ? { title: r.title, fields: blanks } : undefined} defaultTarget={r.track === 'beginner' ? 'claude-app' : 'claude-code'} />
 
-      <CostNotice access={access} monthlyCost={r.monthlyCost} note={r.accessNote} lang={lang} />
+      <CostNotice access={access} monthlyCost={r.monthlyCost} note={r.accessNote} template={r.template === 'nine' ? 'nine' : undefined} lang={lang} />
 
       {
         r.template === 'nine' && (
