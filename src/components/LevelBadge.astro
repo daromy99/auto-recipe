@@ -1,5 +1,6 @@
 ---
 import { levelLabel, type Level } from '../lib/taxonomy';
+import { t } from '../i18n/ui';
 import type { Lang } from '../i18n';
 
 interface Props {
@@ -9,4 +10,4 @@ interface Props {
 const { level, lang = 'ko' } = Astro.props;
 ---
 
-<span class="level-badge" data-level={level}>{levelLabel(lang, level)}</span>
+<span class="level-badge" data-level={level} title={level === 'copy10' ? t(lang, 'level.copy10Title') : undefined}>{levelLabel(lang, level)}</span>

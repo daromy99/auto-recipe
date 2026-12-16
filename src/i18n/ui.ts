@@ -55,6 +55,7 @@ const ko = {
   'cost.freeTierToolsLabel': '무료 티어 도구',
   'cost.noteLabel': '참고',
   'cost.priceNote': '가격과 무료 한도는 도구 정책에 따라 바뀔 수 있습니다. 본문 ⑦ 비용 항목과 도구 공식 페이지를 함께 확인하세요.',
+  'cost.priceNoteNine': '가격과 무료 한도는 도구 정책에 따라 바뀔 수 있습니다. 본문 ⑧ 한계·주의사항 아래의 비용 항목과 도구 공식 페이지를 함께 확인하세요.',
 
   'preview.title': '따라 하면 이런 결과물이 나옵니다',
   'preview.desc': '레시피를 따라 하고 나면 화면에 남는 결과물이에요. 표·캘린더·알림·초안처럼 바로 쓸 수 있는 형태로 나옵니다.',
@@ -63,8 +64,9 @@ const ko = {
   'preview.note': '위 화면은 예시입니다. 실제 결과는 입력한 내용과 쓰는 AI에 따라 달라집니다.',
   'preview.viewGuide': '이 결과가 나오는 가이드 보기',
 
+  'level.copy10Title': '난이도 표시: 프롬프트를 복사·붙여넣기만 하면 되는 유형입니다. 전체 걸리는 시간은 ‘전체 예상 소요’를 보세요.',
   'recipe.updated': '최종 수정',
-  'recipe.minutes': '예상 소요 약 {n}분',
+  'recipe.minutes': '전체 예상 소요 약 {n}분',
   'recipe.prereq': '시작하기 전에 필요한 것',
   'recipe.draftNotice': '이 가이드는 AI가 작성한 초안으로 운영자 검수 중입니다.',
   'recipe.draftNotice2': '코드는 실행 전 반드시 확인하세요.',
@@ -88,7 +90,7 @@ const ko = {
   'recipe.relatedReason': '같은 주제를 이어서 볼 수 있는 가이드입니다.',
   'recipe.relatedTools': '같은 도구를 쓰는 다른 가이드',
   'recipe.usedTools': '사용된 도구',
-  'recipe.minutesTag': '약 {n}분',
+  'recipe.minutesTag': '전체 약 {n}분',
   'recipe.feedbackNo': '이 글은 한국어 원문 기준으로 피드백을 받습니다.',
 
   'target.lead': '어떤 AI에 붙여넣을까요?',
@@ -242,6 +244,7 @@ const en: Record<keyof typeof ko, string> = {
   'cost.freeTierToolsLabel': 'Free-tier tools',
   'cost.noteLabel': 'Note',
   'cost.priceNote': 'Prices and free quotas can change. Check the cost section of this recipe together with the tool’s official page.',
+  'cost.priceNoteNine': 'Prices and free quotas can change. Check the cost subsection under “Limits and cautions” (⑧) together with the tool’s official page.',
 
   'preview.title': 'Here is what you end up with',
   'preview.desc': 'What is left on your screen after you follow a recipe: a table, a calendar, an alert or a draft you can use right away.',
@@ -250,8 +253,9 @@ const en: Record<keyof typeof ko, string> = {
   'preview.note': 'The screens above are examples. What you get depends on your input and the AI you use.',
   'preview.viewGuide': 'See the guide that produces this',
 
+  'level.copy10Title': 'Difficulty: copy and paste the prompt. See “Total” for the time it takes.',
   'recipe.updated': 'Last updated',
-  'recipe.minutes': 'About {n} min',
+  'recipe.minutes': 'Total: about {n} min',
   'recipe.prereq': 'Before you start',
   'recipe.draftNotice': 'This guide is an AI-assisted draft that has not been reviewed by the operator yet.',
   'recipe.draftNotice2': 'Check any code before you run it.',
@@ -275,7 +279,7 @@ const en: Record<keyof typeof ko, string> = {
   'recipe.relatedReason': 'Another guide on the same topic you can read next.',
   'recipe.relatedTools': 'More guides using the same tools',
   'recipe.usedTools': 'Tools used',
-  'recipe.minutesTag': '~{n} min',
+  'recipe.minutesTag': 'Total ~{n} min',
   'recipe.feedbackNo': 'Feedback is collected on the Korean original of this guide.',
 
   'target.lead': 'Which AI will you paste it into?',
