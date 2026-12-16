@@ -8,6 +8,7 @@ import LevelBadge from '../components/LevelBadge.astro';
 import SpecBadges from '../components/SpecBadges.astro';
 import CostNotice from '../components/CostNotice.astro';
 import ResultPreview from '../components/ResultPreview.astro';
+import NineElementGuide from '../components/NineElementGuide.astro';
 import ToolsBox from '../components/ToolsBox.astro';
 import AiPromptButton from '../components/AiPromptButton.astro';
 import AdSlot from '../components/AdSlot.astro';
@@ -62,6 +63,14 @@ const curated = curatedRelated(entry.id, 3).flatMap((c) => {
 });
 const curatedIds = new Set(curated.map((c) => c.slug));
 const toolRelated = related.filter((r: any) => !curatedIds.has(r.id));
+// ⑨ 관련 레시피: relatedSlugs 가 있으면 그 글, 없으면 같은 도구를 쓰는 글. 같은 언어 글만 링크한다.
+const nineRelated =
+  r.template === 'nine'
+    ? (r.relatedSlugs?.length
+        ? r.relatedSlugs.flatMap((s: string) => all.filter((x: any) => x.id === s))
+        : relatedRecipes(all, entry, 3)
+      ).map((x: any) => ({ slug: x.id, title: x.data.title, track: x.data.track, linkable: true }))
+    : [];
 // 짧은 문장 복사는 입문 가이드에서만 — 개발자용 레시피의 대괄호는 코드·YAML 배열이라 입력칸이 방해가 된다.
 const blanks = r.track === 'beginner' ? extractBlanks(entry.body ?? '') : [];
 const prompts = buildAllTargets((target) =>
@@ -125,6 +134,21 @@ const alternates = alternatePath ? ({ [lang]: path, [lang === 'ko' ? 'en' : 'ko'
       <AiPromptButton prompts={prompts} lang={lang} short={r.track === 'beginner' ? { title: r.title, fields: blanks } : undefined} defaultTarget={r.track === 'beginner' ? 'claude-app' : 'claude-code'} />
 
       <CostNotice access={access} monthlyCost={r.monthlyCost} note={r.accessNote} lang={lang} />
+
+      {
+        r.template === 'nine' && (
+          <NineElementGuide
+            lang={lang}
+            problem={r.problem ?? r.description}
+            outcome={r.outcome}
+            prerequisites={r.prerequisites}
+            privacyTip={r.privacyTip}
+            limits={r.limits}
+            hasPreview={Boolean(preview)}
+            related={nineRelated}
+          />
+        )
+      }
 
       {
         preview && (

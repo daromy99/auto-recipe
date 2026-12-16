@@ -36,6 +36,18 @@ export const RecipeSchema = z
     featured: z.boolean().default(false),
     // 'beginner' = 입문 가이드(/guides), 'dev' = 개발자용(/dev). 생략하면 dev.
     track: z.enum(['beginner', 'dev']).default('dev'),
+    // ── 표준 9요소 템플릿(선택). 없으면 기존 7섹션 레시피로 동작한다. ──
+    template: z.enum(['nine']).optional(),
+    // ① 해결할 문제 한 줄
+    problem: z.string().min(1).max(160).optional(),
+    // ② 예상 결과 한 줄
+    outcome: z.string().min(1).max(160).optional(),
+    // ④ 개인정보 보호 팁(가명·임의 수치 안내) 한 줄
+    privacyTip: z.string().min(1).max(220).optional(),
+    // ⑧ 한계·주의사항 목록
+    limits: z.array(z.string().min(1).max(160)).min(1).max(5).optional(),
+    // ⑨ 관련 레시피 slug (실제 존재하는 레시피)
+    relatedSlugs: z.array(z.string().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/)).max(4).optional(),
   })
   .superRefine((v, ctx) => {
     if (v.reviewStatus === 'verified' && !v.verifiedAt) {

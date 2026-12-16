@@ -1,0 +1,98 @@
+---
+// 표준 9요소 레시피(template: nine)의 요약 카드. ①~⑨를 번호·라벨과 함께 순서대로 보여 준다.
+// 본문 H2 의 id 는 Astro(github-slugger)가 만든 값 그대로 쓴다.
+import { recipePath } from '../lib/routes';
+import { t } from '../i18n/ui';
+import type { Lang } from '../i18n';
+
+interface Related {
+  slug: string;
+  title: string;
+  track: 'beginner' | 'dev';
+  /** 같은 언어 글이 있어 링크할 수 있는가 */
+  linkable: boolean;
+}
+
+interface Props {
+  lang: Lang;
+  problem: string;
+  outcome?: string;
+  prerequisites: string[];
+  privacyTip?: string;
+  limits?: string[];
+  hasPreview: boolean;
+  related: Related[];
+}
+const { lang, problem, outcome, prerequisites, privacyTip, limits, hasPreview, related } = Astro.props;
+
+const ANCHOR = {
+  prompt: '#-복붙-실행-프롬프트',
+  result: '#-실제-결과-예시',
+  retry: '#-결과가-마음에-안-들-때-다시-시키는-프롬프트',
+};
+---
+
+<section class="nine-guide my-5 rounded-xl border border-line bg-surface p-4" aria-labelledby="nine-title" data-nine-guide>
+  <h2 id="nine-title" class="section-title">{t(lang, 'nine.title')}</h2>
+  <p class="text-sm text-muted">{t(lang, 'nine.intro')}</p>
+  <ol class="mt-3 space-y-3 list-none p-0">
+    <li>
+      <p class="font-bold">① {t(lang, 'nine.problem')}</p>
+      <p>{problem}</p>
+    </li>
+    {
+      outcome && (
+        <li>
+          <p class="font-bold">② {t(lang, 'nine.outcome')}</p>
+          <p>{outcome}</p>
+        </li>
+      )
+    }
+    {
+      prerequisites.length > 0 && (
+        <li>
+          <p class="font-bold">③ {t(lang, 'nine.prep')}</p>
+          <ul class="list-disc pl-5">{prerequisites.map((p) => <li>{p}</li>)}</ul>
+        </li>
+      )
+    }
+    {
+      privacyTip && (
+        <li class="notice" role="note">
+          <p class="font-bold">④ 🔒 {t(lang, 'nine.privacy')}</p>
+          <p>{privacyTip}</p>
+        </li>
+      )
+    }
+    <li>
+      <p class="font-bold">⑤ {t(lang, 'nine.prompt')}</p>
+      <p><a href={ANCHOR.prompt}>{t(lang, 'nine.promptLink')}</a> — {t(lang, 'nine.promptHint')}</p>
+    </li>
+    <li>
+      <p class="font-bold">⑥ {t(lang, 'nine.example')}</p>
+      <p><a href={hasPreview ? '#result-preview' : ANCHOR.result}>{t(lang, 'nine.exampleLink')}</a></p>
+    </li>
+    <li>
+      <p class="font-bold">⑦ {t(lang, 'nine.retry')}</p>
+      <p><a href={ANCHOR.retry}>{t(lang, 'nine.retryLink')}</a> — {t(lang, 'nine.retryHint')}</p>
+    </li>
+    {
+      limits && limits.length > 0 && (
+        <li>
+          <p class="font-bold">⑧ {t(lang, 'nine.limits')}</p>
+          <ul class="list-disc pl-5">{limits.map((l) => <li>{l}</li>)}</ul>
+        </li>
+      )
+    }
+    {
+      related.length > 0 && (
+        <li>
+          <p class="font-bold">⑨ {t(lang, 'nine.related')}</p>
+          <ul class="list-disc pl-5">
+            {related.map((x) => <li>{x.linkable ? <a href={recipePath(x.slug, x.track, lang)}>{x.title}</a> : x.title}</li>)}
+          </ul>
+        </li>
+      )
+    }
+  </ol>
+</section>
