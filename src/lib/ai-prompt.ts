@@ -383,8 +383,8 @@ export function extractBlanks(body: string): BlankField[] {
 const stripTrailingParen = (title: string) => title.replace(/\s*[(（][^()（）]*[)）]\s*$/, '').trim();
 
 /**
- * 빈칸을 채운 1~2문장짜리 짧은 문장. 카톡·문자 같은 짧은 입력창용이다.
- * 240자 이하를 보장한다(넘으면 값 → 상황 문장 순으로 줄이고, 그래도 넘으면 200자에서 …).
+ * 빈칸을 채운 짧은 문장. 카톡·문자 같은 짧은 입력창용이다. 채운 값은 240자 안에서 가능한 한 많이 넣는다.
+ * 240자 이하를 보장한다(넘으면 채운 값을 뒤에서부터 줄이고, 그래도 넘으면 200자에서 …).
  */
 export function buildShortPrompt(i: ShortPromptInput, _target: AiTarget, lang: Lang, fills: Record<string, string> = {}): string {
   const en = lang === 'en';
@@ -399,7 +399,7 @@ export function buildShortPrompt(i: ShortPromptInput, _target: AiTarget, lang: L
     const tail = en ? ' One step at a time, in plain words.' : ' 한 번에 하나씩, 쉬운 말로 알려 줘.';
     return head + situation + tail;
   };
-  for (const count of [2, 1, 0]) {
+  for (let count = Math.min(filled.length, MAX_BLANKS); count >= 0; count--) {
     const s = make(count);
     if (s.length <= SHORT_LIMIT) return s;
   }

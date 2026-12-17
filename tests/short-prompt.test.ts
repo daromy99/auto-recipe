@@ -53,14 +53,21 @@ describe('buildShortPrompt', () => {
     { label: '셋째', example: '' },
   ];
   const title = '어려운 메일·메시지 답장을 초안으로 쓰기 (Claude 앱·ChatGPT·Gemini)';
-  it('제목 끝 괄호를 떼고 채운 값을 최대 2개 넣는다', () => {
+  it('제목 끝 괄호를 떼고 채운 값을 240자 안에서 모두 넣는다', () => {
     const p = buildShortPrompt({ title, fields }, 'allai', 'ko', {
       '나와 상대의 관계': '직장 선배',
       '내가 전하고 싶은 말': '다음 주는 어렵다고 정중히 거절',
-      셋째: '넣지 않음',
+      셋째: '셋째 값',
     });
-    expect(p).toBe('「어려운 메일·메시지 답장을 초안으로 쓰기」를 도와줘. 내 상황: 나와 상대의 관계 직장 선배 / 내가 전하고 싶은 말 다음 주는 어렵다고 정중히 거절. 한 번에 하나씩, 쉬운 말로 알려 줘.');
-    expect(p).not.toContain('넣지 않음');
+    expect(p).toBe('「어려운 메일·메시지 답장을 초안으로 쓰기」를 도와줘. 내 상황: 나와 상대의 관계 직장 선배 / 내가 전하고 싶은 말 다음 주는 어렵다고 정중히 거절 / 셋째 셋째 값. 한 번에 하나씩, 쉬운 말로 알려 줘.');
+  });
+  it('240자를 넘으면 뒤의 값부터 덜어 낸다', () => {
+    const f = [1, 2, 3, 4].map((n) => ({ label: '항목' + n, example: '' }));
+    const fills = Object.fromEntries(f.map((x) => [x.label, '가'.repeat(60)]));
+    const p = buildShortPrompt({ title: '제목', fields: f }, 'allai', 'ko', fills);
+    expect(p.length).toBeLessThanOrEqual(240);
+    expect(p).toContain('항목1 ');
+    expect(p).not.toContain('항목4');
   });
   it('채운 값이 없어도 완성된 문장이고 코드펜스·URL 이 없다', () => {
     const p = buildShortPrompt({ title, fields }, 'chatgpt', 'ko');
@@ -91,4 +98,31 @@ describe('buildShortPrompt', () => {
       expect(p.length, f).toBeLessThanOrEqual(240);
     }
   });
+});
+
+describe('신규 5편 짧은 문장(뮤즈 2차)', () => {
+  const slugs = [
+    'yearend-tax-2026-missed-deduction-checklist',
+    'card-spending-ratio-check-2026',
+    'yearend-tax-2026-what-changed',
+    'household-budget-2027-12-month-plan',
+    'annual-goal-2027-monthly-action-plan',
+  ];
+  const titleOf = (f: string) => /^title:\s*(.+)$/m.exec(readFileSync(`${dir}/${f}`, 'utf-8'))![1].replace(/^["']|["']$/g, '');
+  for (const s of slugs) {
+    it(s + ': 예시값을 모두 채우면 150~240자, 비우면 제목 문장', () => {
+      const f = s + '.md';
+      const fs = extractBlanks(body(f));
+      expect(fs.length, s).toBeGreaterThan(0);
+      const fills = Object.fromEntries(fs.map((x) => [x.label, x.example]));
+      const full = buildShortPrompt({ title: titleOf(f), fields: fs }, 'allai', 'ko', fills);
+      expect(full.length, full).toBeGreaterThanOrEqual(150);
+      expect(full.length, full).toBeLessThanOrEqual(240);
+      expect(full).toContain(fs[0].example.slice(0, 20));
+      const empty = buildShortPrompt({ title: titleOf(f), fields: fs }, 'allai', 'ko');
+      expect(empty).not.toContain('내 상황');
+      expect(empty.length).toBeLessThanOrEqual(240);
+      expect(empty).toContain('쉬운 말로 알려 줘.');
+    });
+  }
 });
