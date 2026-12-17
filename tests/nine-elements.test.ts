@@ -122,6 +122,46 @@ describe('뮤즈 검수 반영(2026-12-17)', () => {
   });
 });
 
+describe('뮤즈 2차 재검수 반영(2026-12-17)', () => {
+  const text = (slug: string) => readFileSync(join(dir, `${slug}.md`), 'utf8');
+
+  it('렌더링 소스(결과 미리보기·UI 문구)에도 U+FFFD 가 없다', () => {
+    for (const f of ['src/data/result-previews.ts', 'src/i18n/ui.ts']) {
+      expect(readFileSync(join(process.cwd(), f), 'utf8').includes('�'), f).toBe(false);
+    }
+  });
+
+  it('카드 ⑧ 요약(limits)과 본문이 25% 초과·미만 구분을 같게 말한다', () => {
+    const r = recipes.find((x) => x.slug === 'card-spending-ratio-check-2026')!;
+    const limits = r.fm.limits as string[];
+    const lim = limits.join('\n');
+    expect(lim).toContain('총급여 25%를 넘고 기본한도에 못 미친다면 체크카드·현금영수증으로 바꿀수록 공제가 늘 수 있습니다.');
+    expect(lim).toContain('25%에 못 미치면 결제수단을 바꿔도 공제액은 0원입니다.');
+    for (const l of limits) expect(l.length).toBeLessThanOrEqual(160);
+    const t = text('card-spending-ratio-check-2026');
+    expect(t).toContain('기본한도에 걸렸다면 추가 공제는 전통시장·대중교통·문화체육 사용분에서만');
+    expect(t).not.toContain('기본한도를 다 채우지 못했다면 결제수단을 바꿔도 공제액이 그대로');
+  });
+
+  it('국민성장펀드 구간은 초과분 기준으로 쓴다', () => {
+    const t = text('yearend-tax-2026-missed-deduction-checklist');
+    expect(t).toContain('3,000만원 초과 5,000만원 이하분 20%·5,000만원 초과 7,000만원 이하분 10%');
+    expect(t).not.toContain('3,000~5,000만원');
+  });
+
+  it('가계부 입력 예시의 큰 지출이 ⑥ 결과 표와 일치한다', () => {
+    const t = text('household-budget-2027-12-month-plan');
+    const input = /연중 큰 지출: \[예: ([^\]]+)\]/.exec(t)![1];
+    const inputs = [...input.matchAll(/(\d+)월 \S+ (\d+)만원/g)].map((m) => [Number(m[1]), Number(m[2])]);
+    expect(inputs).toEqual([[2, 30], [3, 40], [5, 20], [8, 80], [9, 40], [12, 50]]);
+    for (const [month, amount] of inputs) {
+      const row = new RegExp('^\\| ' + month + '월 \\| 300 \\| 120 \\| 90 \\| 50 \\| (\\d+) \\|', 'm').exec(t);
+      expect(row, month + '월 행').not.toBeNull();
+      expect(Number(row![1]), month + '월 큰 지출').toBe(amount);
+    }
+  });
+});
+
 describe('checkSections 두 형식', () => {
   const nineBody = NINE_ELEMENT_SECTIONS.map((s) => `## ${s}\n\n내용\n`).join('\n');
   const sevenBody = REQUIRED_SECTIONS.map((s) => `## ${s}\n\n내용\n`).join('\n');

@@ -59,7 +59,7 @@ export const TOOL_LABELS: Record<Tool, string> = {
 };
 
 export const LEVEL_LABELS: Record<Level, string> = {
-  copy10: '복붙 10분',
+  copy10: '복붙형',
   setup: '초급 세팅',
   pipeline: '중급 파이프라인',
 };
@@ -101,7 +101,7 @@ export const TOOL_LABELS_EN: Record<Tool, string> = {
 };
 
 export const LEVEL_LABELS_EN: Record<Level, string> = {
-  copy10: 'Copy-paste, 10 min',
+  copy10: 'Copy-paste',
   setup: 'Beginner setup',
   pipeline: 'Intermediate pipeline',
 };
