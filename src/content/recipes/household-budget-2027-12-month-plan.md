@@ -6,7 +6,8 @@ level: copy10
 goals: [daily-life, zero-cost]
 topics: [money]
 series: newyear-2027
-reviewStatus: draft
+reviewStatus: verified
+verifiedAt: 2026-12-17
 updatedAt: 2026-12-17
 estimatedMinutes: 30
 prerequisites:
