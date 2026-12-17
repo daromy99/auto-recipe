@@ -36,8 +36,8 @@ describe('9요소 템플릿 레시피', () => {
       expect([...idx].sort((a, b) => a - b)).toEqual(idx);
       expect(RecipeSchema.safeParse(r.fm).success).toBe(true);
       for (const k of ['problem', 'outcome', 'privacyTip', 'limits']) expect(r.fm[k], `${r.slug}.${k}`).toBeTruthy();
-      expect(r.fm.reviewStatus).toBe('draft');
-      expect(r.fm.verifiedAt).toBeUndefined();
+      expect(r.fm.reviewStatus).toBe('verified');
+      expect(r.fm.verifiedAt).toMatch(/^\d{4}-\d{2}-\d{2}$/);
       expect(r.fm.reviewApproved).toBeUndefined();
     });
 

@@ -1,4 +1,4 @@
-// 입문 가이드(verified 14편) 사이의 주제 기반 내부 링크.
+// 입문 가이드(verified 19편) 사이의 주제 기반 내부 링크.
 //
 // 도구 태그가 같은 글(relatedRecipes)만으로는 "영수증 정리 → 가계부", "카드 알림 → 카드 혜택 규칙"처럼
 // 실제로 이어 읽는 흐름이 드러나지 않는다. 서치콘솔에서 노출은 있는데 클릭이 없는 글들이
@@ -32,8 +32,8 @@ export const RELATED_GUIDES: Record<string, CuratedRelated[]> = {
   ],
   'ai-household-budget-table': [
     { slug: 'ai-receipt-memo-cleanup', reason: '영수증·결제 메모를 먼저 정리해 두면 표에 붙여 넣을 값이 줄어듭니다.' },
+    { slug: 'household-budget-2027-12-month-plan', reason: '한 달 표를 열두 달로 늘려 새해 예산표까지 만드는 다음 단계입니다.' },
     { slug: 'gmail-receipts-apps-script-sheet', reason: '메일 영수증을 시트에 자동으로 쌓아 월 합계를 만들 수 있습니다.' },
-    { slug: 'ai-weekly-plan-table', reason: '같은 표 형식으로 한 주 계획을 정리하는 방법도 있습니다.' },
   ],
   'ai-receipt-memo-cleanup': [
     { slug: 'ai-household-budget-table', reason: '정리한 결제 내역을 가계부 표로 바로 넘길 수 있습니다.' },
@@ -41,7 +41,7 @@ export const RELATED_GUIDES: Record<string, CuratedRelated[]> = {
     { slug: 'card-benefit-ai-rules', reason: '카드 실적·혜택을 함께 보고 싶다면 규칙 정리 가이드로 이어집니다.' },
   ],
   'ai-weekly-plan-table': [
-    { slug: 'ai-household-budget-table', reason: '표로 정리하는 요령은 가계부 가이드에서 같은 방식으로 쓰입니다.' },
+    { slug: 'annual-goal-2027-monthly-action-plan', reason: '한 주 계획을 열두 달 목표로 묶어 두는 방법으로 이어집니다.' },
     { slug: 'ai-reading-notes-template', reason: '한 주 기록을 노트 템플릿으로 남기는 방법도 있습니다.' },
     { slug: 'android-gdrive-obsidian-sync', reason: '계획과 노트를 폰에서도 같이 보려면 무료 동기화가 필요합니다.' },
   ],
@@ -67,8 +67,8 @@ export const RELATED_GUIDES: Record<string, CuratedRelated[]> = {
   ],
   'card-benefit-ai-rules': [
     { slug: 'macrodroid-card-alert-gmail', reason: '카드 결제 알림을 모으는 단계가 먼저 필요합니다.' },
+    { slug: 'card-spending-ratio-check-2026', reason: '정해 둔 혜택 규칙이 소득공제 비율과 어떻게 맞물리는지 확인하는 가이드입니다.' },
     { slug: 'gmail-receipts-apps-script-sheet', reason: '메일 영수증 합계를 시트로 만들어 표에 붙여 넣을 수 있습니다.' },
-    { slug: 'ai-receipt-memo-cleanup', reason: '결제 메모를 정리해 두면 실적 계산이 쉬워집니다.' },
   ],
   'gmail-receipts-apps-script-sheet': [
     { slug: 'macrodroid-card-alert-gmail', reason: '메일이 아니라 폰 알림부터 모으는 방법도 있습니다.' },
@@ -84,6 +84,31 @@ export const RELATED_GUIDES: Record<string, CuratedRelated[]> = {
     { slug: 'ai-persona-tone-assistant', reason: '글마다 말투가 흔들린다면 말투 지침서를 먼저 만드세요.' },
     { slug: 'ai-message-reply-drafts', reason: '짧은 답장 초안을 만드는 방법도 같은 방식입니다.' },
     { slug: 'ai-wallpaper-image-prompts', reason: '글에 쓸 이미지를 함께 만들고 싶다면 이 가이드로 이어집니다.' },
+  ],
+  'yearend-tax-2026-missed-deduction-checklist': [
+    { slug: 'yearend-tax-2026-what-changed', reason: '올해 바뀐 항목만 먼저 훑고 싶다면 이 가이드가 짧습니다.' },
+    { slug: 'card-benefit-ai-rules', reason: '카드 실적·혜택을 정리해 두면 소득공제 점검 때 덜 헷갈립니다.' },
+    { slug: 'ai-household-budget-table', reason: '공제로 돌려받은 돈을 새해 가계부에 반영하는 방법으로 이어집니다.' },
+  ],
+  'yearend-tax-2026-what-changed': [
+    { slug: 'yearend-tax-2026-missed-deduction-checklist', reason: '바뀐 항목을 확인했으면 전체 공제 누락 점검으로 이어가세요.' },
+    { slug: 'card-spending-ratio-check-2026', reason: '카드 소득공제가 걸린 해라면 결제수단 비율 점검을 함께 보세요.' },
+    { slug: 'ai-household-budget-table', reason: '환급금이 들어오면 새해 지출 표에 바로 넣어 볼 수 있습니다.' },
+  ],
+  'card-spending-ratio-check-2026': [
+    { slug: 'yearend-tax-2026-missed-deduction-checklist', reason: '결제수단 비율을 봤다면 놓친 공제까지 한 번에 점검해 보세요.' },
+    { slug: 'yearend-tax-2026-what-changed', reason: '올해 달라진 카드·기부 공제만 골라 확인하는 짧은 가이드입니다.' },
+    { slug: 'card-benefit-ai-rules', reason: '공제율과 카드 혜택을 함께 따져 결제수단을 정하는 방법입니다.' },
+  ],
+  'household-budget-2027-12-month-plan': [
+    { slug: 'ai-household-budget-table', reason: '한 달 지출 표를 먼저 만들어 두면 12개월 예산이 훨씬 빨리 채워집니다.' },
+    { slug: 'ai-receipt-memo-cleanup', reason: '영수증·결제 메모를 정리해 두면 변동지출 금액이 정확해집니다.' },
+    { slug: 'annual-goal-2027-monthly-action-plan', reason: '돈이 걸린 목표는 연간 실행계획과 같이 세우면 지키기 쉽습니다.' },
+  ],
+  'annual-goal-2027-monthly-action-plan': [
+    { slug: 'ai-weekly-plan-table', reason: '월별 계획을 주 단위 표로 쪼개는 방법으로 이어집니다.' },
+    { slug: 'ai-reading-notes-template', reason: '목표를 위해 읽은 내용을 한 장으로 남기는 기록 방법입니다.' },
+    { slug: 'household-budget-2027-12-month-plan', reason: '저축·지출 목표가 있다면 새해 예산표와 함께 세우세요.' },
   ],
 };
 
