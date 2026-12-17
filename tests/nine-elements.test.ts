@@ -3,6 +3,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { RecipeSchema } from '../src/lib/schema';
 import { checkSections, extractH2, NINE_ELEMENT_SECTIONS, parseRecipe, REQUIRED_SECTIONS } from '../scripts/lib/recipe';
+import { recipePath } from '../src/lib/routes';
 
 const dir = join(process.cwd(), 'src/content/recipes');
 const recipes = readdirSync(dir)
@@ -13,15 +14,17 @@ const recipes = readdirSync(dir)
     return { slug, fm: parsed.frontmatter as Record<string, any>, body: parsed.body };
   });
 const slugs = new Set(recipes.map((r) => r.slug));
+const trackOf = new Map(recipes.map((r) => [r.slug, (r.fm.track ?? 'dev') as 'beginner' | 'dev']));
 const nine = recipes.filter((r) => r.fm.template === 'nine');
 const NINE_FIELDS = ['template', 'problem', 'outcome', 'privacyTip', 'limits', 'relatedSlugs'];
 
 describe('9요소 템플릿 레시피', () => {
-  it('신규 5편이 template: nine 이다', () => {
+  it('신규 5편과 나라장터 알리미(dev)가 template: nine 이다', () => {
     expect(nine.map((r) => r.slug).sort()).toEqual([
       'annual-goal-2027-monthly-action-plan',
       'card-spending-ratio-check-2026',
       'household-budget-2027-12-month-plan',
+      'public-data-bid-telegram-alert',
       'yearend-tax-2026-missed-deduction-checklist',
       'yearend-tax-2026-what-changed',
     ]);
@@ -45,7 +48,7 @@ describe('9요소 템플릿 레시피', () => {
       expect(r.fm.relatedSlugs.length).toBeGreaterThanOrEqual(2);
       for (const s of r.fm.relatedSlugs) {
         expect(slugs.has(s), `${r.slug} → ${s}`).toBe(true);
-        expect(r.body, `⑨ 링크 ${s}`).toContain(`/guides/${s}`);
+        expect(r.body, `⑨ 링크 ${s}`).toContain(`(${recipePath(s, trackOf.get(s)!, 'ko')})`);
       }
     });
   }
@@ -54,7 +57,7 @@ describe('9요소 템플릿 레시피', () => {
 describe('기존 레시피 호환', () => {
   const legacy = recipes.filter((r) => r.fm.template === undefined);
   it('template 없는 레시피는 스키마를 통과하고 9요소 필드가 없다', () => {
-    expect(legacy).toHaveLength(31);
+    expect(legacy).toHaveLength(30);
     for (const r of legacy) {
       expect(RecipeSchema.safeParse(r.fm).success, r.slug).toBe(true);
       for (const k of NINE_FIELDS) expect(r.fm[k], `${r.slug}.${k}`).toBeUndefined();
@@ -159,6 +162,29 @@ describe('뮤즈 2차 재검수 반영(2026-12-17)', () => {
       expect(row, month + '월 행').not.toBeNull();
       expect(Number(row![1]), month + '월 큰 지출').toBe(amount);
     }
+  });
+});
+
+describe('나라장터 알리미 검수 반영(2026-12-18)', () => {
+  const r = recipes.find((x) => x.slug === 'public-data-bid-telegram-alert')!;
+  const prose = r.body
+    .split(/^```.*$/m)
+    .filter((_, i) => i % 2 === 0)
+    .join('\n')
+    .replace(/`[^`\n]*`/g, '');
+
+  it('개발자용(dev) 9요소 레시피로 verified 다', () => {
+    expect(r.fm.track).toBeUndefined();
+    expect(r.fm.reviewStatus).toBe('verified');
+    expect(r.fm.title).toContain('｜');
+  });
+
+  it('본문 문장의 물결표는 모두 \\~ 로 이스케이프되어 취소선이 생기지 않는다', () => {
+    expect(prose.replace(/\\~/g, '')).not.toContain('~');
+  });
+
+  it('조회 쪽수를 넘기면 로그에 경고를 남긴다', () => {
+    expect(r.body).toContain('주의: {MAX_PAGES}쪽까지만 조회했습니다');
   });
 });
 
