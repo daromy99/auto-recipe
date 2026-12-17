@@ -15,7 +15,7 @@ Astro 7 정적 사이트(Cloudflare Workers Static Assets) + `/api/*` 전용 Wor
 - 다운로드 파일은 저장소에 바이너리를 두지 않고 빌드 때 만든다: ZIP(`src/lib/zip.ts`, `src/data/starter.ts`·`downloads.ts`), 바탕화면 PNG(sharp), HTML 완성 파일(`src/data/decorate.ts`). `/downloads/*`.
 - 입문 가이드 5편(한국어)과 영어 가이드 5편은 개조 후 `draft`였으나, 2026-12-05 운영자가 명시적으로 지시해 `reviewApproved: true` + `verified`(`verifiedAt: 2026-12-05`)로 승격했다. 이후 내용을 크게 바꾸면 `draft`로 되돌리고 `verified` 전환은 아래 규칙만 따른다.
 - 빌드 후 `npm run check:links`로 내부 링크·앵커를 검사한다.
-- 2026-12-10 대중형 가이드 보강: 한국어 9편(`ai-*`)·영어 5편을 추가해 운영자 명시 지시로 `reviewApproved: true` + `verified`(`verifiedAt: 2026-12-10`)로 승격했다. 태그는 `claude-app`·`chatgpt`·`gemini-app`. 나라장터 알리미(`public-data-bid-telegram-alert`)는 실제 API 호출 검증을 못 해 운영자 지시로 `draft`로 두었다.
+- 2026-12-10 대중형 가이드 보강: 한국어 9편(`ai-*`)·영어 5편을 추가해 운영자 명시 지시로 `reviewApproved: true` + `verified`(`verifiedAt: 2026-12-10`)로 승격했다. 태그는 `claude-app`·`chatgpt`·`gemini-app`. 나라장터 알리미(`public-data-bid-telegram-alert`)는 실제 API 호출 검증을 못 해 운영자 지시로 `draft`로 두었다. 이후 2026-12-18 운영자 명시 지시로 9요소 템플릿(`template: nine`, dev 트랙)으로 보완해 `verified`(`verifiedAt: 2026-12-18`)로 승격했다(실제 API·텔레그램 호출은 여전히 미확인, 가짜 응답으로만 시험).
 - 운영 주체는 `src/lib/site.ts`의 `OPERATOR_NAME`(도도 주식회사)·`OPERATOR_NAME_EN`(DODO INC)·`OPERATOR_REPRESENTATIVE`가 단일 소스다. 소개·문의·개인정보처리방침·이용약관·푸터에 표기하며(`tests/adsense-prep.test.ts`), 사업자번호·주소는 운영자가 확정하면 추가한다. 문의 이메일은 운영자 지시로 `CONTACT_EMAIL` 기본값에 두었고 `PUBLIC_CONTACT_EMAIL`로 덮어쓸 수 있다. `public/ads.txt`에는 운영자가 준 애드센스 게시자 ID가 들어 있다.
 - llms.txt는 운영자 지시로 완전히 제거했다(라우트·`<head>` 링크·화면 안내 모두 없음, `tests/no-llms-ui.test.ts`가 재발을 막는다). 되살리지 않는다.
 
