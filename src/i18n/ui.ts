@@ -1,8 +1,8 @@
 // 사이트 UI 문구 사전. ko 와 en 의 키는 항상 같아야 한다(tests/i18n.test.ts).
 const ko = {
-  'site.tagline': '돈·영어·투자·뉴스, 생활·실무 AI 레시피',
+  'site.tagline': '돈·뉴스·업무·공부, 생활·실무 AI 레시피',
   'site.desc':
-    '가계부·영어 회화·오픽·투자·뉴스 정리를 복사 한 번으로 끝내는 AI 레시피. 빈칸 몇 개를 채우면 표·카드 같은 결과물이 나오고, 화면 꾸미기·말투 세트는 ‘AI 다루기’에 모았습니다.',
+    '가계부·연말정산·뉴스·업무 글 정리를 복사 한 번으로 끝내는 AI 레시피. 빈칸 몇 개를 채우면 표·카드 같은 결과물이 나오고, 화면 꾸미기·말투 세트는 ‘AI 다루기’에 모았습니다.',
 
   'nav.main': '주요 메뉴',
   'nav.home': '홈',
@@ -116,9 +116,9 @@ const ko = {
   'target.shortEmpty': '이 가이드에는 채울 빈칸이 없어요 — 아래 짧은 문장을 그대로 복사하세요.',
 
   'home.eyebrow': '생활·실무 주제로 찾는 AI 레시피',
-  'home.title': '돈·영어·투자·뉴스, 오늘 바로 쓰는 AI 레시피',
+  'home.title': '돈·뉴스·업무·공부, 오늘 바로 쓰는 AI 레시피',
   'home.lead':
-    '가계부·영어 회화·오픽·투자·뉴스 정리를 AI로 합니다. 빈칸 몇 개만 채우면 깔끔한 표·카드가 나오고, 복사 한 번으로 내 AI에 붙여넣으면 끝. 화면 꾸미기와 말투 세트는 ‘AI 다루기’에 모아 두었습니다.',
+    '가계부·연말정산·뉴스·업무 글 정리를 AI로 합니다. 빈칸 몇 개만 채우면 깔끔한 표·카드가 나오고, 복사 한 번으로 내 AI에 붙여넣으면 끝. 화면 꾸미기와 말투 세트는 ‘AI 다루기’에 모아 두었습니다.',
   'home.ctaTopics': '주제로 찾기',
   'home.ctaGuides': '입문 가이드 전체',
   'home.topicsTitle': '무엇을 하고 싶으세요?',
@@ -189,9 +189,9 @@ const ko = {
 } as const;
 
 const en: Record<keyof typeof ko, string> = {
-  'site.tagline': 'Everyday AI recipes for money, English, investing and news',
+  'site.tagline': 'Everyday AI recipes for money, work, study and home',
   'site.desc':
-    'AI recipes that turn a budget, speaking practice, investment notes and news reading into a clean table or card with one copy. Screen decoration and tone packs live under AI & automation.',
+    'AI recipes that turn a budget, receipts, a weekly plan and reading notes into a clean table or card with one copy. Screen decoration and tone packs live under AI & automation.',
 
   'nav.main': 'Main menu',
   'nav.home': 'Home',
@@ -305,9 +305,9 @@ const en: Record<keyof typeof ko, string> = {
   'target.shortEmpty': 'This guide has no blanks to fill — just copy the short sentence below.',
 
   'home.eyebrow': 'Everyday AI recipes, sorted by what you need',
-  'home.title': 'Money, English, investing, news — AI recipes for today',
+  'home.title': 'Money, work, study, home — AI recipes for today',
   'home.lead':
-    'Use AI for budgets, speaking practice, OPIC prep, investing and news reading. Fill in a few blanks, get a clean table or card, and paste it into your AI with one copy. Screen decoration and tone packs now live under AI & automation.',
+    'Use AI for budgets, receipts, weekly plans and reading notes. Fill in a few blanks, get a clean table or card, and paste it into your AI with one copy. Screen decoration and tone packs now live under AI & automation.',
   'home.ctaTopics': 'Browse by topic',
   'home.ctaGuides': 'All beginner guides',
   'home.topicsTitle': 'What do you want to do?',

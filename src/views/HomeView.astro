@@ -4,8 +4,8 @@ import RecipeCard from '../components/RecipeCard.astro';
 import ResultPreview from '../components/ResultPreview.astro';
 import { loadRecipes, loadGuidesEn } from '../lib/recipes';
 import { recipePath, topicPath } from '../lib/routes';
-import { countByTopic } from '../lib/filter';
-import { TOPICS, TOPIC_ICONS, topicLabel } from '../lib/taxonomy';
+import { countByTopic, topicsWithRecipes } from '../lib/filter';
+import { TOPIC_ICONS, topicLabel } from '../lib/taxonomy';
 import { HOME_PICKS } from '../data/home-curation';
 import { homePreviews } from '../data/result-previews';
 import { FREE_TOOLS } from '../data/free-tools';
@@ -23,9 +23,10 @@ const guidesAll = ko ? await loadRecipes('beginner') : await loadGuidesEn();
 // 이번 주 추천은 편집 목록(HOME_PICKS) 기준. 영어 홈은 영어 가이드가 있는 것만 남는다.
 const picks = HOME_PICKS.flatMap((slug) => guidesAll.filter((g) => g.id === slug));
 const allKo = await loadRecipes();
-// 주제 타일: 한국어는 0편 주제도 보이고, 영어는 영어 가이드가 있는 주제만 보인다.
+// 주제 타일: 두 언어 모두 글이 1편 이상인 주제만 보인다(0편 허브는 noindex 라 홈에서 보내지 않는다).
+// 영어는 영어 가이드 기준으로 센다. 글이 생기면 타일도 자동으로 다시 나타난다.
 const topicCounts = countByTopic((ko ? allKo : guidesAll).map((r) => r.data));
-const tileTopics = ko ? [...TOPICS] : TOPICS.filter((k) => topicCounts[k] > 0);
+const tileTopics = topicsWithRecipes(topicCounts);
 const devCount = allKo.filter((r) => r.data.track === 'dev').length;
 // 결과물 미리보기: 데이터에 등록된 슬러그를 실제 레시피와 이어 링크한다.
 // 본문·제목은 한국어 원문이 기준이고, 영어 화면은 영어 가이드의 제목·주소를 쓴다.

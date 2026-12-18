@@ -46,8 +46,8 @@ const bySlug = new Map(koDocs.map((d) => [d.slug, d]));
 const guides = koDocs.filter((d) => d.track === 'beginner' && d.status === 'verified');
 
 describe('seo: 서치콘솔 404 → 301 정리', () => {
-  it('서치콘솔이 보고한 404 15건을 모두 기록한다', () => {
-    // 2026-12-12 색인 생성 → 찾을 수 없음(404) 목록
+  it('서치콘솔이 보고한 404 16건을 모두 기록한다', () => {
+    // 2026-12-12 색인 생성 → 찾을 수 없음(404) 목록 15건 + 2026-12-18 /watch
     const reported = [
       '/dev/lib/prompt',
       '/dev/ai/gemini',
@@ -64,6 +64,7 @@ describe('seo: 서치콘솔 404 → 301 정리', () => {
       '/recipes/lib/prompt',
       '/recipes/ai/gemini',
       '/recipes/src/lib/indexing.ts',
+      '/watch',
     ];
     expect(LEGACY_404_REDIRECTS.map((r) => r.from).sort()).toEqual([...reported].sort());
   });
@@ -88,7 +89,7 @@ describe('seo: 서치콘솔 404 → 301 정리', () => {
     for (const s of LEGACY_SPLAT_REDIRECTS) expect(s.from).toBe('/dev/dist/*');
   });
 
-  it('_redirects 본문은 정적 → 동적 → splat 순서이고 15건이 모두 들어간다', () => {
+  it('_redirects 본문은 정적 → 동적 → splat 순서이고 16건이 모두 들어간다', () => {
     const legacy = buildLegacyRedirectRules();
     const text = buildRedirects(
       [{ slug: 'some-guide', track: 'beginner' }],

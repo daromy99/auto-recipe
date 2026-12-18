@@ -9,6 +9,7 @@ import {
   parseQuery,
   serializeQuery,
   toggleChip,
+  topicsWithRecipes,
   type FilterState,
   type RecipeFilterItem,
 } from '../src/lib/filter';
@@ -80,6 +81,10 @@ describe('countByChip', () => {
     expect(c.work).toBe(1);
     expect(c.english).toBe(0);
     expect(c.invest).toBe(0);
+  });
+  it('topicsWithRecipes: 0편 주제는 빼고 TOPICS 순서를 지킨다', () => {
+    expect(topicsWithRecipes(countByTopic(R))).toEqual(['work', 'news', 'ai']);
+    expect(topicsWithRecipes(countByTopic([]))).toEqual([]);
   });
   it('빈 목록이면 전부 0', () => {
     expect(Object.values(countByChip([]).tools).every((n) => n === 0)).toBe(true);

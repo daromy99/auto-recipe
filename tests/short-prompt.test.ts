@@ -126,3 +126,29 @@ describe('신규 5편 짧은 문장(뮤즈 2차)', () => {
     });
   }
 });
+
+describe('빈칸이 없던 입문 7편 짧은 문장(2026-12-18 보완)', () => {
+  const slugs = [
+    'ai-household-budget-table',
+    'ai-receipt-memo-cleanup',
+    'ai-widget-startpage-tweaks',
+    'markdown-gemini-sns-drafts',
+    'android-gdrive-obsidian-sync',
+    'gmail-receipts-apps-script-sheet',
+    'macrodroid-card-alert-gmail',
+  ];
+  const titleOf = (f: string) => /^title:\s*(.+)$/m.exec(readFileSync(`${dir}/${f}`, 'utf-8'))![1].replace(/^["']|["']$/g, '');
+  for (const s of slugs) {
+    it(s + ': 빈칸 3개 이상, 예시값을 채우면 제목만이 아니라 내 상황이 들어간다', () => {
+      const f = s + '.md';
+      const fs = extractBlanks(body(f));
+      expect(fs.length, s).toBeGreaterThanOrEqual(3);
+      for (const x of fs) expect(x.example.length, `${s}: ${x.label}`).toBeGreaterThan(0);
+      const fills = Object.fromEntries(fs.map((x) => [x.label, x.example]));
+      const full = buildShortPrompt({ title: titleOf(f), fields: fs }, 'allai', 'ko', fills);
+      expect(full).toContain('내 상황');
+      expect(full).toContain(fs[0].example.slice(0, 15));
+      expect(full.length, full).toBeLessThanOrEqual(240);
+    });
+  }
+});

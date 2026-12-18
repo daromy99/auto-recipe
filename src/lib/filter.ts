@@ -1,4 +1,4 @@
-import { GOALS, LEVELS, TOOLS, TOPICS } from './taxonomy';
+import { GOALS, LEVELS, TOOLS, TOPICS, type Topic } from './taxonomy';
 
 /** 필터·검색에 필요한 최소 필드. */
 export interface RecipeFilterItem {
@@ -98,6 +98,15 @@ export function countByTopic(recipes: ReadonlyArray<Pick<RecipeFilterItem, 'topi
   const counts: Record<string, number> = Object.fromEntries(TOPICS.map((t) => [t, 0]));
   for (const r of recipes) for (const p of new Set(r.topics)) if (p in counts) counts[p]++;
   return counts;
+}
+
+/**
+ * 글이 1편 이상 있는 주제만 TOPICS 순서대로 돌려준다.
+ * 홈 타일처럼 방문자를 허브로 보내는 곳은 이걸 써서 빈 허브(0편, noindex)로 보내지 않는다.
+ * 글이 생기면 자동으로 다시 나타나므로 따로 목록을 고칠 필요가 없다.
+ */
+export function topicsWithRecipes(counts: Readonly<Record<string, number>>): Topic[] {
+  return TOPICS.filter((t) => (counts[t] ?? 0) > 0);
 }
 
 // ---------- URL 쿼리 동기화 (?tool=a,b&level=x&goal=y&q=...) ----------

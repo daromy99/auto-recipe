@@ -23,7 +23,7 @@ export interface LegacyRedirect {
   coveredBy?: string;
 }
 
-/** 서치콘솔 404 15건 → 현재 글로 301. (2026-12-12 확인) */
+/** 서치콘솔 404 → 현재 글로 301. (2026-12-12 확인 15건 + 2026-12-18 /watch 1건) */
 export const LEGACY_404_REDIRECTS: LegacyRedirect[] = [
   {
     from: '/dev/lib/prompt',
@@ -100,6 +100,11 @@ export const LEGACY_404_REDIRECTS: LegacyRedirect[] = [
     from: '/recipes/src/lib/indexing.ts',
     to: '/dev/adsense-noindex-draft-pages',
     note: 'v1 주소 아래로 해석된 src/lib/indexing.ts 경로',
+  },
+  {
+    from: '/watch',
+    to: '/dev/youtube-summary-notion-log',
+    note: '유튜브 요약 레시피 코드의 `u.path == "/watch"`·`youtube.com/watch?v=` 문자열이 루트 경로로 해석돼 생김(2026-12-18 추가)',
   },
 ];
 
