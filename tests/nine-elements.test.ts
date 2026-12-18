@@ -19,11 +19,13 @@ const nine = recipes.filter((r) => r.fm.template === 'nine');
 const NINE_FIELDS = ['template', 'problem', 'outcome', 'privacyTip', 'limits', 'relatedSlugs'];
 
 describe('9요소 템플릿 레시피', () => {
-  it('9요소 레시피 8편이 template: nine 이다', () => {
+  it('9요소 레시피 10편이 template: nine 이다', () => {
     expect(nine.map((r) => r.slug).sort()).toEqual([
+      'ai-year-review-2026',
       'annual-goal-2027-monthly-action-plan',
       'card-spending-ratio-check-2026',
       'english-conversation-roleplay',
+      'holiday-leave-plan-2027',
       'household-budget-2027-12-month-plan',
       'newyear-goal-2027-weekly-plan',
       'public-data-bid-telegram-alert',
@@ -101,6 +103,82 @@ describe('신규 2편(새해 목표 주간 계획표·영어 회화 상황극, 2
     for (const word of ['식당', '공항', '호텔', '해외여행']) expect(r.body, word).toContain(word);
     expect(r.body).toContain('틀린 문장·자연스러운 표현 비교표');
     expect(r.body).toContain('오늘의 표현 5개');
+    expect(r.body).toMatch(/\[예: [^\]]+\]/);
+    expect(r.body).toContain('흔한 막힘 해결법');
+  });
+});
+
+describe('신규 2편(2027 공휴일·연차 황금연휴 계획표·AI 대화 2026 연말 결산, 2026-12-19)', () => {
+  const bySlug = (slug: string) => recipes.find((r) => r.slug === slug)!;
+
+  it('한국어 입문 9요소 레시피이고 4대 AI 도구(모두의 AI 포함)를 지원한다', () => {
+    for (const slug of ['holiday-leave-plan-2027', 'ai-year-review-2026']) {
+      const r = bySlug(slug);
+      expect(r.fm.track).toBe('beginner');
+      expect(r.fm.tools).toEqual(['claude-app', 'chatgpt', 'gemini-app', 'allai']);
+      expect(r.fm.title).toContain('｜');
+      expect(r.fm.series).toBe('newyear-2027');
+    }
+  });
+
+  it('제목 70자 이내, 설명 160자 이내이며 첫 120자에 상황·무료·소요시간·결과물이 있다', () => {
+    for (const slug of ['holiday-leave-plan-2027', 'ai-year-review-2026']) {
+      const { title, description } = bySlug(slug).fm as { title: string; description: string };
+      expect(title.length, `${slug} 제목`).toBeLessThanOrEqual(70);
+      expect(description.length, `${slug} 설명`).toBeLessThanOrEqual(160);
+      const head = description.slice(0, 120);
+      expect(head, `${slug}: 무료`).toContain('무료');
+      expect(head, `${slug}: 소요시간`).toMatch(/준비 \d+분/);
+      expect(head, `${slug}: 결과물`).toContain(slug.startsWith('holiday') ? '황금연휴' : '키워드');
+    }
+  });
+
+  it('공휴일: life 주제와 2027년 관공서 공휴일·대체공휴일 날짜와 요일, 확인일이 있다', () => {
+    const r = bySlug('holiday-leave-plan-2027');
+    expect(r.fm.topics).toEqual(['life']);
+    expect(r.fm.relatedSlugs).toHaveLength(3);
+    expect(r.body).toContain('checkedAt 2026-12-19');
+    expect(r.body).toContain('2026-06-29');
+    for (const row of [
+      '| 2월 6일 | 토 | 설날 전날 |',
+      '| 2월 7일 | 일 | 설날 |',
+      '| 2월 9일 | 화 | 대체공휴일(설날) |',
+      '| 3월 1일 | 월 | 3·1절 |',
+      '| 5월 1일 | 토 | 노동절 |',
+      '| 5월 3일 | 월 | 대체공휴일(노동절) |',
+      '| 5월 5일 | 수 | 어린이날 |',
+      '| 5월 13일 | 목 | 부처님오신날 |',
+      '| 6월 6일 | 일 | 현충일 |',
+      '| 7월 17일 | 토 | 제헌절 |',
+      '| 7월 19일 | 월 | 대체공휴일(제헌절) |',
+      '| 8월 15일 | 일 | 광복절 |',
+      '| 8월 16일 | 월 | 대체공휴일(광복절) |',
+      '| 9월 14일 | 화 | 추석 전날 |',
+      '| 9월 15일 | 수 | 추석 |',
+      '| 9월 16일 | 목 | 추석 다음 날 |',
+      '| 10월 3일 | 일 | 개천절 |',
+      '| 10월 4일 | 월 | 대체공휴일(개천절) |',
+      '| 10월 9일 | 토 | 한글날 |',
+      '| 10월 11일 | 월 | 대체공휴일(한글날) |',
+      '| 12월 25일 | 토 | 성탄절 |',
+      '| 12월 27일 | 월 | 대체공휴일(성탄절) |',
+    ]) {
+      expect(r.body, row).toContain(row);
+    }
+    expect(r.body).toContain('9/11(토)~9/19(일)');
+    expect(r.body).toMatch(/\[예: [^\]]+\]/);
+    expect(r.body).toContain('흔한 막힘 해결법');
+  });
+
+  it('연말 결산: life·ai 주제, 질문 12개, 키워드 3·성취·2027 습관 1, 개인정보 제거 안내가 있다', () => {
+    const r = bySlug('ai-year-review-2026');
+    expect(r.fm.topics).toEqual(['life', 'ai']);
+    expect(r.fm.relatedSlugs).toHaveLength(3);
+    expect(r.body).toContain('질문 12개');
+    expect(r.body).toContain('올해의 키워드 3');
+    expect(r.body).toContain('2027 습관 1');
+    for (const word of ['이름', '회사명', '계좌', '비밀번호', '지우']) expect(r.body, word).toContain(word);
+    expect(r.body).toContain('2026년을 한 단어로');
     expect(r.body).toMatch(/\[예: [^\]]+\]/);
     expect(r.body).toContain('흔한 막힘 해결법');
   });
