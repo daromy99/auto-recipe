@@ -1,6 +1,6 @@
 ---
-title: "신용카드·체크카드·현금영수증 소비 비율 점검｜총급여 25% 기준으로 유리한 조합 확인하기 (Claude 앱·ChatGPT·Gemini·모두의 AI)"
-description: "총급여 25% 최저사용금액과 결제수단별 공제율을 기준으로 내 카드·체크카드·현금영수증 소비 비율을 표로 점검합니다. 무조건 체크카드가 유리하지는 않습니다."
+title: "연말정산 카드 소득공제｜총급여 25% 기준으로 신용카드·체크카드·현금영수증 유리한 조합 확인하기 (Claude 앱·ChatGPT·Gemini·모두의 AI)"
+description: "연말정산 때 “체크카드가 유리하다”는 말만 믿고 바꾸기 전에, 총급여 25% 최저사용금액과 결제수단별 공제율로 내 소비 비율을 표로 점검합니다. 준비 30분·무료 AI로 공제 대상 금액과 확인 질문까지 받아 보세요."
 tools: [claude-app, chatgpt, gemini-app, allai]
 level: copy10
 goals: [daily-life, zero-cost]
@@ -8,7 +8,7 @@ topics: [money]
 series: yearend-2026
 reviewStatus: verified
 verifiedAt: 2026-12-17
-updatedAt: 2026-12-17
+updatedAt: 2026-12-18
 estimatedMinutes: 30
 prerequisites:
   - Claude 앱, ChatGPT, Gemini 계정 또는 모두의 AI(카톡·전화) 중 하나

@@ -1,6 +1,6 @@
 ---
-title: "카드 전월실적·혜택 한도 초과 막는 AI 지침서 만들기 (AI Rules)"
-description: "카드별 전월실적 조건, 월 혜택 한도, 실적 제외 항목을 마크다운 지침서 한 장으로 정리해 AI에 넣고, 지침을 근거로 계산하게 하는 복붙 템플릿입니다."
+title: "카드 전월실적·혜택 한도 관리｜카드 규칙을 AI에게 한 번만 알려 주고 이번 달 실적 묻는 법 (Gemini·Claude)"
+description: "카드마다 전월실적 조건과 월 혜택 한도가 달라 헷갈릴 때, 카드 규칙을 AI에게 한 번만 알려 주면 “이번 달 얼마나 더 써야 해?”라고 묻기만 하면 됩니다. 준비 20분·무료, 카드번호 없이 별명으로만 적는 복붙 템플릿입니다."
 tools: [gemini, claude-code]
 level: copy10
 goals: [daily-life, zero-cost]
@@ -9,7 +9,7 @@ series: card
 reviewStatus: verified
 verifiedAt: 2026-12-05
 reviewApproved: true
-updatedAt: 2026-12-05
+updatedAt: 2026-12-18
 estimatedMinutes: 20
 prerequisites:
   - 가진 카드의 약관·혜택 안내 페이지 (전월실적, 월 한도, 실적 제외 항목 확인용)

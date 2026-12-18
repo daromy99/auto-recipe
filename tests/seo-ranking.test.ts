@@ -215,3 +215,43 @@ describe('seo: 입문 가이드 내부 링크(함께 보면 좋은 레시피)', 
     expect(withEn.length).toBeGreaterThanOrEqual(10);
   });
 });
+
+describe('seo: 상위 10편 롱테일 제목·메타(2026-12-18, 버드 리서치 #27)', () => {
+  // 검색 수요가 큰 10편의 제목·메타 설명을 '상황 문장' 롱테일 키워드로 다듬은 결과를 고정한다.
+  // slug(파일명)는 URL 이므로 바뀌지 않는다.
+  const targets: Array<{ slug: string; title: string[]; desc: string[] }> = [
+    { slug: 'youtube-summary-notion-log', title: ['유튜브', '노션', '자동 저장'], desc: ['유튜브', '노션', '무료'] },
+    { slug: 'public-data-bid-telegram-alert', title: ['나라장터', '입찰공고', '텔레그램'], desc: ['나라장터', '입찰공고', '텔레그램', '무료'] },
+    { slug: 'macrodroid-card-alert-gmail', title: ['카드 결제 알림', '카드 실적', '구글 시트'], desc: ['카드 결제 알림', '구글 시트', '무료'] },
+    { slug: 'gmail-receipts-apps-script-sheet', title: ['지메일', '영수증', '구글 시트'], desc: ['지메일', '영수증', '무료'] },
+    { slug: 'card-benefit-ai-rules', title: ['카드 전월실적', '혜택 한도', '실적'], desc: ['전월실적', '혜택 한도', '무료'] },
+    { slug: 'card-spending-ratio-check-2026', title: ['연말정산', '카드 소득공제', '25%'], desc: ['연말정산', '25%', '무료'] },
+    { slug: 'household-budget-2027-12-month-plan', title: ['2027년 가계부', '12개월 예산표'], desc: ['2027년', '12개월 예산표', '무료'] },
+    { slug: 'yearend-tax-2026-missed-deduction-checklist', title: ['2026 연말정산', '놓친 공제', '점검표'], desc: ['연말정산', '누락', '무료'] },
+    { slug: 'yearend-tax-2026-what-changed', title: ['2026 연말정산', '달라진 점'], desc: ['연말정산', '바뀐 공제', '무료'] },
+    { slug: 'android-gdrive-obsidian-sync', title: ['옵시디언', '무료 동기화', '구글 드라이브'], desc: ['옵시디언', '구글 드라이브', '무료'] },
+  ];
+
+  for (const t of targets) {
+    it(`${t.slug}: 상황 문장 롱테일 키워드가 제목에 있다`, () => {
+      const doc = bySlug.get(t.slug);
+      expect(doc, `${t.slug} 없음`).toBeTruthy();
+      expect(doc!.status).toBe('verified');
+      for (const phrase of t.title) expect(doc!.title, `${t.slug} 제목에 '${phrase}' 없음`).toContain(phrase);
+    });
+    it(`${t.slug}: 메타 설명이 160자 이내이고 상황·무료·소요시간을 담는다`, () => {
+      const doc = bySlug.get(t.slug)!;
+      expect(doc.description.length, `${t.slug} 설명 길이`).toBeLessThanOrEqual(160);
+      for (const phrase of t.desc) expect(doc.description, `${t.slug} 설명에 '${phrase}' 없음`).toContain(phrase);
+      expect(doc.description).toMatch(/무료/);
+      expect(doc.description).toMatch(/(?:준비|설치 약) \d+분/);
+    });
+  }
+
+  it('10편의 제목과 설명이 서로 겹치지 않는다', () => {
+    const titles = targets.map((t) => bySlug.get(t.slug)!.title);
+    const descs = targets.map((t) => bySlug.get(t.slug)!.description);
+    expect(new Set(titles).size).toBe(targets.length);
+    expect(new Set(descs).size).toBe(targets.length);
+  });
+});

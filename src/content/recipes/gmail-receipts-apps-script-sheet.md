@@ -1,6 +1,6 @@
 ---
-title: "지메일 영수증·결제 메일 구글 시트에 자동 정리 (Apps Script + Gemini)"
-description: "Gmail 검색 쿼리로 영수증·결제 메일을 찾아 Apps Script가 Gemini로 날짜·가맹점·금액을 뽑아 구글 시트에 한 행씩 쌓고, 처리한 메일에 라벨을 붙여 중복을 막습니다."
+title: "지메일 영수증·결제 메일 자동 정리｜AI가 읽어 구글 시트 가계부에 날짜·가맹점·금액 쌓는 법 (Apps Script + Gemini)"
+description: "카드·간편결제 영수증 메일이 지메일에 쌓여 한 달에 얼마 썼는지 알기 어려울 때, AI가 날짜·가맹점·금액을 뽑아 구글 시트에 한 줄씩 자동 정리합니다. 준비 40분·무료, PC를 켜 둘 필요 없고 개인정보는 가려서 보냅니다."
 tools: [gmail, apps-script, gemini]
 level: setup
 goals: [daily-life, docs-notes, zero-cost]
@@ -9,7 +9,7 @@ series: budget
 reviewStatus: verified
 verifiedAt: 2026-12-05
 reviewApproved: true
-updatedAt: 2026-12-05
+updatedAt: 2026-12-18
 estimatedMinutes: 40
 prerequisites:
   - Google 계정 (Gmail과 구글 시트 사용)

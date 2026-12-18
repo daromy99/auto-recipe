@@ -1,6 +1,6 @@
 ---
-title: "나라장터 입찰공고 텔레그램 알림｜내 키워드가 든 새 공고만 평일 아침에 받기 (공공데이터 API·GitHub Actions)"
-description: "나라장터 입찰공고 API를 평일 아침 GitHub Actions로 조회해, 공고명에 내 키워드가 든 새 공고만 텔레그램으로 보내는 Python 스크립트와 워크플로입니다."
+title: "나라장터 입찰공고 텔레그램 알림｜매일 뒤지지 않아도 내 키워드 새 공고만 평일 아침에 받는 법 (공공데이터 API·GitHub Actions)"
+description: "매일 나라장터 입찰공고를 직접 뒤지다 내 분야 공고를 놓치는 사업자·담당자를 위해, 공고명에 내 키워드가 든 새 공고만 기관·마감일·링크와 함께 평일 아침 텔레그램으로 보내 줍니다. 준비 90분·무료, PC를 켜 둘 필요 없습니다."
 tools: [public-data, github-actions, telegram, python]
 level: pipeline
 goals: [alerts, collect-summarize, zero-cost]
