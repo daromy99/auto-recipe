@@ -107,18 +107,28 @@ export const RELATED_GUIDES: Record<string, CuratedRelated[]> = {
   ],
   'annual-goal-2027-monthly-action-plan': [
     { slug: 'newyear-goal-2027-weekly-plan', reason: '월별 계획을 이번 주 요일별 실행표와 달성률 체크표로 옮기는 다음 단계입니다.' },
-    { slug: 'ai-weekly-plan-table', reason: '월별 계획을 주 단위 표로 쪼개는 방법으로 이어집니다.' },
-    { slug: 'household-budget-2027-12-month-plan', reason: '저축·지출 목표가 있다면 새해 예산표와 함께 세우세요.' },
+    { slug: 'holiday-leave-plan-2027', reason: '2027년 공휴일과 연차를 붙여 쉬는 날을 먼저 달력에 잡아 두면 월별 계획이 덜 밀립니다.' },
+    { slug: 'ai-year-review-2026', reason: '올해를 결산해 2027 목표의 씨앗을 찾는 가이드와 함께 보면 좋습니다.' },
   ],
   'newyear-goal-2027-weekly-plan': [
-    { slug: 'annual-goal-2027-monthly-action-plan', reason: '연간 목표를 먼저 12개월 마일스톤으로 나눠 두면 주간 표가 훨씬 쉽게 채워집니다.' },
-    { slug: 'ai-weekly-plan-table', reason: '요일별 할 일을 시간 한도 안에서 나누는 기본 주간 표 가이드입니다.' },
     { slug: 'household-budget-2027-12-month-plan', reason: '돈이 걸린 목표가 있다면 새해 12개월 예산표와 함께 세우세요.' },
+    { slug: 'holiday-leave-plan-2027', reason: '2027년 황금연휴를 미리 잡아 두면 주간 실행표에 쉬는 주를 비워 둘 수 있습니다.' },
+    { slug: 'ai-year-review-2026', reason: '오늘의 내 기록으로 올해를 결산하면 2027 목표와 첫 행동을 더 구체적으로 정할 수 있습니다.' },
   ],
   'english-conversation-roleplay': [
     { slug: 'ai-persona-tone-assistant', reason: 'AI에게 상황극 선생님 역할과 말투를 고정해 두는 방법으로 이어집니다.' },
     { slug: 'ai-reading-notes-template', reason: '오늘의 표현 5개를 한 장 노트로 쌓아 복습하는 방법입니다.' },
     { slug: 'ai-weekly-plan-table', reason: '하루 10분 영어 연습을 요일별 계획표에 넣어 빠뜨리지 않게 합니다.' },
+  ],
+  'holiday-leave-plan-2027': [
+    { slug: 'ai-weekly-plan-table', reason: '황금연휴 전후의 준비 할 일을 요일별 주간 계획표로 옮기는 기본 가이드입니다.' },
+    { slug: 'newyear-goal-2027-weekly-plan', reason: '2027 목표의 주간 실행표에 쉬는 주와 연차 주를 함께 넣어 계획이 덜 밀립니다.' },
+    { slug: 'annual-goal-2027-monthly-action-plan', reason: '2027년 월별 실행계획에 공휴일과 긴 연휴를 미리 표시해 둘 수 있습니다.' },
+  ],
+  'ai-year-review-2026': [
+    { slug: 'annual-goal-2027-monthly-action-plan', reason: '결산에서 뽑은 성취와 배운 점을 2027 연간 목표의 월별 계획으로 이어 가세요.' },
+    { slug: 'newyear-goal-2027-weekly-plan', reason: '결산에서 고른 2027 습관 1개를 주간 실행표와 달성률 체크표로 옮기는 다음 단계입니다.' },
+    { slug: 'ai-about-me-one-page', reason: '정리한 키워드와 성취를 AI에게 나를 소개하는 한 장에 그대로 쓸 수 있습니다.' },
   ],
 };
 
