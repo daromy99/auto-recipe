@@ -292,6 +292,42 @@ export const RESULT_PREVIEWS: PreviewSpec[] = [
       },
     },
   },
+  {
+    slug: 'newyear-goal-2027-weekly-plan',
+    kind: 'table',
+    ko: {
+      title: '2027 새해 목표 주간 실행표',
+      caption: '연간 목표가 월간 마일스톤을 거쳐 이번 주 요일별 실행표와 달성률 체크표로 바뀝니다.',
+      table: {
+        columns: ['요일', '할 일', '예상 시간', '체크'],
+        rows: [
+          ['월', '20분 걷기', '20분', '□'],
+          ['화', '휴식', '0분', '□'],
+          ['수', '20분 걷기', '20분', '□'],
+          ['금', '20분 걷기', '20분', '□'],
+          ['일', '주간 점검', '10분', '□'],
+        ],
+        footer: '가상 목표 예시 · 달성률 = 한 횟수 ÷ 계획 횟수 × 100',
+      },
+    },
+  },
+  {
+    slug: 'english-conversation-roleplay',
+    kind: 'draft',
+    ko: {
+      title: '오늘의 영어 표현 5개',
+      caption: '상황극 대화에서 내 문장과 자연스러운 표현을 비교한 뒤 오늘의 표현 5개가 정리됩니다.',
+      draft: {
+        items: [
+          { label: '자리 요청', text: 'A table for two, please. — 두 명 자리 부탁합니다.' },
+          { label: '메뉴 요청', text: 'Could I see the menu, please? — 메뉴판 좀 볼 수 있을까요?' },
+          { label: '주문', text: "I'd like the pasta, please. — 파스타로 할게요." },
+          { label: '계산서 요청', text: 'Could we get the check, please? — 계산서 좀 주시겠어요?' },
+          { label: '카드 결제', text: 'Can I pay by card? — 카드로 결제할 수 있나요?' },
+        ],
+      },
+    },
+  },
 ];
 
 const bySlug = new Map(RESULT_PREVIEWS.map((p) => [p.slug, p]));
