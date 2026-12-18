@@ -28,8 +28,8 @@ describe('주제(topics) 매핑', () => {
     }
   });
   it('한국어 주제별 편수', () => {
-    expect(ko).toHaveLength(36);
-    expect(countTopics(ko)).toEqual({ money: 9, english: 0, work: 2, invest: 0, news: 5, study: 1, life: 2, ai: 17 });
+    expect(ko).toHaveLength(38);
+    expect(countTopics(ko)).toEqual({ money: 9, english: 1, work: 2, invest: 0, news: 5, study: 1, life: 3, ai: 17 });
   });
   it('영어 가이드 10편에도 topics 가 있고 한국어 짝과 같다', () => {
     expect(en).toHaveLength(10);

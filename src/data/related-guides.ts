@@ -1,4 +1,4 @@
-// 입문 가이드(verified 19편) 사이의 주제 기반 내부 링크.
+// 입문 가이드(verified 21편) 사이의 주제 기반 내부 링크.
 //
 // 도구 태그가 같은 글(relatedRecipes)만으로는 "영수증 정리 → 가계부", "카드 알림 → 카드 혜택 규칙"처럼
 // 실제로 이어 읽는 흐름이 드러나지 않는다. 서치콘솔에서 노출은 있는데 클릭이 없는 글들이
@@ -21,9 +21,9 @@ export const RELATED_GUIDES: Record<string, CuratedRelated[]> = {
     { slug: 'ai-widget-startpage-tweaks', reason: '정리한 소개글을 시작 페이지에 띄워 두는 방법으로 이어집니다.' },
   ],
   'ai-persona-tone-assistant': [
+    { slug: 'english-conversation-roleplay', reason: '정해 둔 역할·말투 지침을 영어 상황극 선생님에게 적용해 볼 수 있습니다.' },
     { slug: 'ai-about-me-one-page', reason: 'AI에게 알려 줄 내 정보를 한 장으로 먼저 정리해 두면 좋습니다.' },
     { slug: 'ai-message-reply-drafts', reason: '정해 둔 말투를 실제 답장 초안에 적용하는 예시가 이어집니다.' },
-    { slug: 'markdown-gemini-sns-drafts', reason: '같은 말투 설정을 SNS 글 초안에 쓰는 방법으로 이어집니다.' },
   ],
   'ai-message-reply-drafts': [
     { slug: 'ai-persona-tone-assistant', reason: '답장 문체를 고정하려면 말투 지침서를 먼저 만들어 두세요.' },
@@ -41,14 +41,14 @@ export const RELATED_GUIDES: Record<string, CuratedRelated[]> = {
     { slug: 'card-benefit-ai-rules', reason: '카드 실적·혜택을 함께 보고 싶다면 규칙 정리 가이드로 이어집니다.' },
   ],
   'ai-weekly-plan-table': [
+    { slug: 'newyear-goal-2027-weekly-plan', reason: '한 주 실행표를 새해 목표의 월간 마일스톤과 달성률 체크표로 이어 줍니다.' },
     { slug: 'annual-goal-2027-monthly-action-plan', reason: '한 주 계획을 열두 달 목표로 묶어 두는 방법으로 이어집니다.' },
-    { slug: 'ai-reading-notes-template', reason: '한 주 기록을 노트 템플릿으로 남기는 방법도 있습니다.' },
     { slug: 'android-gdrive-obsidian-sync', reason: '계획과 노트를 폰에서도 같이 보려면 무료 동기화가 필요합니다.' },
   ],
   'ai-reading-notes-template': [
+    { slug: 'english-conversation-roleplay', reason: '오늘의 영어 표현 5개를 한 장 노트로 쌓아 복습하는 방법입니다.' },
     { slug: 'ai-about-me-one-page', reason: '내 기록 기준을 한 장으로 정리하는 소개글 가이드와 함께 보면 좋습니다.' },
     { slug: 'android-gdrive-obsidian-sync', reason: '노트를 폰과 PC에서 같이 보려면 무료 동기화 방법이 필요합니다.' },
-    { slug: 'ai-weekly-plan-table', reason: '읽은 내용을 한 주 계획 표로 묶는 방법으로 이어집니다.' },
   ],
   'ai-wallpaper-image-prompts': [
     { slug: 'ai-widget-startpage-tweaks', reason: '바탕화면에 이어 위젯·시작 페이지까지 맞추는 방법입니다.' },
@@ -102,13 +102,23 @@ export const RELATED_GUIDES: Record<string, CuratedRelated[]> = {
   ],
   'household-budget-2027-12-month-plan': [
     { slug: 'ai-household-budget-table', reason: '한 달 지출 표를 먼저 만들어 두면 12개월 예산이 훨씬 빨리 채워집니다.' },
-    { slug: 'ai-receipt-memo-cleanup', reason: '영수증·결제 메모를 정리해 두면 변동지출 금액이 정확해집니다.' },
+    { slug: 'newyear-goal-2027-weekly-plan', reason: '저축·절약 같은 새해 목표를 주간 실행표로 옮기는 방법입니다.' },
     { slug: 'annual-goal-2027-monthly-action-plan', reason: '돈이 걸린 목표는 연간 실행계획과 같이 세우면 지키기 쉽습니다.' },
   ],
   'annual-goal-2027-monthly-action-plan': [
+    { slug: 'newyear-goal-2027-weekly-plan', reason: '월별 계획을 이번 주 요일별 실행표와 달성률 체크표로 옮기는 다음 단계입니다.' },
     { slug: 'ai-weekly-plan-table', reason: '월별 계획을 주 단위 표로 쪼개는 방법으로 이어집니다.' },
-    { slug: 'ai-reading-notes-template', reason: '목표를 위해 읽은 내용을 한 장으로 남기는 기록 방법입니다.' },
     { slug: 'household-budget-2027-12-month-plan', reason: '저축·지출 목표가 있다면 새해 예산표와 함께 세우세요.' },
+  ],
+  'newyear-goal-2027-weekly-plan': [
+    { slug: 'annual-goal-2027-monthly-action-plan', reason: '연간 목표를 먼저 12개월 마일스톤으로 나눠 두면 주간 표가 훨씬 쉽게 채워집니다.' },
+    { slug: 'ai-weekly-plan-table', reason: '요일별 할 일을 시간 한도 안에서 나누는 기본 주간 표 가이드입니다.' },
+    { slug: 'household-budget-2027-12-month-plan', reason: '돈이 걸린 목표가 있다면 새해 12개월 예산표와 함께 세우세요.' },
+  ],
+  'english-conversation-roleplay': [
+    { slug: 'ai-persona-tone-assistant', reason: 'AI에게 상황극 선생님 역할과 말투를 고정해 두는 방법으로 이어집니다.' },
+    { slug: 'ai-reading-notes-template', reason: '오늘의 표현 5개를 한 장 노트로 쌓아 복습하는 방법입니다.' },
+    { slug: 'ai-weekly-plan-table', reason: '하루 10분 영어 연습을 요일별 계획표에 넣어 빠뜨리지 않게 합니다.' },
   ],
 };
 

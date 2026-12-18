@@ -19,11 +19,13 @@ const nine = recipes.filter((r) => r.fm.template === 'nine');
 const NINE_FIELDS = ['template', 'problem', 'outcome', 'privacyTip', 'limits', 'relatedSlugs'];
 
 describe('9요소 템플릿 레시피', () => {
-  it('신규 5편과 나라장터 알리미(dev)가 template: nine 이다', () => {
+  it('9요소 레시피 8편이 template: nine 이다', () => {
     expect(nine.map((r) => r.slug).sort()).toEqual([
       'annual-goal-2027-monthly-action-plan',
       'card-spending-ratio-check-2026',
+      'english-conversation-roleplay',
       'household-budget-2027-12-month-plan',
+      'newyear-goal-2027-weekly-plan',
       'public-data-bid-telegram-alert',
       'yearend-tax-2026-missed-deduction-checklist',
       'yearend-tax-2026-what-changed',
@@ -52,6 +54,56 @@ describe('9요소 템플릿 레시피', () => {
       }
     });
   }
+});
+
+describe('신규 2편(새해 목표 주간 계획표·영어 회화 상황극, 2026-12-18)', () => {
+  const bySlug = (slug: string) => recipes.find((r) => r.slug === slug)!;
+
+  it('한국어 입문 9요소 레시피이고 4대 AI 도구(모두의 AI 포함)를 지원한다', () => {
+    for (const slug of ['newyear-goal-2027-weekly-plan', 'english-conversation-roleplay']) {
+      const r = bySlug(slug);
+      expect(r.fm.track).toBe('beginner');
+      expect(r.fm.tools).toEqual(['claude-app', 'chatgpt', 'gemini-app', 'allai']);
+      expect(r.fm.title).toContain('｜');
+    }
+  });
+
+  it('제목 70자 이내, 설명 160자 이내이며 첫 120자에 상황·무료·소요시간·결과물이 있다', () => {
+    for (const slug of ['newyear-goal-2027-weekly-plan', 'english-conversation-roleplay']) {
+      const { title, description } = bySlug(slug).fm as { title: string; description: string };
+      expect(title.length, `${slug} 제목`).toBeLessThanOrEqual(70);
+      expect(description.length, `${slug} 설명`).toBeLessThanOrEqual(160);
+      const head = description.slice(0, 120);
+      expect(head, `${slug}: 무료`).toContain('무료');
+      expect(head, `${slug}: 소요시간`).toMatch(/준비 \d+분/);
+      expect(head, `${slug}: 결과물`).toContain(slug.startsWith('newyear') ? '월간 마일스톤' : '비교표');
+    }
+  });
+
+  it('새해 목표: life 주제와 newyear-2027 시리즈, 복붙 양식과 빈칸 예시·막힘 해결법이 있다', () => {
+    const r = bySlug('newyear-goal-2027-weekly-plan');
+    expect(r.fm.topics).toEqual(['life']);
+    expect(r.fm.series).toBe('newyear-2027');
+    expect(r.fm.relatedSlugs).toHaveLength(3);
+    expect(r.body).toContain('목표 정리 표');
+    expect(r.body).toContain('월간 마일스톤 표');
+    expect(r.body).toContain('주간 실행표');
+    expect(r.body).toContain('달성률 체크표');
+    expect(r.body).toMatch(/\[예: [^\]]+\]/);
+    expect(r.body).toContain('흔한 막힘 해결법');
+  });
+
+  it('영어 회화: english 첫 편이고 식당·공항·호텔·여행 상황, 비교표, 오늘의 표현 5개가 있다', () => {
+    const r = bySlug('english-conversation-roleplay');
+    expect(r.fm.topics).toEqual(['english']);
+    expect(r.fm.series).toBeUndefined();
+    expect(r.fm.relatedSlugs).toHaveLength(3);
+    for (const word of ['식당', '공항', '호텔', '해외여행']) expect(r.body, word).toContain(word);
+    expect(r.body).toContain('틀린 문장·자연스러운 표현 비교표');
+    expect(r.body).toContain('오늘의 표현 5개');
+    expect(r.body).toMatch(/\[예: [^\]]+\]/);
+    expect(r.body).toContain('흔한 막힘 해결법');
+  });
 });
 
 describe('기존 레시피 호환', () => {
