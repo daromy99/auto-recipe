@@ -1,6 +1,6 @@
 ---
-title: "유튜브 영상 요약해 노션에 자동 기록하기 (YouTube + Notion API)"
-description: "공개 유튜브 영상 URL을 Gemini에 넘겨 요약과 핵심 포인트를 만들고, 노션 데이터베이스에 한 행으로 저장하는 Python 스크립트를 정리했습니다."
+title: "유튜브 영상 요약해 노션에 자동 저장하는 법｜영상 링크 하나로 핵심 포인트까지 정리 (YouTube + Notion API)"
+description: "볼 유튜브 강의·영상이 많아 정리가 안 될 때, 공개 영상 링크 하나를 넣으면 AI가 요약과 핵심 포인트를 뽑아 노션 데이터베이스에 한 줄로 쌓아 줍니다. 준비 60분·무료 한도 내, PC를 계속 켜 둘 필요 없습니다."
 tools: [youtube, notion, gemini, python]
 level: pipeline
 goals: [docs-notes, collect-summarize]
@@ -8,7 +8,7 @@ topics: [news]
 series: digest
 reviewStatus: verified
 verifiedAt: 2026-11-29
-updatedAt: 2026-11-29
+updatedAt: 2026-12-18
 estimatedMinutes: 60
 prerequisites:
   - Python 3.10 이상과 pip (터미널 사용 경험)

@@ -1,6 +1,6 @@
 ---
-title: "카드 결제 알림 지메일로 모아 월 실적 자동 관리하기 (MacroDroid + Gmail)"
-description: "폰에 온 카드 결제 알림을 MacroDroid가 내 Gmail로 보내고, Apps Script가 매일 금액·가맹점을 구글 시트에 쌓아 카드별 이번 달 합계를 계산합니다."
+title: "카드 결제 알림 자동 정리｜안드로이드 폰 알림을 구글 시트로 모아 이번 달 카드 실적 관리하기 (MacroDroid + Gmail)"
+description: "안드로이드 폰에 오는 카드 결제 알림을 Gmail로 모아, 구글 시트에서 카드별 이번 달 사용 합계를 자동으로 볼 수 있게 정리합니다. 설치 약 60분·무료, 카드번호는 저장하지 않으며 PC를 켜 둘 필요 없습니다."
 tools: [macrodroid, gmail, apps-script]
 level: setup
 goals: [daily-life, zero-cost]
@@ -9,7 +9,7 @@ series: card
 reviewStatus: verified
 verifiedAt: 2026-12-05
 reviewApproved: true
-updatedAt: 2026-12-05
+updatedAt: 2026-12-18
 estimatedMinutes: 60
 prerequisites:
   - 안드로이드 폰 (카드사 앱 결제 알림 또는 결제 문자가 오는 폰)

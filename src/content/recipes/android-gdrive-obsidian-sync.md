@@ -1,6 +1,6 @@
 ---
-title: "옵시디언 무료 동기화 3가지 방법 비교 (안드로이드·PC + 구글 드라이브)"
-description: "옵시디언 노트를 안드로이드 폰과 PC에서 무료로 맞추는 방법을 비교합니다. 구글 드라이브 동기화 앱, 수동 내보내기, 유료 Obsidian Sync의 차이와 백업·충돌 주의점."
+title: "옵시디언 무료 동기화｜안드로이드 폰과 PC 노트를 구글 드라이브로 맞추는 3가지 방법 비교 (Obsidian·Google Drive)"
+description: "옵시디언 노트를 안드로이드 폰과 PC에서 무료로 같이 쓰고 싶을 때, 구글 드라이브 동기화 앱·수동 내보내기·유료 Obsidian Sync를 비교합니다. 준비 40분, 시작 전 백업과 충돌 주의점까지 정리했습니다."
 tools: [obsidian]
 level: setup
 goals: [docs-notes, zero-cost]
@@ -9,7 +9,7 @@ series: desktop
 reviewStatus: verified
 verifiedAt: 2026-12-05
 reviewApproved: true
-updatedAt: 2026-12-12
+updatedAt: 2026-12-18
 estimatedMinutes: 40
 prerequisites:
   - 구글 계정 (드라이브 무료 용량 사용)

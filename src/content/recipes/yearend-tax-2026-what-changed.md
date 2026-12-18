@@ -1,6 +1,6 @@
 ---
-title: "2026년 귀속 연말정산 달라진 공제｜올해 바뀐 항목만 골라 내가 받을 공제 확인하기 (Claude 앱·ChatGPT·Gemini·모두의 AI)"
-description: "2026년 귀속 연말정산에서 바뀐 공제만 추려 ‘나에게 해당되나요?’ 질문에 답하면 해당 항목 체크리스트와 준비물이 나옵니다. 세액 계산은 하지 않습니다."
+title: "2026 연말정산 달라진 점｜올해 바뀐 공제만 골라 내가 받을 항목과 준비물 확인하기 (Claude 앱·ChatGPT·Gemini·모두의 AI)"
+description: "2026년 귀속 연말정산에서 올해 바뀐 공제만 빠르게 확인하고 싶을 때, “나에게 해당되나요?” 질문에 답하면 해당 항목 체크리스트와 준비물 목록이 나옵니다. 준비 20분·무료 AI, 세액 계산은 하지 않습니다."
 tools: [claude-app, chatgpt, gemini-app, allai]
 level: copy10
 goals: [daily-life, zero-cost]
@@ -8,7 +8,7 @@ topics: [money]
 series: yearend-2026
 reviewStatus: verified
 verifiedAt: 2026-12-17
-updatedAt: 2026-12-17
+updatedAt: 2026-12-18
 estimatedMinutes: 20
 prerequisites:
   - Claude 앱, ChatGPT, Gemini 계정 또는 모두의 AI(카톡·전화) 중 하나

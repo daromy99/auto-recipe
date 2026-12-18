@@ -1,6 +1,6 @@
 ---
-title: "2026 귀속 연말정산 놓친 공제｜누락 항목을 찾아 셀프 점검표 만들기 (Claude 앱·ChatGPT·Gemini·모두의 AI)"
-description: "2026 귀속 연말정산에서 놓치기 쉬운 공제를 AI와 함께 점검표·질문 목록·증빙서류 관리표로 정리합니다. 가상 수치로 연습하고 최종 확인은 국세청 안내로 합니다."
+title: "2026 연말정산 놓친 공제｜환급·절세 기회 놓치지 않게 AI로 누락 공제 점검표 만들기 (Claude 앱·ChatGPT·Gemini·모두의 AI)"
+description: "2026년 귀속 연말정산에서 내가 받을 수 있는 공제를 모르고 지나치지 않도록, AI와 누락 의심 공제 점검표·확인 질문·증빙서류 관리표를 만듭니다. 준비 30분·무료, 가상 수치로 연습하고 최종 확인은 국세청 안내로 합니다."
 tools: [claude-app, chatgpt, gemini-app, allai]
 level: copy10
 goals: [daily-life, zero-cost]
@@ -8,7 +8,7 @@ topics: [money]
 series: yearend-2026
 reviewStatus: verified
 verifiedAt: 2026-12-17
-updatedAt: 2026-12-17
+updatedAt: 2026-12-18
 estimatedMinutes: 30
 prerequisites:
   - Claude 앱, ChatGPT, Gemini 계정 또는 모두의 AI(카톡·전화) 중 하나

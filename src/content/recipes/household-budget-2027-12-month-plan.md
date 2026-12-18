@@ -1,6 +1,6 @@
 ---
-title: "2027년 가계부·생활비 예산｜우리 집 12개월 예산표 설계하기 (Claude 앱·ChatGPT·Gemini·모두의 AI)"
-description: "월 수입·고정지출·변동지출·저축 목표·연중 큰 지출을 넣으면 AI가 2027년 12개월 예산표(남는 돈·누적 잔액)와 적자 달 표시, 조정안, 월말 점검 질문을 만들어 줍니다."
+title: "2027년 가계부·생활비 예산｜명절·학원비 몰리는 달까지 미리 채우는 12개월 예산표 만들기 (Claude 앱·ChatGPT·Gemini·모두의 AI)"
+description: "새해 생활비를 어떻게 나눌지 막막할 때, 월 수입·고정지출·변동지출과 큰 지출이 있는 달을 넣으면 2027년 12개월 예산표·적자 달 조정안·월말 점검 질문을 만들어 줍니다. 준비 30분·무료 AI로 돌려 보세요."
 tools: [claude-app, chatgpt, gemini-app, allai]
 level: copy10
 goals: [daily-life, zero-cost]
@@ -8,7 +8,7 @@ topics: [money]
 series: newyear-2027
 reviewStatus: verified
 verifiedAt: 2026-12-17
-updatedAt: 2026-12-17
+updatedAt: 2026-12-18
 estimatedMinutes: 30
 prerequisites:
   - Claude 앱, ChatGPT, Gemini 계정 또는 모두의 AI(카톡·전화) 중 하나
