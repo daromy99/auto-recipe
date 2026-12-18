@@ -9,7 +9,7 @@ series: desktop
 reviewStatus: verified
 verifiedAt: 2026-12-10
 reviewApproved: true
-updatedAt: 2026-12-15
+updatedAt: 2026-12-18
 estimatedMinutes: 20
 prerequisites:
   - Claude 앱, ChatGPT, Gemini 계정 또는 모두의 AI(카톡·전화) 중 하나
@@ -68,9 +68,10 @@ track: beginner
 아래는 내가 받은 HTML 파일 하나야. 내가 원하는 변경만 해서 파일 전체를 다시 줘.
 
 바꾸고 싶은 것:
-- [예: 배경을 연한 파랑으로, 글자는 진한 남색으로]
-- [예: 제목 문구를 "오늘의 할 일"로]
-- [예: 칸 개수를 5개에서 3개로]
+- 바꿀 색: [예: 배경은 연한 파랑, 글자는 진한 남색]
+- 제목 문구: [예: 오늘의 할 일]
+- 칸 개수: [예: 5개에서 3개로]
+- 주로 보는 화면: [예: 휴대폰 세로 화면]
 
 규칙:
 1. 내가 말한 것 외에는 바꾸지 않는다.

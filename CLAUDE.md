@@ -12,6 +12,7 @@ Astro 7 정적 사이트(Cloudflare Workers Static Assets) + `/api/*` 전용 Wor
 - hreflang은 두 언어 페이지가 모두 `verified`일 때만 내보낸다(`BaseLayout`의 `hreflang`). 언어 전환 링크는 짝 페이지가 있으면 그곳으로, 없으면 반대 언어 홈으로 간다.
 - `AiPromptButton`은 대상 앱(Claude 앱 / ChatGPT / Gemini / 모두의 AI, 보조 줄에 개발자용 Claude Code)을 고르면 그 앱용 지시문을 복사한다(`src/lib/ai-prompt.ts`의 `buildAiPrompt`·`buildApplyPrompt`). 선택은 localStorage(`ar.aiTarget`)에 기억한다.
   - 입문 가이드 상세(`short` prop)는 `extractBlanks`로 뽑은 `[ ]` 빈칸을 채워 240자 이하 `buildShortPrompt` 문장을 복사하는 블록을 위에 둔다(개발자용·코드 블록·표 행의 대괄호는 빈칸이 아니다). 입력값은 저장·전송하지 않는다.
+- 홈 주제 타일은 `topicsWithRecipes`(`src/lib/filter.ts`)로 글이 1편 이상인 주제만 보인다(0편 허브는 noindex라 홈에서 보내지 않는다. 글이 생기면 자동으로 다시 나타난다). 홈 `<title>`·히어로 문구(`SITE_TAGLINE`·`SITE_DESCRIPTION`, `site.*`·`home.title`·`home.lead`)에도 글이 있는 주제만 적는다. 2026-12-18 기준 english·invest는 0편이라 뺐다.
 - 다운로드 파일은 저장소에 바이너리를 두지 않고 빌드 때 만든다: ZIP(`src/lib/zip.ts`, `src/data/starter.ts`·`downloads.ts`), 바탕화면 PNG(sharp), HTML 완성 파일(`src/data/decorate.ts`). `/downloads/*`.
 - 입문 가이드 5편(한국어)과 영어 가이드 5편은 개조 후 `draft`였으나, 2026-12-05 운영자가 명시적으로 지시해 `reviewApproved: true` + `verified`(`verifiedAt: 2026-12-05`)로 승격했다. 이후 내용을 크게 바꾸면 `draft`로 되돌리고 `verified` 전환은 아래 규칙만 따른다.
 - 빌드 후 `npm run check:links`로 내부 링크·앵커를 검사한다.
