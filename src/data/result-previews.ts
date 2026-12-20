@@ -521,6 +521,213 @@ export const RESULT_PREVIEWS: PreviewSpec[] = [
       },
     },
   },
+  {
+    slug: 'invest-fund-two-compare-table',
+    kind: 'table',
+    ko: {
+      title: '상품 2개 비교표',
+      caption: '공식 자료의 보수·지수·분배 주기를 같은 틀로 나란히 놓은 표가 나옵니다.',
+      table: {
+        columns: ['항목', '상품 A', '상품 B', '차이'],
+        rows: [
+          ['총보수(연)', '0.15%', '0.45%', 'B가 0.30%p 높음'],
+          ['기초지수', '가상 지수 X', '가상 지수 Y', '서로 다름'],
+          ['분배금 지급 주기', '분기', '연 1회', '주기가 다름'],
+          ['1,000만원 가정 연 보수', '15,000원', '45,000원', '30,000원 차이'],
+        ],
+        footer: '가상 숫자 예시 · 추천이 아닌 정리 · 원문과 계산기로 검산',
+      },
+    },
+  },
+  {
+    slug: 'invest-three-statements-checklist',
+    kind: 'table',
+    ko: {
+      title: '재무제표 3표 체크리스트',
+      caption: '세 표의 핵심 비율과 교차 검산 결과가 한 장으로 나옵니다.',
+      table: {
+        columns: ['확인 항목', '계산식', '2026년', '2025년'],
+        rows: [
+          ['유동비율', '유동자산 ÷ 유동부채', '150.0%', '136.8%'],
+          ['부채비율', '부채 ÷ 자본', '100.0%', '100.0%'],
+          ['영업이익률', '영업이익 ÷ 매출액', '7.5%', '10.0%'],
+          ['현금흐름 합계', '영업+투자+재무', '+10 (현금 증감과 같음)', '-'],
+        ],
+        footer: '가상 기업 숫자 예시 · 투자 권유 아님 · 원문과 계산기로 검산',
+      },
+    },
+  },
+  {
+    slug: 'invest-annual-report-risk-table',
+    kind: 'table',
+    ko: {
+      title: '사업보고서 리스크 요약표',
+      caption: '회사가 원문에 쓴 위험 문장을 분류와 원문 위치와 함께 모읍니다.',
+      table: {
+        columns: ['분류', '원문 인용(가상)', '원문 위치'],
+        rows: [
+          ['사업', '주요 원재료의 가격이 변동할 수 있습니다.', '사업의 내용'],
+          ['재무', '환율 변동의 영향을 받을 수 있습니다.', '주석 > 위험관리'],
+          ['법규와 소송', '계류 중인 소송이 있습니다.', '주석 > 우발부채'],
+          ['기타', '일부 고객의 매출 비중이 높습니다.', '사업의 내용'],
+        ],
+        footer: '가상 문장 예시 · 가능성 점수 없음 · 투자 권유 아님',
+      },
+    },
+  },
+  {
+    slug: 'study-cornell-lecture-notes',
+    kind: 'table',
+    ko: {
+      title: '코넬식 복습 표',
+      caption: '단서(질문)와 노트(내용)를 나눠 가려 놓고 복습할 수 있습니다.',
+      table: {
+        columns: ['단서(질문)', '노트(내용)'],
+        rows: [
+          ['광합성이란?', '식물이 빛으로 양분을 만드는 과정'],
+          ['광합성의 재료는?', '이산화탄소와 물'],
+          ['광합성이 일어나는 곳은?', '세포 속 엽록체'],
+          ['광합성으로 나오는 것은?', '포도당과 산소'],
+        ],
+        footer: '가상 수업 필기 예시 · 필기에 없는 내용은 교재로 확인',
+      },
+    },
+  },
+  {
+    slug: 'study-wrong-answer-cause-notes',
+    kind: 'table',
+    ko: {
+      title: '오답 원인 분류표',
+      caption: '틀린 이유를 5가지로 나눠 고치는 방법과 함께 정리합니다.',
+      table: {
+        columns: ['문제', '원인', '고치는 방법'],
+        rows: [
+          ['1번 일차방정식', '계산·표기 실수', '이항할 때 부호를 바꾼다'],
+          ['3번 직사각형 둘레', '비슷한 개념 헷갈림', '둘레와 넓이 공식을 나란히 적는다'],
+          ['5번 옳지 않은 것', '문제 잘못 읽음', '조건에 동그라미를 친다'],
+          ['10번 서술형', '시간 부족', '시간 배분부터 정한다'],
+        ],
+        footer: '가상 문제 예시 · 원인 분류는 내 기억에 맞게 고치세요',
+      },
+    },
+  },
+  {
+    slug: 'study-exam-7day-review-quiz',
+    kind: 'table',
+    ko: {
+      title: '시험 7일 복습 계획표',
+      caption: 'D-7부터 D-1까지 하루 분량과 예상문제 수가 나옵니다.',
+      table: {
+        columns: ['날', '범위', '복습 방법', '예상문제'],
+        rows: [
+          ['D-7', '광합성', '책 덮고 한 쪽 말해 보기', '3'],
+          ['D-5', '소화', '그림 그려 순서 설명', '3'],
+          ['D-2', '4단원 모의 풀이', '시간을 재고 풀기', '8'],
+          ['D-1', '가볍게 훑기', '체크리스트만 확인', '0'],
+        ],
+        footer: '가상 범위 예시 · 예상문제는 연습용이며 실제 출제와 관계없음',
+      },
+    },
+  },
+  {
+    slug: 'english-roleplay-10min-drill',
+    kind: 'table',
+    ko: {
+      title: '10분 역할극 교정표',
+      caption: '2분 준비·6분 대화·2분 정리 뒤 내 문장 교정표가 남습니다.',
+      table: {
+        columns: ['내 문장', '자연스러운 표현', '이유'],
+        rows: [
+          ['I want to change this to bigger.', "I'd like to exchange this for a larger size.", '교환은 exchange, “~로”는 for'],
+          ['Here is my receipt.', 'Here is my receipt.', '이미 자연스러워요'],
+        ],
+        footer: '가상 상황 예시 · 내일 다시 말할 문장 3개도 함께 나옵니다',
+      },
+    },
+  },
+  {
+    slug: 'english-shadowing-sentence-table',
+    kind: 'table',
+    ko: {
+      title: '쉐도잉 문장표',
+      caption: '끊어 읽기와 강세 단어, 연습 횟수 체크 칸이 한 장에 나옵니다.',
+      table: {
+        columns: ['번호', '문장', '끊어 읽기', '연습 횟수'],
+        rows: [
+          ['1', 'Could you send me the file by Friday?', 'Could you send me the file / by Friday?', '0/5'],
+          ['2', "I'm running a few minutes late.", "I'm running / a few minutes late.", '0/5'],
+          ['3', 'Let me check and get back to you.', 'Let me check / and get back to you.', '0/5'],
+        ],
+        footer: '참고용 표시 · 발음은 소리 자료로 직접 확인하세요',
+      },
+    },
+  },
+  {
+    slug: 'english-meeting-30sec-script',
+    kind: 'table',
+    ko: {
+      title: '회의 발언 교정표',
+      caption: '30초 스크립트와 함께 내 영어 문장이 교정표로 나옵니다.',
+      table: {
+        columns: ['내 문장', '교정', '이유'],
+        rows: [
+          ['I think we should delay release because test is not finish.', 'I think we should delay the release because the tests are not finished yet.', 'the, 복수형, finished'],
+          ['Can you confirm date until tomorrow?', 'Could we confirm the date by tomorrow?', '기한은 by, 정중한 could'],
+          ['We found two bug.', 'We found two bugs.', '둘 이상은 s'],
+        ],
+        footer: '가상 회의 예시 · 스크립트 57단어(말하기 속도에 따라 시간이 달라집니다)',
+      },
+    },
+  },
+  {
+    slug: 'work-meeting-minutes-action-items',
+    kind: 'table',
+    ko: {
+      title: '회의록 액션아이템 표',
+      caption: '결정 사항과 담당·기한이 있는 할 일이 표로 남습니다.',
+      table: {
+        columns: ['번호', '할 일', '담당', '기한', '상태'],
+        rows: [
+          ['1', '최종 점검 체크리스트를 작성한다', '담당자 A', '12월 23일(수)', '대기'],
+          ['2', '점검 결과를 팀 문서에 공유한다', '담당자 B', '12월 24일(목)', '대기'],
+          ['3', '고객 안내문 초안을 쓴다', '확인 필요', '확인 필요', '대기'],
+        ],
+        footer: '가상 회의 예시 · 메모에 없는 담당·기한은 확인 필요로 남깁니다',
+      },
+    },
+  },
+  {
+    slug: 'work-email-tone-three-versions',
+    kind: 'draft',
+    ko: {
+      title: '업무 이메일 톤 3종',
+      caption: '같은 요청이 정중·표준·간결 세 가지 말투로 나란히 나옵니다.',
+      draft: {
+        items: [
+          { label: '정중', text: '수신자님, 안녕하십니까. 주간 자료 파일을 금요일까지 보내 주실 수 있을지 정중히 부탁드립니다. 감사합니다.' },
+          { label: '표준', text: '수신자님, 안녕하세요. 주간 자료 파일을 금요일까지 보내 주시면 감사하겠습니다.' },
+          { label: '간결', text: '안녕하세요. 주간 자료 파일 금요일까지 부탁드립니다. 감사합니다.' },
+        ],
+      },
+    },
+  },
+  {
+    slug: 'work-weekly-report-table',
+    kind: 'table',
+    ko: {
+      title: '주간보고 표',
+      caption: '한 일·결과·다음 주 계획·이슈가 같은 틀로 정리됩니다.',
+      table: {
+        columns: ['한 일', '결과', '다음 주 계획', '이슈·요청'],
+        rows: [
+          ['신규 앱 점검 체크리스트 작성', '완료', '점검 결과 공유', '도구 권한 승인 확인'],
+          ['고객 문의 15건 분류', '완료', '답변 안내문 초안', '없음'],
+          ['배포 전 최종 점검 준비', '진행 중', '12월 24일(목) 점검', '일정 확정 필요'],
+        ],
+        footer: '가상 업무 예시 · 메모에 없는 성과는 만들지 않습니다',
+      },
+    },
+  },
 ];
 
 const bySlug = new Map(RESULT_PREVIEWS.map((p) => [p.slug, p]));
