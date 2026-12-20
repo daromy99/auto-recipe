@@ -5,7 +5,8 @@ tools: [claude-app, chatgpt, gemini-app, allai]
 level: copy10
 goals: [daily-life, zero-cost]
 topics: [study, english, life]
-reviewStatus: draft
+reviewStatus: verified
+verifiedAt: 2026-12-20
 updatedAt: 2026-12-20
 estimatedMinutes: 15
 prerequisites:

@@ -5,7 +5,8 @@ tools: [claude-app, chatgpt, gemini-app, allai]
 level: copy10
 goals: [docs-notes, collect-summarize, zero-cost]
 topics: [invest, news]
-reviewStatus: draft
+reviewStatus: verified
+verifiedAt: 2026-12-20
 updatedAt: 2026-12-20
 estimatedMinutes: 20
 prerequisites:
@@ -92,7 +93,7 @@ relatedSlugs:
 
 내 정보:
 - 읽고 싶은 공시 원문: [예: 회사 A 재무상태표와 손익계산서 표 (아래에 붙여 넣기)]
-- 비교 기간: [예: 2025년 연간과 2026년 3분기 누적 (연습용 가상 숫자)]
+- 비교 기간: [예: 2025년 3분기 누적과 2026년 3분기 누적 (연습용 가상 숫자)]
 - 궁금한 점: [예: 이익이 늘었는지와 부채가 늘었는지]
 - 내가 아는 정도: [예: 재무제표를 처음 읽는 초보자]
 - 보고 싶은 형식: [예: 표 위주, 쉬운 말]

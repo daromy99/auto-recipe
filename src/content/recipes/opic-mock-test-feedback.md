@@ -5,7 +5,8 @@ tools: [claude-app, chatgpt, gemini-app, allai]
 level: copy10
 goals: [docs-notes, zero-cost]
 topics: [english]
-reviewStatus: draft
+reviewStatus: verified
+verifiedAt: 2026-12-20
 updatedAt: 2026-12-20
 estimatedMinutes: 20
 prerequisites:
@@ -132,7 +133,7 @@ relatedSlugs:
 | --- | --- | --- | --- |
 | 문장 길이 | 핵심은 전달됨 | 너무 짧아 이유가 약함 | “because” 뒤에 이유를 한 문장 더 붙이세요. |
 | 이유 설명 | “fun”이라는 이유를 말함 | 이유가 한 단어뿐 | “It makes me laugh after a long day.”처럼 구체적으로 |
-| 시제 | 현재형으로 습관을 말함 | “movie” 단수 | “movies on weekends”로 복수 |
+| 수 일치 | 현재형으로 습관을 말함 | “movie” 단수, “it is fun”(주어 movies는 복수) | “movies on weekends”로 복수, “they are fun”으로 맞추기 |
 | 어휘 | 기본 단어는 정확 | 같은 단어 반복 | “fun” 외에 “relaxing”, “light-hearted”를 써 보세요. |
 
 **더 나은 답변 예시 (내 이야기 살림)**

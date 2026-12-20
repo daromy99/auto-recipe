@@ -16,23 +16,14 @@ const recipes = readdirSync(dir)
 const slugs = new Set(recipes.map((r) => r.slug));
 const trackOf = new Map(recipes.map((r) => [r.slug, (r.fm.track ?? 'dev') as 'beginner' | 'dev']));
 const nine = recipes.filter((r) => r.fm.template === 'nine');
-// 2026-12-20 신규 9편(daromy99/dodonext-hq #33~#36). 운영자 검수 전이라 draft 이다.
-const PENDING_REVIEW = new Set([
-  'work-yearend-report-2026',
-  'invest-asset-tracker-sheet',
-  'english-sentence-correction-3levels',
-  'opic-mock-test-feedback',
-  'invest-financial-statement-reading',
-  'invest-trade-journal-review',
-  'subscription-autopay-check',
-  'seollal-2027-prep-plan',
-  'winter-break-study-schedule',
-]);
+// 2026-12-20 신규 9편(daromy99/dodonext-hq #33~#36)은 2026-12-20 운영자 지시로 verified 승격했다.
+// 검수 전 초안 목록. 새 초안을 넣을 때만 slug 를 추가하고, 승격하면 여기서 뺀다.
+const PENDING_REVIEW = new Set<string>([]);
 
 const NINE_FIELDS = ['template', 'problem', 'outcome', 'privacyTip', 'limits', 'relatedSlugs'];
 
 describe('9요소 템플릿 레시피', () => {
-  it('9요소 레시피 19편(검수 완료 10편 + 초안 9편)이 template: nine 이다', () => {
+  it('9요소 레시피 19편(모두 검수 완료)이 template: nine 이다', () => {
     expect(nine.map((r) => r.slug).sort()).toEqual([
       'ai-year-review-2026',
       'annual-goal-2027-monthly-action-plan',

@@ -1,5 +1,5 @@
 // daromy99/dodonext-hq #33~#36 — 2호기 신규 9편(2026-12-20).
-// 운영자 검수 전이라 draft(noindex·사이트맵 제외)이다. 검수 뒤 verified 로 바꾸면 자동으로 사이트맵에 들어간다.
+// 2026-12-20 운영자 지시로 verified 승격. 사이트맵·색인 대상이다.
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -50,13 +50,10 @@ describe('신규 9편 공통 규격', () => {
       expect(head).toMatch(/준비 \d+분/);
     });
 
-    it(`${slug}: 운영자 검수 전 draft 이고 사이트맵·색인에서 제외된다`, () => {
-      expect(fm.reviewStatus).toBe('draft');
-      expect(fm.verifiedAt).toBeUndefined();
-      expect(fm.reviewApproved).toBeUndefined();
-      expect(isRecipeIndexable(raw)).toBe(false);
-      // verified + verifiedAt 으로 바꾸면 색인 대상이 된다(사이트맵 누락 방지: 승격 시 코드 변경이 필요 없다).
-      expect(isRecipeIndexable(raw.replace('reviewStatus: draft', 'reviewStatus: verified'))).toBe(true);
+    it(`${slug}: verified + verifiedAt(2026-12-20) 이고 사이트맵·색인 대상이다`, () => {
+      expect(fm.reviewStatus).toBe('verified');
+      expect(fm.verifiedAt).toBe('2026-12-20');
+      expect(isRecipeIndexable(raw)).toBe(true);
     });
 
     it(`${slug}: 결과 미리보기와 내부 링크 짝 3개가 있다`, () => {
