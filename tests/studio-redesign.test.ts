@@ -94,6 +94,11 @@ describe('디자인 토큰 (src/styles/global.css)', () => {
     expect(css).toMatch(/@media \(max-width: 640px\) \{\s*\.prose-kr \.table-scroll:has\(> \.table--stack\)/);
     expect(css).toContain('content: attr(data-label)');
   });
+  it('브라우저 theme-color 와 favicon.svg 도 Primary 색이다', () => {
+    expect(read('src/layouts/BaseLayout.astro')).toContain('<meta name="theme-color" content="#3458d4" />');
+    expect(read('public/favicon.svg')).toContain('fill="#3458d4"');
+    expect(read('src/components/Header.astro')).toContain('fill="#3458d4"');
+  });
   it('강한 그라데이션을 쓰지 않는다', () => {
     expect(css).not.toMatch(/linear-gradient|radial-gradient/);
   });

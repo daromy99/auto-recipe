@@ -16,6 +16,7 @@
     "check:encoding": "tsx scripts/check-encoding.ts",
     "deploy": "wrangler deploy",
     "og": "tsx scripts/make-og.ts",
+    "favicon": "tsx scripts/make-favicon.ts",
     "content:report": "tsx scripts/content-report.ts",
     "verify:recipes": "tsx scripts/verify-recipes.ts",
     "self-heal": "tsx scripts/self-heal.ts",
