@@ -30,7 +30,7 @@ limits:
   - "비공개 업무 내용을 AI에 입력하면 안 되는 회사 규정이 있을 수 있습니다. 회사 정책을 먼저 확인하세요."
 relatedSlugs:
   - ai-message-reply-drafts
-  - ai-persona-tone-assistant
+  - english-business-decline-email-tones
   - work-meeting-minutes-action-items
 ---
 
@@ -183,5 +183,5 @@ relatedSlugs:
 ## ⑨ 관련 레시피
 
 - [어려운 메일·메시지 답장을 초안으로 쓰기](/guides/ai-message-reply-drafts)
-- [내 말투를 닮은 맞춤 AI 비서 만들기](/guides/ai-persona-tone-assistant)
+- [비즈니스 영문 거절·조율 이메일 3종｜정중·표준·간결 톤으로 바꿔 쓰기](/guides/english-business-decline-email-tones)
 - [회의록 액션아이템 표｜메모를 결정사항·담당·기한 표로 정리](/guides/work-meeting-minutes-action-items)

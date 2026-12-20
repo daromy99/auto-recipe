@@ -31,7 +31,7 @@ limits:
 relatedSlugs:
   - work-weekly-report-table
   - work-email-tone-three-versions
-  - ai-weekly-plan-table
+  - work-project-delay-risk-report
 ---
 
 ## ① 해결할 문제
@@ -191,4 +191,4 @@ relatedSlugs:
 
 - [주간보고 표｜이번 주 한 일·결과·다음 주 계획·요청 사항 한 장으로](/guides/work-weekly-report-table)
 - [업무 이메일 톤 3종｜정중·표준·간결 버전을 한 번에 비교해 고르기](/guides/work-email-tone-three-versions)
-- [해야 할 일을 요일별로 나누는 주간 계획표 만들기](/guides/ai-weekly-plan-table)
+- [프로젝트 지연·리스크 보고서｜현황·원인·대안 3개를 한 장 표로](/guides/work-project-delay-risk-report)

@@ -31,7 +31,7 @@ limits:
 relatedSlugs:
   - work-meeting-minutes-action-items
   - work-yearend-report-2026
-  - ai-weekly-plan-table
+  - work-project-delay-risk-report
 ---
 
 ## ① 해결할 문제
@@ -181,4 +181,4 @@ relatedSlugs:
 
 - [회의록 액션아이템 표｜메모를 결정사항·담당·기한 표로 정리](/guides/work-meeting-minutes-action-items)
 - [2026 연말 업무 실적 보고서｜메모로 성과 정리 초안 만들기](/guides/work-yearend-report-2026)
-- [해야 할 일을 요일별로 나누는 주간 계획표 만들기](/guides/ai-weekly-plan-table)
+- [프로젝트 지연·리스크 보고서｜현황·원인·대안 3개를 한 장 표로](/guides/work-project-delay-risk-report)

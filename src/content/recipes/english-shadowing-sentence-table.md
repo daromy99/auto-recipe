@@ -31,7 +31,7 @@ limits:
 relatedSlugs:
   - english-roleplay-10min-drill
   - english-sentence-correction-3levels
-  - opic-mock-test-feedback
+  - english-toeic-part7-evidence-table
 ---
 
 ## ① 해결할 문제
@@ -188,4 +188,4 @@ relatedSlugs:
 
 - [10분 영어 역할극 회화｜2분 준비·6분 대화·2분 정리로 매일 연습](/guides/english-roleplay-10min-drill)
 - [내 영어 문장 교정｜초급·자연스러운·비즈니스 3단 비교](/guides/english-sentence-correction-3levels)
-- [오픽(OPIc) AI 모의시험｜답변 피드백과 다시 말하기](/guides/opic-mock-test-feedback)
+- [토익 파트7 지문 근거 찾기·오답 분석표｜정답 문장에 밑줄 긋는 연습](/guides/english-toeic-part7-evidence-table)

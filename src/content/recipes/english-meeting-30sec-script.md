@@ -31,7 +31,7 @@ limits:
 relatedSlugs:
   - english-sentence-correction-3levels
   - english-roleplay-10min-drill
-  - work-meeting-minutes-action-items
+  - english-business-decline-email-tones
 ---
 
 ## ① 해결할 문제
@@ -191,4 +191,4 @@ relatedSlugs:
 
 - [내 영어 문장 교정｜초급·자연스러운·비즈니스 3단 비교](/guides/english-sentence-correction-3levels)
 - [10분 영어 역할극 회화｜2분 준비·6분 대화·2분 정리로 매일 연습](/guides/english-roleplay-10min-drill)
-- [회의록 액션아이템 표｜메모를 결정사항·담당·기한 표로 정리](/guides/work-meeting-minutes-action-items)
+- [비즈니스 영문 거절·조율 이메일 3종｜정중·표준·간결 톤으로 바꿔 쓰기](/guides/english-business-decline-email-tones)
