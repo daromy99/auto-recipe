@@ -23,24 +23,36 @@ const PENDING_REVIEW = new Set<string>([]);
 const NINE_FIELDS = ['template', 'problem', 'outcome', 'privacyTip', 'limits', 'relatedSlugs'];
 
 describe('9요소 템플릿 레시피', () => {
-  it('9요소 레시피 19편(모두 검수 완료)이 template: nine 이다', () => {
+  it('9요소 레시피 31편(모두 검수 완료)이 template: nine 이다', () => {
     expect(nine.map((r) => r.slug).sort()).toEqual([
       'ai-year-review-2026',
       'annual-goal-2027-monthly-action-plan',
       'card-spending-ratio-check-2026',
       'english-conversation-roleplay',
+      'english-meeting-30sec-script',
+      'english-roleplay-10min-drill',
       'english-sentence-correction-3levels',
+      'english-shadowing-sentence-table',
       'holiday-leave-plan-2027',
       'household-budget-2027-12-month-plan',
+      'invest-annual-report-risk-table',
       'invest-asset-tracker-sheet',
       'invest-financial-statement-reading',
+      'invest-fund-two-compare-table',
+      'invest-three-statements-checklist',
       'invest-trade-journal-review',
       'newyear-goal-2027-weekly-plan',
       'opic-mock-test-feedback',
       'public-data-bid-telegram-alert',
       'seollal-2027-prep-plan',
+      'study-cornell-lecture-notes',
+      'study-exam-7day-review-quiz',
+      'study-wrong-answer-cause-notes',
       'subscription-autopay-check',
       'winter-break-study-schedule',
+      'work-email-tone-three-versions',
+      'work-meeting-minutes-action-items',
+      'work-weekly-report-table',
       'work-yearend-report-2026',
       'yearend-tax-2026-missed-deduction-checklist',
       'yearend-tax-2026-what-changed',
