@@ -1,4 +1,4 @@
-// 입문 가이드(verified 44편) 사이의 주제 기반 내부 링크.
+// 입문 가이드(verified 52편) 사이의 주제 기반 내부 링크.
 //
 // 도구 태그가 같은 글(relatedRecipes)만으로는 "영수증 정리 → 가계부", "카드 알림 → 카드 혜택 규칙"처럼
 // 실제로 이어 읽는 흐름이 드러나지 않는다. 서치콘솔에서 노출은 있는데 클릭이 없는 글들이
@@ -46,7 +46,7 @@ export const RELATED_GUIDES: Record<string, CuratedRelated[]> = {
     { slug: 'android-gdrive-obsidian-sync', reason: '계획과 노트를 폰에서도 같이 보려면 무료 동기화가 필요합니다.' },
   ],
   'ai-reading-notes-template': [
-    { slug: 'english-conversation-roleplay', reason: '오늘의 영어 표현 5개를 한 장 노트로 쌓아 복습하는 방법입니다.' },
+    { slug: 'study-long-text-3layer-summary', reason: '긴 글을 읽을 때는 한 줄 결론·핵심·근거 3단 요약표로 원문 위치까지 남겨 보세요.' },
     { slug: 'study-cornell-lecture-notes', reason: '독서노트에 이어 수업 필기를 코넬식 단서·노트 표로 바꿔 복습하는 방법입니다.' },
     { slug: 'android-gdrive-obsidian-sync', reason: '노트를 폰과 PC에서 같이 보려면 무료 동기화 방법이 필요합니다.' },
   ],
@@ -88,12 +88,12 @@ export const RELATED_GUIDES: Record<string, CuratedRelated[]> = {
   'yearend-tax-2026-missed-deduction-checklist': [
     { slug: 'yearend-tax-2026-what-changed', reason: '올해 바뀐 항목만 먼저 훑고 싶다면 이 가이드가 짧습니다.' },
     { slug: 'card-benefit-ai-rules', reason: '카드 실적·혜택을 정리해 두면 소득공제 점검 때 덜 헷갈립니다.' },
-    { slug: 'ai-household-budget-table', reason: '공제로 돌려받은 돈을 새해 가계부에 반영하는 방법으로 이어집니다.' },
+    { slug: 'invest-pension-isa-account-compare', reason: '연금저축·IRP·ISA의 한도와 세제 규칙을 공식 안내로 비교표에 정리하는 방법입니다.' },
   ],
   'yearend-tax-2026-what-changed': [
     { slug: 'yearend-tax-2026-missed-deduction-checklist', reason: '바뀐 항목을 확인했으면 전체 공제 누락 점검으로 이어가세요.' },
     { slug: 'card-spending-ratio-check-2026', reason: '카드 소득공제가 걸린 해라면 결제수단 비율 점검을 함께 보세요.' },
-    { slug: 'ai-household-budget-table', reason: '환급금이 들어오면 새해 지출 표에 바로 넣어 볼 수 있습니다.' },
+    { slug: 'invest-pension-isa-account-compare', reason: '공제 대상 연금 계좌의 한도·세제를 공식 안내로 나란히 놓고 가상 금액으로 검산하는 방법입니다.' },
   ],
   'card-spending-ratio-check-2026': [
     { slug: 'yearend-tax-2026-missed-deduction-checklist', reason: '결제수단 비율을 봤다면 놓친 공제까지 한 번에 점검해 보세요.' },
@@ -117,7 +117,7 @@ export const RELATED_GUIDES: Record<string, CuratedRelated[]> = {
   ],
   'english-conversation-roleplay': [
     { slug: 'english-roleplay-10min-drill', reason: '상황극을 하루 10분 시간 틀로 매일 반복하는 연습으로 이어 갈 수 있습니다.' },
-    { slug: 'winter-break-study-schedule', reason: '하루 영어 루틴의 말하기 시간을 방학 시간표와 함께 짜는 방법입니다.' },
+    { slug: 'english-opic-surprise-1min-skeleton', reason: '상황극으로 입을 푼 뒤 돌발 주제도 1분 4칸 골격으로 답하는 연습으로 이어 가세요.' },
     { slug: 'opic-mock-test-feedback', reason: '영어 상황극으로 입을 풀고 오픽 모의시험 답변 피드백으로 이어 갑니다.' },
   ],
   'holiday-leave-plan-2027': [
@@ -138,7 +138,7 @@ export const RELATED_GUIDES: Record<string, CuratedRelated[]> = {
   'invest-asset-tracker-sheet': [
     { slug: 'invest-fund-two-compare-table', reason: '자산 표에 넣기 전에 비교하는 두 상품의 보수·구성을 공식 자료로 나란히 놓는 방법입니다.' },
     { slug: 'invest-trade-journal-review', reason: '투자 자산 숫자를 정리한 뒤 매매 이유를 복기 노트로 남기는 방법입니다.' },
-    { slug: 'invest-financial-statement-reading', reason: '공시 원문을 읽고 사실과 해석을 나누는 방법으로 이어집니다.' },
+    { slug: 'invest-dividend-stock-compare-table', reason: '자산 표에 넣기 전 두 회사의 배당 이력과 배당성향을 공시 원문으로 나란히 비교하는 방법입니다.' },
   ],
   'english-sentence-correction-3levels': [
     { slug: 'english-conversation-roleplay', reason: '고친 문장을 상황극에서 말로 연습하는 방법으로 이어집니다.' },
@@ -146,7 +146,7 @@ export const RELATED_GUIDES: Record<string, CuratedRelated[]> = {
     { slug: 'opic-mock-test-feedback', reason: '말하기 답변을 피드백표로 고치는 오픽 모의시험과 함께 보면 좋습니다.' },
   ],
   'opic-mock-test-feedback': [
-    { slug: 'english-conversation-roleplay', reason: '상황극으로 입을 풀고 오픽 모의시험에 들어가면 답변이 길어집니다.' },
+    { slug: 'english-opic-surprise-1min-skeleton', reason: '처음 보는 주제가 나와도 도입·설명·경험·마무리 4칸으로 1분 답변을 짜는 방법입니다.' },
     { slug: 'english-sentence-correction-3levels', reason: '내 답변 문장을 초급·자연스러운·비즈니스로 비교해 고치는 방법입니다.' },
     { slug: 'english-shadowing-sentence-table', reason: '답변 속도와 끊어 읽기를 연습하려면 쉐도잉 문장표로 소리를 따라 말해 보세요.' },
   ],
@@ -172,13 +172,13 @@ export const RELATED_GUIDES: Record<string, CuratedRelated[]> = {
   ],
   'winter-break-study-schedule': [
     { slug: 'study-wrong-answer-cause-notes', reason: '방학 동안 풀어 본 문제의 틀린 이유를 원인별로 나눠 개학 뒤 시험에 대비하는 방법입니다.' },
-    { slug: 'english-conversation-roleplay', reason: '영어 루틴의 말하기 시간에 상황극 연습을 해 볼 수 있습니다.' },
+    { slug: 'study-certificate-d30-weekly-plan', reason: '방학 중 자격증·어학 시험이 있다면 시험일부터 거꾸로 주간 학습표를 짜는 방법입니다.' },
     { slug: 'study-exam-7day-review-quiz', reason: '방학 뒤 시험이 다가오면 7일 복습 계획표와 예상문제로 이어 가세요.' },
   ],
   'invest-fund-two-compare-table': [
     { slug: 'invest-three-statements-checklist', reason: '상품 비교 뒤 기업 공시는 세 표를 같은 순서로 확인하고 교차 검산하는 방법으로 이어집니다.' },
     { slug: 'invest-asset-tracker-sheet', reason: '비교한 숫자와 내 자산 숫자를 한 표에서 직접 검산하는 방법입니다.' },
-    { slug: 'ai-reading-notes-template', reason: '공식 자료에서 읽은 내용을 사실과 해석으로 나눠 노트로 남기는 방법입니다.' },
+    { slug: 'invest-dividend-stock-compare-table', reason: '상품이 아닌 회사의 배당 이력을 공시 원문으로 비교하는 체크표로 이어집니다.' },
   ],
   'invest-three-statements-checklist': [
     { slug: 'invest-financial-statement-reading', reason: '용어와 숫자 위치가 낯설다면 공시 읽기 가이드를 먼저 보세요.' },
@@ -192,7 +192,7 @@ export const RELATED_GUIDES: Record<string, CuratedRelated[]> = {
   ],
   'study-cornell-lecture-notes': [
     { slug: 'study-wrong-answer-cause-notes', reason: '복습 질문을 풀다 틀린 문제는 원인별로 나눠 다시 풀 순서를 정합니다.' },
-    { slug: 'ai-reading-notes-template', reason: '책을 읽고 남기는 한 장 노트 형식과 함께 쓰면 필기 습관이 이어집니다.' },
+    { slug: 'study-long-text-3layer-summary', reason: '수업 필기에 이어 긴 지문·논문을 한 줄·핵심·근거 3단으로 읽는 방법입니다.' },
     { slug: 'winter-break-study-schedule', reason: '정리한 노트를 방학 시간표 안의 복습 시간에 배치하는 방법입니다.' },
   ],
   'study-wrong-answer-cause-notes': [
@@ -203,7 +203,7 @@ export const RELATED_GUIDES: Record<string, CuratedRelated[]> = {
   'study-exam-7day-review-quiz': [
     { slug: 'study-wrong-answer-cause-notes', reason: '모의 풀이에서 틀린 문제를 원인별로 나눠 다음 날 다시 풀게 도와줍니다.' },
     { slug: 'winter-break-study-schedule', reason: '방학 중 시험이 있다면 방학 시간표에 7일 계획을 끼워 넣는 방법입니다.' },
-    { slug: 'ai-weekly-plan-table', reason: '계획표를 요일별 할 일 표로 옮겨 매일 확인하는 기본 가이드입니다.' },
+    { slug: 'study-certificate-d30-weekly-plan', reason: '시험까지 30일이 남았다면 D-30부터 거꾸로 주차별 학습표를 먼저 짜 보세요.' },
   ],
   'english-roleplay-10min-drill': [
     { slug: 'english-conversation-roleplay', reason: '식당·공항·호텔 같은 여행 상황 롤플레이와 오늘의 표현 5개를 연습할 수 있습니다.' },
@@ -213,27 +213,67 @@ export const RELATED_GUIDES: Record<string, CuratedRelated[]> = {
   'english-shadowing-sentence-table': [
     { slug: 'english-roleplay-10min-drill', reason: '외운 문장을 10분 역할극에서 말로 써 보는 연습으로 이어집니다.' },
     { slug: 'english-sentence-correction-3levels', reason: '내 문장을 초급·자연스러운·비즈니스 세 단계로 비교해 고칩니다.' },
-    { slug: 'opic-mock-test-feedback', reason: '쉐도잉으로 입을 풀고 오픽 모의시험 답변 피드백으로 이어 갑니다.' },
+    { slug: 'english-toeic-part7-evidence-table', reason: '듣고 따라 말하기와 함께 읽기 문제는 근거 문장 번호로 되짚는 오답 분석표를 써 보세요.' },
   ],
   'english-meeting-30sec-script': [
     { slug: 'english-sentence-correction-3levels', reason: '스크립트에 쓴 내 문장을 세 단계 비교로 한 번 더 다듬는 방법입니다.' },
     { slug: 'english-roleplay-10min-drill', reason: '스크립트를 외운 뒤 10분 역할극으로 질문과 답변을 연습해 보세요.' },
-    { slug: 'work-meeting-minutes-action-items', reason: '회의가 끝난 뒤 결정 사항과 담당·기한을 표로 남기는 방법입니다.' },
+    { slug: 'english-business-decline-email-tones', reason: '회의 발언에 이어 거절·일정 조율을 영문 메일 세 톤으로 쓰는 방법으로 이어집니다.' },
   ],
   'work-meeting-minutes-action-items': [
     { slug: 'work-weekly-report-table', reason: '회의록의 액션아이템 진행 상황을 한 주 단위 주간보고 표로 옮기는 방법입니다.' },
     { slug: 'work-email-tone-three-versions', reason: '확인 필요 항목을 참석자에게 물어볼 메일을 정중·표준·간결 톤으로 써 볼 수 있습니다.' },
-    { slug: 'ai-weekly-plan-table', reason: '내 담당 액션아이템을 요일별 할 일로 나누는 기본 가이드입니다.' },
+    { slug: 'work-project-delay-risk-report', reason: '회의에서 일정이 밀린 안건은 현황·원인·대안을 한 장 보고 표로 정리하세요.' },
   ],
   'work-email-tone-three-versions': [
     { slug: 'ai-message-reply-drafts', reason: '받은 메일에 답장하는 초안을 쓰는 방법과 함께 쓰면 좋습니다.' },
-    { slug: 'ai-persona-tone-assistant', reason: '내 말투를 AI에게 고정해 두면 세 톤 중 고르는 시간이 줄어듭니다.' },
+    { slug: 'english-business-decline-email-tones', reason: '같은 거절·조율 내용을 영어 메일로 쓸 때 정중·표준·간결 세 톤으로 바꾸는 방법입니다.' },
     { slug: 'work-meeting-minutes-action-items', reason: '회의 뒤 공유 메일에 넣을 결정 사항과 담당·기한 표를 만드는 방법입니다.' },
   ],
   'work-weekly-report-table': [
     { slug: 'work-meeting-minutes-action-items', reason: '회의에서 나온 액션아이템을 표로 모으면 주간보고의 다음 주 계획이 쉬워집니다.' },
     { slug: 'work-yearend-report-2026', reason: '한 해 실적을 모아 연말 업무 보고서 초안을 만드는 방법으로 이어집니다.' },
-    { slug: 'ai-weekly-plan-table', reason: '다음 주 계획을 요일별 할 일 표로 나누는 기본 가이드입니다.' },
+    { slug: 'work-project-delay-risk-report', reason: '주간보고에 지연 항목이 쌓이면 원인과 대안 3개를 비교한 지연 보고 표로 이어집니다.' },
+  ],
+  'invest-dividend-stock-compare-table': [
+    { slug: 'invest-fund-two-compare-table', reason: '회사가 아닌 상품 두 개를 공식 자료로 나란히 비교하는 방법도 함께 보세요.' },
+    { slug: 'invest-three-statements-checklist', reason: '배당성향의 바탕이 되는 순이익은 재무제표 3표 체크리스트로 확인하고 검산합니다.' },
+    { slug: 'invest-asset-tracker-sheet', reason: '비교한 숫자와 내 자산 숫자를 한 표에서 직접 검산하는 방법입니다.' },
+  ],
+  'invest-pension-isa-account-compare': [
+    { slug: 'invest-asset-tracker-sheet', reason: '제도 규칙을 읽은 뒤 가상 금액과 내 숫자를 한 표에서 직접 검산하는 방법입니다.' },
+    { slug: 'yearend-tax-2026-missed-deduction-checklist', reason: '연말정산 공제 항목 중 놓친 것이 없는지 함께 점검하세요.' },
+    { slug: 'invest-dividend-stock-compare-table', reason: '계좌 제도 다음에는 회사의 배당 이력을 공시 원문으로 나란히 비교해 보세요.' },
+  ],
+  'study-certificate-d30-weekly-plan': [
+    { slug: 'study-exam-7day-review-quiz', reason: '마지막 7일은 하루씩 복습 계획과 연습용 예상문제로 이어 가세요.' },
+    { slug: 'ai-weekly-plan-table', reason: '주차 계획을 요일별 할 일 표로 옮겨 매일 확인하는 기본 가이드입니다.' },
+    { slug: 'english-toeic-part7-evidence-table', reason: '어학 시험이라면 읽기 문제를 근거 문장 번호로 되짚는 오답 분석표를 함께 쓰세요.' },
+  ],
+  'study-long-text-3layer-summary': [
+    { slug: 'study-cornell-lecture-notes', reason: '수업 필기는 코넬식 단서·노트·요약 칸으로 복습 질문까지 만들 수 있습니다.' },
+    { slug: 'ai-reading-notes-template', reason: '읽은 글을 한 장 독서노트로 남기는 형식과 함께 쓰면 좋습니다.' },
+    { slug: 'study-certificate-d30-weekly-plan', reason: '읽기 자료가 시험 범위라면 시험일부터 거꾸로 주간 학습표를 짜 보세요.' },
+  ],
+  'work-project-delay-risk-report': [
+    { slug: 'work-weekly-report-table', reason: '지연이 보이기 전에 매주 실적·이슈·다음 주 계획을 표로 쌓아 두는 방법입니다.' },
+    { slug: 'work-meeting-minutes-action-items', reason: '보고 뒤 정해진 결정과 담당·기한을 회의록 표로 남기는 방법입니다.' },
+    { slug: 'work-email-tone-three-versions', reason: '보고 문장을 정중·표준·간결 세 톤으로 나란히 써 보고 고를 수 있습니다.' },
+  ],
+  'english-toeic-part7-evidence-table': [
+    { slug: 'english-shadowing-sentence-table', reason: '읽은 문장을 소리 내어 따라 말하는 쉐도잉 문장표와 함께 쓰면 좋습니다.' },
+    { slug: 'study-wrong-answer-cause-notes', reason: '틀린 이유를 다섯 가지 원인으로 나눠 다시 풀 순서를 정하는 방법입니다.' },
+    { slug: 'study-certificate-d30-weekly-plan', reason: '시험일부터 거꾸로 주차별 학습표를 짜서 연습 시간을 확보하세요.' },
+  ],
+  'english-opic-surprise-1min-skeleton': [
+    { slug: 'opic-mock-test-feedback', reason: '1분 답변을 만든 뒤 모의시험 답변을 피드백표로 고쳐 보세요.' },
+    { slug: 'english-roleplay-10min-drill', reason: '골격으로 말한 문장을 10분 역할극에서 대화로 써 보는 연습입니다.' },
+    { slug: 'english-meeting-30sec-script', reason: '결론·이유·요청 3단 틀로 30초 발언을 준비하는 방법과 비교해 보세요.' },
+  ],
+  'english-business-decline-email-tones': [
+    { slug: 'work-email-tone-three-versions', reason: '한국어 업무 메일을 세 톤으로 나란히 써 보는 같은 방법입니다.' },
+    { slug: 'english-sentence-correction-3levels', reason: '내가 쓴 영어 문장을 초급·자연스러운·비즈니스 3단으로 고치는 방법입니다.' },
+    { slug: 'english-meeting-30sec-script', reason: '회의에서 말로 의견을 전하는 30초 발언 스크립트와 함께 연습하세요.' },
   ],
 };
 

@@ -728,6 +728,144 @@ export const RESULT_PREVIEWS: PreviewSpec[] = [
       },
     },
   },
+  {
+    slug: 'invest-dividend-stock-compare-table',
+    kind: 'table',
+    ko: {
+      title: '배당 이력 비교 체크표',
+      caption: '두 회사의 주당 배당·배당성향·증가율을 공시 원문 기준으로 나란히 놓습니다.',
+      table: {
+        columns: ['항목', '회사 A', '회사 B', '차이'],
+        rows: [
+          ['2026 주당 배당', '1,200원', '900원', 'A가 300원 많음'],
+          ['배당성향', '60.0%', '30.0%', 'A가 30.0%p 높음'],
+          ['4년 전 대비 증가율', '+20.0%', '+50.0%', 'B가 30.0%p 큼'],
+        ],
+        footer: '가상 회사 숫자 예시 · 추천이 아닌 정리 · 원문과 계산기로 검산',
+      },
+    },
+  },
+  {
+    slug: 'invest-pension-isa-account-compare',
+    kind: 'table',
+    ko: {
+      title: '연금저축·IRP·ISA 비교표',
+      caption: '세 제도의 한도·세제·인출 조건을 공식 안내 위치와 함께 같은 틀로 놓습니다.',
+      table: {
+        columns: ['항목', '연금저축', 'IRP', 'ISA'],
+        rows: [
+          ['세액공제 대상 한도', '합산 연 900만원(가상)', '합산 연 900만원(가상)', '해당 없음'],
+          ['세액공제율', '15%(가상)', '15%(가상)', '해당 없음'],
+          ['비과세 한도', '해당 없음', '해당 없음', '순이익 200만원(가상)'],
+          ['가상 납입 500만원 공제', '750,000원', '한도 합산', '해당 없음'],
+        ],
+        footer: '모두 가상 규칙 · 실제 한도는 공식 자료로 확인 · 가입 추천 아님',
+      },
+    },
+  },
+  {
+    slug: 'study-certificate-d30-weekly-plan',
+    kind: 'table',
+    ko: {
+      title: 'D-30 역산 주간 학습표',
+      caption: '시험일에서 거꾸로 센 주차별 목표와 점검 칸이 나옵니다.',
+      table: {
+        columns: ['주차', 'D-day', '목표', '점검'],
+        rows: [
+          ['1주', 'D-30~D-24', '범위 훑고 약한 단원 3개 고르기', '단원별 ○△×'],
+          ['2주', 'D-23~D-17', '약한 단원 집중', '틀린 이유 한 줄'],
+          ['3주', 'D-16~D-10', '기출 풀이 두 번', '틀린 번호 모으기'],
+          ['4주', 'D-9~D-3', '모의고사와 오답 정리', '시간 안에 끝났는지'],
+        ],
+        footer: '가상 시험 예시 · 총 57시간 계획(주 13.5시간) · 합격을 보장하지 않음',
+      },
+    },
+  },
+  {
+    slug: 'study-long-text-3layer-summary',
+    kind: 'table',
+    ko: {
+      title: '3단 구조화 요약표',
+      caption: '긴 글이 한 줄 결론·핵심·근거와 원문 위치로 나뉘어 나옵니다.',
+      table: {
+        columns: ['단', '내용(가상)', '원문 위치'],
+        rows: [
+          ['1단 결론', '숲 인근이 낮 기온이 낮게 측정됨', '[1], [7]'],
+          ['2단 핵심', '숲 인근 10곳과 먼 10곳을 비교, 평균 1.5도 차이', '[2], [5]'],
+          ['3단 근거', '여름 3일 낮 2시 기준 측정', '[3], [4]'],
+          ['글에 없음', '겨울·다른 도시 결과', '확인 필요'],
+        ],
+        footer: '가상 글 예시 · 원문으로 돌아가 확인 · 요약만 제출하지 않기',
+      },
+    },
+  },
+  {
+    slug: 'work-project-delay-risk-report',
+    kind: 'table',
+    ko: {
+      title: '프로젝트 지연 대안 비교표',
+      caption: '지연 현황과 원인, 대안 3개의 일정 영향과 위험이 한 장으로 나옵니다.',
+      table: {
+        columns: ['대안', '일정 영향', '필요한 것', '위험'],
+        rows: [
+          ['A. 일정 조정', '2주 뒤 완료', '관계자 안내', '후속 일정이 밀림'],
+          ['B. 범위 축소', '1주 단축 가능성(확인 필요)', '범위 합의', '일부 기능 제외'],
+          ['C. 인력 보강', '1주 단축 가능성(확인 필요)', '지원 승인', '인수인계 시간'],
+        ],
+        footer: '가상 프로젝트 예시 · 확인된 사실과 추정을 나눠 표시 · 결정 요청 한 줄 포함',
+      },
+    },
+  },
+  {
+    slug: 'english-toeic-part7-evidence-table',
+    kind: 'table',
+    ko: {
+      title: '파트7 근거 찾기 표',
+      caption: '문제마다 근거 문장 번호와 내 답·정답, 한 줄 이유가 남습니다.',
+      table: {
+        columns: ['문제', '내 답', '정답', '근거', '한 줄 이유'],
+        rows: [
+          ['1', '바닥 공사', '바닥 공사', 'S1', 'for floor repairs가 이유를 말함'],
+          ['2', '온라인 반납', '바깥 반납함', 'S2', 'S4는 반납이 아닌 갱신'],
+          ['3', '월 오전 9시', '월 오전 9시', 'S3', 'reopen at 9 A.M.'],
+        ],
+        footer: '직접 만든 연습용 지문 · 정답은 교재 기준 · 점수를 보장하지 않음',
+      },
+    },
+  },
+  {
+    slug: 'english-opic-surprise-1min-skeleton',
+    kind: 'table',
+    ko: {
+      title: '1분 답변 4칸 골격',
+      caption: '돌발 주제도 도입·설명·경험·마무리 4칸으로 말의 순서가 잡힙니다.',
+      table: {
+        columns: ['칸', '할 일', '문장 수'],
+        rows: [
+          ['도입', '주제와 얼마나 자주 가는지', '1문장'],
+          ['설명', '장소의 특징과 내가 하는 일', '3문장'],
+          ['경험', '최근 한 번의 이야기를 시간 순서로', '3문장'],
+          ['마무리', '느낌이나 이유 한 문장', '1문장'],
+        ],
+        footer: '가상 주제 예시 · 예시 답변 100단어 · 발음은 평가하지 않음',
+      },
+    },
+  },
+  {
+    slug: 'english-business-decline-email-tones',
+    kind: 'draft',
+    ko: {
+      title: '영문 거절·조율 메일 3종',
+      caption: '같은 거절과 대안 제안이 정중·표준·간결 세 톤으로 나란히 나옵니다.',
+      draft: {
+        items: [
+          { label: '정중', text: 'Unfortunately, we are not able to deliver the full report by Friday, January 8. We would like to propose Friday, January 15.' },
+          { label: '표준', text: "We can't deliver the full report by Friday, January 8. Could we send it on Friday, January 15 instead?" },
+          { label: '간결', text: "We can't send the full report by January 8. Can we deliver it on January 15?" },
+        ],
+      },
+    },
+  },
 ];
 
 const bySlug = new Map(RESULT_PREVIEWS.map((p) => [p.slug, p]));

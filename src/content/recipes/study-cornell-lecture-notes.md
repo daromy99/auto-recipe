@@ -30,7 +30,7 @@ limits:
   - "교재나 강의 자료 전문을 그대로 붙여 넣으면 저작권 문제가 될 수 있습니다. 내가 쓴 요약 필기만 넣으세요."
 relatedSlugs:
   - study-wrong-answer-cause-notes
-  - ai-reading-notes-template
+  - study-long-text-3layer-summary
   - winter-break-study-schedule
 ---
 
@@ -197,5 +197,5 @@ relatedSlugs:
 ## ⑨ 관련 레시피
 
 - [오답노트 원인 분류｜틀린 이유 5가지로 나눠 다시 풀 문제 고르기](/guides/study-wrong-answer-cause-notes)
-- [읽은 책을 한 장으로 남기는 독서노트 만들기](/guides/ai-reading-notes-template)
+- [긴 지문·논문 3단 구조화 요약표｜한 줄·핵심·근거로 나눠 읽기](/guides/study-long-text-3layer-summary)
 - [겨울방학 공부 시간표｜하루 영어 루틴 포함 주간표](/guides/winter-break-study-schedule)

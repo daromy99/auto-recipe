@@ -31,7 +31,7 @@ limits:
 relatedSlugs:
   - invest-three-statements-checklist
   - invest-asset-tracker-sheet
-  - ai-reading-notes-template
+  - invest-dividend-stock-compare-table
 ---
 
 ## ① 해결할 문제
@@ -208,4 +208,4 @@ relatedSlugs:
 
 - [재무제표 3표 체크리스트｜재무상태표·손익계산서·현금흐름표 검산표](/guides/invest-three-statements-checklist)
 - [투자 자산 관리표｜비중·손익을 직접 검산하는 표 만들기](/guides/invest-asset-tracker-sheet)
-- [읽은 책을 한 장으로 남기는 독서노트 만들기](/guides/ai-reading-notes-template)
+- [배당주·배당성장주 비교 체크표｜배당 이력을 공시 원문으로 나란히](/guides/invest-dividend-stock-compare-table)
