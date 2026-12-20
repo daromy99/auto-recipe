@@ -5,7 +5,8 @@ tools: [claude-app, chatgpt, gemini-app, allai]
 level: copy10
 goals: [docs-notes, daily-life, zero-cost]
 topics: [invest, money]
-reviewStatus: draft
+reviewStatus: verified
+verifiedAt: 2026-12-20
 updatedAt: 2026-12-20
 estimatedMinutes: 20
 prerequisites:

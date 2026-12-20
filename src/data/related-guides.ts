@@ -23,12 +23,12 @@ export const RELATED_GUIDES: Record<string, CuratedRelated[]> = {
   'ai-persona-tone-assistant': [
     { slug: 'english-conversation-roleplay', reason: '정해 둔 역할·말투 지침을 영어 상황극 선생님에게 적용해 볼 수 있습니다.' },
     { slug: 'ai-about-me-one-page', reason: 'AI에게 알려 줄 내 정보를 한 장으로 먼저 정리해 두면 좋습니다.' },
-    { slug: 'ai-message-reply-drafts', reason: '정해 둔 말투를 실제 답장 초안에 적용하는 예시가 이어집니다.' },
+    { slug: 'work-yearend-report-2026', reason: '정해 둔 말투로 보고서 초안과 메일을 함께 다듬는 방법으로 이어집니다.' },
   ],
   'ai-message-reply-drafts': [
     { slug: 'ai-persona-tone-assistant', reason: '답장 문체를 고정하려면 말투 지침서를 먼저 만들어 두세요.' },
     { slug: 'markdown-gemini-sns-drafts', reason: '메일 답장뿐 아니라 게시글 초안까지 같은 방식으로 만들 수 있습니다.' },
-    { slug: 'ai-reading-notes-template', reason: '받은 메일에서 남길 내용만 노트로 정리하는 흐름으로 이어집니다.' },
+    { slug: 'english-sentence-correction-3levels', reason: '영어 메일 답장을 쓸 때 문장을 초급·자연스러운·비즈니스 3단으로 고치는 방법입니다.' },
   ],
   'ai-household-budget-table': [
     { slug: 'ai-receipt-memo-cleanup', reason: '영수증·결제 메모를 먼저 정리해 두면 표에 붙여 넣을 값이 줄어듭니다.' },
@@ -38,7 +38,7 @@ export const RELATED_GUIDES: Record<string, CuratedRelated[]> = {
   'ai-receipt-memo-cleanup': [
     { slug: 'ai-household-budget-table', reason: '정리한 결제 내역을 가계부 표로 바로 넘길 수 있습니다.' },
     { slug: 'gmail-receipts-apps-script-sheet', reason: '손으로 모으는 대신 메일 영수증을 자동으로 시트에 쌓는 방법입니다.' },
-    { slug: 'card-benefit-ai-rules', reason: '카드 실적·혜택을 함께 보고 싶다면 규칙 정리 가이드로 이어집니다.' },
+    { slug: 'subscription-autopay-check', reason: '결제 메모를 정리한 뒤 구독·자동결제를 한 번에 점검하는 방법입니다.' },
   ],
   'ai-weekly-plan-table': [
     { slug: 'newyear-goal-2027-weekly-plan', reason: '한 주 실행표를 새해 목표의 월간 마일스톤과 달성률 체크표로 이어 줍니다.' },
@@ -68,7 +68,7 @@ export const RELATED_GUIDES: Record<string, CuratedRelated[]> = {
   'card-benefit-ai-rules': [
     { slug: 'macrodroid-card-alert-gmail', reason: '카드 결제 알림을 모으는 단계가 먼저 필요합니다.' },
     { slug: 'card-spending-ratio-check-2026', reason: '정해 둔 혜택 규칙이 소득공제 비율과 어떻게 맞물리는지 확인하는 가이드입니다.' },
-    { slug: 'gmail-receipts-apps-script-sheet', reason: '메일 영수증 합계를 시트로 만들어 표에 붙여 넣을 수 있습니다.' },
+    { slug: 'subscription-autopay-check', reason: '카드에 묶인 정기결제를 찾아 해지 후보를 가려내는 점검 가이드입니다.' },
   ],
   'gmail-receipts-apps-script-sheet': [
     { slug: 'macrodroid-card-alert-gmail', reason: '메일이 아니라 폰 알림부터 모으는 방법도 있습니다.' },
@@ -103,7 +103,7 @@ export const RELATED_GUIDES: Record<string, CuratedRelated[]> = {
   'household-budget-2027-12-month-plan': [
     { slug: 'ai-household-budget-table', reason: '한 달 지출 표를 먼저 만들어 두면 12개월 예산이 훨씬 빨리 채워집니다.' },
     { slug: 'newyear-goal-2027-weekly-plan', reason: '저축·절약 같은 새해 목표를 주간 실행표로 옮기는 방법입니다.' },
-    { slug: 'annual-goal-2027-monthly-action-plan', reason: '돈이 걸린 목표는 연간 실행계획과 같이 세우면 지키기 쉽습니다.' },
+    { slug: 'seollal-2027-prep-plan', reason: '명절 지출을 2027 예산표에 넣어 설 준비 비용을 미리 잡아 두는 방법입니다.' },
   ],
   'annual-goal-2027-monthly-action-plan': [
     { slug: 'newyear-goal-2027-weekly-plan', reason: '월별 계획을 이번 주 요일별 실행표와 달성률 체크표로 옮기는 다음 단계입니다.' },
@@ -117,18 +117,18 @@ export const RELATED_GUIDES: Record<string, CuratedRelated[]> = {
   ],
   'english-conversation-roleplay': [
     { slug: 'ai-persona-tone-assistant', reason: 'AI에게 상황극 선생님 역할과 말투를 고정해 두는 방법으로 이어집니다.' },
-    { slug: 'ai-reading-notes-template', reason: '오늘의 표현 5개를 한 장 노트로 쌓아 복습하는 방법입니다.' },
-    { slug: 'ai-weekly-plan-table', reason: '하루 10분 영어 연습을 요일별 계획표에 넣어 빠뜨리지 않게 합니다.' },
+    { slug: 'winter-break-study-schedule', reason: '하루 영어 루틴의 말하기 시간을 방학 시간표와 함께 짜는 방법입니다.' },
+    { slug: 'opic-mock-test-feedback', reason: '영어 상황극으로 입을 풀고 오픽 모의시험 답변 피드백으로 이어 갑니다.' },
   ],
   'holiday-leave-plan-2027': [
     { slug: 'ai-weekly-plan-table', reason: '황금연휴 전후의 준비 할 일을 요일별 주간 계획표로 옮기는 기본 가이드입니다.' },
     { slug: 'newyear-goal-2027-weekly-plan', reason: '2027 목표의 주간 실행표에 쉬는 주와 연차 주를 함께 넣어 계획이 덜 밀립니다.' },
-    { slug: 'annual-goal-2027-monthly-action-plan', reason: '2027년 월별 실행계획에 공휴일과 긴 연휴를 미리 표시해 둘 수 있습니다.' },
+    { slug: 'seollal-2027-prep-plan', reason: '2027 설 연휴 준비표로 명절 일정과 지출을 미리 정리할 수 있습니다.' },
   ],
   'ai-year-review-2026': [
     { slug: 'annual-goal-2027-monthly-action-plan', reason: '결산에서 뽑은 성취와 배운 점을 2027 연간 목표의 월별 계획으로 이어 가세요.' },
     { slug: 'newyear-goal-2027-weekly-plan', reason: '결산에서 고른 2027 습관 1개를 주간 실행표와 달성률 체크표로 옮기는 다음 단계입니다.' },
-    { slug: 'ai-about-me-one-page', reason: '정리한 키워드와 성취를 AI에게 나를 소개하는 한 장에 그대로 쓸 수 있습니다.' },
+    { slug: 'work-yearend-report-2026', reason: '한 해 기록을 회사 연말 업무 보고서로 옮기는 방법입니다.' },
   ],
   'work-yearend-report-2026': [
     { slug: 'ai-message-reply-drafts', reason: '보고서 초안을 쓴 뒤 팀장·동료에게 보낼 메일 답장도 같은 방식으로 다듬을 수 있습니다.' },
@@ -137,7 +137,7 @@ export const RELATED_GUIDES: Record<string, CuratedRelated[]> = {
   ],
   'invest-asset-tracker-sheet': [
     { slug: 'ai-household-budget-table', reason: '투자 외 생활비 흐름은 한 달 가계부 표로 함께 정리해 두면 좋습니다.' },
-    { slug: 'ai-receipt-memo-cleanup', reason: '숫자를 옮겨 적기 전 메모와 영수증을 깔끔한 목록으로 정리하는 방법입니다.' },
+    { slug: 'invest-trade-journal-review', reason: '투자 자산 숫자를 정리한 뒤 매매 이유를 복기 노트로 남기는 방법입니다.' },
     { slug: 'invest-financial-statement-reading', reason: '공시 원문을 읽고 사실과 해석을 나누는 방법으로 이어집니다.' },
   ],
   'english-sentence-correction-3levels': [
@@ -148,12 +148,12 @@ export const RELATED_GUIDES: Record<string, CuratedRelated[]> = {
   'opic-mock-test-feedback': [
     { slug: 'english-conversation-roleplay', reason: '상황극으로 입을 풀고 오픽 모의시험에 들어가면 답변이 길어집니다.' },
     { slug: 'english-sentence-correction-3levels', reason: '내 답변 문장을 초급·자연스러운·비즈니스로 비교해 고치는 방법입니다.' },
-    { slug: 'ai-weekly-plan-table', reason: '일주일 연습 일정을 요일별 계획표에 넣어 두는 방법입니다.' },
+    { slug: 'winter-break-study-schedule', reason: '일주일 연습 일정을 방학 시간표 안에 넣어 말하기 시간을 확보하는 방법입니다.' },
   ],
   'invest-financial-statement-reading': [
     { slug: 'ai-reading-notes-template', reason: '읽은 공시를 사실과 해석으로 나눠 한 장 노트로 남기는 방법입니다.' },
     { slug: 'invest-asset-tracker-sheet', reason: '공시를 읽은 뒤 내 숫자를 표로 정리하고 검산하는 방법으로 이어집니다.' },
-    { slug: 'ai-receipt-memo-cleanup', reason: '원문 숫자를 옮기기 전 메모를 정리하는 가이드입니다.' },
+    { slug: 'invest-trade-journal-review', reason: '공시를 근거로 한 판단을 매매일지에 기록하고 복기하는 방법입니다.' },
   ],
   'invest-trade-journal-review': [
     { slug: 'invest-asset-tracker-sheet', reason: '복기 기록과 함께 자산 숫자를 표로 모아 검산하는 방법입니다.' },
