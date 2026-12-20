@@ -1,4 +1,4 @@
-// 2026-12-21 연말·감정·자기이해 6편(생활·가족) — 운영자 검수 전 draft.
+// 2026-12-21 연말·감정·자기이해 6편(생활·가족) — 2026-12-21 운영자 지시로 verified 승격. 사이트맵·색인 대상이다.
 // 첨부 스펙 3편(감사 편지·나 사용설명서·감정 정리 일기) + 인스팅트 킬러 3편(순한맛 팩폭·두 문장 건배사·비전보드).
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
@@ -49,11 +49,11 @@ describe('연말·감정·자기이해 6편 공통 규격', () => {
       expect(head).toContain(`준비 ${fm.estimatedMinutes}분`);
     });
 
-    it(`${slug}: 운영자 검수 전 draft 이고 색인·사이트맵 대상이 아니다`, () => {
-      expect(fm.reviewStatus).toBe('draft');
-      expect(fm.verifiedAt).toBeUndefined();
+    it(`${slug}: verified + verifiedAt(2026-12-21) 이고 사이트맵·색인 대상이다`, () => {
+      expect(fm.reviewStatus).toBe('verified');
+      expect(fm.verifiedAt).toBe('2026-12-21');
       expect(fm.reviewApproved).toBeUndefined();
-      expect(isRecipeIndexable(raw)).toBe(false);
+      expect(isRecipeIndexable(raw)).toBe(true);
     });
 
     it(`${slug}: 결과 미리보기와 내부 링크 짝 3개가 있고 짝은 relatedSlugs 와 같다`, () => {

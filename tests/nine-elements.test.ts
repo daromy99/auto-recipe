@@ -17,20 +17,13 @@ const slugs = new Set(recipes.map((r) => r.slug));
 const trackOf = new Map(recipes.map((r) => [r.slug, (r.fm.track ?? 'dev') as 'beginner' | 'dev']));
 const nine = recipes.filter((r) => r.fm.template === 'nine');
 // 검수 전 초안 목록. 새 초안을 넣을 때만 slug 를 추가하고, 승격하면 여기서 뺀다.
-// 2026-12-21 연말·감정·자기이해 6편(생활·가족)은 운영자 검수 전 draft 다.
-const PENDING_REVIEW = new Set<string>([
-  'yearend-thankyou-letter',
-  'my-user-manual-card',
-  'yearend-emotion-journal',
-  'roast-my-year-2026-soft',
-  'two-sentence-yearend-toast',
-  'goal-2027-vision-board-wallpaper',
-]);
+// 2026-12-21 연말·감정·자기이해 6편(생활·가족)은 2026-12-21 운영자 지시로 verified 승격했다.
+const PENDING_REVIEW = new Set<string>([]);
 
 const NINE_FIELDS = ['template', 'problem', 'outcome', 'privacyTip', 'limits', 'relatedSlugs'];
 
 describe('9요소 템플릿 레시피', () => {
-  it('9요소 레시피 45편(검수 완료 39편 + 초안 6편)이 template: nine 이다', () => {
+  it('9요소 레시피 45편(모두 검수 완료)이 template: nine 이다', () => {
     expect(nine.map((r) => r.slug).sort()).toEqual([
       'ai-year-review-2026',
       'annual-goal-2027-monthly-action-plan',
