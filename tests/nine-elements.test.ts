@@ -16,19 +16,41 @@ const recipes = readdirSync(dir)
 const slugs = new Set(recipes.map((r) => r.slug));
 const trackOf = new Map(recipes.map((r) => [r.slug, (r.fm.track ?? 'dev') as 'beginner' | 'dev']));
 const nine = recipes.filter((r) => r.fm.template === 'nine');
+// 2026-12-20 신규 9편(daromy99/dodonext-hq #33~#36). 운영자 검수 전이라 draft 이다.
+const PENDING_REVIEW = new Set([
+  'work-yearend-report-2026',
+  'invest-asset-tracker-sheet',
+  'english-sentence-correction-3levels',
+  'opic-mock-test-feedback',
+  'invest-financial-statement-reading',
+  'invest-trade-journal-review',
+  'subscription-autopay-check',
+  'seollal-2027-prep-plan',
+  'winter-break-study-schedule',
+]);
+
 const NINE_FIELDS = ['template', 'problem', 'outcome', 'privacyTip', 'limits', 'relatedSlugs'];
 
 describe('9요소 템플릿 레시피', () => {
-  it('9요소 레시피 10편이 template: nine 이다', () => {
+  it('9요소 레시피 19편(검수 완료 10편 + 초안 9편)이 template: nine 이다', () => {
     expect(nine.map((r) => r.slug).sort()).toEqual([
       'ai-year-review-2026',
       'annual-goal-2027-monthly-action-plan',
       'card-spending-ratio-check-2026',
       'english-conversation-roleplay',
+      'english-sentence-correction-3levels',
       'holiday-leave-plan-2027',
       'household-budget-2027-12-month-plan',
+      'invest-asset-tracker-sheet',
+      'invest-financial-statement-reading',
+      'invest-trade-journal-review',
       'newyear-goal-2027-weekly-plan',
+      'opic-mock-test-feedback',
       'public-data-bid-telegram-alert',
+      'seollal-2027-prep-plan',
+      'subscription-autopay-check',
+      'winter-break-study-schedule',
+      'work-yearend-report-2026',
       'yearend-tax-2026-missed-deduction-checklist',
       'yearend-tax-2026-what-changed',
     ]);
@@ -43,8 +65,14 @@ describe('9요소 템플릿 레시피', () => {
       expect([...idx].sort((a, b) => a - b)).toEqual(idx);
       expect(RecipeSchema.safeParse(r.fm).success).toBe(true);
       for (const k of ['problem', 'outcome', 'privacyTip', 'limits']) expect(r.fm[k], `${r.slug}.${k}`).toBeTruthy();
-      expect(r.fm.reviewStatus).toBe('verified');
-      expect(r.fm.verifiedAt).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+      if (PENDING_REVIEW.has(r.slug)) {
+        // 2026-12-20 신규 9편: 운영자 검수 전 초안. verified 승격은 운영자 지시 또는 --promote 게이트만 한다.
+        expect(r.fm.reviewStatus).toBe('draft');
+        expect(r.fm.verifiedAt).toBeUndefined();
+      } else {
+        expect(r.fm.reviewStatus).toBe('verified');
+        expect(r.fm.verifiedAt).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+      }
       expect(r.fm.reviewApproved).toBeUndefined();
     });
 

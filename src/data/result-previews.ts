@@ -371,6 +371,156 @@ export const RESULT_PREVIEWS: PreviewSpec[] = [
       },
     },
   },
+  {
+    slug: 'work-yearend-report-2026',
+    kind: 'table',
+    ko: {
+      title: '2026 연말 업무 성과 요약표',
+      caption: '올해 한 일 메모가 분기별 성과와 수치 출처가 붙은 표로 정리됩니다.',
+      table: {
+        columns: ['분기', '한 일', '달라진 점', '수치와 출처'],
+        rows: [
+          ['2분기', '고객 A 문의 응대 표준 답변 정리', '응대 시간이 짧아짐', '15분 → 10분(응대 기록 화면)'],
+          ['3분기', '주간 보고 양식 통일', '작성 시간이 절반으로 줄어듦', '2시간 → 1시간(내 기록)'],
+          ['4분기', '표준 답변 보완', '신규 담당자 교육이 쉬워짐', '수치 없음'],
+        ],
+        footer: '가상 내용 예시 · 숫자는 원본과 맞춰 본 뒤 사용',
+      },
+    },
+  },
+  {
+    slug: 'invest-asset-tracker-sheet',
+    kind: 'table',
+    ko: {
+      title: '투자 자산별 비중표 (연습용)',
+      caption: '가상 숫자로 비중과 계산식이 함께 나옵니다. 계산기로 검산한 뒤 내 표에 옮깁니다.',
+      table: {
+        columns: ['자산', '평가금액', '비중(%)', '계산식'],
+        rows: [
+          ['자산 A', '300만원', '50.0', '300 ÷ 600 × 100'],
+          ['자산 B', '200만원', '33.3', '200 ÷ 600 × 100'],
+          ['자산 C', '100만원', '16.7', '100 ÷ 600 × 100'],
+        ],
+        footer: '가상 숫자 예시 · 투자 권유 아님 · 계산기로 검산',
+      },
+    },
+  },
+  {
+    slug: 'english-sentence-correction-3levels',
+    kind: 'table',
+    ko: {
+      title: '내 영어 문장 3단 비교표',
+      caption: '같은 뜻의 문장이 초급·자연스러운·비즈니스 버전으로 나란히 나옵니다.',
+      table: {
+        columns: ['내 문장', '초급', '자연스러운', '비즈니스'],
+        rows: [
+          [
+            'I want to change the meeting schedule.',
+            'I need to change our meeting time.',
+            'Could we reschedule our meeting?',
+            'I would like to ask whether we could reschedule our meeting.',
+          ],
+          ['Is it possible next week?', 'Is next week okay?', 'Would next week work for you?', 'Would sometime next week be convenient for you?'],
+        ],
+        footer: '가상 예시 · 중요한 메일은 사전이나 원어민 확인',
+      },
+    },
+  },
+  {
+    slug: 'opic-mock-test-feedback',
+    kind: 'table',
+    ko: {
+      title: '오픽 답변 피드백표',
+      caption: '내 답변에서 좋았던 점과 고칠 점이 항목별로 정리되고, 더 나은 답변 예시가 이어집니다.',
+      table: {
+        columns: ['항목', '좋았던 점', '고칠 점', '한 줄 팁'],
+        rows: [
+          ['문장 길이', '핵심은 전달됨', '이유가 약함', 'because 뒤에 이유 한 문장 더'],
+          ['시제', '현재형으로 습관 설명', 'movie 단수', 'movies on weekends'],
+          ['어휘', '기본 단어 정확', '같은 단어 반복', 'relaxing 같은 표현 추가'],
+        ],
+        footer: '가상 예시 · 연습용이며 공식 점수와 다를 수 있음',
+      },
+    },
+  },
+  {
+    slug: 'invest-financial-statement-reading',
+    kind: 'table',
+    ko: {
+      title: '공시 핵심 숫자 검산표 (연습용)',
+      caption: '원문 숫자와 증감 계산식, 원문 위치가 함께 나와 한 칸씩 대조할 수 있습니다.',
+      table: {
+        columns: ['항목', '이번 기간', '비교 기간', '증감과 계산식'],
+        rows: [
+          ['매출액', '1,200억', '1,000억', '+20.0% = (1,200−1,000)÷1,000×100'],
+          ['영업이익', '90억', '100억', '−10.0% = (90−100)÷100×100'],
+          ['부채총계', '800억', '700억', '+14.3% = (800−700)÷700×100'],
+        ],
+        footer: '가상 기업·가상 숫자 예시 · 투자 권유 아님 · 원문과 대조',
+      },
+    },
+  },
+  {
+    slug: 'invest-trade-journal-review',
+    kind: 'table',
+    ko: {
+      title: '결정과 결과 비교표 (연습용)',
+      caption: '그때의 이유와 결과를 나눠서 보고, 운이 작용했을 가능성도 따로 적습니다.',
+      table: {
+        columns: ['거래', '결정의 이유', '결과와 계산식', '운의 가능성'],
+        rows: [['상품 A', '주변 추천과 불안(근거 기록 없음)', '90−100 = −10만원', '기록에 없음']],
+        footer: '가상 거래 예시 · 투자 권유 아님 · 판단은 내가 함',
+      },
+    },
+  },
+  {
+    slug: 'subscription-autopay-check',
+    kind: 'table',
+    ko: {
+      title: '구독·자동결제 점검표',
+      caption: '항목별 월 환산 금액과 마지막으로 쓴 때가 표로 모이고, 해지 후보가 골라집니다.',
+      table: {
+        columns: ['항목', '주기', '금액', '마지막 사용', '월 환산'],
+        rows: [
+          ['영상 서비스', '월', '14,000원', '지난주', '14,000원'],
+          ['음악 서비스', '월', '10,000원', '두 달 전', '10,000원'],
+          ['클라우드', '연', '30,000원', '기억 안 남', '2,500원'],
+          ['학습 앱', '월', '9,000원', '넉 달 전', '9,000원'],
+        ],
+        footer: '가상 항목 예시 · 월 합계 35,500원 · 해지는 공식 화면에서',
+      },
+    },
+  },
+  {
+    slug: 'seollal-2027-prep-plan',
+    kind: 'calendar',
+    ko: {
+      title: '2027 설 연휴 일정',
+      caption: '설 연휴 4일의 할 일이 칸마다 들어간 일정표로 나옵니다.',
+      calendar: {
+        dow: ['2/6 토', '2/7 일', '2/8 월', '2/9 화'],
+        cells: [['출발', '음식 준비'], ['설날', '차례·인사'], ['귀가'], ['대체공휴일', '쉬기']],
+      },
+    },
+  },
+  {
+    slug: 'winter-break-study-schedule',
+    kind: 'table',
+    ko: {
+      title: '겨울방학 주간 시간표',
+      caption: '영어 15분 루틴이 매일 들어가고 일요일은 쉬는 날로 비워 둔 시간표가 나옵니다.',
+      table: {
+        columns: ['요일', '시간대', '과목', '할 일'],
+        rows: [
+          ['월', '오전 9시', '영어 15분 + 수학 복습', '단어 5개, 지난 단원 문제'],
+          ['수', '오전 9시', '영어 15분 + 수학 복습', '틀린 문제 정리'],
+          ['토', '오전 10시', '영어 15분', '쉬운 영상 듣기'],
+          ['일', '-', '공부 없는 날', '휴식·가족 시간'],
+        ],
+        footer: '가상 조건 예시 · 컨디션에 맞게 시간을 줄이세요',
+      },
+    },
+  },
 ];
 
 const bySlug = new Map(RESULT_PREVIEWS.map((p) => [p.slug, p]));
