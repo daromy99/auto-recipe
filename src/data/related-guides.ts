@@ -1,4 +1,4 @@
-// 입문 가이드(verified 52편) 사이의 주제 기반 내부 링크.
+// 입문 가이드(verified 52편 + 2026-12-21 연말·감정 초안 6편) 사이의 주제 기반 내부 링크.
 //
 // 도구 태그가 같은 글(relatedRecipes)만으로는 "영수증 정리 → 가계부", "카드 알림 → 카드 혜택 규칙"처럼
 // 실제로 이어 읽는 흐름이 드러나지 않는다. 서치콘솔에서 노출은 있는데 클릭이 없는 글들이
@@ -274,6 +274,37 @@ export const RELATED_GUIDES: Record<string, CuratedRelated[]> = {
     { slug: 'work-email-tone-three-versions', reason: '한국어 업무 메일을 세 톤으로 나란히 써 보는 같은 방법입니다.' },
     { slug: 'english-sentence-correction-3levels', reason: '내가 쓴 영어 문장을 초급·자연스러운·비즈니스 3단으로 고치는 방법입니다.' },
     { slug: 'english-meeting-30sec-script', reason: '회의에서 말로 의견을 전하는 30초 발언 스크립트와 함께 연습하세요.' },
+  ],
+  // 2026-12-21 연말·감정·자기이해 초안 6편(생활·가족). 운영자 검수 전 draft.
+  'yearend-thankyou-letter': [
+    { slug: 'ai-year-review-2026', reason: '연말 결산의 “감사했던 순간·사람” 질문에서 감사 인사를 보낼 사람을 떠올려 볼 수 있습니다.' },
+    { slug: 'two-sentence-yearend-toast', reason: '글로 보내는 인사와 함께 모임에서 말하는 두 문장 건배사도 준비해 보세요.' },
+    { slug: 'yearend-emotion-journal', reason: '올해 감정을 표로 정리하면 고마웠던 순간과 힘들었던 날을 더 또렷하게 떠올릴 수 있습니다.' },
+  ],
+  'my-user-manual-card': [
+    { slug: 'ai-year-review-2026', reason: '연말 결산에서 뽑은 키워드 3개를 이어 받아 “나 사용설명서” 카드로 정리해 볼 수 있습니다.' },
+    { slug: 'ai-about-me-one-page', reason: 'AI에게 알려 줄 나 소개를 한 장으로 먼저 정리하는 기본 가이드입니다.' },
+    { slug: 'goal-2027-vision-board-wallpaper', reason: '내 취향과 회복 방식을 알았으면 2027 목표를 폰 비전보드로 매일 보이게 둬 보세요.' },
+  ],
+  'yearend-emotion-journal': [
+    { slug: 'annual-goal-2027-monthly-action-plan', reason: '감정 정리에서 줄일 것 1개를 2027 연간 목표의 월별 계획으로 옮겨 가세요.' },
+    { slug: 'yearend-thankyou-letter', reason: '나를 도와준 순간과 사람에게 연말 감사 인사를 보내는 다음 단계입니다.' },
+    { slug: 'goal-2027-vision-board-wallpaper', reason: '내년에 줄일 것과 키울 습관을 폰 잠금화면 비전보드 문구로 남겨 두세요.' },
+  ],
+  'roast-my-year-2026-soft': [
+    { slug: 'yearend-emotion-journal', reason: '유쾌한 팩폭 다음에는 기뻤던 날·힘들었던 날을 표로 정리해 내년 조정안까지 뽑아 보세요.' },
+    { slug: 'my-user-manual-card', reason: '팩폭에서 나온 반복 패턴을 “이럴 때 이렇게 대해 주세요” 카드로 바꿔 볼 수 있습니다.' },
+    { slug: 'two-sentence-yearend-toast', reason: '연말 모임에서 웃고 넘길 두 문장 건배사와 함께 쓰면 좋습니다.' },
+  ],
+  'two-sentence-yearend-toast': [
+    { slug: 'yearend-thankyou-letter', reason: '모임에서 말하는 건배사와 함께 글로 보내는 연말 감사 인사도 준비해 보세요.' },
+    { slug: 'roast-my-year-2026-soft', reason: '송년회에서 나눌 유쾌한 연말 팩폭 결산과 함께 보면 좋습니다.' },
+    { slug: 'my-user-manual-card', reason: '새로 만난 사람과 술자리 인사가 어색할 때 “나 사용설명서” 카드를 써 보세요.' },
+  ],
+  'goal-2027-vision-board-wallpaper': [
+    { slug: 'newyear-goal-2027-weekly-plan', reason: '배경화면에 적은 목표를 주간 실행표와 달성률 체크표로 옮겨 가세요.' },
+    { slug: 'ai-wallpaper-image-prompts', reason: '컴퓨터 바탕화면용 이미지 프롬프트를 만드는 기본 가이드와 함께 보세요.' },
+    { slug: 'roast-my-year-2026-soft', reason: '2027 목표를 세우기 전에 올해를 유쾌하게 웃고 넘기는 결산과 함께 보면 좋습니다.' },
   ],
 };
 

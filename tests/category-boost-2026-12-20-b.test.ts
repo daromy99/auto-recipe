@@ -91,9 +91,14 @@ describe('카테고리 2차 보강 8편 공통 규격', () => {
     }
   });
 
-  it('인바운드가 최소선(2)인 ai-year-review-2026 으로 가는 링크는 그대로 유지된다', () => {
+  it('인바운드가 최소선(2)인 ai-year-review-2026 으로 가는 링크는 그대로 유지되고, 2026-12-21 초안 2편이 더해진다', () => {
     const from = Object.entries(RELATED_GUIDES).filter(([k, v]) => k !== 'ai-year-review-2026' && v.slice(0, 3).some((l) => l.slug === 'ai-year-review-2026'));
-    expect(from.map(([k]) => k).sort()).toEqual(['annual-goal-2027-monthly-action-plan', 'newyear-goal-2027-weekly-plan']);
+    expect(from.map(([k]) => k).sort()).toEqual([
+      'annual-goal-2027-monthly-action-plan',
+      'my-user-manual-card',
+      'newyear-goal-2027-weekly-plan',
+      'yearend-thankyou-letter',
+    ]);
   });
 });
 
