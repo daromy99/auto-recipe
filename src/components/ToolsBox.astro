@@ -45,15 +45,15 @@ const rel = (a: boolean) => (a ? 'sponsored nofollow noopener' : 'noopener');
 
 {
   items.length > 0 && variant === 'cards' && lang === 'ko' && (
-    <section class="my-8" aria-labelledby="used-tools">
-      <h2 id="used-tools" class="section-title">사용된 도구</h2>
+    <section class="mt-6" aria-labelledby="used-tools">
+      <h3 id="used-tools" class="run-env__sub">사용된 도구</h3>
       <ul class="tools-grid">
         {items.map(({ entry }) => (
           <li class="tool-card">
             <div class="flex items-start justify-between gap-2">
-              <h3 class="tool-card__name">
+              <h4 class="tool-card__name">
                 <a href={entry.url} target="_blank" rel={rel(entry.isAffiliate)}>{entry.name}</a>
-              </h3>
+              </h4>
               <span class="price-pill" data-pricing={entry.pricing}>{entry.pricing}</span>
             </div>
             <p class="tool-card__summary">{entry.summary}</p>

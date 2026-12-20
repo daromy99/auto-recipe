@@ -9,6 +9,8 @@ import { isRecipeIndexable, shouldIncludeInSitemap, topicsFromRaw, emptyTopicHub
 import { TOPICS } from './src/lib/taxonomy.ts';
 import { buildRedirects, recipePath, trackFromRaw } from './src/lib/routes.ts';
 import { buildLegacyRedirectRules } from './src/lib/legacy-redirects.ts';
+import { satteri } from '@astrojs/markdown-satteri';
+import { rehypeTablesPlugin } from './src/lib/rehype-tables.ts';
 
 const site = process.env.PUBLIC_SITE_URL || DEFAULT_SITE_URL;
 const isProduction = process.env.SITE_ENV === 'production';
@@ -71,6 +73,9 @@ export default defineConfig({
   output: 'static',
   trailingSlash: 'never',
   build: { format: 'file' },
+  // 마크다운 표: 가로 스크롤 래퍼 + 셀 data-label + 설명형 표 카드형(모바일) 표시용 클래스. 원문 텍스트는 그대로다.
+  // Astro 7 기본 처리기(Sätteri)를 그대로 쓰고 hast 플러그인만 더한다(기본 기능 옵션은 바꾸지 않는다).
+  markdown: { processor: satteri({ hastPlugins: [rehypeTablesPlugin] }) },
   integrations: [
     productionGuard,
     sitemap({

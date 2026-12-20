@@ -1,5 +1,5 @@
 ---
-// 상세 상단 비용 안내. "열람·복사는 무료"와 "실행에 유료 구독·API가 필요한지"를 같이 보여 준다.
+// 상세 하단 '실행 환경 및 비용' 안의 비용 안내. "열람·복사는 무료"와 "실행에 유료 구독·API가 필요한지"를 같이 보여 준다.
 import CostBadge from './CostBadge.astro';
 import { t } from '../i18n/ui';
 import type { Lang } from '../i18n';
@@ -25,7 +25,7 @@ const tierNames = freeTierTools.map((tool) => toolLabel(lang, tool));
 
 <section class="cost-notice" aria-labelledby="cost-notice-title">
   <div class="cost-notice__head">
-    <h2 class="cost-notice__title" id="cost-notice-title">{t(lang, 'cost.noticeTitle')}</h2>
+    <h3 class="cost-notice__title" id="cost-notice-title">{t(lang, 'cost.noticeTitle')}</h3>
     <span class="cost-badge cost-badge--view">{t(lang, 'cost.viewFree')}</span>
     <CostBadge tier={tier} lang={lang} />
   </div>

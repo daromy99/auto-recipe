@@ -117,8 +117,8 @@ export const START_PAGE_HTML = `${HEAD('Start page')}
 <style>
 :root{--bg:#effaf7;--fg:#073b38;--accent:#0f766e}
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px;background:var(--bg);color:var(--fg);font-family:system-ui,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}
-main{width:min(94vw,560px);text-align:center}
+body{margin:0;min-height:100vh;display:grid;grid-template-columns:minmax(0,560px);justify-content:center;align-content:center;padding:24px;background:var(--bg);color:var(--fg);font-family:system-ui,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+main{width:100%;text-align:center}
 h1{margin:0;font-size:clamp(1.6rem,6vw,2.4rem)}
 #clock{margin:6px 0 20px;opacity:.7}
 form{display:flex;gap:8px}
