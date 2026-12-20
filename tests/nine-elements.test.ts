@@ -16,14 +16,14 @@ const recipes = readdirSync(dir)
 const slugs = new Set(recipes.map((r) => r.slug));
 const trackOf = new Map(recipes.map((r) => [r.slug, (r.fm.track ?? 'dev') as 'beginner' | 'dev']));
 const nine = recipes.filter((r) => r.fm.template === 'nine');
-// 2026-12-20 신규 9편(daromy99/dodonext-hq #33~#36)은 2026-12-20 운영자 지시로 verified 승격했다.
 // 검수 전 초안 목록. 새 초안을 넣을 때만 slug 를 추가하고, 승격하면 여기서 뺀다.
+// 2026-12-21 연말·감정·자기이해 6편(생활·가족)은 2026-12-21 운영자 지시로 verified 승격했다.
 const PENDING_REVIEW = new Set<string>([]);
 
 const NINE_FIELDS = ['template', 'problem', 'outcome', 'privacyTip', 'limits', 'relatedSlugs'];
 
 describe('9요소 템플릿 레시피', () => {
-  it('9요소 레시피 39편(모두 검수 완료)이 template: nine 이다', () => {
+  it('9요소 레시피 45편(모두 검수 완료)이 template: nine 이다', () => {
     expect(nine.map((r) => r.slug).sort()).toEqual([
       'ai-year-review-2026',
       'annual-goal-2027-monthly-action-plan',
@@ -36,6 +36,7 @@ describe('9요소 템플릿 레시피', () => {
       'english-sentence-correction-3levels',
       'english-shadowing-sentence-table',
       'english-toeic-part7-evidence-table',
+      'goal-2027-vision-board-wallpaper',
       'holiday-leave-plan-2027',
       'household-budget-2027-12-month-plan',
       'invest-annual-report-risk-table',
@@ -46,9 +47,11 @@ describe('9요소 템플릿 레시피', () => {
       'invest-pension-isa-account-compare',
       'invest-three-statements-checklist',
       'invest-trade-journal-review',
+      'my-user-manual-card',
       'newyear-goal-2027-weekly-plan',
       'opic-mock-test-feedback',
       'public-data-bid-telegram-alert',
+      'roast-my-year-2026-soft',
       'seollal-2027-prep-plan',
       'study-certificate-d30-weekly-plan',
       'study-cornell-lecture-notes',
@@ -56,14 +59,17 @@ describe('9요소 템플릿 레시피', () => {
       'study-long-text-3layer-summary',
       'study-wrong-answer-cause-notes',
       'subscription-autopay-check',
+      'two-sentence-yearend-toast',
       'winter-break-study-schedule',
       'work-email-tone-three-versions',
       'work-meeting-minutes-action-items',
       'work-project-delay-risk-report',
       'work-weekly-report-table',
       'work-yearend-report-2026',
+      'yearend-emotion-journal',
       'yearend-tax-2026-missed-deduction-checklist',
       'yearend-tax-2026-what-changed',
+      'yearend-thankyou-letter',
     ]);
   });
 

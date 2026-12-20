@@ -296,3 +296,33 @@ describe('빈칸이 없던 입문 7편 짧은 문장(2026-12-18 보완)', () => 
     });
   }
 });
+
+describe('신규 6편 짧은 문장(연말 감사 편지·나 사용설명서·감정 정리·순한맛 팩폭·두 문장 건배사·비전보드, 2026-12-21)', () => {
+  const slugs = [
+    'yearend-thankyou-letter',
+    'my-user-manual-card',
+    'yearend-emotion-journal',
+    'roast-my-year-2026-soft',
+    'two-sentence-yearend-toast',
+    'goal-2027-vision-board-wallpaper',
+  ];
+  const titleOf = (f: string) => /^title:\s*(.+)$/m.exec(readFileSync(`${dir}/${f}`, 'utf-8'))![1].replace(/^["']|["']$/g, '');
+  for (const s of slugs) {
+    it(s + ': 빈칸 4개 이상, 예시값을 채우면 150~240자 안에 내 상황이 들어간다', () => {
+      const f = s + '.md';
+      const fs = extractBlanks(body(f));
+      expect(fs.length, s).toBeGreaterThanOrEqual(4);
+      for (const x of fs) expect(x.example.length, `${s}: ${x.label}`).toBeGreaterThan(0);
+      const fills = Object.fromEntries(fs.map((x) => [x.label, x.example]));
+      const full = buildShortPrompt({ title: titleOf(f), fields: fs }, 'allai', 'ko', fills);
+      expect(full, full).toContain('내 상황');
+      expect(full).toContain(fs[0].example.slice(0, 15));
+      expect(full.length, full).toBeGreaterThanOrEqual(150);
+      expect(full.length, full).toBeLessThanOrEqual(240);
+      const empty = buildShortPrompt({ title: titleOf(f), fields: fs }, 'allai', 'ko');
+      expect(empty).not.toContain('내 상황');
+      expect(empty.length).toBeLessThanOrEqual(240);
+      expect(empty).toContain('쉬운 말로 알려 줘.');
+    });
+  }
+});
