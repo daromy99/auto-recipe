@@ -173,6 +173,38 @@ describe('신규 2편 짧은 문장(2027 황금연휴 계획표·AI 대화 2026 
   }
 });
 
+describe('신규 9편 짧은 문장(연말 보고서·투자 3편·영어 2편·시즌 3편, 2026-12-20)', () => {
+  const slugs = [
+    'work-yearend-report-2026',
+    'invest-asset-tracker-sheet',
+    'english-sentence-correction-3levels',
+    'opic-mock-test-feedback',
+    'invest-financial-statement-reading',
+    'invest-trade-journal-review',
+    'subscription-autopay-check',
+    'seollal-2027-prep-plan',
+    'winter-break-study-schedule',
+  ];
+  const titleOf = (f: string) => /^title:\s*(.+)$/m.exec(readFileSync(`${dir}/${f}`, 'utf-8'))![1].replace(/^["']|["']$/g, '');
+  for (const s of slugs) {
+    it(s + ': 빈칸 4개 이상, 예시값을 채우면 150~240자 안에 내 상황이 들어간다', () => {
+      const f = s + '.md';
+      const fs = extractBlanks(body(f));
+      expect(fs.length, s).toBeGreaterThanOrEqual(4);
+      for (const x of fs) expect(x.example.length, `${s}: ${x.label}`).toBeGreaterThan(0);
+      const fills = Object.fromEntries(fs.map((x) => [x.label, x.example]));
+      const full = buildShortPrompt({ title: titleOf(f), fields: fs }, 'allai', 'ko', fills);
+      expect(full, full).toContain('내 상황');
+      expect(full.length, full).toBeGreaterThanOrEqual(150);
+      expect(full.length, full).toBeLessThanOrEqual(240);
+      const empty = buildShortPrompt({ title: titleOf(f), fields: fs }, 'allai', 'ko');
+      expect(empty).not.toContain('내 상황');
+      expect(empty.length).toBeLessThanOrEqual(240);
+      expect(empty).toContain('쉬운 말로 알려 줘.');
+    });
+  }
+});
+
 describe('빈칸이 없던 입문 7편 짧은 문장(2026-12-18 보완)', () => {
   const slugs = [
     'ai-household-budget-table',

@@ -130,6 +130,51 @@ export const RELATED_GUIDES: Record<string, CuratedRelated[]> = {
     { slug: 'newyear-goal-2027-weekly-plan', reason: '결산에서 고른 2027 습관 1개를 주간 실행표와 달성률 체크표로 옮기는 다음 단계입니다.' },
     { slug: 'ai-about-me-one-page', reason: '정리한 키워드와 성취를 AI에게 나를 소개하는 한 장에 그대로 쓸 수 있습니다.' },
   ],
+  'work-yearend-report-2026': [
+    { slug: 'ai-message-reply-drafts', reason: '보고서 초안을 쓴 뒤 팀장·동료에게 보낼 메일 답장도 같은 방식으로 다듬을 수 있습니다.' },
+    { slug: 'ai-year-review-2026', reason: '일 말고 내 한 해를 AI 대화 기록으로 결산하는 가이드와 함께 보면 좋습니다.' },
+    { slug: 'ai-weekly-plan-table', reason: '내년 계획 3가지를 이번 주 요일별 계획표로 옮기는 기본 가이드입니다.' },
+  ],
+  'invest-asset-tracker-sheet': [
+    { slug: 'ai-household-budget-table', reason: '투자 외 생활비 흐름은 한 달 가계부 표로 함께 정리해 두면 좋습니다.' },
+    { slug: 'ai-receipt-memo-cleanup', reason: '숫자를 옮겨 적기 전 메모와 영수증을 깔끔한 목록으로 정리하는 방법입니다.' },
+    { slug: 'invest-financial-statement-reading', reason: '공시 원문을 읽고 사실과 해석을 나누는 방법으로 이어집니다.' },
+  ],
+  'english-sentence-correction-3levels': [
+    { slug: 'english-conversation-roleplay', reason: '고친 문장을 상황극에서 말로 연습하는 방법으로 이어집니다.' },
+    { slug: 'ai-message-reply-drafts', reason: '영어 메일 답장을 쓰기 전에 한국어 초안을 먼저 정리하는 방법입니다.' },
+    { slug: 'opic-mock-test-feedback', reason: '말하기 답변을 피드백표로 고치는 오픽 모의시험과 함께 보면 좋습니다.' },
+  ],
+  'opic-mock-test-feedback': [
+    { slug: 'english-conversation-roleplay', reason: '상황극으로 입을 풀고 오픽 모의시험에 들어가면 답변이 길어집니다.' },
+    { slug: 'english-sentence-correction-3levels', reason: '내 답변 문장을 초급·자연스러운·비즈니스로 비교해 고치는 방법입니다.' },
+    { slug: 'ai-weekly-plan-table', reason: '일주일 연습 일정을 요일별 계획표에 넣어 두는 방법입니다.' },
+  ],
+  'invest-financial-statement-reading': [
+    { slug: 'ai-reading-notes-template', reason: '읽은 공시를 사실과 해석으로 나눠 한 장 노트로 남기는 방법입니다.' },
+    { slug: 'invest-asset-tracker-sheet', reason: '공시를 읽은 뒤 내 숫자를 표로 정리하고 검산하는 방법으로 이어집니다.' },
+    { slug: 'ai-receipt-memo-cleanup', reason: '원문 숫자를 옮기기 전 메모를 정리하는 가이드입니다.' },
+  ],
+  'invest-trade-journal-review': [
+    { slug: 'invest-asset-tracker-sheet', reason: '복기 기록과 함께 자산 숫자를 표로 모아 검산하는 방법입니다.' },
+    { slug: 'invest-financial-statement-reading', reason: '판단의 근거가 되는 공시를 원문으로 읽는 방법입니다.' },
+    { slug: 'ai-reading-notes-template', reason: '복기 내용을 한 장 노트로 쌓는 방식과 함께 보면 좋습니다.' },
+  ],
+  'subscription-autopay-check': [
+    { slug: 'ai-household-budget-table', reason: '점검한 구독료를 한 달 가계부 표에 넣어 월 지출을 확인하세요.' },
+    { slug: 'ai-receipt-memo-cleanup', reason: '결제 알림과 영수증 메모를 정리하는 방법으로 이어집니다.' },
+    { slug: 'card-benefit-ai-rules', reason: '카드 실적·혜택 한도와 함께 정기결제를 관리하는 가이드입니다.' },
+  ],
+  'seollal-2027-prep-plan': [
+    { slug: 'holiday-leave-plan-2027', reason: '설 연휴에 연차를 붙여 더 길게 쉬는 계획을 세울 수 있습니다.' },
+    { slug: 'ai-household-budget-table', reason: '명절 지출을 가계부 표에 반영하는 방법입니다.' },
+    { slug: 'ai-weekly-plan-table', reason: '연휴 전후 할 일을 주간 계획표로 옮기는 기본 가이드입니다.' },
+  ],
+  'winter-break-study-schedule': [
+    { slug: 'ai-weekly-plan-table', reason: '방학 시간표를 매주 할 일 계획표로 조정하는 기본 가이드입니다.' },
+    { slug: 'english-conversation-roleplay', reason: '영어 루틴의 말하기 시간에 상황극 연습을 해 볼 수 있습니다.' },
+    { slug: 'newyear-goal-2027-weekly-plan', reason: '방학 끝과 새해 목표를 주간 실행표로 이어 가는 방법입니다.' },
+  ],
 };
 
 /** 이 글에서 함께 보여 줄 짝(최대 n개). 목록에 없는 글은 빈 배열. */
