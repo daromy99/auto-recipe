@@ -46,8 +46,8 @@ const bySlug = new Map(koDocs.map((d) => [d.slug, d]));
 const guides = koDocs.filter((d) => d.track === 'beginner' && d.status === 'verified');
 
 describe('seo: 서치콘솔 404 → 301 정리', () => {
-  it('서치콘솔이 보고한 404 16건을 모두 기록한다', () => {
-    // 2026-12-12 색인 생성 → 찾을 수 없음(404) 목록 15건 + 2026-12-18 /watch
+  it('서치콘솔이 보고한 404 19건을 모두 기록한다', () => {
+    // 2026-12-12 색인 생성 → 찾을 수 없음(404) 목록 15건 + 2026-12-18 /watch + 2026-12-20 3건
     const reported = [
       '/dev/lib/prompt',
       '/dev/ai/gemini',
@@ -65,6 +65,9 @@ describe('seo: 서치콘솔 404 → 301 정리', () => {
       '/recipes/ai/gemini',
       '/recipes/src/lib/indexing.ts',
       '/watch',
+      '/pages',
+      "/databases/{need_env('NOTION_DATABASE_ID')}",
+      '/recipes/lib/grounding',
     ];
     expect(LEGACY_404_REDIRECTS.map((r) => r.from).sort()).toEqual([...reported].sort());
   });
@@ -85,11 +88,11 @@ describe('seo: 서치콘솔 404 → 301 정리', () => {
     for (const d of koDocs) live.add(recipePath(d.slug, d.track));
     for (const d of enDocs) live.add(recipePath(d.slug, d.track, 'en'));
     for (const r of LEGACY_404_REDIRECTS) expect(live.has(r.from), `${r.from} 는 실제 페이지입니다`).toBe(false);
-    // splat 규칙은 /dev/dist/* 만 잡는다(다른 /dev 글은 그대로).
-    for (const s of LEGACY_SPLAT_REDIRECTS) expect(s.from).toBe('/dev/dist/*');
+    // splat 규칙은 정해진 두 접두사만 잡는다(다른 /dev·/recipes 글은 그대로).
+    expect(LEGACY_SPLAT_REDIRECTS.map((s) => s.from).sort()).toEqual(['/databases/*', '/dev/dist/*']);
   });
 
-  it('_redirects 본문은 정적 → 동적 → splat 순서이고 16건이 모두 들어간다', () => {
+  it('_redirects 본문은 정적 → 동적 → splat 순서이고 19건이 모두 들어간다', () => {
     const legacy = buildLegacyRedirectRules();
     const text = buildRedirects(
       [{ slug: 'some-guide', track: 'beginner' }],
@@ -100,10 +103,12 @@ describe('seo: 서치콘솔 404 → 301 정리', () => {
     expect(lines.every((l) => / \S+ 30[12]$/.test(l))).toBe(true);
 
     const dynamicStart = lines.findIndex((l) => l.includes('*') || /:[A-Za-z]/.test(l.split(' ')[0]));
-    const splatStart = lines.findIndex((l) => l.startsWith('/dev/dist/* '));
+    const splatStart = lines.findIndex((l) => l.split(' ')[0].includes('*'));
     expect(splatStart).toBeGreaterThan(0);
-    // splat 은 마지막 규칙이다.
-    expect(splatStart).toBe(lines.length - 1);
+    // splat 규칙들은 마지막에 모여 있다.
+    expect(lines.slice(splatStart).every((l) => l.split(' ')[0].includes('*'))).toBe(true);
+    expect(text).toContain('/dev/dist/* /dev/github-actions-broken-link-check 301');
+    expect(text).toContain('/databases/* /dev/youtube-summary-notion-log 301');
     // 동적 규칙(placeholder·별표)은 정적 규칙 뒤에 온다.
     expect(dynamicStart).toBeGreaterThan(lines.indexOf('/recipes /dev 301'));
 

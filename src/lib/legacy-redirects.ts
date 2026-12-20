@@ -23,7 +23,7 @@ export interface LegacyRedirect {
   coveredBy?: string;
 }
 
-/** 서치콘솔 404 → 현재 글로 301. (2026-12-12 확인 15건 + 2026-12-18 /watch 1건) */
+/** 서치콘솔 404 → 현재 글로 301. (2026-12-12 확인 15건 + 2026-12-18 /watch 1건 + 2026-12-20 3건) */
 export const LEGACY_404_REDIRECTS: LegacyRedirect[] = [
   {
     from: '/dev/lib/prompt',
@@ -106,6 +106,22 @@ export const LEGACY_404_REDIRECTS: LegacyRedirect[] = [
     to: '/dev/youtube-summary-notion-log',
     note: '유튜브 요약 레시피 코드의 `u.path == "/watch"`·`youtube.com/watch?v=` 문자열이 루트 경로로 해석돼 생김(2026-12-18 추가)',
   },
+  {
+    from: '/pages',
+    to: '/dev/youtube-summary-notion-log',
+    note: '유튜브 요약 레시피 코드의 Notion API `"/pages"` 문자열이 루트 경로로 해석돼 생김(2026-12-20 추가)',
+  },
+  {
+    from: "/databases/{need_env('NOTION_DATABASE_ID')}",
+    to: '/dev/youtube-summary-notion-log',
+    note: '유튜브 요약 레시피 코드의 Notion API `f"/databases/{need_env(...)}"` 문자열에서 생김 — 중괄호·따옴표는 원본 그대로는 규칙이 안 되므로 `/databases/*` splat 규칙이 받는다(2026-12-20 추가)',
+    coveredBy: '/databases/*',
+  },
+  {
+    from: '/recipes/lib/grounding',
+    to: '/dev/claude-gemini-hybrid-token-saving',
+    note: 'v1 주소(/recipes) 아래로 해석된 scripts/lib/grounding.ts 경로(2026-12-20 추가)',
+  },
 ];
 
 /**
@@ -122,6 +138,7 @@ export const LEGACY_NORMALIZED_REDIRECTS: Array<{ from: string; to: string }> = 
 /** URL 하나에 splat 을 하나만 쓸 수 있어 한 규칙으로 묶어 받는 주소들. */
 export const LEGACY_SPLAT_REDIRECTS: Array<{ from: string; to: string }> = [
   { from: '/dev/dist/*', to: '/dev/github-actions-broken-link-check' },
+  { from: '/databases/*', to: '/dev/youtube-summary-notion-log' },
 ];
 
 /** 원본 그대로는 규칙으로 쓸 수 없는(별표 2개 이상) 주소. */
