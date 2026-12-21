@@ -9,7 +9,7 @@ const OUT = join(resolve(dirname(fileURLToPath(import.meta.url)), '..'), 'public
 mkdirSync(OUT, { recursive: true });
 
 const items: Array<[string, string, string, string]> = [
-  ['default', '실전 AI 자동화 레시피', '복붙으로 돌리는 설정 · 무료 툴 4종', '#0f766e'],
+  ['default', '실전 AI 자동화 레시피', '복붙으로 돌리는 설정 · 무료 툴 4종', '#3458d4'],
 ];
 
 const FONT = 'Malgun Gothic, Apple SD Gothic Neo, Noto Sans CJK KR, sans-serif';
