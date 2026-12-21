@@ -55,7 +55,7 @@ const path = localePath(lang, '/guides');
     {guides.length === 0 && <p class="mt-6 text-muted">{t(lang, 'guides.empty')}</p>}
     {ko && <p class="mt-6 text-muted" data-empty hidden>조건에 맞는 가이드가 없습니다. 검색어를 지우거나 다른 주제를 골라 보세요.</p>}
     <ul class="card-list mt-4">
-      {guides.map((r) => <RecipeCard slug={r.id} recipe={r.data} filterable={ko} withReviewDate lang={lang} />)}
+      {guides.map((r) => <RecipeCard slug={r.id} recipe={r.data} filterable={ko} lang={lang} />)}
     </ul>
     <p class="mt-6 text-sm text-muted">
       {lang === 'ko' ? '코딩을 해 본 적이 있다면 ' : 'Comfortable with code? '}

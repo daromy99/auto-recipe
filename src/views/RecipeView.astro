@@ -6,6 +6,7 @@ import Breadcrumbs from '../components/Breadcrumbs.astro';
 import ReviewBadge from '../components/ReviewBadge.astro';
 import LevelBadge from '../components/LevelBadge.astro';
 import SpecBadges from '../components/SpecBadges.astro';
+import CostBadge from '../components/CostBadge.astro';
 import CostNotice from '../components/CostNotice.astro';
 import ResultPreview from '../components/ResultPreview.astro';
 import NineElementGuide from '../components/NineElementGuide.astro';
@@ -17,6 +18,7 @@ import RecipeCard from '../components/RecipeCard.astro';
 import { absoluteUrl } from '../lib/site';
 import { breadcrumbLd, techArticleLd } from '../lib/jsonld';
 import { formatDate } from '../lib/date';
+import { reviewDateLabel } from '../lib/review-date';
 import { relatedRecipes, sortRecipes } from '../lib/recipes';
 import { curatedRelated } from '../data/related-guides';
 import { buildAiPrompt, buildAllTargets, extractBlanks } from '../lib/ai-prompt';
@@ -39,7 +41,7 @@ interface Props {
 const { entry, all, lang, alternatePath, alternateIndexable = false } = Astro.props;
 const r = entry.data;
 const verified = r.reviewStatus === 'verified';
-const { Content } = await render(entry);
+const { Content, headings } = await render(entry);
 const path = recipePath(entry.id, r.track, lang);
 const indexPath = trackIndexPath(r.track, lang);
 const sectionName = r.track === 'beginner' ? t(lang, 'crumb.guides') : t(lang, 'crumb.dev');
@@ -90,6 +92,14 @@ const prompts = buildAllTargets((target) =>
     lang,
   ),
 );
+// 데스크톱 우측 sticky 목차: 화면이 직접 그리는 블록 + 본문 H2(Astro 가 만든 id 그대로) + 하단 '실행 환경 및 비용'.
+const toc: Array<{ id: string; text: string }> = [
+  ...(r.template === 'nine' ? [{ id: 'nine-title', text: t(lang, 'nine.title') }] : []),
+  { id: 'prereq', text: t(lang, 'recipe.prereq') },
+  ...(preview ? [{ id: 'result-preview', text: t(lang, 'preview.title') }] : []),
+  ...headings.filter((h: { depth: number }) => h.depth === 2).map((h: { slug: string; text: string }) => ({ id: h.slug, text: h.text })),
+  { id: 'run-env', text: t(lang, 'recipe.runEnv') },
+];
 const alternates = alternatePath ? ({ [lang]: path, [lang === 'ko' ? 'en' : 'ko']: alternatePath } as Partial<Record<Lang, string>>) : undefined;
 ---
 
@@ -109,127 +119,166 @@ const alternates = alternatePath ? ({ [lang]: path, [lang === 'ko' ? 'en' : 'ko'
 >
   <Breadcrumbs items={[{ name: t(lang, 'nav.home'), href: localePath(lang, '/') }, { name: sectionName, href: indexPath }, { name: r.title }]} />
   <main class="container-x py-6">
-    <article class="mx-auto max-w-3xl">
-      <header>
-        <div class="flex flex-wrap items-center gap-2">
-          <ReviewBadge reviewStatus={r.reviewStatus} verifiedAt={r.verifiedAt} large lang={lang} />
-          <LevelBadge level={r.level} lang={lang} />
-          {r.tools.map((x: any) => <span class="tag">{toolLabel(lang, x)}</span>)}
-          {/* zero-cost 는 상단 비용 배지(CostBadge)가 이미 보여 주므로 태그로 반복하지 않는다. */}
-          {r.goals.filter((g: any) => g !== 'zero-cost').map((g: any) => <span class="tag">{goalLabel(lang, g)}</span>)}
-        </div>
-        <h1 class="mt-3 text-2xl sm:text-3xl font-extrabold leading-tight">{r.title}</h1>
-        <p class="mt-1 text-sm">
-          <span class="text-muted">{t(lang, 'recipe.topicLabel')}:</span>
-          <a href={topicPath(primaryTopic, lang)}>{topicLabel(lang, primaryTopic)}</a>
-        </p>
-        <p class="mt-2 text-muted">{r.description}</p>
-        <p class="mt-2 text-sm text-muted">
-          {t(lang, 'recipe.updated')} {formatDate(lang, r.updatedAt)}{r.estimatedMinutes ? ` · ${t(lang, 'recipe.minutes', { n: r.estimatedMinutes })}` : ''}
-        </p>
-        <SpecBadges monthlyCost={r.monthlyCost} alwaysOnPc={r.alwaysOnPc} requiredAccounts={r.requiredAccounts} tools={r.tools} accessCost={r.accessCost} lang={lang} />
-        <ToolsBox tools={r.tools} variant="compact" lang={lang} />
-      </header>
+    <div class="recipe-layout">
+      <div class="recipe-main">
+        <article>
+          {/* ① 상단 — 실행 히어로: 제목 · 핵심 요약 · 소요시간/무료 · AI 선택·복사 */}
+          <header class="exec-hero">
+            <div class="exec-hero__eyebrow">
+              <span class="sr-only">{t(lang, 'recipe.topicLabel')}:</span>
+              <a class="exec-hero__topic" href={topicPath(primaryTopic, lang)}>{topicLabel(lang, primaryTopic)}</a>
+              <ReviewBadge reviewStatus={r.reviewStatus} verifiedAt={r.verifiedAt} showDate={false} lang={lang} />
+            </div>
+            <h1 class="exec-hero__title">{r.title}</h1>
+            <p class="exec-hero__summary">{r.description}</p>
+            <ul class="exec-hero__facts">
+              {r.estimatedMinutes && <li class="exec-hero__fact">⏱ {t(lang, 'recipe.minutesTag', { n: r.estimatedMinutes })}</li>}
+              <li><CostBadge tier={access.tier} large lang={lang} /></li>
+              <li><LevelBadge level={r.level} lang={lang} /></li>
+            </ul>
 
-      <AiPromptButton prompts={prompts} lang={lang} short={r.track === 'beginner' ? { title: r.title, fields: blanks } : undefined} defaultTarget={r.track === 'beginner' ? 'claude-app' : 'claude-code'} />
+            {
+              !verified && (
+                <div class="notice notice--danger mt-4" role="note">
+                  <strong>{t(lang, 'recipe.draftNotice')}</strong> {t(lang, 'recipe.draftNotice2')}
+                </div>
+              )
+            }
 
-      <CostNotice access={access} monthlyCost={r.monthlyCost} note={r.accessNote} template={r.template === 'nine' ? 'nine' : undefined} lang={lang} />
+            {
+              access.tier === 'paid' && (
+                <p class="notice exec-hero__paid" role="note">
+                  ⚠️ {t(lang, 'recipe.paidWarn')} <a href="#run-env">{t(lang, 'recipe.paidWarnLink')}</a>
+                </p>
+              )
+            }
 
-      {
-        r.template === 'nine' && (
-          <NineElementGuide
-            lang={lang}
-            problem={r.problem ?? r.description}
-            outcome={r.outcome}
-            prerequisites={r.prerequisites}
-            privacyTip={r.privacyTip}
-            limits={r.limits}
-            hasPreview={Boolean(preview)}
-            related={nineRelated}
-          />
-        )
-      }
+            <AiPromptButton prompts={prompts} lang={lang} short={r.track === 'beginner' ? { title: r.title, fields: blanks } : undefined} defaultTarget={r.track === 'beginner' ? 'claude-app' : 'claude-code'} />
+          </header>
 
-      {
-        preview && (
-          <section class="mt-6" aria-labelledby="result-preview">
-            <h2 id="result-preview" class="section-title">{t(lang, 'preview.title')}</h2>
-            <p class="text-sm text-muted">{t(lang, 'preview.topNote')}</p>
-            <div class="mt-3"><ResultPreview preview={preview} lang={lang} /></div>
-            <p class="mt-2 text-xs text-muted">{t(lang, 'preview.note')}</p>
+          {/* ② 중간 — 예시·설명: 한눈에 보기 · 준비물 · 결과물 예시 · 본문(단계·주의·막힘 해결) */}
+          {
+            r.template === 'nine' && (
+              <NineElementGuide
+                lang={lang}
+                problem={r.problem ?? r.description}
+                outcome={r.outcome}
+                prerequisites={r.prerequisites}
+                privacyTip={r.privacyTip}
+                limits={r.limits}
+                hasPreview={Boolean(preview)}
+                related={nineRelated}
+              />
+            )
+          }
+
+          <section class="doc-block" aria-labelledby="prereq">
+            <h2 id="prereq" class="section-title">{t(lang, 'recipe.prereq')}</h2>
+            {r.prerequisites.length > 0 && <ul class="list-disc pl-5 space-y-1">{r.prerequisites.map((p: string) => <li>{p}</li>)}</ul>}
+            <p class="mt-3 text-sm text-muted">{t(lang, 'target.prepNote')}</p>
           </section>
-        )
-      }
 
-      {
-        !verified && (
-          <div class="notice notice--danger my-5" role="note">
-            <strong>{t(lang, 'recipe.draftNotice')}</strong> {t(lang, 'recipe.draftNotice2')}
+          {
+            preview && (
+              <section class="doc-block" aria-labelledby="result-preview">
+                <h2 id="result-preview" class="section-title">{t(lang, 'preview.title')}</h2>
+                <p class="text-sm text-muted">{t(lang, 'preview.topNote')}</p>
+                <div class="mt-3"><ResultPreview preview={preview} lang={lang} /></div>
+                <p class="mt-2 text-xs text-muted">{t(lang, 'preview.note')}</p>
+              </section>
+            )
+          }
+
+          <div class="prose-kr recipe-body" data-recipe-body>
+            <Content />
           </div>
-        )
-      }
 
-      {
-        <section class="my-5 rounded-xl border border-line bg-surface p-4" aria-labelledby="prereq">
-          <h2 id="prereq" class="section-title">{t(lang, 'recipe.prereq')}</h2>
-          {r.prerequisites.length > 0 && <ul class="list-disc pl-5 space-y-1">{r.prerequisites.map((p: string) => <li>{p}</li>)}</ul>}
-          <p class="mt-3 text-sm text-muted">{t(lang, 'target.prepNote')}</p>
-        </section>
-      }
+          {/* ③ 하단 — 실행 환경 및 비용: 월 유지비 · 필수 계정 · PC 상시 가동 · 도구 · 비용 상세 · 검수 정보 */}
+          <section id="run-env" class="run-env" aria-labelledby="run-env-title">
+            <h2 id="run-env-title" class="section-title">{t(lang, 'recipe.runEnv')}</h2>
+            <p class="run-env__lead">{t(lang, 'recipe.runEnvLead')}</p>
+            <div class="mt-4">
+              <SpecBadges monthlyCost={r.monthlyCost} alwaysOnPc={r.alwaysOnPc} requiredAccounts={r.requiredAccounts} tools={r.tools} accessCost={r.accessCost} lang={lang} />
+            </div>
+            <ToolsBox tools={r.tools} variant="compact" lang={lang} />
+            <CostNotice access={access} monthlyCost={r.monthlyCost} note={r.accessNote} template={r.template === 'nine' ? 'nine' : undefined} lang={lang} />
+            <ToolsBox tools={r.tools} variant="cards" lang={lang} />
 
-      <div class="prose-kr" data-recipe-body>
-        <Content />
+            <h3 class="run-env__sub">{t(lang, 'recipe.reviewInfo')}</h3>
+            <ul class="run-env__review run-env__meta">
+              <li><ReviewBadge reviewStatus={r.reviewStatus} verifiedAt={r.verifiedAt} showDate={false} lang={lang} /></li>
+              <li>{reviewDateLabel(r, lang)}</li>
+              <li>{t(lang, 'recipe.updated')} {formatDate(lang, r.updatedAt)}</li>
+              {r.estimatedMinutes && <li>{t(lang, 'recipe.minutes', { n: r.estimatedMinutes })}</li>}
+            </ul>
+            <p class="run-env__review mt-2">
+              <span>{t(lang, 'recipe.categories')}:</span>
+              {r.tools.map((x: any) => <span class="tag">{toolLabel(lang, x)}</span>)}
+              {/* zero-cost 는 비용 등급 배지가 이미 보여 주므로 태그로 반복하지 않는다. */}
+              {r.goals.filter((g: any) => g !== 'zero-cost').map((g: any) => <span class="tag">{goalLabel(lang, g)}</span>)}
+            </p>
+          </section>
+
+          {lang === 'ko' ? <FeedbackBox slug={entry.id} /> : <p class="mt-6 text-sm text-muted">{t(lang, 'recipe.feedbackNo')}</p>}
+
+          {verified && <AdSlot variant="recipe" slot="recipe-bottom" />}
+        </article>
+
+        {
+          seriesNext && (
+            <section class="mt-10" aria-labelledby="series-next">
+              <h2 id="series-next" class="section-title">{t(lang, 'recipe.seriesNext')}</h2>
+              <ul class="card-list card-list--narrow">
+                <li class="related-link">
+                  <a class="related-link__title" href={recipePath(seriesNext.id, seriesNext.data.track, lang)}>{seriesNext.data.title}</a>
+                </li>
+              </ul>
+            </section>
+          )
+        }
+
+        {
+          curated.length > 0 && (
+            <section class="mt-10" aria-labelledby="related">
+              <h2 id="related" class="section-title">{t(lang, 'recipe.related')}</h2>
+              <ul class="card-list card-list--narrow">
+                {curated.map((c) => (
+                  <li class="related-link">
+                    <a class="related-link__title" href={recipePath(c.slug, c.track, lang)}>{c.title}</a>
+                    <p class="related-link__reason mt-1 text-sm text-muted">{lang === 'ko' ? c.reason : t(lang, 'recipe.relatedReason')}</p>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )
+        }
+
+        {
+          toolRelated.length > 0 && (
+            <section class="mt-10" aria-labelledby="related-tools">
+              <h2 id="related-tools" class="section-title">{t(lang, 'recipe.relatedTools')}</h2>
+              <ul class="card-list card-list--narrow">
+                {toolRelated.map((x: any) => <RecipeCard slug={x.id} recipe={x.data} lang={lang} />)}
+              </ul>
+            </section>
+          )
+        }
       </div>
 
-      <ToolsBox tools={r.tools} variant="cards" lang={lang} />
-
-      {lang === 'ko' ? <FeedbackBox slug={entry.id} /> : <p class="mt-6 text-sm text-muted">{t(lang, 'recipe.feedbackNo')}</p>}
-
-      {verified && <AdSlot variant="recipe" slot="recipe-bottom" />}
-    </article>
-
-    {
-      seriesNext && (
-        <section class="mx-auto mt-10 max-w-3xl" aria-labelledby="series-next">
-          <h2 id="series-next" class="section-title">{t(lang, 'recipe.seriesNext')}</h2>
-          <ul class="card-list">
-            <li class="related-link">
-              <a class="related-link__title" href={recipePath(seriesNext.id, seriesNext.data.track, lang)}>{seriesNext.data.title}</a>
-            </li>
-          </ul>
-        </section>
-      )
-    }
-
-    {
-      curated.length > 0 && (
-        <section class="mx-auto mt-10 max-w-3xl" aria-labelledby="related">
-          <h2 id="related" class="section-title">{t(lang, 'recipe.related')}</h2>
-          <ul class="card-list">
-            {curated.map((c) => (
-              <li class="related-link">
-                <a class="related-link__title" href={recipePath(c.slug, c.track, lang)}>{c.title}</a>
-                <p class="related-link__reason mt-1 text-sm text-muted">{lang === 'ko' ? c.reason : t(lang, 'recipe.relatedReason')}</p>
-              </li>
-            ))}
-          </ul>
-        </section>
-      )
-    }
-
-    {
-      toolRelated.length > 0 && (
-        <section class="mx-auto mt-10 max-w-3xl" aria-labelledby="related-tools">
-          <h2 id="related-tools" class="section-title">{t(lang, 'recipe.relatedTools')}</h2>
-          <ul class="card-list">
-            {toolRelated.map((x: any) => <RecipeCard slug={x.id} recipe={x.data} lang={lang} />)}
-          </ul>
-        </section>
-      )
-    }
+      {/* 데스크톱(1280px~) 전용 우측 sticky 목차. 모바일·태블릿은 기존 흐름 그대로(CSS 로 숨김). */}
+      <aside class="recipe-toc" aria-labelledby="recipe-toc-title">
+        <nav>
+          <p id="recipe-toc-title" class="recipe-toc__title">{t(lang, 'recipe.toc')}</p>
+          <ol class="recipe-toc__list" data-toc>
+            {toc.map((item) => <li><a class="recipe-toc__link" href={`#${item.id}`}>{item.text}</a></li>)}
+          </ol>
+        </nav>
+      </aside>
+    </div>
   </main>
 
   <script>
     import '../scripts/copy-code';
+    import '../scripts/toc';
   </script>
 </BaseLayout>

@@ -67,7 +67,7 @@ const index = { name: t(lang, 'topics.title'), path: topicIndexPath(lang) };
     {
       recipes.length > 0 ? (
         <ul class="card-list mt-4">
-          {recipes.map((r) => <RecipeCard slug={r.id} recipe={r.data} lang={lang} withReviewDate />)}
+          {recipes.map((r) => <RecipeCard slug={r.id} recipe={r.data} lang={lang} />)}
         </ul>
       ) : (
         <p class="mt-6 rounded-xl border border-line bg-surface p-4 text-muted">{t(lang, 'topics.empty')}</p>
