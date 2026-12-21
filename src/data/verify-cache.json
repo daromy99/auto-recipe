@@ -8,83 +8,99 @@
     "reviewerVersion": "2"
   },
   "ai-about-me-one-page": {
-    "hash": "d7ad4a171af6ac874d596bde2897d994b29e469d1c202fa6b8804109803347ba",
+    "hash": "a4f221b35069b8c382c9fd4c1513f6efdfbd0a91a5e639a1ad5d2bf2b5e0d6c7",
     "aiPass": true,
     "issues": [],
     "model": "gemini-3.5-flash-lite",
-    "checkedAt": "2026-12-14T02:25:45.690Z",
+    "checkedAt": "2026-12-21T01:57:17.229Z",
     "reviewerVersion": "2"
   },
   "ai-household-budget-table": {
-    "hash": "6802fc5e4b7fdf401d15a862c4623806b4b1ec1a26a5a19d31806cdb24cb6275",
+    "hash": "9bab927a28313afb353dbc39c49ee79d5487c9241a701b74752713d8833045cd",
     "aiPass": true,
     "issues": [],
     "model": "gemini-3.5-flash-lite",
-    "checkedAt": "2026-12-14T02:25:53.500Z",
+    "checkedAt": "2026-12-21T01:57:24.713Z",
     "reviewerVersion": "2"
   },
   "ai-message-reply-drafts": {
-    "hash": "a1ce6ec69e9db401553e5f659e0257e0eebe3f0b7a80c3d917de66ad2265ecd4",
+    "hash": "398383b58c3f778e525e01e701051aad0e5edfec5119307cbb80391f8086f40d",
     "aiPass": true,
     "issues": [],
     "model": "gemini-3.5-flash-lite",
-    "checkedAt": "2026-12-14T02:26:00.742Z",
+    "checkedAt": "2026-12-21T01:57:32.209Z",
     "reviewerVersion": "2"
   },
   "ai-persona-tone-assistant": {
-    "hash": "28368bae05823e04848b8a8f9173c5d3e8e902b47ae56ca95d03676af64e2c21",
+    "hash": "13415e96e52bf44b6a3e1b8f753f84673aff88d95551b18034a093f7100c03cf",
     "aiPass": true,
     "issues": [],
     "model": "gemini-3.5-flash-lite",
-    "checkedAt": "2026-12-14T02:26:08.218Z",
+    "checkedAt": "2026-12-21T01:57:39.719Z",
     "reviewerVersion": "2"
   },
   "ai-reading-notes-template": {
-    "hash": "164768c33b3773c2398c2b6123b2e905473895706f9b7e9b241c09b5531a906a",
+    "hash": "cf90c84357a98d61811f82696d259e20e6d2e735947ec8c4ce90289124150806",
     "aiPass": true,
     "issues": [],
     "model": "gemini-3.5-flash-lite",
-    "checkedAt": "2026-12-14T02:26:15.963Z",
+    "checkedAt": "2026-12-21T01:57:47.247Z",
     "reviewerVersion": "2"
   },
   "ai-receipt-memo-cleanup": {
-    "hash": "ac0a205312d7bc895f1d56556f2636e24617a8921e99738e86f1d20e36768e9e",
+    "hash": "2ba4f1305df6116f18e37502a657304264cf7ccdae18ce7ab93ba61bed7ec3fa",
     "aiPass": true,
     "issues": [],
     "model": "gemini-3.5-flash-lite",
-    "checkedAt": "2026-12-14T02:26:23.316Z",
+    "checkedAt": "2026-12-21T01:57:54.723Z",
     "reviewerVersion": "2"
   },
   "ai-wallpaper-image-prompts": {
-    "hash": "bf106b89764401402c50d811acb4df1fc390fc6a3c343958dd61a79717e97346",
+    "hash": "9f30cae3b5c4e6b4117a7202b64d577d8ac2e78bb97f14422a71e5da6ae1debb",
     "aiPass": true,
     "issues": [],
     "model": "gemini-3.5-flash-lite",
-    "checkedAt": "2026-12-14T02:26:31.026Z",
+    "checkedAt": "2026-12-21T01:58:02.194Z",
     "reviewerVersion": "2"
   },
   "ai-weekly-plan-table": {
-    "hash": "2955a6bb95320ce4129a2ca8bba617033e04fede6c66a9332a76eabf07489859",
+    "hash": "24b5228657d9840a62019d36573bde71f462eb694a02c272eebc49240b4a764f",
     "aiPass": true,
     "issues": [],
     "model": "gemini-3.5-flash-lite",
-    "checkedAt": "2026-12-14T02:26:38.451Z",
+    "checkedAt": "2026-12-21T01:58:09.683Z",
     "reviewerVersion": "2"
   },
   "ai-widget-startpage-tweaks": {
-    "hash": "ed4a0864d1b8a8cc18a9b69f01002b5257cadaee900808e3f65d65c418038b2f",
+    "hash": "398d0fd9bf2712fcb34798a91c279f83eaf41442983926b19ddb6640a82a397d",
     "aiPass": true,
     "issues": [],
     "model": "gemini-3.5-flash-lite",
-    "checkedAt": "2026-12-14T02:26:45.838Z",
+    "checkedAt": "2026-12-21T01:58:17.246Z",
+    "reviewerVersion": "2"
+  },
+  "ai-year-review-2026": {
+    "hash": "ceb31561e3285da8d1db3261215426755591621cdca30424a853ebaae465f257",
+    "aiPass": true,
+    "issues": [],
+    "model": "gemini-3.5-flash-lite",
+    "checkedAt": "2026-12-21T01:58:24.824Z",
     "reviewerVersion": "2"
   },
   "android-gdrive-obsidian-sync": {
-    "hash": "7d784569491e8420debd56777726e75a6713b712f2323f472cba5319e5f411f4",
+    "hash": "e3ac6c82515e6af30c8b952cd4af208377bc3e3fa09582925419ee7bce856bcb",
     "aiPass": true,
     "issues": [],
     "model": "gemini-3.5-flash-lite",
-    "checkedAt": "2026-12-14T02:26:53.584Z",
+    "checkedAt": "2026-12-21T01:58:32.214Z",
+    "reviewerVersion": "2"
+  },
+  "annual-goal-2027-monthly-action-plan": {
+    "hash": "3defc3420dee423b3bf46aaa1e87efb954b1f9695973d6456f998d6376ba5c2a",
+    "aiPass": true,
+    "issues": [],
+    "model": "gemini-3.5-flash-lite",
+    "checkedAt": "2026-12-21T01:58:39.998Z",
     "reviewerVersion": "2"
   },
   "astro-cloudflare-workers-static-site": {
@@ -96,11 +112,19 @@
     "reviewerVersion": "2"
   },
   "card-benefit-ai-rules": {
-    "hash": "01bc7edf7aea51e3426af08ca5836c5d05a10412a50e61e32d60c64bb8f8f8a4",
+    "hash": "75446e89a13daa5d1e005d2b6ea2e3317ce3c4d1b75ed05697741414fc6b5b9b",
     "aiPass": true,
     "issues": [],
     "model": "gemini-3.5-flash-lite",
-    "checkedAt": "2026-12-14T02:27:00.898Z",
+    "checkedAt": "2026-12-21T01:58:48.228Z",
+    "reviewerVersion": "2"
+  },
+  "card-spending-ratio-check-2026": {
+    "hash": "1794b2442c2544d55db20bee0cb522d77d9dc5b5eeadb1a3f15216aa67d753b0",
+    "aiPass": true,
+    "issues": [],
+    "model": "gemini-3.5-flash-lite",
+    "checkedAt": "2026-12-21T01:58:55.859Z",
     "reviewerVersion": "2"
   },
   "claude-code-plan-mode-mvp": {
@@ -167,6 +191,70 @@
     "checkedAt": "2026-12-14T02:27:30.857Z",
     "reviewerVersion": "2"
   },
+  "english-business-decline-email-tones": {
+    "hash": "39f631e2f5898098c50ad9ddec5b9b03bb5926305b4510bba8c29973aaced730",
+    "aiPass": true,
+    "issues": [],
+    "model": "gemini-3.5-flash-lite",
+    "checkedAt": "2026-12-21T01:59:04.366Z",
+    "reviewerVersion": "2"
+  },
+  "english-conversation-roleplay": {
+    "hash": "766e5b4eece26a4c584ae4b887046c2d0a926c7129e896fe3699f2aabf6a66bf",
+    "aiPass": true,
+    "issues": [],
+    "model": "gemini-3.5-flash-lite",
+    "checkedAt": "2026-12-21T01:59:10.704Z",
+    "reviewerVersion": "2"
+  },
+  "english-meeting-30sec-script": {
+    "hash": "2b1097cde095b4a3c6d3229259b4db24ca49c35779f77e35bae853d77a43bd94",
+    "aiPass": true,
+    "issues": [],
+    "model": "gemini-3.5-flash-lite",
+    "checkedAt": "2026-12-21T01:59:26.916Z",
+    "reviewerVersion": "2"
+  },
+  "english-opic-surprise-1min-skeleton": {
+    "hash": "1b97bb84d6f39b73ec8c1d483f3dcb1339e8476436bb2a7f8b153b47d561c2e3",
+    "aiPass": true,
+    "issues": [],
+    "model": "gemini-3.5-flash-lite",
+    "checkedAt": "2026-12-21T01:59:34.558Z",
+    "reviewerVersion": "2"
+  },
+  "english-roleplay-10min-drill": {
+    "hash": "bc6aca4d0e6253496539d7e0031dd22e22732c60de41b6b6d69605907fb5951c",
+    "aiPass": true,
+    "issues": [],
+    "model": "gemini-3.5-flash-lite",
+    "checkedAt": "2026-12-21T01:59:41.464Z",
+    "reviewerVersion": "2"
+  },
+  "english-sentence-correction-3levels": {
+    "hash": "67db6490184912c78ffb07431a2fe2afcd4769798b3b0fcfedfb3d6365ea1fa6",
+    "aiPass": true,
+    "issues": [],
+    "model": "gemini-3.5-flash-lite",
+    "checkedAt": "2026-12-21T01:59:48.190Z",
+    "reviewerVersion": "2"
+  },
+  "english-shadowing-sentence-table": {
+    "hash": "68277fbc90fd96ccc566ce6c9b4a0dd24b90a1d441b6df700c5c582cdc728165",
+    "aiPass": true,
+    "issues": [],
+    "model": "gemini-3.5-flash-lite",
+    "checkedAt": "2026-12-21T01:59:57.691Z",
+    "reviewerVersion": "2"
+  },
+  "english-toeic-part7-evidence-table": {
+    "hash": "eed4120f9dd38a4355515aef64fb5ef28af1ae5289b4bd6c717d9f557637b28c",
+    "aiPass": true,
+    "issues": [],
+    "model": "gemini-3.5-flash-lite",
+    "checkedAt": "2026-12-21T02:00:03.261Z",
+    "reviewerVersion": "2"
+  },
   "github-actions-broken-link-check": {
     "hash": "5e5a0a9ba7ac6a20f51694deccfc813afd7c4ff687784be8f00ea2a532a07b3e",
     "aiPass": true,
@@ -192,27 +280,156 @@
     "reviewerVersion": "2"
   },
   "gmail-receipts-apps-script-sheet": {
-    "hash": "13da99f011e603136dca95ac76290862bbc3699e825780c98ddf8c00debf790a",
+    "hash": "4517b4b9e182fbe275d04cd18bdebcc7d184ee0585c8d9a7af8dcbc77c5a674c",
     "aiPass": true,
     "issues": [],
     "model": "gemini-3.5-flash-lite",
-    "checkedAt": "2026-12-07T01:56:49.441Z",
+    "checkedAt": "2026-12-21T02:00:12.132Z",
+    "reviewerVersion": "2"
+  },
+  "goal-2027-vision-board-wallpaper": {
+    "hash": "deb2610ef3b3e71e31b8da431af240ed77a3ba8e62721c138ad4b0dfe4ee978d",
+    "aiPass": true,
+    "issues": [],
+    "model": "gemini-3.5-flash-lite",
+    "checkedAt": "2026-12-21T02:00:20.443Z",
+    "reviewerVersion": "2"
+  },
+  "holiday-leave-plan-2027": {
+    "hash": "e7c7cbdf970428befde25cb4d420eeeae55d7f801f66983797a4305072f23b67",
+    "aiPass": false,
+    "issues": [
+      {
+        "kind": "false-claim",
+        "quote": "2027년은 설날(2월 7일)·광복절(8월 15일)·개천절(10월 3일)이 일요일, 노동절(5월 1일)·제헌절(7월 17일)·한글날(10월 9일)·성탄절(12월 25일)이 토요일과 겹쳐 공휴일이 그냥 사라지지 않도록 대체공휴일이 7일 붙습니다.",
+        "reason": "노동절과 제헌절은 관공서 공휴일에 포함되어 있지 않으며, 2026년 4월에 개정되어 추가되었다는 내용은 사실이 아닙니다."
+      },
+      {
+        "kind": "false-claim",
+        "quote": "2026년 4월 개정으로 노동절(5월 1일)과 제헌절(7월 17일)이 관공서 공휴일에 새로 들어갔습니다.",
+        "reason": "노동절과 제헌절은 대한민국 관공서의 공휴일에 관한 규정상 공휴일이 아니며, 법정 공휴일로 새롭게 지정된 바 없습니다."
+      }
+    ],
+    "model": "gemini-3.5-flash-lite",
+    "checkedAt": "2026-12-21T02:00:25.737Z",
+    "reviewerVersion": "2"
+  },
+  "household-budget-2027-12-month-plan": {
+    "hash": "0b21ef9009899860b4744db7d7a5bccecc925a3bb6fe1399aefa6bfa21a28f7b",
+    "aiPass": true,
+    "issues": [],
+    "model": "gemini-3.5-flash-lite",
+    "checkedAt": "2026-12-21T02:00:32.301Z",
+    "reviewerVersion": "2"
+  },
+  "invest-annual-report-risk-table": {
+    "hash": "4f085d7ec9880fa9af4ee7d36bfe9332ba638c5b13e3c4635579a3e0f02db2c4",
+    "aiPass": true,
+    "issues": [],
+    "model": "gemini-3.5-flash-lite",
+    "checkedAt": "2026-12-21T02:00:49.374Z",
+    "reviewerVersion": "2"
+  },
+  "invest-asset-tracker-sheet": {
+    "hash": "32993df8a99adeabd537fb4f5599c9fc838b0cd91c6d3df7c6fb5ec5141c68af",
+    "aiPass": true,
+    "issues": [],
+    "model": "gemini-3.5-flash-lite",
+    "checkedAt": "2026-12-21T02:00:56.414Z",
+    "reviewerVersion": "2"
+  },
+  "invest-dividend-stock-compare-table": {
+    "hash": "931061f3f196cbe3523757be17437f1cba9ba9ddb718a7e0d3292d27c2276be1",
+    "aiPass": true,
+    "issues": [],
+    "model": "gemini-3.5-flash-lite",
+    "checkedAt": "2026-12-21T02:01:05.012Z",
+    "reviewerVersion": "2"
+  },
+  "invest-financial-statement-reading": {
+    "hash": "7b8e8bd4e61d09c55a27ed12316e7f31adfbe4c51a903f99545c6ac89552f44e",
+    "aiPass": true,
+    "issues": [],
+    "model": "gemini-3.5-flash-lite",
+    "checkedAt": "2026-12-21T02:01:09.663Z",
+    "reviewerVersion": "2"
+  },
+  "invest-fund-two-compare-table": {
+    "hash": "9999791278f9dcbf4140ed4902c293a0d13a677655d7f7d358888a520f9c0aab",
+    "aiPass": true,
+    "issues": [],
+    "model": "gemini-3.5-flash-lite",
+    "checkedAt": "2026-12-21T02:01:20.938Z",
+    "reviewerVersion": "2"
+  },
+  "invest-pension-isa-account-compare": {
+    "hash": "5e2b7d9bc1864051353e178991d7e94acc68f1ae7c9a3af2e798bb46e674faa9",
+    "aiPass": true,
+    "issues": [],
+    "model": "gemini-3.5-flash-lite",
+    "checkedAt": "2026-12-21T02:01:25.532Z",
+    "reviewerVersion": "2"
+  },
+  "invest-three-statements-checklist": {
+    "hash": "f805663feda6805b4b936b1998aa251fa351715aa54e24389ff46b76b7e1e4b7",
+    "aiPass": true,
+    "issues": [],
+    "model": "gemini-3.5-flash-lite",
+    "checkedAt": "2026-12-21T02:01:35.842Z",
+    "reviewerVersion": "2"
+  },
+  "invest-trade-journal-review": {
+    "hash": "a9f00330fc236782fa0581f18a2e5f68ca38c2c06ad24bf0a6c868d510c0f386",
+    "aiPass": true,
+    "issues": [],
+    "model": "gemini-3.5-flash-lite",
+    "checkedAt": "2026-12-21T02:01:41.820Z",
     "reviewerVersion": "2"
   },
   "macrodroid-card-alert-gmail": {
-    "hash": "6d9fca35b3089e99cee8f721a397cb659c0fa87b1578bfdc062479c5a441cdc6",
+    "hash": "fd4a7357d0952e7b22079f0f3c03c18c19e8c75844a3366e9097ae0bc08c7f95",
     "aiPass": true,
     "issues": [],
     "model": "gemini-3.5-flash-lite",
-    "checkedAt": "2026-12-07T01:56:56.938Z",
+    "checkedAt": "2026-12-21T02:01:47.146Z",
     "reviewerVersion": "2"
   },
   "markdown-gemini-sns-drafts": {
-    "hash": "e853e59e855f441f35395b077e1ec4c5d4679ef6853a8efddcdce967b50e1dd8",
+    "hash": "19efe8997f153a4a3349c9f3c59b6e561960c34150a7b598b1893cd4b0398eac",
     "aiPass": true,
     "issues": [],
     "model": "gemini-3.5-flash-lite",
-    "checkedAt": "2026-12-07T01:57:04.439Z",
+    "checkedAt": "2026-12-21T02:02:02.966Z",
+    "reviewerVersion": "2"
+  },
+  "my-user-manual-card": {
+    "hash": "ebd583fce798366226ddd905b2097e018be294098978eb4179e86c07f4704f81",
+    "aiPass": true,
+    "issues": [],
+    "model": "gemini-3.5-flash-lite",
+    "checkedAt": "2026-12-21T02:02:09.942Z",
+    "reviewerVersion": "2"
+  },
+  "newyear-goal-2027-weekly-plan": {
+    "hash": "9623ed1c07c9f24a5282defa7e87564f9a1aac2091c6cbcf15113026ba67a9ed",
+    "aiPass": true,
+    "issues": [],
+    "model": "gemini-3.5-flash-lite",
+    "checkedAt": "2026-12-21T02:02:18.168Z",
+    "reviewerVersion": "2"
+  },
+  "opic-mock-test-feedback": {
+    "hash": "d69585238f0adc080f54cc3144da7c05b3bc420d769c0ebb32ea35712e87e1c6",
+    "aiPass": false,
+    "issues": [
+      {
+        "kind": "unsourced-number",
+        "quote": "2027년 3월 시험 예정",
+        "reason": "출처와 기준일 없이 구체적인 미래 연도와 월이 적혀 있음"
+      }
+    ],
+    "model": "gemini-3.5-flash-lite",
+    "checkedAt": "2026-12-21T02:02:27.076Z",
     "reviewerVersion": "2"
   },
   "playwright-mcp-browser-check": {
@@ -232,11 +449,19 @@
     "reviewerVersion": "2"
   },
   "public-data-bid-telegram-alert": {
-    "hash": "3744ca0a6a02d7f74bd58c781016791e315655040bd86b68dc99b370a1b8a4e7",
+    "hash": "bca3181881f2846eb55a22e86d62d649315a538017fb228b2448b27787cea900",
     "aiPass": true,
     "issues": [],
     "model": "gemini-3.5-flash-lite",
-    "checkedAt": "2026-12-14T02:27:53.430Z",
+    "checkedAt": "2026-12-21T02:02:33.963Z",
+    "reviewerVersion": "2"
+  },
+  "roast-my-year-2026-soft": {
+    "hash": "145baa11cfa3a3821694e8fa37e621fed5b78306b04e1e44dc9ba52012a47a41",
+    "aiPass": true,
+    "issues": [],
+    "model": "gemini-3.5-flash-lite",
+    "checkedAt": "2026-12-21T02:02:40.682Z",
     "reviewerVersion": "2"
   },
   "rss-gemini-telegram-digest": {
@@ -255,12 +480,156 @@
     "checkedAt": "2026-12-14T02:28:00.961Z",
     "reviewerVersion": "2"
   },
-  "youtube-summary-notion-log": {
-    "hash": "fbd55ad7a2049db141341d583a61f788d4930a969be164d53f0840989aa912fa",
+  "seollal-2027-prep-plan": {
+    "hash": "9d1ce3ce6f22e3a092a3f91ec2175ae3f659710a79f2e80c314183d139ae5c7c",
     "aiPass": true,
     "issues": [],
     "model": "gemini-3.5-flash-lite",
-    "checkedAt": "2026-12-07T01:57:49.491Z",
+    "checkedAt": "2026-12-21T02:02:47.474Z",
+    "reviewerVersion": "2"
+  },
+  "study-certificate-d30-weekly-plan": {
+    "hash": "2af1a62a0ddda16fa2fb77a0787bb677296bc82736e59bf3141829a2f1352030",
+    "aiPass": true,
+    "issues": [],
+    "model": "gemini-3.5-flash-lite",
+    "checkedAt": "2026-12-21T02:02:57.903Z",
+    "reviewerVersion": "2"
+  },
+  "study-cornell-lecture-notes": {
+    "hash": "55cfcf2b80ffbc8221f626d3bc66bec5b35185d1e749573743e677b9625e40a7",
+    "aiPass": true,
+    "issues": [],
+    "model": "gemini-3.5-flash-lite",
+    "checkedAt": "2026-12-21T02:03:02.756Z",
+    "reviewerVersion": "2"
+  },
+  "study-exam-7day-review-quiz": {
+    "hash": "db7c309b15eb3fae87ff00939476db50a62ab733b1784aa573eb8f436414970d",
+    "aiPass": true,
+    "issues": [],
+    "model": "gemini-3.5-flash-lite",
+    "checkedAt": "2026-12-21T02:03:17.967Z",
+    "reviewerVersion": "2"
+  },
+  "study-long-text-3layer-summary": {
+    "hash": "1f83851a90622151968edeacd9c88db949dba1c992b316e249e3b48ab72760c2",
+    "aiPass": true,
+    "issues": [],
+    "model": "gemini-3.5-flash-lite",
+    "checkedAt": "2026-12-21T02:03:26.508Z",
+    "reviewerVersion": "2"
+  },
+  "study-wrong-answer-cause-notes": {
+    "hash": "92033e354a9b36cc8aad8e7bf4fa9adc83dc42ada2f1ad29e54a9e3de4b6732c",
+    "aiPass": true,
+    "issues": [],
+    "model": "gemini-3.5-flash-lite",
+    "checkedAt": "2026-12-21T02:03:32.568Z",
+    "reviewerVersion": "2"
+  },
+  "subscription-autopay-check": {
+    "hash": "8d0ba61364d6de3c6e1483fc16e07f4fdbd5fe4c16c0c9591e1ecbec8e7407c7",
+    "aiPass": true,
+    "issues": [],
+    "model": "gemini-3.5-flash-lite",
+    "checkedAt": "2026-12-21T02:03:40.580Z",
+    "reviewerVersion": "2"
+  },
+  "two-sentence-yearend-toast": {
+    "hash": "a0da9b59fffe7beac914ab0b3d006de73ab8177a79e6b265de4692bdc9fd3b60",
+    "aiPass": true,
+    "issues": [],
+    "model": "gemini-3.5-flash-lite",
+    "checkedAt": "2026-12-21T02:03:47.644Z",
+    "reviewerVersion": "2"
+  },
+  "winter-break-study-schedule": {
+    "hash": "1e40b8d40f136f65f8d925dfee77809afaa60c412991d80f773bd17404abd6d4",
+    "aiPass": true,
+    "issues": [],
+    "model": "gemini-3.5-flash-lite",
+    "checkedAt": "2026-12-21T02:03:55.011Z",
+    "reviewerVersion": "2"
+  },
+  "work-email-tone-three-versions": {
+    "hash": "389bd05b49804cf61f741728d0b40325c703749fcf49745656333f9537050524",
+    "aiPass": true,
+    "issues": [],
+    "model": "gemini-3.5-flash-lite",
+    "checkedAt": "2026-12-21T02:04:02.297Z",
+    "reviewerVersion": "2"
+  },
+  "work-meeting-minutes-action-items": {
+    "hash": "f4b031e48c08a3e25396c22bef5a2ae1691057ddb650bb5cea4afe179019a91a",
+    "aiPass": true,
+    "issues": [],
+    "model": "gemini-3.5-flash-lite",
+    "checkedAt": "2026-12-21T02:04:11.256Z",
+    "reviewerVersion": "2"
+  },
+  "work-project-delay-risk-report": {
+    "hash": "b4c79d47d6955445b323d2d795fe77a48f842ab66cfb6420dd41522794458394",
+    "aiPass": true,
+    "issues": [],
+    "model": "gemini-3.5-flash-lite",
+    "checkedAt": "2026-12-21T02:04:24.779Z",
+    "reviewerVersion": "2"
+  },
+  "work-weekly-report-table": {
+    "hash": "4117e7afc4a2f2c9cbdb6f0351cf76b9eef11d940adf4dec91492eb5556c8745",
+    "aiPass": true,
+    "issues": [],
+    "model": "gemini-3.5-flash-lite",
+    "checkedAt": "2026-12-21T02:04:32.402Z",
+    "reviewerVersion": "2"
+  },
+  "work-yearend-report-2026": {
+    "hash": "25a7631ab2c50ab9195c6dafcf77c7cd494b4bbd2760c59e2b188587c7133f7e",
+    "aiPass": true,
+    "issues": [],
+    "model": "gemini-3.5-flash-lite",
+    "checkedAt": "2026-12-21T02:04:39.793Z",
+    "reviewerVersion": "2"
+  },
+  "yearend-emotion-journal": {
+    "hash": "33d691ff2f5ebd973a35d633d9243d667b3b6de63b009b6a737c43ada47da31a",
+    "aiPass": true,
+    "issues": [],
+    "model": "gemini-3.5-flash-lite",
+    "checkedAt": "2026-12-21T02:04:47.337Z",
+    "reviewerVersion": "2"
+  },
+  "yearend-tax-2026-missed-deduction-checklist": {
+    "hash": "a6909d7e2f8304c645f25be65779abfd3c5f29b12ceedb50d6cedb82c3f8c8c5",
+    "aiPass": true,
+    "issues": [],
+    "model": "gemini-3.5-flash-lite",
+    "checkedAt": "2026-12-21T02:04:54.843Z",
+    "reviewerVersion": "2"
+  },
+  "yearend-tax-2026-what-changed": {
+    "hash": "c2fa143d5b0c136ed6cd0b018cf0fb8f6a60c6b31856661e915003441bdf4cbe",
+    "aiPass": true,
+    "issues": [],
+    "model": "gemini-3.5-flash-lite",
+    "checkedAt": "2026-12-21T02:05:06.220Z",
+    "reviewerVersion": "2"
+  },
+  "yearend-thankyou-letter": {
+    "hash": "96fa6ab9c7fa1ebdf864f2da6ba85d3f343ea6dcec45ed21667022df10cc00a1",
+    "aiPass": true,
+    "issues": [],
+    "model": "gemini-3.5-flash-lite",
+    "checkedAt": "2026-12-21T02:05:13.601Z",
+    "reviewerVersion": "2"
+  },
+  "youtube-summary-notion-log": {
+    "hash": "4e3a960cd34e6fd152a7d7957eb287102d2d89f2d5d7709900d2ce7fe6c699cb",
+    "aiPass": true,
+    "issues": [],
+    "model": "gemini-3.5-flash-lite",
+    "checkedAt": "2026-12-21T02:05:21.129Z",
     "reviewerVersion": "2"
   }
 }
