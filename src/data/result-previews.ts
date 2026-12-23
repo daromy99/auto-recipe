@@ -966,6 +966,58 @@ export const RESULT_PREVIEWS: PreviewSpec[] = [
       },
     },
   },
+  {
+    slug: 'english-resume-achievement-bullets',
+    kind: 'table',
+    ko: {
+      title: '영문 이력서 성과 문장 표',
+      caption: '한글 경력과 숫자가 동사로 시작하는 영문 성과 문장과 면접 근거로 바뀝니다.',
+      table: {
+        columns: ['한글 원문', '영문 성과 문장', '강조 역량 키워드'],
+        rows: [
+          ['하루 주문 3,000건을 정리하는 표로 처리 시간 2시간→30분', 'Cut order processing time from 2 hours to 30 minutes by building a table that organizes 3,000 daily orders.', '데이터 시각화, 일정 관리'],
+          ['고객 문의 1,200건을 분류해 반복 문의 40% 줄임', 'Reduced repeat inquiries by 40% by sorting 1,200 customer messages into 6 categories.', '데이터 시각화, 협업'],
+          ['주간 보고서 표를 만들어 팀 5명이 사용', 'Built a weekly report table that 5 team members use to cut writing time from 3 hours to 20 minutes.', '협업, 일정 관리'],
+        ],
+        footer: '가상 예시 · 숫자는 내가 준 것만 · 없는 숫자는 [숫자 확인 필요]',
+      },
+    },
+  },
+  {
+    slug: 'english-hotel-cancellation-refund-email',
+    kind: 'table',
+    ko: {
+      title: '호텔 취소·환불 영문 문장표',
+      caption: '사유별 영문 이메일 문장과 한국어 뜻, 더 단호하게 바꿀 표현이 한 표로 나옵니다.',
+      table: {
+        columns: ['상황', '영문 이메일 문장', '한국어 뜻'],
+        rows: [
+          ['전액 환불 요청', 'I need to cancel reservation A1234 for a check-in on February 10, 2027, and I would like to request a full refund.', '예약 A1234를 취소하고 전액 환불을 요청드립니다.'],
+          ['날짜 변경 요청', 'Could we move the reservation to a check-in on February 11, 2027, with the same rate and room type?', '같은 요금과 객실로 2월 11일 체크인으로 날짜를 옮길 수 있을까요?'],
+          ['수수료 면제 요청', 'Because the flight schedule changed, I would like to ask for the cancellation fee to be waived.', '항공편 변경으로 원래 날짜에 갈 수 없게 되어 수수료 면제를 요청드립니다.'],
+          ['답변 기한 요청', 'Could you confirm the cancellation and refund by January 20, 2027?', '2027년 1월 20일까지 취소와 환불을 확인해 주실 수 있을까요?'],
+        ],
+        footer: '가상 예약 예시 · 환불은 호텔·예약처 답변으로 정해집니다',
+      },
+    },
+  },
+  {
+    slug: 'english-interview-self-intro-followup',
+    kind: 'table',
+    ko: {
+      title: '영어 면접 자기소개·꼬리질문 표',
+      caption: '예상 질문마다 30초 답변과 60초 확장 답변, 외울 핵심 표현이 한 표로 정리됩니다.',
+      table: {
+        columns: ['예상 질문', '30초 답변', '외울 핵심 표현'],
+        rows: [
+          ['Tell me about yourself.', 'My name is Candidate B, and I have three years of experience in customer support. At Company A, I sorted 1,200 customer messages and reduced repeat inquiries by 40 percent.', 'three years of experience in — ~에서 3년 경력'],
+          ['What is your greatest strength?', 'My greatest strength is explaining numbers in simple words. I made a one-page summary with three key points that helped our team choose where to focus first.', 'turning a long report into a short story — 긴 보고서를 짧은 이야기로'],
+          ['What is your weakness?', 'I sometimes get nervous when I present. To manage this, I practice out loud three times and ask a colleague for feedback after each presentation.', 'practice out loud — 소리 내어 연습하다'],
+        ],
+        footer: '가상 지원자 예시 · 30초 60~75단어 · 60초 120~150단어',
+      },
+    },
+  },
 ];
 
 const bySlug = new Map(RESULT_PREVIEWS.map((p) => [p.slug, p]));
