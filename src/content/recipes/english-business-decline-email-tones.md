@@ -29,7 +29,7 @@ limits:
   - "비공개 업무 정보를 AI에 입력하면 안 되는 회사 규정이 있을 수 있습니다. 회사 정책을 먼저 확인하세요."
   - "이 가이드는 문장 초안을 돕는 도구이며 협상 결과나 관계가 좋아지는 것을 보장하지 않습니다."
 relatedSlugs:
-  - work-email-tone-three-versions
+  - english-hotel-cancellation-refund-email
   - english-sentence-correction-3levels
   - english-meeting-30sec-script
 ---
@@ -211,6 +211,6 @@ relatedSlugs:
 
 ## ⑨ 관련 레시피
 
-- [업무 이메일 톤 3종｜정중·표준·간결로 같은 내용을 나란히](/guides/work-email-tone-three-versions)
+- [해외 호텔 예약 취소·환불 영문 이메일｜사유별 문장표와 단호한 표현](/guides/english-hotel-cancellation-refund-email)
 - [내 영어 문장 교정｜초급·자연스러운·비즈니스 3단 비교](/guides/english-sentence-correction-3levels)
 - [영어 회의 발언 30초 스크립트｜결론·이유·요청 3단 문장과 교정표](/guides/english-meeting-30sec-script)

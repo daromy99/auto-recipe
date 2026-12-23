@@ -1,4 +1,4 @@
-// 입문 가이드(verified 52편 + 2026-12-21 연말·감정 초안 6편) 사이의 주제 기반 내부 링크.
+// 입문 가이드(verified 61편, 2026-12-23 영어 3편 포함) 사이의 주제 기반 내부 링크.
 //
 // 도구 태그가 같은 글(relatedRecipes)만으로는 "영수증 정리 → 가계부", "카드 알림 → 카드 혜택 규칙"처럼
 // 실제로 이어 읽는 흐름이 드러나지 않는다. 서치콘솔에서 노출은 있는데 클릭이 없는 글들이
@@ -118,7 +118,7 @@ export const RELATED_GUIDES: Record<string, CuratedRelated[]> = {
   'english-conversation-roleplay': [
     { slug: 'english-roleplay-10min-drill', reason: '상황극을 하루 10분 시간 틀로 매일 반복하는 연습으로 이어 갈 수 있습니다.' },
     { slug: 'english-opic-surprise-1min-skeleton', reason: '상황극으로 입을 푼 뒤 돌발 주제도 1분 4칸 골격으로 답하는 연습으로 이어 가세요.' },
-    { slug: 'opic-mock-test-feedback', reason: '영어 상황극으로 입을 풀고 오픽 모의시험 답변 피드백으로 이어 갑니다.' },
+    { slug: 'english-hotel-cancellation-refund-email', reason: '호텔 체크인 상황극에 이어, 예약 취소·환불 요청을 영문 이메일 문장표로 쓰는 방법입니다.' },
   ],
   'holiday-leave-plan-2027': [
     { slug: 'ai-weekly-plan-table', reason: '황금연휴 전후의 준비 할 일을 요일별 주간 계획표로 옮기는 기본 가이드입니다.' },
@@ -132,7 +132,7 @@ export const RELATED_GUIDES: Record<string, CuratedRelated[]> = {
   ],
   'work-yearend-report-2026': [
     { slug: 'ai-message-reply-drafts', reason: '보고서 초안을 쓴 뒤 팀장·동료에게 보낼 메일 답장도 같은 방식으로 다듬을 수 있습니다.' },
-    { slug: 'work-weekly-report-table', reason: '연말 보고서에 모아 둘 실적은 매주 쓰는 주간보고 표에서 쌓아 두면 쉽습니다.' },
+    { slug: 'english-resume-achievement-bullets', reason: '연말 보고서에 모은 성과 숫자를 영문 이력서 성과 문장으로 옮기는 다음 단계입니다.' },
     { slug: 'work-meeting-minutes-action-items', reason: '실적의 근거가 되는 회의 결정 사항과 담당·기한을 표로 남겨 두는 방법입니다.' },
   ],
   'invest-asset-tracker-sheet': [
@@ -147,7 +147,7 @@ export const RELATED_GUIDES: Record<string, CuratedRelated[]> = {
   ],
   'opic-mock-test-feedback': [
     { slug: 'english-opic-surprise-1min-skeleton', reason: '처음 보는 주제가 나와도 도입·설명·경험·마무리 4칸으로 1분 답변을 짜는 방법입니다.' },
-    { slug: 'english-sentence-correction-3levels', reason: '내 답변 문장을 초급·자연스러운·비즈니스로 비교해 고치는 방법입니다.' },
+    { slug: 'english-interview-self-intro-followup', reason: '말하기 답변을 고친 뒤 영어 면접의 1분 자기소개와 꼬리질문 답변표로 이어 가세요.' },
     { slug: 'english-shadowing-sentence-table', reason: '답변 속도와 끊어 읽기를 연습하려면 쉐도잉 문장표로 소리를 따라 말해 보세요.' },
   ],
   'invest-financial-statement-reading': [
@@ -271,7 +271,7 @@ export const RELATED_GUIDES: Record<string, CuratedRelated[]> = {
     { slug: 'english-meeting-30sec-script', reason: '결론·이유·요청 3단 틀로 30초 발언을 준비하는 방법과 비교해 보세요.' },
   ],
   'english-business-decline-email-tones': [
-    { slug: 'work-email-tone-three-versions', reason: '한국어 업무 메일을 세 톤으로 나란히 써 보는 같은 방법입니다.' },
+    { slug: 'english-hotel-cancellation-refund-email', reason: '거절·조율에 이어 호텔 예약 취소·환불 요청을 사유별 영문 문장표로 쓰는 방법입니다.' },
     { slug: 'english-sentence-correction-3levels', reason: '내가 쓴 영어 문장을 초급·자연스러운·비즈니스 3단으로 고치는 방법입니다.' },
     { slug: 'english-meeting-30sec-script', reason: '회의에서 말로 의견을 전하는 30초 발언 스크립트와 함께 연습하세요.' },
   ],
@@ -305,6 +305,22 @@ export const RELATED_GUIDES: Record<string, CuratedRelated[]> = {
     { slug: 'newyear-goal-2027-weekly-plan', reason: '배경화면에 적은 목표를 주간 실행표와 달성률 체크표로 옮겨 가세요.' },
     { slug: 'ai-wallpaper-image-prompts', reason: '컴퓨터 바탕화면용 이미지 프롬프트를 만드는 기본 가이드와 함께 보세요.' },
     { slug: 'roast-my-year-2026-soft', reason: '2027 목표를 세우기 전에 올해를 유쾌하게 웃고 넘기는 결산과 함께 보면 좋습니다.' },
+  ],
+  // 2026-12-23 영어 3편(이력서 성과 문장·호텔 취소 환불 메일·면접 자기소개).
+  'english-resume-achievement-bullets': [
+    { slug: 'work-yearend-report-2026', reason: '연말 보고서에 모은 성과 숫자를 영문 성과 문장으로 옮기면 쓸 재료가 바로 생깁니다.' },
+    { slug: 'english-interview-self-intro-followup', reason: '이력서에 쓴 성과 문장을 영어 면접 1분 자기소개와 꼬리질문 답변으로 이어 가세요.' },
+    { slug: 'english-sentence-correction-3levels', reason: '완성한 영문 성과 문장을 초급·자연스러운·비즈니스 3단으로 한 번 더 다듬습니다.' },
+  ],
+  'english-hotel-cancellation-refund-email': [
+    { slug: 'english-business-decline-email-tones', reason: '거절·일정 조율을 세 톤으로 쓰는 영문 이메일 가이드와 함께 보면 좋습니다.' },
+    { slug: 'english-sentence-correction-3levels', reason: '내가 쓴 영문 이메일 문장을 초급·자연스러운·비즈니스 3단으로 고치는 방법입니다.' },
+    { slug: 'english-conversation-roleplay', reason: '호텔 체크인 상황극 표현을 먼저 연습하고 취소·환불 이메일로 이어 갈 수 있습니다.' },
+  ],
+  'english-interview-self-intro-followup': [
+    { slug: 'english-meeting-30sec-script', reason: '회의에서 쓰는 결론·이유·요청 3단 문장 틀을 면접 답변에 그대로 쓸 수 있습니다.' },
+    { slug: 'english-opic-surprise-1min-skeleton', reason: '도입·설명·경험·마무리 4칸 1분 답변 골격으로 말하기 구조를 먼저 연습하세요.' },
+    { slug: 'english-resume-achievement-bullets', reason: '면접에서 말할 경력의 근거를 영문 이력서 성과 문장으로 먼저 정리해 두면 좋습니다.' },
   ],
 };
 

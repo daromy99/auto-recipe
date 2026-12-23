@@ -185,8 +185,8 @@ describe('seo: 노출 0클릭 글의 제목·설명·본문 보강', () => {
 });
 
 describe('seo: 입문 가이드 내부 링크(함께 보면 좋은 레시피)', () => {
-  it('verified 입문 가이드 58편이 서로 2개 이상 연결된다', () => {
-    expect(guides.length).toBe(58);
+  it('verified 입문 가이드 61편이 서로 2개 이상 연결된다', () => {
+    expect(guides.length).toBe(61);
     for (const g of guides) {
       const links = curatedRelated(g.slug, 3);
       expect(links.length, `${g.slug}: 짝이 2개 미만`).toBeGreaterThanOrEqual(2);
@@ -201,7 +201,7 @@ describe('seo: 입문 가이드 내부 링크(함께 보면 좋은 레시피)', 
     }
   });
 
-  it('58편 각각이 다른 글에서 2회 이상 링크된다', () => {
+  it('61편 각각이 다른 글에서 2회 이상 링크된다', () => {
     const inbound = new Map<string, number>();
     for (const g of guides) for (const l of curatedRelated(g.slug, 3)) inbound.set(l.slug, (inbound.get(l.slug) ?? 0) + 1);
     for (const g of guides) expect(inbound.get(g.slug) ?? 0, `${g.slug} 로 들어오는 내부 링크 부족`).toBeGreaterThanOrEqual(2);
