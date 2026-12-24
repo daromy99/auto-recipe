@@ -1,4 +1,4 @@
-// 입문 가이드(verified 61편, 2026-12-23 영어 3편 포함) 사이의 주제 기반 내부 링크.
+// 입문 가이드(verified 64편, 2026-12-24 생활 3편 포함) 사이의 주제 기반 내부 링크.
 //
 // 도구 태그가 같은 글(relatedRecipes)만으로는 "영수증 정리 → 가계부", "카드 알림 → 카드 혜택 규칙"처럼
 // 실제로 이어 읽는 흐름이 드러나지 않는다. 서치콘솔에서 노출은 있는데 클릭이 없는 글들이
@@ -26,23 +26,23 @@ export const RELATED_GUIDES: Record<string, CuratedRelated[]> = {
     { slug: 'work-yearend-report-2026', reason: '정해 둔 말투로 보고서 초안과 메일을 함께 다듬는 방법으로 이어집니다.' },
   ],
   'ai-message-reply-drafts': [
-    { slug: 'ai-persona-tone-assistant', reason: '답장 문체를 고정하려면 말투 지침서를 먼저 만들어 두세요.' },
+    { slug: 'moveout-restoration-deposit-checklist', reason: '집주인에게 보낼 원상복구·보증금 반환 문구는 체크표로 근거 사진과 함께 정리한 뒤 메시지 초안으로 다듬어 보세요.' },
     { slug: 'markdown-gemini-sns-drafts', reason: '메일 답장뿐 아니라 게시글 초안까지 같은 방식으로 만들 수 있습니다.' },
     { slug: 'work-email-tone-three-versions', reason: '같은 내용을 정중·표준·간결 세 톤으로 나란히 써 보고 고르는 방법으로 이어집니다.' },
   ],
   'ai-household-budget-table': [
     { slug: 'ai-receipt-memo-cleanup', reason: '영수증·결제 메모를 먼저 정리해 두면 표에 붙여 넣을 값이 줄어듭니다.' },
     { slug: 'household-budget-2027-12-month-plan', reason: '한 달 표를 열두 달로 늘려 새해 예산표까지 만드는 다음 단계입니다.' },
-    { slug: 'gmail-receipts-apps-script-sheet', reason: '메일 영수증을 시트에 자동으로 쌓아 월 합계를 만들 수 있습니다.' },
+    { slug: 'fridge-pantry-7day-meal-plan', reason: '장보기 지출이 새지 않도록 냉장고 재고로 7일 식단과 장보기 목록을 먼저 짜 두는 방법입니다.' },
   ],
   'ai-receipt-memo-cleanup': [
     { slug: 'ai-household-budget-table', reason: '정리한 결제 내역을 가계부 표로 바로 넘길 수 있습니다.' },
-    { slug: 'gmail-receipts-apps-script-sheet', reason: '손으로 모으는 대신 메일 영수증을 자동으로 시트에 쌓는 방법입니다.' },
+    { slug: 'indemnity-insurance-claim-docs-checklist', reason: '병원·약국 영수증과 메모를 실손보험 청구 서류 점검표로 이어서 정리하는 방법입니다.' },
     { slug: 'subscription-autopay-check', reason: '결제 메모를 정리한 뒤 구독·자동결제를 한 번에 점검하는 방법입니다.' },
   ],
   'ai-weekly-plan-table': [
     { slug: 'newyear-goal-2027-weekly-plan', reason: '한 주 실행표를 새해 목표의 월간 마일스톤과 달성률 체크표로 이어 줍니다.' },
-    { slug: 'annual-goal-2027-monthly-action-plan', reason: '한 주 계획을 열두 달 목표로 묶어 두는 방법으로 이어집니다.' },
+    { slug: 'moveout-restoration-deposit-checklist', reason: '이사 전 원상복구·퇴거 촬영·열쇠 반환을 요일별 주간 계획표에 넣어 빠뜨리지 않게 합니다.' },
     { slug: 'android-gdrive-obsidian-sync', reason: '계획과 노트를 폰에서도 같이 보려면 무료 동기화가 필요합니다.' },
   ],
   'ai-reading-notes-template': [
@@ -87,7 +87,7 @@ export const RELATED_GUIDES: Record<string, CuratedRelated[]> = {
   ],
   'yearend-tax-2026-missed-deduction-checklist': [
     { slug: 'yearend-tax-2026-what-changed', reason: '올해 바뀐 항목만 먼저 훑고 싶다면 이 가이드가 짧습니다.' },
-    { slug: 'card-benefit-ai-rules', reason: '카드 실적·혜택을 정리해 두면 소득공제 점검 때 덜 헷갈립니다.' },
+    { slug: 'indemnity-insurance-claim-docs-checklist', reason: '병원비 영수증은 실손보험 청구 서류 점검표로 먼저 정리해 두면 의료비 공제 준비도 쉬워집니다.' },
     { slug: 'invest-pension-isa-account-compare', reason: '연금저축·IRP·ISA의 한도와 세제 규칙을 공식 안내로 비교표에 정리하는 방법입니다.' },
   ],
   'yearend-tax-2026-what-changed': [
@@ -101,7 +101,7 @@ export const RELATED_GUIDES: Record<string, CuratedRelated[]> = {
     { slug: 'card-benefit-ai-rules', reason: '공제율과 카드 혜택을 함께 따져 결제수단을 정하는 방법입니다.' },
   ],
   'household-budget-2027-12-month-plan': [
-    { slug: 'ai-household-budget-table', reason: '한 달 지출 표를 먼저 만들어 두면 12개월 예산이 훨씬 빨리 채워집니다.' },
+    { slug: 'fridge-pantry-7day-meal-plan', reason: '식비가 새는 달에는 냉장고 재고로 7일 식단·장보기 목록을 짜서 장보기 예산을 줄여 보세요.' },
     { slug: 'newyear-goal-2027-weekly-plan', reason: '저축·절약 같은 새해 목표를 주간 실행표로 옮기는 방법입니다.' },
     { slug: 'seollal-2027-prep-plan', reason: '명절 지출을 2027 예산표에 넣어 설 준비 비용을 미리 잡아 두는 방법입니다.' },
   ],
@@ -321,6 +321,22 @@ export const RELATED_GUIDES: Record<string, CuratedRelated[]> = {
     { slug: 'english-meeting-30sec-script', reason: '회의에서 쓰는 결론·이유·요청 3단 문장 틀을 면접 답변에 그대로 쓸 수 있습니다.' },
     { slug: 'english-opic-surprise-1min-skeleton', reason: '도입·설명·경험·마무리 4칸 1분 답변 골격으로 말하기 구조를 먼저 연습하세요.' },
     { slug: 'english-resume-achievement-bullets', reason: '면접에서 말할 경력의 근거를 영문 이력서 성과 문장으로 먼저 정리해 두면 좋습니다.' },
+  ],
+  // 2026-12-24 생활 3편(전월세 원상복구·보증금 / 실손보험 청구 서류 / 냉장고·팬트리 7일 식단).
+  'moveout-restoration-deposit-checklist': [
+    { slug: 'fridge-pantry-7day-meal-plan', reason: '이사 전 냉장고·팬트리 재고를 7일 식단으로 소진하면 버리는 음식과 짐을 줄일 수 있습니다.' },
+    { slug: 'ai-weekly-plan-table', reason: '원상복구·청소·퇴거 촬영 점검 항목을 이사일부터 거꾸로 요일별 주간 계획표로 옮기는 방법입니다.' },
+    { slug: 'ai-message-reply-drafts', reason: '집주인에게 보낼 원상복구·보증금 반환 문구를 정중한 메시지 초안으로 다듬는 방법입니다.' },
+  ],
+  'indemnity-insurance-claim-docs-checklist': [
+    { slug: 'yearend-tax-2026-missed-deduction-checklist', reason: '실손보험 청구에 쓴 진료·약제비 영수증은 연말정산 의료비 공제 점검에도 그대로 쓸 수 있습니다.' },
+    { slug: 'ai-receipt-memo-cleanup', reason: '병원·약국 영수증과 메모를 항목별로 정리해 두면 청구 서류 점검표가 빨리 채워집니다.' },
+    { slug: 'ai-household-budget-table', reason: '내가 낸 진료비를 한 달 가계부 표에 넣어 의료비 지출을 확인하는 방법입니다.' },
+  ],
+  'fridge-pantry-7day-meal-plan': [
+    { slug: 'moveout-restoration-deposit-checklist', reason: '이사나 계약 만료가 다가오면 남은 재고를 며칠 안에 소진할지 점검표와 함께 짜 보세요.' },
+    { slug: 'ai-household-budget-table', reason: '장보기 예산과 실제 지출을 한 달 가계부 표에 넣어 식비를 확인하는 방법입니다.' },
+    { slug: 'ai-weekly-plan-table', reason: '7일 식단을 요일별 주간 계획표로 옮겨 장 보는 날과 소진할 날을 한눈에 봅니다.' },
   ],
 };
 
