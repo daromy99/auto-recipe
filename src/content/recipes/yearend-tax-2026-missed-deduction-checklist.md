@@ -29,7 +29,7 @@ limits:
   - "세법·공제는 최종적으로 국세청 안내와 회사 경리 담당자의 확인을 받으세요."
   - "국민성장펀드는 투자 상품이며 이 글은 가입을 권유하지 않습니다. 본인 판단과 공식 안내 확인이 먼저입니다."
 relatedSlugs:
-  - card-benefit-ai-rules
+  - indemnity-insurance-claim-docs-checklist
   - ai-household-budget-table
   - yearend-tax-2026-what-changed
 ---
@@ -195,6 +195,6 @@ AI가 아래 세 가지를 만들어 줍니다.
 
 ## ⑨ 관련 레시피
 
-- [카드 전월실적·혜택 한도 초과 막는 AI 지침서 만들기](/guides/card-benefit-ai-rules)
+- [실손보험 청구 서류 누락 방지 체크표｜진료·약제비 영수증에서 필요 서류와 발급처 한 번에](/guides/indemnity-insurance-claim-docs-checklist)
 - [한 달 지출을 표로 정리하는 가계부 만들기](/guides/ai-household-budget-table)
 - [2026년 귀속 연말정산 달라진 공제만 골라 확인하기](/guides/yearend-tax-2026-what-changed)

@@ -28,7 +28,7 @@ limits:
   - "예산표는 계획일 뿐 실제 지출과 다를 수 있습니다. 월말에 실제 금액으로 고치세요."
   - "금융 상품·투자·세금 조언이 아닙니다. 저축 목표 금액은 내 형편에 맞게 직접 정하세요."
 relatedSlugs:
-  - ai-household-budget-table
+  - fridge-pantry-7day-meal-plan
   - ai-receipt-memo-cleanup
   - annual-goal-2027-monthly-action-plan
 ---
@@ -180,6 +180,6 @@ relatedSlugs:
 
 ## ⑨ 관련 레시피
 
-- [한 달 지출을 표로 정리하는 가계부 만들기](/guides/ai-household-budget-table)
+- [냉장고·팬트리 재고로 짜는 7일 식단·장보기 목록｜유통기한과 예산 안에서](/guides/fridge-pantry-7day-meal-plan)
 - [영수증·메모를 깔끔한 목록으로 정리하기](/guides/ai-receipt-memo-cleanup)
 - [2027년 연간 목표 월별 실행계획과 복구 플랜 만들기](/guides/annual-goal-2027-monthly-action-plan)
