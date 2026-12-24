@@ -4,10 +4,12 @@
 // 2. 각 <td> 에 같은 열의 머리글 텍스트를 data-label 로 붙인다(텍스트 노드는 늘리지 않는다 — 색인 본문 불변).
 // 3. '설명형' 표(3열 이상 + 긴 문장 셀)는 class="table--stack" 을 붙인다. 모바일(≤640px)에서 CSS 가 각 행을
 //    카드로 펼치고 data-label 을 라벨처럼 보여 준다(global.css). 블록으로 바뀌어도 표 의미가 남도록 ARIA role 을 붙인다.
+// 4. 문제해결 표(증상 | 원인 | 해결)는 표 대신 <details> 아코디언으로 그린다(src/lib/rehype-trouble.ts).
 //
 // Astro 7 기본 마크다운 처리기(Sätteri)의 hast 플러그인이다. 외부 의존성은 없다.
+import { isTroubleTable, troubleAccordion } from './rehype-trouble.ts';
 
-interface HastNode {
+export interface HastNode {
   type: string;
   tagName?: string;
   value?: string;
@@ -30,7 +32,7 @@ export function textOf(n: HastNode): string {
   return (n.children ?? []).map(textOf).join('');
 }
 
-function rowsOf(table: HastNode): { head: HastNode[]; body: HastNode[] } {
+export function rowsOf(table: HastNode): { head: HastNode[]; body: HastNode[] } {
   const head = kids(table, 'thead').flatMap((s) => kids(s, 'tr'));
   const body = kids(table, 'tbody').flatMap((s) => kids(s, 'tr'));
   // thead/tbody 없이 tr 만 있는 표(직접 쓴 HTML)도 받아 준다.
@@ -38,7 +40,7 @@ function rowsOf(table: HastNode): { head: HastNode[]; body: HastNode[] } {
   return { head, body: [...body, ...bare] };
 }
 
-const cellsOf = (tr: HastNode) => (tr.children ?? []).filter((c) => isEl(c, 'td') || isEl(c, 'th'));
+export const cellsOf = (tr: HastNode) => (tr.children ?? []).filter((c) => isEl(c, 'td') || isEl(c, 'th'));
 
 function addClass(n: HastNode, cls: string) {
   const props = (n.properties ??= {});
@@ -121,7 +123,8 @@ export const rehypeTablesPlugin = {
   element: {
     filter: ['table'],
     visit(node: HastNode) {
-      return transformTable(node);
+      const plain = toPlain(node);
+      return isTroubleTable(plain) ? troubleAccordion(plain) : transformTable(plain);
     },
   },
 };

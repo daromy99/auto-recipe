@@ -9,6 +9,8 @@ import SpecBadges from '../components/SpecBadges.astro';
 import CostBadge from '../components/CostBadge.astro';
 import CostNotice from '../components/CostNotice.astro';
 import ResultPreview from '../components/ResultPreview.astro';
+import ExampleTabs from '../components/ExampleTabs.astro';
+import CollapsibleSection from '../components/CollapsibleSection.astro';
 import NineElementGuide from '../components/NineElementGuide.astro';
 import ToolsBox from '../components/ToolsBox.astro';
 import AiPromptButton from '../components/AiPromptButton.astro';
@@ -21,7 +23,7 @@ import { formatDate } from '../lib/date';
 import { reviewDateLabel } from '../lib/review-date';
 import { relatedRecipes, sortRecipes } from '../lib/recipes';
 import { curatedRelated } from '../data/related-guides';
-import { buildAiPrompt, buildAllTargets, extractBlanks } from '../lib/ai-prompt';
+import { buildAiPrompt, buildAllTargets, extractBlanks, extractInputExamples } from '../lib/ai-prompt';
 import { goalLabel, toolLabel, topicLabel } from '../lib/taxonomy';
 import { recipePath, topicPath, trackIndexPath } from '../lib/routes';
 import { accessForRecipe } from '../lib/access';
@@ -75,6 +77,8 @@ const nineRelated =
     : [];
 // 짧은 문장 복사는 입문 가이드에서만 — 개발자용 레시피의 대괄호는 코드·YAML 배열이라 입력칸이 방해가 된다.
 const blanks = r.track === 'beginner' ? extractBlanks(entry.body ?? '') : [];
+// 입력 예시 탭: 본문 프롬프트의 빈칸 예시. 짝이 되는 결과 미리보기가 있을 때만 탭으로 묶는다.
+const inputExamples = r.track === 'beginner' && preview ? extractInputExamples(entry.body ?? '') : [];
 const prompts = buildAllTargets((target) =>
   buildAiPrompt(
     {
@@ -182,9 +186,19 @@ const alternates = alternatePath ? ({ [lang]: path, [lang === 'ko' ? 'en' : 'ko'
             preview && (
               <section class="doc-block" aria-labelledby="result-preview">
                 <h2 id="result-preview" class="section-title">{t(lang, 'preview.title')}</h2>
-                <p class="text-sm text-muted">{t(lang, 'preview.topNote')}</p>
-                <div class="mt-3"><ResultPreview preview={preview} lang={lang} /></div>
-                <p class="mt-2 text-xs text-muted">{t(lang, 'preview.note')}</p>
+                {inputExamples.length > 0 ? (
+                  <ExampleTabs inputs={inputExamples} lang={lang}>
+                    <p class="text-sm text-muted">{t(lang, 'preview.topNote')}</p>
+                    <div class="mt-3"><ResultPreview preview={preview} lang={lang} /></div>
+                    <p class="mt-2 text-xs text-muted">{t(lang, 'preview.note')}</p>
+                  </ExampleTabs>
+                ) : (
+                  <>
+                    <p class="text-sm text-muted">{t(lang, 'preview.topNote')}</p>
+                    <div class="mt-3"><ResultPreview preview={preview} lang={lang} /></div>
+                    <p class="mt-2 text-xs text-muted">{t(lang, 'preview.note')}</p>
+                  </>
+                )}
               </section>
             )
           }
@@ -194,10 +208,13 @@ const alternates = alternatePath ? ({ [lang]: path, [lang === 'ko' ? 'en' : 'ko'
           </div>
 
           {/* ③ 하단 — 실행 환경 및 비용: 월 유지비 · 필수 계정 · PC 상시 가동 · 도구 · 비용 상세 · 검수 정보 */}
-          <section id="run-env" class="run-env" aria-labelledby="run-env-title">
-            <h2 id="run-env-title" class="section-title">{t(lang, 'recipe.runEnv')}</h2>
-            <p class="run-env__lead">{t(lang, 'recipe.runEnvLead')}</p>
-            <div class="mt-4">
+          {/* 긴 설명은 접어 두되 월 유지비·무료/유료 등급은 접힌 상태에서도 보인다. 유료 레시피는 비용을 놓치지 않게 펼쳐 둔다. */}
+          <CollapsibleSection id="run-env" class="run-env" title={t(lang, 'recipe.runEnv')} lead={t(lang, 'recipe.runEnvLead')} open={access.tier === 'paid'}>
+            <p slot="meta" class="run-env__key">
+              <span>{t(lang, 'spec.cost')} <strong>{r.monthlyCost}</strong></span>
+              <CostBadge tier={access.tier} lang={lang} />
+            </p>
+            <div>
               <SpecBadges monthlyCost={r.monthlyCost} alwaysOnPc={r.alwaysOnPc} requiredAccounts={r.requiredAccounts} tools={r.tools} accessCost={r.accessCost} lang={lang} />
             </div>
             <ToolsBox tools={r.tools} variant="compact" lang={lang} />
@@ -217,7 +234,7 @@ const alternates = alternatePath ? ({ [lang]: path, [lang === 'ko' ? 'en' : 'ko'
               {/* zero-cost 는 비용 등급 배지가 이미 보여 주므로 태그로 반복하지 않는다. */}
               {r.goals.filter((g: any) => g !== 'zero-cost').map((g: any) => <span class="tag">{goalLabel(lang, g)}</span>)}
             </p>
-          </section>
+          </CollapsibleSection>
 
           {lang === 'ko' ? <FeedbackBox slug={entry.id} /> : <p class="mt-6 text-sm text-muted">{t(lang, 'recipe.feedbackNo')}</p>}
 

@@ -5,6 +5,8 @@ import FilterBar from '../components/FilterBar.astro';
 import RecipeCard from '../components/RecipeCard.astro';
 import { breadcrumbLd } from '../lib/jsonld';
 import { countByChip } from '../lib/filter';
+import { costLevelFor } from '../lib/access';
+import { AI_TOOLS } from '../lib/taxonomy';
 import { loadRecipes, loadGuidesEn } from '../lib/recipes';
 import { localePath, type Lang } from '../i18n';
 import { t } from '../i18n/ui';
@@ -14,10 +16,10 @@ interface Props {
 }
 const { lang } = Astro.props;
 const guides = lang === 'ko' ? await loadRecipes('beginner') : await loadGuidesEn();
-// 칩은 가이드의 topics(주제)와 level(난이도)을 쓴다. 영어 화면은 번역 목록이 아직 없어 필터 없이 보여 준다.
+// 칩은 카테고리(topics)·실행 방식(level)·AI(tools 중 AI 서비스)·비용(costLevelFor)을 쓴다. 영어 화면은 번역 목록이 아직 없어 필터 없이 보여 준다.
 const ko = lang === 'ko';
-const counts = countByChip(guides.map((g) => g.data));
-const guideGroups = ['topics', 'levels'] as const;
+const counts = countByChip(guides.map((g) => ({ ...g.data, cost: costLevelFor(g.data) })));
+const guideGroups = ['topics', 'levels', 'tools', 'costs'] as const;
 const path = localePath(lang, '/guides');
 ---
 
@@ -43,17 +45,30 @@ const path = localePath(lang, '/guides');
             total={guides.length}
             groups={guideGroups}
             unit="가이드"
-            topicLegend="주제"
+            topicLegend="카테고리"
+            levelLegend="실행 방식"
+            toolLegend="AI"
+            tools={AI_TOOLS}
+            toolLabels={{ gemini: 'Gemini API' }}
             placeholder="가이드 제목·설명에서 찾기"
             emptyChipTitle="해당하는 가이드가 아직 없습니다"
             hideEmptyChips
+            collapsible
           />
         </div>
       )
     }
 
     {guides.length === 0 && <p class="mt-6 text-muted">{t(lang, 'guides.empty')}</p>}
-    {ko && <p class="mt-6 text-muted" data-empty hidden>조건에 맞는 가이드가 없습니다. 검색어를 지우거나 다른 주제를 골라 보세요.</p>}
+    {
+      ko && (
+        <div class="empty-state mt-6" data-empty hidden>
+          <p class="empty-state__title">조건에 맞는 가이드가 없습니다.</p>
+          <p>검색어를 짧게 줄이거나 필터를 하나씩 꺼 보세요.</p>
+          <button type="button" class="btn btn-secondary mt-3" data-reset>검색·필터 모두 지우기</button>
+        </div>
+      )
+    }
     <ul class="card-list mt-4">
       {guides.map((r) => <RecipeCard slug={r.id} recipe={r.data} filterable={ko} lang={lang} />)}
     </ul>

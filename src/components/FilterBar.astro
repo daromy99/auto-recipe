@@ -1,6 +1,6 @@
 ---
-import { GOALS, GOAL_LABELS, LEVELS, LEVEL_LABELS, TOOLS, TOOL_LABELS, TOPICS, TOPIC_LABELS } from '../lib/taxonomy';
-import type { ChipCounts, FilterGroup } from '../lib/filter';
+import { GOALS, GOAL_LABELS, LEVELS, LEVEL_LABELS, TOOLS, TOOL_LABELS, TOPICS, TOPIC_LABELS, type Tool } from '../lib/taxonomy';
+import { COSTS, COST_LABELS, type ChipCounts, type FilterGroup } from '../lib/filter';
 
 interface Props {
   counts: ChipCounts;
@@ -9,6 +9,14 @@ interface Props {
   groups?: readonly FilterGroup[];
   /** 주제 칩 묶음의 제목. 기본 '주제'. */
   topicLegend?: string;
+  /** 도구 칩 묶음의 제목. 기본 '도구'. */
+  toolLegend?: string;
+  /** 도구 칩으로 보여 줄 도구. 생략하면 전부. */
+  tools?: readonly Tool[];
+  /** 이 목록에서만 바꿔 부를 도구 이름(예: 'Gemini 앱' 옆에서 헷갈리는 'Gemini'). */
+  toolLabels?: Partial<Record<Tool, string>>;
+  /** 난이도 칩 묶음의 제목. 기본 '난이도'. */
+  levelLegend?: string;
   /** 개수 문구에 쓰는 목록 이름(예: 레시피, 가이드). */
   unit?: string;
   /** 목적 칩 묶음의 제목. 기본 '목적'. */
@@ -19,6 +27,8 @@ interface Props {
   emptyChipTitle?: string;
   /** true 면 개수가 0인 칩을 아예 그리지 않는다(짧은 목록에서 화면을 아낀다). */
   hideEmptyChips?: boolean;
+  /** true 면 칩 묶음을 '필터' 접기 안에 둔다(검색창과 개수는 항상 보인다). */
+  collapsible?: boolean;
 }
 const {
   counts,
@@ -27,18 +37,27 @@ const {
   unit = '레시피',
   goalLegend = '목적',
   topicLegend = '주제',
+  toolLegend = '도구',
+  tools = TOOLS,
+  toolLabels = {},
+  levelLegend = '난이도',
   placeholder = '제목·설명에서 찾기',
   emptyChipTitle = '해당하는 레시피가 아직 없습니다',
   hideEmptyChips = false,
+  collapsible = false,
 } = Astro.props;
 
 const allGroups = [
   { key: 'topics' as const, legend: topicLegend, chips: TOPICS.map((v) => ({ value: v, label: TOPIC_LABELS[v] })) },
-  { key: 'tools' as const, legend: '도구', chips: TOOLS.map((v) => ({ value: v, label: TOOL_LABELS[v] })) },
-  { key: 'levels' as const, legend: '난이도', chips: LEVELS.map((v) => ({ value: v, label: LEVEL_LABELS[v] })) },
+  { key: 'tools' as const, legend: toolLegend, chips: tools.map((v) => ({ value: v, label: toolLabels[v] ?? TOOL_LABELS[v] })) },
+  { key: 'levels' as const, legend: levelLegend, chips: LEVELS.map((v) => ({ value: v, label: LEVEL_LABELS[v] })) },
   { key: 'goals' as const, legend: goalLegend, chips: GOALS.map((v) => ({ value: v, label: GOAL_LABELS[v] })) },
+  { key: 'costs' as const, legend: '비용', chips: COSTS.map((v) => ({ value: v, label: COST_LABELS[v] })) },
 ];
-const groups = allGroups.filter((g) => shownGroups.includes(g.key));
+// 화면이 넘긴 순서대로 묶음을 보여 준다.
+const groups = shownGroups.flatMap((key) => allGroups.filter((g) => g.key === key));
+const Wrapper = collapsible ? 'details' : 'div';
+const wrapperProps = collapsible ? { class: 'filter-panel', 'data-filter-panel': '' } : {};
 ---
 
 <div class="grid gap-3" data-filter-bar data-unit={unit} hidden>
@@ -54,32 +73,43 @@ const groups = allGroups.filter((g) => shownGroups.includes(g.key));
       class="w-full rounded-lg border border-line bg-white px-3 py-2 min-h-11"
     />
   </div>
-  {
-    groups.map((g) => (
-      <fieldset class="min-w-0">
-        <legend class="mb-1.5 text-sm font-bold text-muted">{g.legend}</legend>
-        <div class="flex flex-wrap gap-2">
-          {g.chips.filter((c) => !hideEmptyChips || (counts[g.key][c.value] ?? 0) > 0).map((c) => {
-            const n = counts[g.key][c.value] ?? 0;
-            return (
-              <button
-                type="button"
-                class="chip"
-                data-chip
-                data-group={g.key}
-                data-value={c.value}
-                aria-pressed="false"
-                disabled={n === 0}
-                title={n === 0 ? emptyChipTitle : undefined}
-              >
-                {c.label} <span class="opacity-70">({n})</span>
-              </button>
-            );
-          })}
-        </div>
-      </fieldset>
-    ))
-  }
+  <Wrapper {...wrapperProps}>
+    {
+      collapsible && (
+        <summary class="filter-panel__summary">
+          필터 <span class="filter-panel__count" data-selected-count />
+        </summary>
+      )
+    }
+    <div class="grid gap-3">
+      {
+        groups.map((g) => (
+          <fieldset class="min-w-0">
+            <legend class="mb-1.5 text-sm font-bold text-muted">{g.legend}</legend>
+            <div class="flex flex-wrap gap-2">
+              {g.chips.filter((c) => !hideEmptyChips || (counts[g.key][c.value] ?? 0) > 0).map((c) => {
+                const n = counts[g.key][c.value] ?? 0;
+                return (
+                  <button
+                    type="button"
+                    class="chip"
+                    data-chip
+                    data-group={g.key}
+                    data-value={c.value}
+                    aria-pressed="false"
+                    disabled={n === 0}
+                    title={n === 0 ? emptyChipTitle : undefined}
+                  >
+                    {c.label} <span class="opacity-70">({n})</span>
+                  </button>
+                );
+              })}
+            </div>
+          </fieldset>
+        ))
+      }
+    </div>
+  </Wrapper>
   <div class="flex flex-wrap items-center gap-3">
     <p class="text-sm" role="status" aria-live="polite" data-count>총 {unit} {total}개</p>
     <button type="button" class="btn btn-secondary" data-reset hidden>초기화</button>

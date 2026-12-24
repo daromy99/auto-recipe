@@ -64,6 +64,11 @@ const ko = {
   'preview.note': '위 화면은 예시입니다. 실제 결과는 입력한 내용과 쓰는 AI에 따라 달라집니다.',
   'preview.viewGuide': '이 결과가 나오는 가이드 보기',
 
+  'io.aria': '입력·결과 예시',
+  'io.input': '입력 예시',
+  'io.result': '결과 예시',
+  'io.inputNote': '본문 프롬프트의 [ ] 빈칸에 넣는 값의 예시입니다. 내 내용으로 바꿔서 쓰세요.',
+
   'level.copy10Title': '난이도 표시: 프롬프트를 복사·붙여넣기만 하면 되는 유형입니다.',
   'recipe.updated': '최종 수정',
   'recipe.minutes': '전체 예상 소요 약 {n}분',
@@ -260,6 +265,11 @@ const en: Record<keyof typeof ko, string> = {
   'preview.topNote': 'An example of what this guide produces.',
   'preview.note': 'The screens above are examples. What you get depends on your input and the AI you use.',
   'preview.viewGuide': 'See the guide that produces this',
+
+  'io.aria': 'Example input and result',
+  'io.input': 'Example input',
+  'io.result': 'Example result',
+  'io.inputNote': 'Sample values for the [ ] blanks in the prompt below. Swap in your own.',
 
   'level.copy10Title': 'Difficulty: a type where you only copy and paste the prompt.',
   'recipe.updated': 'Last updated',
