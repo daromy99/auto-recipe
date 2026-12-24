@@ -23,6 +23,8 @@ export const TOOLS = [
   'gemini-app',
   'allai',
 ] as const;
+/** 목록의 'AI' 필터에 쓰는 도구(AI 서비스만). 나머지 도구는 AI 가 다루는 앱·플랫폼이다. */
+export const AI_TOOLS = ['claude-app', 'chatgpt', 'gemini-app', 'allai', 'claude-code', 'codex', 'gemini'] as const satisfies readonly (typeof TOOLS)[number][];
 export const LEVELS = ['copy10', 'setup', 'pipeline'] as const;
 export const GOALS = ['website', 'docs-notes', 'collect-summarize', 'zero-cost', 'ai-coding', 'alerts', 'content', 'daily-life'] as const;
 

@@ -1884,18 +1884,228 @@ dl.facts dd {
   }
 }
 
-/* 하단: 실행 환경 및 비용 */
-.run-env {
+/* 접었다 펴는 구역(CollapsibleSection.astro) */
+.collapsible {
   margin-top: 2rem;
-  padding: var(--space-card);
   border: 1px solid var(--color-line);
   border-radius: var(--radius-card);
   background: var(--color-surface);
   scroll-margin-top: 1rem;
 }
-.run-env__lead {
+.collapsible__summary,
+.trouble__summary,
+.filter-panel__summary {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  cursor: pointer;
+  list-style: none;
+}
+.collapsible__summary::-webkit-details-marker,
+.trouble__summary::-webkit-details-marker,
+.filter-panel__summary::-webkit-details-marker {
+  display: none;
+}
+/* 펼침 표시(꺾쇠). 열리면 위를 향한다. */
+.collapsible__summary::after,
+.trouble__summary::after,
+.filter-panel__summary::after {
+  content: "";
+  flex: none;
+  width: 0.55rem;
+  height: 0.55rem;
+  margin: 0.5rem 0.2rem 0 auto;
+  border: solid var(--color-muted);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+details[open] > .collapsible__summary::after,
+details[open] > .trouble__summary::after,
+details[open] > .filter-panel__summary::after {
+  margin-top: 0.75rem;
+  transform: rotate(-135deg);
+}
+.collapsible__summary {
+  padding: var(--space-card);
+}
+.collapsible__head {
+  min-width: 0;
+}
+.collapsible__title {
+  margin-bottom: 0.3rem;
+}
+.collapsible__lead {
   font-size: 0.9rem;
   color: var(--color-muted);
+}
+.collapsible__body {
+  padding: 0 var(--space-card) var(--space-card);
+}
+/* 인쇄할 때는 접힌 내용도 함께 찍는다. */
+@media print {
+  details::details-content {
+    display: block;
+    block-size: auto;
+    content-visibility: visible;
+  }
+}
+
+/* 입력·결과 예시 탭(ExampleTabs.astro) */
+.io-tabs__list {
+  display: flex;
+  gap: 0.25rem;
+  margin-bottom: 1rem;
+  border-bottom: 1px solid var(--color-line);
+}
+.io-tabs__tab {
+  min-height: 2.75rem;
+  margin-bottom: -1px;
+  padding: 0.5rem 1rem;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  background: none;
+  color: var(--color-muted);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.io-tabs__tab:hover {
+  color: var(--color-ink);
+}
+.io-tabs__tab[aria-selected="true"] {
+  border-bottom-color: var(--color-primary);
+  color: var(--color-primary-strong);
+}
+/* 아래 두 개는 JS 가 꺼져 두 패널이 이어서 보일 때만 쓰인다. */
+.io-tabs__heading {
+  margin-bottom: 0.4rem;
+  font-size: 1rem;
+  font-weight: 800;
+}
+.io-tabs__panel + .io-tabs__panel .io-tabs__heading {
+  margin-top: 1.5rem;
+}
+.io-inputs {
+  margin-top: 0.75rem;
+  border: 1px solid var(--color-line);
+  border-radius: 0.75rem;
+  overflow: hidden;
+}
+.io-inputs__row {
+  padding: 0.7rem 1rem;
+}
+.io-inputs__row + .io-inputs__row {
+  border-top: 1px solid var(--color-line);
+}
+.io-inputs dt {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--color-muted);
+}
+@media (min-width: 640px) {
+  .io-inputs__row {
+    display: grid;
+    grid-template-columns: 11rem minmax(0, 1fr);
+    gap: 1rem;
+    align-items: baseline;
+  }
+}
+
+/* 문제해결 아코디언(src/lib/rehype-trouble.ts) */
+.trouble-list {
+  margin-block: 1.25rem;
+  border: 1px solid var(--color-line);
+  border-radius: 12px;
+  background: var(--color-surface);
+  overflow: hidden;
+}
+.trouble + .trouble {
+  border-top: 1px solid var(--color-line);
+}
+.trouble__summary {
+  min-height: 2.75rem;
+  padding: 0.75rem 1rem;
+  line-height: 1.6;
+}
+.trouble__summary:hover,
+.trouble[open] > .trouble__summary {
+  background: var(--color-subtle);
+}
+/* 묶음이 overflow: hidden 이라 포커스 테두리를 안쪽에 그린다. */
+.trouble__summary:focus-visible {
+  outline-offset: -3px;
+}
+.trouble__label {
+  flex: none;
+  margin-top: 0.15rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--color-muted);
+}
+.trouble__symptom {
+  min-width: 0;
+  font-weight: 700;
+}
+.trouble__body {
+  display: grid;
+  gap: 0.75rem;
+  padding: 0.85rem 1rem 1rem;
+}
+.trouble__row dt {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--color-muted);
+}
+@media (min-width: 640px) {
+  .trouble__row {
+    display: grid;
+    grid-template-columns: 3.5rem minmax(0, 1fr);
+    gap: 0.75rem;
+    align-items: baseline;
+  }
+}
+
+/* 목록 필터 접기 · 빈 상태 */
+.filter-panel__summary {
+  align-items: center;
+  min-height: 2.75rem;
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+.filter-panel__summary::after {
+  margin-block: -0.25rem 0;
+}
+.filter-panel[open] > .filter-panel__summary::after {
+  margin-top: 0.25rem;
+}
+.filter-panel[open] > .filter-panel__summary {
+  margin-bottom: 0.5rem;
+}
+.filter-panel__count {
+  color: var(--color-primary-strong);
+  font-size: 0.85rem;
+}
+.empty-state {
+  padding: var(--space-card);
+  border: 1px dashed var(--color-line);
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+  color: var(--color-muted);
+  text-align: center;
+}
+.empty-state__title {
+  font-weight: 800;
+  color: var(--color-ink);
+}
+
+/* 하단: 실행 환경 및 비용 */
+.run-env__key {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 0.75rem;
+  margin-top: 0.6rem;
+  font-size: 0.9rem;
 }
 .run-env__sub {
   margin: 1.5rem 0 0.6rem;

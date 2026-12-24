@@ -4,7 +4,7 @@
 // AI 서비스 목록·수정일·'열람·복사 무료'처럼 긴 정보는 상세 화면(실행 환경 및 비용)으로 옮겼다.
 import ReviewBadge from './ReviewBadge.astro';
 import CostBadge from './CostBadge.astro';
-import { accessForRecipe } from '../lib/access';
+import { accessForRecipe, costLevelFor } from '../lib/access';
 import { topicLabel } from '../lib/taxonomy';
 import { recipePath } from '../lib/routes';
 import { t } from '../i18n/ui';
@@ -30,6 +30,7 @@ const dataAttrs = filterable
       'data-tools': recipe.tools.join(','),
       'data-level': recipe.level,
       'data-goals': recipe.goals.join(','),
+      'data-cost': costLevelFor(recipe),
       'data-search': searchHaystack(recipe),
     }
   : {};

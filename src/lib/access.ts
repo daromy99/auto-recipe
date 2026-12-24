@@ -6,6 +6,7 @@
 //  - 레시피 frontmatter 의 accessCost·accessNote (도구만으로 판단이 어려운 예외만)
 // 도구 목록으로 유추한 값이 실제 레시피와 다르면 frontmatter 로 덮어쓴다.
 import toolsData from '../data/tools.json';
+import type { CostLevel } from './filter';
 import type { Tool } from './taxonomy';
 
 /** 실행 비용 등급. free = 결제 없이 실행 가능, paid = 유료 구독이나 API 키가 필요. */
@@ -55,6 +56,13 @@ export function accessFor(tools: Tool[], override?: AccessTier): AccessInfo {
 /** 레시피 frontmatter(tools·accessCost)로 등급을 정한다. 카드·목록·상세가 같은 함수를 쓴다. */
 export function accessForRecipe(recipe: { tools: Tool[]; accessCost?: AccessTier }): AccessInfo {
   return accessFor(recipe.tools, recipe.accessCost);
+}
+
+/** 목록 비용 필터 값. 무료 등급을 '완전 무료'와 '무료 한도 안에서 0원'으로 한 번 더 나눈다. */
+export function costLevelFor(recipe: { tools: Tool[]; accessCost?: AccessTier }): CostLevel {
+  const access = accessForRecipe(recipe);
+  if (access.tier === 'paid') return 'paid';
+  return access.allFree ? 'free' : 'free-tier';
 }
 
 /** 카드·목록에서 쓰는 한 줄 등급 표기 키. */

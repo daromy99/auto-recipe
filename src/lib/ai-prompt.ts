@@ -334,7 +334,23 @@ function isHumanValue(inner: string): boolean {
  * 라벨이 없는 대괄호(장식용 표식)도 넣지 않는다 — 화면에 `빈칸 1` 같은 입력칸이 생기면 오히려 방해다.
  */
 export function extractBlanks(body: string): BlankField[] {
-  const out: BlankField[] = [];
+  return scanBlanks(body)
+    .slice(0, MAX_BLANKS)
+    .map(({ label, example }) => ({ label, example }));
+}
+
+/**
+ * '입력 예시' 탭에 보여 줄 값. 글쓴이가 `[예: …]`로 예시임을 밝힌 빈칸이 있으면 그것만 쓴다
+ * (`[근거 있음]`처럼 출력 형식 표식인 대괄호를 입력으로 보이지 않게). 하나도 없으면 빈칸 전부를 쓴다.
+ */
+export function extractInputExamples(body: string): BlankField[] {
+  const all = scanBlanks(body);
+  const marked = all.filter((b) => b.marked);
+  return (marked.length > 0 ? marked : all).map(({ label, example }) => ({ label, example }));
+}
+
+function scanBlanks(body: string): Array<BlankField & { marked: boolean }> {
+  const out: Array<BlankField & { marked: boolean }> = [];
   const seen = new Set<string>();
   let codeFence: string | null = null;
   for (const line of body.split('\n')) {
@@ -373,8 +389,11 @@ export function extractBlanks(body: string): BlankField[] {
       if (!isFieldLabel(label) || !isHumanValue(inner)) continue;
       if (seen.has(label)) continue;
       seen.add(label);
-      out.push({ label, example: inner.replace(/^\s*(?:예시|예|e\.g\.)\s*[:：]?\s*/i, '').trim() });
-      if (out.length >= MAX_BLANKS) return out;
+      out.push({
+        label,
+        example: inner.replace(/^\s*(?:예시|예|e\.g\.)\s*[:：]?\s*/i, '').trim(),
+        marked: /^\s*(?:예시|예|e\.g\.)\s*[:：]/i.test(inner),
+      });
     }
   }
   return out;

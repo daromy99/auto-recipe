@@ -1,0 +1,35 @@
+---
+// 접었다 펴는 구역(공통). 제목과 한 줄 요약은 항상 보이고, 본문은 <details> 안에 정적 HTML 로 남는다.
+// JS 없이도 열리며, #id 링크로 오면 src/scripts/disclosure.ts 가 자동으로 펼친다.
+interface Props {
+  /** 구역 앵커 id. 제목 id 는 `${id}-title` 이 된다. */
+  id: string;
+  title: string;
+  /** 제목 아래 한 줄 설명 */
+  lead?: string;
+  /** 처음부터 펼쳐 둘지 */
+  open?: boolean;
+  class?: string;
+}
+const { id, title, lead, open = false, class: className } = Astro.props;
+---
+
+<section id={id} class:list={['collapsible', className]} aria-labelledby={`${id}-title`}>
+  <details data-collapsible open={open}>
+    <summary class="collapsible__summary">
+      <div class="collapsible__head">
+        <h2 id={`${id}-title`} class="section-title collapsible__title">{title}</h2>
+        {lead && <p class="collapsible__lead">{lead}</p>}
+        {/* 접힌 상태에서도 보여야 하는 핵심 값(배지 등) */}
+        <slot name="meta" />
+      </div>
+    </summary>
+    <div class="collapsible__body">
+      <slot />
+    </div>
+  </details>
+</section>
+
+<script>
+  import '../scripts/disclosure';
+</script>
