@@ -1,0 +1,3 @@
+# 정적 산출물(rss.xml)은 Astro 응답 헤더를 싣지 않으므로 여기서 Content-Type 을 정한다.
+/rss.xml
+  Content-Type: application/rss+xml; charset=utf-8
