@@ -30,7 +30,7 @@ limits:
   - "예약번호·카드번호·여권번호 같은 민감한 번호는 가명으로 바꾸고 보내기 전에 지우세요."
 relatedSlugs:
   - english-business-decline-email-tones
-  - english-sentence-correction-3levels
+  - english-delivery-damage-exchange-cs-replies
   - english-conversation-roleplay
 ---
 
@@ -207,5 +207,5 @@ relatedSlugs:
 ## ⑨ 관련 레시피
 
 - [비즈니스 영문 거절·조율 이메일 3종｜정중·표준·간결 톤으로 바꿔 쓰기](/guides/english-business-decline-email-tones)
-- [내 영어 문장 교정｜초급·자연스러운·비즈니스 3단 비교](/guides/english-sentence-correction-3levels)
+- [해외 고객 CS 영문 답변 3종｜배송 지연·파손·교환](/guides/english-delivery-damage-exchange-cs-replies)
 - [영어 회화 상황극 선생님｜식당·공항·호텔 롤플레이 표현 비교표](/guides/english-conversation-roleplay)

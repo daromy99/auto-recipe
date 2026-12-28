@@ -31,7 +31,7 @@ limits:
 relatedSlugs:
   - ai-message-reply-drafts
   - english-business-decline-email-tones
-  - work-meeting-minutes-action-items
+  - work-handover-checklist
 ---
 
 ## ① 해결할 문제
@@ -184,4 +184,4 @@ relatedSlugs:
 
 - [어려운 메일·메시지 답장을 초안으로 쓰기](/guides/ai-message-reply-drafts)
 - [비즈니스 영문 거절·조율 이메일 3종｜정중·표준·간결 톤으로 바꿔 쓰기](/guides/english-business-decline-email-tones)
-- [회의록 액션아이템 표｜메모를 결정사항·담당·기한 표로 정리](/guides/work-meeting-minutes-action-items)
+- [휴가·퇴사 전 인수인계서｜머릿속 업무를 체크리스트로](/guides/work-handover-checklist)

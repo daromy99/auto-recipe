@@ -29,9 +29,9 @@ limits:
   - "재무제표는 과거 기록입니다. 앞으로의 결과를 알려 주지 않으며, 회계 기준과 기간에 따라 해석이 달라질 수 있습니다."
   - "원문이 아닌 기사·블로그 요약, 전망치는 붙여 넣지 마세요. 출처 없는 숫자는 쓰지 않습니다."
 relatedSlugs:
-  - ai-reading-notes-template
-  - invest-asset-tracker-sheet
-  - ai-receipt-memo-cleanup
+  - invest-ipo-subscription-disclosure-checklist
+  - invest-annual-report-risk-table
+  - invest-trade-journal-review
 ---
 
 ## ① 해결할 문제
@@ -201,6 +201,6 @@ relatedSlugs:
 
 ## ⑨ 관련 레시피
 
-- [읽은 책을 한 장으로 남기는 독서노트 만들기](/guides/ai-reading-notes-template)
-- [투자 자산 관리표｜비중·손익을 직접 검산하는 표 만들기](/guides/invest-asset-tracker-sheet)
-- [영수증·메모를 깔끔한 목록으로 정리하기](/guides/ai-receipt-memo-cleanup)
+- [기업공개(IPO) 청약 전 공시 확인표｜환불일·의무보유확약·유통가능물량](/guides/invest-ipo-subscription-disclosure-checklist)
+- [사업보고서 리스크 요약표｜위험 문장을 원문 위치와 함께 표로](/guides/invest-annual-report-risk-table)
+- [투자 매매일지·복기 노트｜산 이유와 판 이유 기록 정리](/guides/invest-trade-journal-review)

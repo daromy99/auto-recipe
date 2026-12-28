@@ -29,9 +29,9 @@ limits:
   - "영어 점수나 성적 향상을 보장하지 않습니다. 학원·학교 과제와 충돌하지 않는지 확인하세요."
   - "AI가 추천한 교재·앱은 확인되지 않은 정보일 수 있습니다. 직접 검색해 확인하고 선택하세요."
 relatedSlugs:
-  - ai-weekly-plan-table
-  - english-conversation-roleplay
-  - newyear-goal-2027-weekly-plan
+  - study-wrong-answer-cause-notes
+  - study-certificate-d30-weekly-plan
+  - winter-break-lecture-catchup-schedule
 ---
 
 ## ① 해결할 문제
@@ -192,6 +192,6 @@ relatedSlugs:
 
 ## ⑨ 관련 레시피
 
-- [해야 할 일을 요일별로 나누는 주간 계획표 만들기](/guides/ai-weekly-plan-table)
-- [영어 회화 상황극 선생님｜식당·공항·호텔 롤플레이 표현 비교표](/guides/english-conversation-roleplay)
-- [2027 새해 목표 주간 계획표｜작심삼일 끝내는 마일스톤·실행표](/guides/newyear-goal-2027-weekly-plan)
+- [오답노트 원인 분류｜틀린 이유 5가지로 나눠 다시 풀 문제 고르기](/guides/study-wrong-answer-cause-notes)
+- [자격증·어학 D-30 역산 주간 학습표｜시험일부터 거꾸로 주차별 할 일](/guides/study-certificate-d30-weekly-plan)
+- [밀린 인강 완강·복습 일정표｜겨울방학 목차와 강의 시간으로](/guides/winter-break-lecture-catchup-schedule)

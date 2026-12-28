@@ -30,7 +30,7 @@ limits:
   - "이 표는 정리 도구이며 업무 평가나 책임 판단에 쓰지 않습니다. 공유 전에 참석자 확인을 받으세요."
 relatedSlugs:
   - work-weekly-report-table
-  - work-email-tone-three-versions
+  - work-contract-renewal-diff-table
   - work-project-delay-risk-report
 ---
 
@@ -190,5 +190,5 @@ relatedSlugs:
 ## ⑨ 관련 레시피
 
 - [주간보고 표｜이번 주 한 일·결과·다음 주 계획·요청 사항 한 장으로](/guides/work-weekly-report-table)
-- [업무 이메일 톤 3종｜정중·표준·간결 버전을 한 번에 비교해 고르기](/guides/work-email-tone-three-versions)
+- [거래처 계약 갱신안 비교표｜기존 계약서와 달라진 조항만](/guides/work-contract-renewal-diff-table)
 - [프로젝트 지연·리스크 보고서｜현황·원인·대안 3개를 한 장 표로](/guides/work-project-delay-risk-report)

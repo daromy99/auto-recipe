@@ -1071,6 +1071,178 @@ export const RESULT_PREVIEWS: PreviewSpec[] = [
       },
     },
   },
+  {
+    slug: 'work-quote-comparison-table',
+    kind: 'table',
+    ko: {
+      title: '견적서 3장 비교표',
+      caption: '숨은 조건까지 A사·B사·C사로 나란히 놓은 비교표와 부가세 포함 총액이 나옵니다.',
+      table: {
+        columns: ['비교 항목', 'A사', 'B사', 'C사·주의할 조건'],
+        rows: [
+          ['금액(부가세 포함 여부)', '3,000,000원(별도)', '2,800,000원(포함)', '3,100,000원(별도)·출장비 별도 100,000원'],
+          ['부가세 포함 총액', '3,300,000원', '2,800,000원', '3,510,000원'],
+          ['납기', '10일', '14일', '7일'],
+          ['A/S 조건', '1년 무상', '6개월 무상', '2년 무상'],
+        ],
+        footer: '가상 예시 · 업체 추천 없음 · 금액은 원문 대조 필수',
+      },
+    },
+  },
+  {
+    slug: 'work-handover-checklist',
+    kind: 'table',
+    ko: {
+      title: '인수인계 체크리스트',
+      caption: '업무·주기·현재 상태와 후임자가 먼저 확인할 것이 한 표로 정리됩니다.',
+      table: {
+        columns: ['업무', '주기·마감', '현재 상태', '후임자가 먼저 확인할 것'],
+        rows: [
+          ['주문 확인', '매일 오전 9시', '오늘 주문 12건 처리', '주문 확인표와 거래처 A 연락 방법'],
+          ['주간 보고 작성', '매주 월요일 오전 10시', '초안 작성 중', '보고 양식과 지난주 보고'],
+          ['거래처 A 견적 비교', '1월 7일까지', '견적 2곳 받음, 1곳 대기', '비교표, 예산 상한, 담당자 B 연락 기록'],
+        ],
+        footer: '가상 예시 · 비밀번호·개인정보는 표에 넣지 않습니다',
+      },
+    },
+  },
+  {
+    slug: 'study-textbook-chapter-exam-evidence-table',
+    kind: 'table',
+    ko: {
+      title: '예상문제·답안 근거표',
+      caption: '예상문제마다 모범답안 핵심·근거 문장(페이지)·암기 키워드가 한 표로 정리됩니다.',
+      table: {
+        columns: ['예상문제', '모범답안 핵심', '근거 문장(페이지)', '암기 키워드'],
+        rows: [
+          ['표본화·양자화·부호화 순서', '시간 나누기 → 값 반올림 → 0과 1로 기록', '“표본화는 시간을 나누고, 양자화는 값을 나눈다.”(p.44)', '표본화·양자화·부호화'],
+          ['잡음과 왜곡 구분', '잡음은 더해짐, 왜곡은 모양이 바뀜', '“잡음은 더해지고, 왜곡은 모양이 달라진다.”(p.51)', '잡음·왜곡'],
+          ['신호 대 잡음 비가 낮을 때', '원래 값과 받은 값의 차이가 커짐', '“비가 낮을수록 원래 값과 받은 값의 차이가 커진다.”(p.53)', '신호 대 잡음 비·기준선'],
+        ],
+        footer: '가상 교재·가상 쪽수 · 예상문제는 연습용',
+      },
+    },
+  },
+  {
+    slug: 'winter-break-lecture-catchup-schedule',
+    kind: 'table',
+    ko: {
+      title: '인강 완강·복습 일정표',
+      caption: '강의 시간과 방학 기간으로 날짜별 완강·복습 일정이 짜입니다.',
+      table: {
+        columns: ['날짜', '들을 강의', '소요 시간', '복습·퀴즈 체크'],
+        rows: [
+          ['1/4(월)', '1강, 2강', '60분', '□'],
+          ['1/5(화)', '3강, 4강', '60분', '□'],
+          ['1/6(수)', '복습: 1~4강 요약·퀴즈', '30분', '□'],
+          ['1/8(금)', '7강', '30분', '□'],
+        ],
+        footer: '가상 예시 · 8강×30분=240분 · 날짜·요일은 달력으로 확인',
+      },
+    },
+  },
+  {
+    slug: 'invest-fund-disclosure-reading-checklist',
+    kind: 'table',
+    ko: {
+      title: '투자설명서 공시 체크표',
+      caption: '총보수·추적오차·분배금을 공시 위치·숫자·주의 문구로 정리합니다.',
+      table: {
+        columns: ['확인 항목', '공시에서 찾을 위치', '적어둘 숫자', '주의해서 볼 문구'],
+        rows: [
+          ['총보수(연)', '투자설명서 ‘총보수·비용’ 표', 'A 0.15% / B 0.25%', '“기준일 현재, 변경될 수 있음”'],
+          ['추적오차', '투자설명서 ‘추적오차’·월간보고서', 'A 0.08%p / B 0.35%p', '“분기 평균 기준”'],
+          ['분배금 지급 주기', '투자설명서 ‘분배금 지급’ 항목', 'A 분기 / B 연 1회', '“지급 시기는 변경될 수 있음”'],
+        ],
+        footer: '가상 예시 · 투자 권유 아님 · 원문 대조·계산기 검산 필수',
+      },
+    },
+  },
+  {
+    slug: 'invest-ipo-subscription-disclosure-checklist',
+    kind: 'table',
+    ko: {
+      title: '청약 전 공시 확인표',
+      caption: '환불일·의무보유확약·유통가능물량을 일정·수치·출처로 정리합니다.',
+      table: {
+        columns: ['일정·물량 항목', '공시 수치', '청약 전 확인할 점', '출처 쪽수·항목명'],
+        rows: [
+          ['환불일', '2027-02-04(목)', '증권사 공고의 환불일과 같은지 확인', 'p.13 ‘청약 일정’(가상)'],
+          ['의무보유확약', '기관 배정 5,000,000주 중 3,000,000주(60%)', '확약 기간 3개월·6개월 확인', 'p.88 ‘보호예수’(가상)'],
+          ['유통가능물량', '2,000,000주(10,000,000주의 20%)', '상장일부터 거래 가능한 물량인지 확인', 'p.90 ‘유통가능물량’(가상)'],
+        ],
+        footer: '가상 기업·가상 수치 · 투자 권유 아님 · 원문 대조 필수',
+      },
+    },
+  },
+  {
+    slug: 'work-team-kpi-quarterly-plan-2027',
+    kind: 'table',
+    ko: {
+      title: '2027 분기별 KPI 실행표',
+      caption: '한 해 목표를 분기 목표·KPI·담당·점검 기준으로 쪼갠 표입니다.',
+      table: {
+        columns: ['분기 목표', '핵심지표(KPI)', '담당·협업부서', '점검 기준'],
+        rows: [
+          ['1분기: 기준선 측정·절차 표준화', '기준선 20분 확정, 표준 절차서 1종', '담당 A / 운영 B', '3월 마지막 주 표본 30건'],
+          ['2분기: 표준 절차 적용', '평균 처리 시간 18분(10% 단축)', '담당 A·B / 운영 B', '6월 마지막 주 표본 30건'],
+          ['4분기: 목표 검증', '16분(20% 단축), 오류율 2% 이하', '팀 A 전체', '12월 마지막 주 표본 30건'],
+        ],
+        footer: '가상 팀·가상 수치 · 기준선 20분 → 16분',
+      },
+    },
+  },
+  {
+    slug: 'work-contract-renewal-diff-table',
+    kind: 'table',
+    ko: {
+      title: '계약 갱신 비교표',
+      caption: '기존 계약서와 갱신안에서 달라진 조항과 협의 포인트가 한 표로 정리됩니다.',
+      table: {
+        columns: ['조항', '기존안', '갱신안', '확인·협의 포인트'],
+        rows: [
+          ['금액·단가', '월 1,000,000원', '월 1,100,000원', '+100,000원(+10%) · 조건 초과, 협의 필요'],
+          ['해지·갱신 통지', '30일 전', '60일 전', '조건과 다름, 협의 필요'],
+          ['위약금·배상', '없음', '잔여 계약 기간 3개월분', '새로 생긴 조항 → 법무 확인 필요'],
+        ],
+        footer: '가상 계약 예시 · 법률 자문 아님 · 원문 대조 필수',
+      },
+    },
+  },
+  {
+    slug: 'english-delivery-damage-exchange-cs-replies',
+    kind: 'table',
+    ko: {
+      title: '해외 고객 CS 영문 답변 3종',
+      caption: '배송 지연·파손·교환 상황별 영문 답변과 한국어 뜻, 확인할 정보가 한 표로 정리됩니다.',
+      table: {
+        columns: ['상황', '영어 답변 문장', '한국어 뜻'],
+        rows: [
+          ['배송 지연', 'I\'m sorry for the delay with your order A1234. The carrier\'s tracking shows the package has been in transit since January 2.', '주문 A1234의 배송이 늦어져 죄송합니다. 택배사 기록상 1월 2일부터 이동 중입니다.'],
+          ['파손', 'I\'m sorry that your order A1234 arrived damaged. We will send a replacement at no extra cost.', '주문 A1234가 파손된 채 도착해 죄송합니다. 추가 비용 없이 재발송해 드리겠습니다.'],
+          ['교환', 'We can exchange the item for the color you ordered. Please pack it in its original box.', '주문하신 색상으로 교환해 드릴 수 있습니다. 원래 상자에 담아 주세요.'],
+        ],
+        footer: '가상 주문 A1234 · 보상은 내가 정한 범위만 · 주소·이름은 직접 입력',
+      },
+    },
+  },
+  {
+    slug: 'english-us-uk-immigration-qa-cards',
+    kind: 'table',
+    ko: {
+      title: '입국심사 답변 카드',
+      caption: '심사관 질문마다 짧은 영어 답변과 한국어 뜻, 꼬리질문 대비 한 문장이 나옵니다.',
+      table: {
+        columns: ['심사관 질문', '내 답변 문장', '한국어 뜻', '꼬리질문 대비 한 문장'],
+        rows: [
+          ['What is the purpose of your visit?', 'I\'m here for sightseeing.', '관광하러 왔습니다.', 'I planned a seven-day trip to Los Angeles.'],
+          ['How long will you stay?', 'I will stay for seven days, until March 14.', '3월 14일까지 7일간 머뭅니다.', 'My return flight is on March 14.'],
+          ['Where will you be staying?', 'I will stay at Hotel A in Los Angeles.', '로스앤젤레스의 Hotel A에 머뭅니다.', 'I have a hotel booking for seven nights.'],
+        ],
+        footer: '가상 여행 예시 · 입국을 보장하지 않음 · 공식 기관 안내 확인',
+      },
+    },
+  },
 ];
 
 const bySlug = new Map(RESULT_PREVIEWS.map((p) => [p.slug, p]));

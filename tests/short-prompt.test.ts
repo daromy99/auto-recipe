@@ -380,3 +380,37 @@ describe('신규 3편 짧은 문장(생활 3편 — 전월세 원상복구·보�
     });
   }
 });
+
+describe('신규 10편 짧은 문장(미적용 [오토레시피 주제] 메일 12-21~12-28 일괄 반영, 2026-12-28)', () => {
+  const slugs = [
+    'work-quote-comparison-table',
+    'work-handover-checklist',
+    'study-textbook-chapter-exam-evidence-table',
+    'winter-break-lecture-catchup-schedule',
+    'invest-fund-disclosure-reading-checklist',
+    'invest-ipo-subscription-disclosure-checklist',
+    'work-team-kpi-quarterly-plan-2027',
+    'work-contract-renewal-diff-table',
+    'english-delivery-damage-exchange-cs-replies',
+    'english-us-uk-immigration-qa-cards',
+  ];
+  const titleOf = (f: string) => /^title:\s*(.+)$/m.exec(readFileSync(`${dir}/${f}`, 'utf-8'))![1].replace(/^["']|["']$/g, '');
+  for (const s of slugs) {
+    it(s + ': 빈칸 4개 이상, 예시값을 채우면 150~240자 안에 내 상황이 들어간다', () => {
+      const f = s + '.md';
+      const fs = extractBlanks(body(f));
+      expect(fs.length, s).toBeGreaterThanOrEqual(4);
+      for (const x of fs) expect(x.example.length, `${s}: ${x.label}`).toBeGreaterThan(0);
+      const fills = Object.fromEntries(fs.map((x) => [x.label, x.example]));
+      const full = buildShortPrompt({ title: titleOf(f), fields: fs }, 'allai', 'ko', fills);
+      expect(full, full).toContain('내 상황');
+      expect(full).toContain(fs[0].example.slice(0, 15));
+      expect(full.length, full).toBeGreaterThanOrEqual(150);
+      expect(full.length, full).toBeLessThanOrEqual(240);
+      const empty = buildShortPrompt({ title: titleOf(f), fields: fs }, 'allai', 'ko');
+      expect(empty).not.toContain('내 상황');
+      expect(empty.length).toBeLessThanOrEqual(240);
+      expect(empty).toContain('쉬운 말로 알려 줘.');
+    });
+  }
+});

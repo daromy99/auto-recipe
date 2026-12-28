@@ -31,7 +31,7 @@ limits:
 relatedSlugs:
   - study-wrong-answer-cause-notes
   - winter-break-study-schedule
-  - study-certificate-d30-weekly-plan
+  - study-textbook-chapter-exam-evidence-table
 ---
 
 ## ① 해결할 문제
@@ -190,4 +190,4 @@ D-1에는 새로운 내용 없이 훑기만 하도록 계획을 바꿔 줘. 체�
 
 - [오답노트 원인 분류｜틀린 이유 5가지로 나눠 다시 풀 문제 고르기](/guides/study-wrong-answer-cause-notes)
 - [겨울방학 공부 시간표｜하루 영어 루틴 포함 주간표](/guides/winter-break-study-schedule)
-- [자격증·어학 D-30 역산 주간 학습표｜시험일부터 거꾸로 주차별 할 일](/guides/study-certificate-d30-weekly-plan)
+- [교재 한 챕터 시험 예상문제·답안 근거표｜근거 페이지와 암기 키워드](/guides/study-textbook-chapter-exam-evidence-table)

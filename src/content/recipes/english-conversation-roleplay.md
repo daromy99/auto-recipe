@@ -29,9 +29,9 @@ limits:
   - "오픽·토익 스피킹 같은 시험 점수를 보장하지 않습니다. 시험 대비는 공식 유형과 함께 하세요."
   - "여행·비자·입국 규정은 바뀔 수 있으니 공항·대사관 공식 안내를 확인하세요."
 relatedSlugs:
-  - ai-persona-tone-assistant
-  - ai-reading-notes-template
-  - ai-weekly-plan-table
+  - english-roleplay-10min-drill
+  - english-us-uk-immigration-qa-cards
+  - english-hotel-cancellation-refund-email
 ---
 
 ## ① 해결할 문제
@@ -194,6 +194,6 @@ relatedSlugs:
 
 ## ⑨ 관련 레시피
 
-- [내 말투를 닮은 맞춤 AI 비서 만들기](/guides/ai-persona-tone-assistant)
-- [읽은 책을 한 장으로 남기는 독서노트 만들기](/guides/ai-reading-notes-template)
-- [해야 할 일을 요일별로 나누는 주간 계획표 만들기](/guides/ai-weekly-plan-table)
+- [10분 영어 역할극 회화｜2분 준비·6분 대화·2분 정리로 매일 연습](/guides/english-roleplay-10min-drill)
+- [미국·영국 입국심사 예상 질문 답변 카드｜영어·뜻·꼬리질문](/guides/english-us-uk-immigration-qa-cards)
+- [해외 호텔 예약 취소·환불 영문 이메일｜사유별 문장표와 단호한 표현](/guides/english-hotel-cancellation-refund-email)

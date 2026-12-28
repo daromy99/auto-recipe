@@ -23,13 +23,14 @@ const PENDING_REVIEW = new Set<string>([]);
 const NINE_FIELDS = ['template', 'problem', 'outcome', 'privacyTip', 'limits', 'relatedSlugs'];
 
 describe('9요소 템플릿 레시피', () => {
-  it('9요소 레시피 51편(모두 검수 완료)이 template: nine 이다', () => {
+  it('9요소 레시피 61편(모두 검수 완료)이 template: nine 이다', () => {
     expect(nine.map((r) => r.slug).sort()).toEqual([
       'ai-year-review-2026',
       'annual-goal-2027-monthly-action-plan',
       'card-spending-ratio-check-2026',
       'english-business-decline-email-tones',
       'english-conversation-roleplay',
+      'english-delivery-damage-exchange-cs-replies',
       'english-hotel-cancellation-refund-email',
       'english-interview-self-intro-followup',
       'english-meeting-30sec-script',
@@ -39,6 +40,7 @@ describe('9요소 템플릿 레시피', () => {
       'english-sentence-correction-3levels',
       'english-shadowing-sentence-table',
       'english-toeic-part7-evidence-table',
+      'english-us-uk-immigration-qa-cards',
       'fridge-pantry-7day-meal-plan',
       'goal-2027-vision-board-wallpaper',
       'holiday-leave-plan-2027',
@@ -48,7 +50,9 @@ describe('9요소 템플릿 레시피', () => {
       'invest-asset-tracker-sheet',
       'invest-dividend-stock-compare-table',
       'invest-financial-statement-reading',
+      'invest-fund-disclosure-reading-checklist',
       'invest-fund-two-compare-table',
+      'invest-ipo-subscription-disclosure-checklist',
       'invest-pension-isa-account-compare',
       'invest-three-statements-checklist',
       'invest-trade-journal-review',
@@ -63,13 +67,19 @@ describe('9요소 템플릿 레시피', () => {
       'study-cornell-lecture-notes',
       'study-exam-7day-review-quiz',
       'study-long-text-3layer-summary',
+      'study-textbook-chapter-exam-evidence-table',
       'study-wrong-answer-cause-notes',
       'subscription-autopay-check',
       'two-sentence-yearend-toast',
+      'winter-break-lecture-catchup-schedule',
       'winter-break-study-schedule',
+      'work-contract-renewal-diff-table',
       'work-email-tone-three-versions',
+      'work-handover-checklist',
       'work-meeting-minutes-action-items',
       'work-project-delay-risk-report',
+      'work-quote-comparison-table',
+      'work-team-kpi-quarterly-plan-2027',
       'work-weekly-report-table',
       'work-yearend-report-2026',
       'yearend-emotion-journal',
