@@ -29,7 +29,7 @@ limits:
   - "이 연습은 회화 점수나 시험 결과를 보장하지 않습니다. 시험 대비는 공식 유형과 함께 하세요."
   - "10분은 연습 틀일 뿐입니다. 컨디션에 맞게 시간을 줄이거나 나눠도 됩니다."
 relatedSlugs:
-  - english-conversation-roleplay
+  - english-us-uk-immigration-qa-cards
   - english-shadowing-sentence-table
   - english-meeting-30sec-script
 ---
@@ -196,6 +196,6 @@ relatedSlugs:
 
 ## ⑨ 관련 레시피
 
-- [영어 회화 상황극 선생님｜식당·공항·호텔 롤플레이 표현 비교표](/guides/english-conversation-roleplay)
+- [미국·영국 입국심사 예상 질문 답변 카드｜영어·뜻·꼬리질문](/guides/english-us-uk-immigration-qa-cards)
 - [영어 쉐도잉 문장표｜끊어 읽기·강세 표시와 연습 횟수 한 장에](/guides/english-shadowing-sentence-table)
 - [영어 회의 발언 30초 스크립트｜결론·이유·요청 3단 문장과 교정표](/guides/english-meeting-30sec-script)

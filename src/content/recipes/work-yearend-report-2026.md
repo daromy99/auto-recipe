@@ -30,8 +30,8 @@ limits:
   - "평가·승진·성과급 결과를 AI가 정하지 않습니다. 이 가이드는 글을 정리하는 초안용입니다."
 relatedSlugs:
   - ai-message-reply-drafts
-  - ai-year-review-2026
-  - ai-weekly-plan-table
+  - english-resume-achievement-bullets
+  - work-team-kpi-quarterly-plan-2027
 ---
 
 ## ① 해결할 문제
@@ -199,5 +199,5 @@ relatedSlugs:
 ## ⑨ 관련 레시피
 
 - [어려운 메일·메시지 답장을 초안으로 쓰기](/guides/ai-message-reply-drafts)
-- [AI 대화 기록으로 2026 연말 결산 카드 만들기](/guides/ai-year-review-2026)
-- [해야 할 일을 요일별로 나누는 주간 계획표 만들기](/guides/ai-weekly-plan-table)
+- [한글 경력 → 영문 이력서 성과 문장｜숫자·역량 키워드 4칸 표](/guides/english-resume-achievement-bullets)
+- [2027년 팀 업무계획｜분기별 KPI 실행표로 쪼개기](/guides/work-team-kpi-quarterly-plan-2027)

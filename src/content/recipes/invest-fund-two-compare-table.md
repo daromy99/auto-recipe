@@ -30,7 +30,7 @@ limits:
   - "원문이 아닌 순위 기사·블로그 요약, 전망치는 붙여 넣지 마세요. 출처 없는 숫자는 표에 넣지 않습니다."
 relatedSlugs:
   - invest-three-statements-checklist
-  - invest-asset-tracker-sheet
+  - invest-fund-disclosure-reading-checklist
   - invest-dividend-stock-compare-table
 ---
 
@@ -207,5 +207,5 @@ relatedSlugs:
 ## ⑨ 관련 레시피
 
 - [재무제표 3표 체크리스트｜재무상태표·손익계산서·현금흐름표 검산표](/guides/invest-three-statements-checklist)
-- [투자 자산 관리표｜비중·손익을 직접 검산하는 표 만들기](/guides/invest-asset-tracker-sheet)
+- [상장지수펀드 투자설명서 읽기｜총보수·추적오차·분배금 공시 체크표](/guides/invest-fund-disclosure-reading-checklist)
 - [배당주·배당성장주 비교 체크표｜배당 이력을 공시 원문으로 나란히](/guides/invest-dividend-stock-compare-table)

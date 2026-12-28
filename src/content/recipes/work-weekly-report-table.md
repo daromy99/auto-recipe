@@ -29,7 +29,7 @@ limits:
   - "비공개 업무 내용을 AI에 입력하면 안 되는 회사 규정이 있을 수 있습니다. 회사 정책을 먼저 확인하세요."
   - "이 표는 정리 도구이며 업무 평가 점수를 매기지 않습니다. 팀 양식이 있으면 그 양식에 맞춰 옮기세요."
 relatedSlugs:
-  - work-meeting-minutes-action-items
+  - work-team-kpi-quarterly-plan-2027
   - work-yearend-report-2026
   - work-project-delay-risk-report
 ---
@@ -179,6 +179,6 @@ relatedSlugs:
 
 ## ⑨ 관련 레시피
 
-- [회의록 액션아이템 표｜메모를 결정사항·담당·기한 표로 정리](/guides/work-meeting-minutes-action-items)
+- [2027년 팀 업무계획｜분기별 KPI 실행표로 쪼개기](/guides/work-team-kpi-quarterly-plan-2027)
 - [2026 연말 업무 실적 보고서｜메모로 성과 정리 초안 만들기](/guides/work-yearend-report-2026)
 - [프로젝트 지연·리스크 보고서｜현황·원인·대안 3개를 한 장 표로](/guides/work-project-delay-risk-report)

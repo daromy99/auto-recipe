@@ -30,7 +30,7 @@ limits:
   - "비공개 업무 정보를 AI에 입력하면 안 되는 회사 규정이 있을 수 있습니다. 회사 정책을 먼저 확인하세요."
 relatedSlugs:
   - work-weekly-report-table
-  - work-meeting-minutes-action-items
+  - work-quote-comparison-table
   - work-email-tone-three-versions
 ---
 
@@ -191,5 +191,5 @@ relatedSlugs:
 ## ⑨ 관련 레시피
 
 - [주간보고 표｜한 주 실적·진행·이슈·다음 주 계획을 한 장으로](/guides/work-weekly-report-table)
-- [회의록 액션아이템 표｜메모를 결정사항·담당·기한 표로 정리](/guides/work-meeting-minutes-action-items)
+- [거래처 견적서 3장 비교표｜숨은 조건까지 한 표로](/guides/work-quote-comparison-table)
 - [업무 이메일 톤 3종｜정중·표준·간결로 같은 내용을 나란히](/guides/work-email-tone-three-versions)

@@ -1,4 +1,4 @@
-// 입문 가이드(verified 64편, 2026-12-24 생활 3편 포함) 사이의 주제 기반 내부 링크.
+// 입문 가이드(verified 74편, 2026-12-28 미적용 주제 메일 10편 포함) 사이의 주제 기반 내부 링크.
 //
 // 도구 태그가 같은 글(relatedRecipes)만으로는 "영수증 정리 → 가계부", "카드 알림 → 카드 혜택 규칙"처럼
 // 실제로 이어 읽는 흐름이 드러나지 않는다. 서치콘솔에서 노출은 있는데 클릭이 없는 글들이
@@ -42,7 +42,7 @@ export const RELATED_GUIDES: Record<string, CuratedRelated[]> = {
   ],
   'ai-weekly-plan-table': [
     { slug: 'newyear-goal-2027-weekly-plan', reason: '한 주 실행표를 새해 목표의 월간 마일스톤과 달성률 체크표로 이어 줍니다.' },
-    { slug: 'moveout-restoration-deposit-checklist', reason: '이사 전 원상복구·퇴거 촬영·열쇠 반환을 요일별 주간 계획표에 넣어 빠뜨리지 않게 합니다.' },
+    { slug: 'work-handover-checklist', reason: '인수인계 체크리스트의 업무·마감 일정을 요일별 주간 계획표로 옮겨 남은 날짜에 하나씩 확인합니다.' },
     { slug: 'android-gdrive-obsidian-sync', reason: '계획과 노트를 폰에서도 같이 보려면 무료 동기화가 필요합니다.' },
   ],
   'ai-reading-notes-template': [
@@ -117,7 +117,7 @@ export const RELATED_GUIDES: Record<string, CuratedRelated[]> = {
   ],
   'english-conversation-roleplay': [
     { slug: 'english-roleplay-10min-drill', reason: '상황극을 하루 10분 시간 틀로 매일 반복하는 연습으로 이어 갈 수 있습니다.' },
-    { slug: 'english-opic-surprise-1min-skeleton', reason: '상황극으로 입을 푼 뒤 돌발 주제도 1분 4칸 골격으로 답하는 연습으로 이어 가세요.' },
+    { slug: 'english-us-uk-immigration-qa-cards', reason: '공항 체크인 상황극에 이어 미국·영국 입국심사 예상 질문과 답변 카드로 연습하는 방법입니다.' },
     { slug: 'english-hotel-cancellation-refund-email', reason: '호텔 체크인 상황극에 이어, 예약 취소·환불 요청을 영문 이메일 문장표로 쓰는 방법입니다.' },
   ],
   'holiday-leave-plan-2027': [
@@ -133,7 +133,7 @@ export const RELATED_GUIDES: Record<string, CuratedRelated[]> = {
   'work-yearend-report-2026': [
     { slug: 'ai-message-reply-drafts', reason: '보고서 초안을 쓴 뒤 팀장·동료에게 보낼 메일 답장도 같은 방식으로 다듬을 수 있습니다.' },
     { slug: 'english-resume-achievement-bullets', reason: '연말 보고서에 모은 성과 숫자를 영문 이력서 성과 문장으로 옮기는 다음 단계입니다.' },
-    { slug: 'work-meeting-minutes-action-items', reason: '실적의 근거가 되는 회의 결정 사항과 담당·기한을 표로 남겨 두는 방법입니다.' },
+    { slug: 'work-team-kpi-quarterly-plan-2027', reason: '연말 실적과 미달 원인을 바탕으로 2027년 팀 업무계획을 분기별 KPI 실행표로 쪼개는 다음 단계입니다.' },
   ],
   'invest-asset-tracker-sheet': [
     { slug: 'invest-fund-two-compare-table', reason: '자산 표에 넣기 전에 비교하는 두 상품의 보수·구성을 공식 자료로 나란히 놓는 방법입니다.' },
@@ -151,7 +151,7 @@ export const RELATED_GUIDES: Record<string, CuratedRelated[]> = {
     { slug: 'english-shadowing-sentence-table', reason: '답변 속도와 끊어 읽기를 연습하려면 쉐도잉 문장표로 소리를 따라 말해 보세요.' },
   ],
   'invest-financial-statement-reading': [
-    { slug: 'invest-three-statements-checklist', reason: '용어를 이해했다면 세 표를 같은 순서로 확인하고 교차 검산하는 체크리스트로 이어 가세요.' },
+    { slug: 'invest-ipo-subscription-disclosure-checklist', reason: '재무제표 읽기 다음에는 청약 전 증권신고서의 환불일·의무보유확약·유통가능물량을 확인하는 표로 이어집니다.' },
     { slug: 'invest-annual-report-risk-table', reason: '사업보고서에서 회사가 직접 쓴 위험 문장을 원문 위치와 함께 표로 모으는 방법입니다.' },
     { slug: 'invest-trade-journal-review', reason: '공시를 근거로 한 판단을 매매일지에 기록하고 복기하는 방법입니다.' },
   ],
@@ -173,11 +173,11 @@ export const RELATED_GUIDES: Record<string, CuratedRelated[]> = {
   'winter-break-study-schedule': [
     { slug: 'study-wrong-answer-cause-notes', reason: '방학 동안 풀어 본 문제의 틀린 이유를 원인별로 나눠 개학 뒤 시험에 대비하는 방법입니다.' },
     { slug: 'study-certificate-d30-weekly-plan', reason: '방학 중 자격증·어학 시험이 있다면 시험일부터 거꾸로 주간 학습표를 짜는 방법입니다.' },
-    { slug: 'study-exam-7day-review-quiz', reason: '방학 뒤 시험이 다가오면 7일 복습 계획표와 예상문제로 이어 가세요.' },
+    { slug: 'winter-break-lecture-catchup-schedule', reason: '방학 동안 밀린 인강이 있다면 목차와 강의 시간으로 완강·복습 일정표를 짜는 방법입니다.' },
   ],
   'invest-fund-two-compare-table': [
     { slug: 'invest-three-statements-checklist', reason: '상품 비교 뒤 기업 공시는 세 표를 같은 순서로 확인하고 교차 검산하는 방법으로 이어집니다.' },
-    { slug: 'invest-asset-tracker-sheet', reason: '비교한 숫자와 내 자산 숫자를 한 표에서 직접 검산하는 방법입니다.' },
+    { slug: 'invest-fund-disclosure-reading-checklist', reason: '두 상품을 비교하기 전에 각 투자설명서에서 총보수·추적오차·분배금 위치를 먼저 확인하는 체크표입니다.' },
     { slug: 'invest-dividend-stock-compare-table', reason: '상품이 아닌 회사의 배당 이력을 공시 원문으로 비교하는 체크표로 이어집니다.' },
   ],
   'invest-three-statements-checklist': [
@@ -191,7 +191,7 @@ export const RELATED_GUIDES: Record<string, CuratedRelated[]> = {
     { slug: 'ai-reading-notes-template', reason: '원문 문장과 내 해석을 나눠 한 장 노트로 쌓는 방법입니다.' },
   ],
   'study-cornell-lecture-notes': [
-    { slug: 'study-wrong-answer-cause-notes', reason: '복습 질문을 풀다 틀린 문제는 원인별로 나눠 다시 풀 순서를 정합니다.' },
+    { slug: 'winter-break-lecture-catchup-schedule', reason: '정리한 강의 노트를 복습 요일에 맞춰 밀린 인강 완강 일정표로 배치하는 방법입니다.' },
     { slug: 'study-long-text-3layer-summary', reason: '수업 필기에 이어 긴 지문·논문을 한 줄·핵심·근거 3단으로 읽는 방법입니다.' },
     { slug: 'winter-break-study-schedule', reason: '정리한 노트를 방학 시간표 안의 복습 시간에 배치하는 방법입니다.' },
   ],
@@ -203,10 +203,10 @@ export const RELATED_GUIDES: Record<string, CuratedRelated[]> = {
   'study-exam-7day-review-quiz': [
     { slug: 'study-wrong-answer-cause-notes', reason: '모의 풀이에서 틀린 문제를 원인별로 나눠 다음 날 다시 풀게 도와줍니다.' },
     { slug: 'winter-break-study-schedule', reason: '방학 중 시험이 있다면 방학 시간표에 7일 계획을 끼워 넣는 방법입니다.' },
-    { slug: 'study-certificate-d30-weekly-plan', reason: '시험까지 30일이 남았다면 D-30부터 거꾸로 주차별 학습표를 먼저 짜 보세요.' },
+    { slug: 'study-textbook-chapter-exam-evidence-table', reason: '시험 전 교재 한 챕터는 예상문제와 답안 근거 문장·페이지를 한 표로 정리하는 방법입니다.' },
   ],
   'english-roleplay-10min-drill': [
-    { slug: 'english-conversation-roleplay', reason: '식당·공항·호텔 같은 여행 상황 롤플레이와 오늘의 표현 5개를 연습할 수 있습니다.' },
+    { slug: 'english-us-uk-immigration-qa-cards', reason: '역할극으로 연습한 공항 표현을 미국·영국 입국심사 예상 질문 답변 카드로 정리해 보세요.' },
     { slug: 'english-shadowing-sentence-table', reason: '역할극에서 막힌 문장을 쉐도잉 문장표로 소리 내어 반복해 보세요.' },
     { slug: 'english-meeting-30sec-script', reason: '직장 상황이라면 회의 발언을 30초 스크립트로 준비하는 방법으로 이어집니다.' },
   ],
@@ -222,16 +222,16 @@ export const RELATED_GUIDES: Record<string, CuratedRelated[]> = {
   ],
   'work-meeting-minutes-action-items': [
     { slug: 'work-weekly-report-table', reason: '회의록의 액션아이템 진행 상황을 한 주 단위 주간보고 표로 옮기는 방법입니다.' },
-    { slug: 'work-email-tone-three-versions', reason: '확인 필요 항목을 참석자에게 물어볼 메일을 정중·표준·간결 톤으로 써 볼 수 있습니다.' },
+    { slug: 'work-contract-renewal-diff-table', reason: '회의에서 확인한 갱신 조건을 기존 계약서와 달라진 조항 비교표로 정리하는 방법입니다.' },
     { slug: 'work-project-delay-risk-report', reason: '회의에서 일정이 밀린 안건은 현황·원인·대안을 한 장 보고 표로 정리하세요.' },
   ],
   'work-email-tone-three-versions': [
     { slug: 'ai-message-reply-drafts', reason: '받은 메일에 답장하는 초안을 쓰는 방법과 함께 쓰면 좋습니다.' },
     { slug: 'english-business-decline-email-tones', reason: '같은 거절·조율 내용을 영어 메일로 쓸 때 정중·표준·간결 세 톤으로 바꾸는 방법입니다.' },
-    { slug: 'work-meeting-minutes-action-items', reason: '회의 뒤 공유 메일에 넣을 결정 사항과 담당·기한 표를 만드는 방법입니다.' },
+    { slug: 'work-handover-checklist', reason: '휴가·퇴사 전 인수인계 안내 메시지와 기간·대상자 공유를 세 톤으로 정리하는 방법입니다.' },
   ],
   'work-weekly-report-table': [
-    { slug: 'work-meeting-minutes-action-items', reason: '회의에서 나온 액션아이템을 표로 모으면 주간보고의 다음 주 계획이 쉬워집니다.' },
+    { slug: 'work-team-kpi-quarterly-plan-2027', reason: '주간보고에 쌓는 한 주 실적을 2027 분기별 KPI 실행표의 점검 기준으로 이어 보는 방법입니다.' },
     { slug: 'work-yearend-report-2026', reason: '한 해 실적을 모아 연말 업무 보고서 초안을 만드는 방법으로 이어집니다.' },
     { slug: 'work-project-delay-risk-report', reason: '주간보고에 지연 항목이 쌓이면 원인과 대안 3개를 비교한 지연 보고 표로 이어집니다.' },
   ],
@@ -257,7 +257,7 @@ export const RELATED_GUIDES: Record<string, CuratedRelated[]> = {
   ],
   'work-project-delay-risk-report': [
     { slug: 'work-weekly-report-table', reason: '지연이 보이기 전에 매주 실적·이슈·다음 주 계획을 표로 쌓아 두는 방법입니다.' },
-    { slug: 'work-meeting-minutes-action-items', reason: '보고 뒤 정해진 결정과 담당·기한을 회의록 표로 남기는 방법입니다.' },
+    { slug: 'work-quote-comparison-table', reason: '지연 원인이 거래처 견적·조건 차이라면 세 견적서를 같은 항목으로 비교하는 표를 먼저 만들어 보세요.' },
     { slug: 'work-email-tone-three-versions', reason: '보고 문장을 정중·표준·간결 세 톤으로 나란히 써 보고 고를 수 있습니다.' },
   ],
   'english-toeic-part7-evidence-table': [
@@ -273,7 +273,7 @@ export const RELATED_GUIDES: Record<string, CuratedRelated[]> = {
   'english-business-decline-email-tones': [
     { slug: 'english-hotel-cancellation-refund-email', reason: '거절·조율에 이어 호텔 예약 취소·환불 요청을 사유별 영문 문장표로 쓰는 방법입니다.' },
     { slug: 'english-sentence-correction-3levels', reason: '내가 쓴 영어 문장을 초급·자연스러운·비즈니스 3단으로 고치는 방법입니다.' },
-    { slug: 'english-meeting-30sec-script', reason: '회의에서 말로 의견을 전하는 30초 발언 스크립트와 함께 연습하세요.' },
+    { slug: 'english-delivery-damage-exchange-cs-replies', reason: '거절·조율에 이어 배송 지연·파손·교환 문의에 답하는 해외 고객 CS 영문 답변 3종입니다.' },
   ],
   // 2026-12-21 연말·감정·자기이해 초안 6편(생활·가족). 운영자 검수 전 draft.
   'yearend-thankyou-letter': [
@@ -314,7 +314,7 @@ export const RELATED_GUIDES: Record<string, CuratedRelated[]> = {
   ],
   'english-hotel-cancellation-refund-email': [
     { slug: 'english-business-decline-email-tones', reason: '거절·일정 조율을 세 톤으로 쓰는 영문 이메일 가이드와 함께 보면 좋습니다.' },
-    { slug: 'english-sentence-correction-3levels', reason: '내가 쓴 영문 이메일 문장을 초급·자연스러운·비즈니스 3단으로 고치는 방법입니다.' },
+    { slug: 'english-delivery-damage-exchange-cs-replies', reason: '호텔 취소·환불에 이어 배송 지연·파손·교환 문의를 영어로 답하는 고객 응대 문장표입니다.' },
     { slug: 'english-conversation-roleplay', reason: '호텔 체크인 상황극 표현을 먼저 연습하고 취소·환불 이메일로 이어 갈 수 있습니다.' },
   ],
   'english-interview-self-intro-followup': [
@@ -337,6 +337,57 @@ export const RELATED_GUIDES: Record<string, CuratedRelated[]> = {
     { slug: 'moveout-restoration-deposit-checklist', reason: '이사나 계약 만료가 다가오면 남은 재고를 며칠 안에 소진할지 점검표와 함께 짜 보세요.' },
     { slug: 'ai-household-budget-table', reason: '장보기 예산과 실제 지출을 한 달 가계부 표에 넣어 식비를 확인하는 방법입니다.' },
     { slug: 'ai-weekly-plan-table', reason: '7일 식단을 요일별 주간 계획표로 옮겨 장 보는 날과 소진할 날을 한눈에 봅니다.' },
+  ],
+  // 2026-12-28 미적용 [오토레시피 주제] 메일(12-21~12-28) 일괄 반영 10편.
+  'work-quote-comparison-table': [
+    { slug: 'work-contract-renewal-diff-table', reason: '견적서 비교로 업체를 고른 뒤에는 기존 계약서와 갱신안의 달라진 조항을 비교표로 확인하세요.' },
+    { slug: 'work-email-tone-three-versions', reason: '견적서 조건을 더 물어보는 메일을 정중·표준·간결 세 톤으로 써 볼 수 있습니다.' },
+    { slug: 'work-meeting-minutes-action-items', reason: '견적 비교 결과와 결정 사항을 회의록 액션아이템 표로 남기는 방법입니다.' },
+  ],
+  'work-handover-checklist': [
+    { slug: 'work-meeting-minutes-action-items', reason: '진행 중 업무의 결정 사항과 담당·기한을 회의록 표로 먼저 정리해 두면 인수인계가 쉬워집니다.' },
+    { slug: 'ai-weekly-plan-table', reason: '인수인계 체크리스트의 마감 일정을 요일별 주간 계획표로 옮겨 남은 날짜에 하나씩 확인합니다.' },
+    { slug: 'work-email-tone-three-versions', reason: '휴가·퇴사 전 인수인계 안내 메시지와 기간·대상자 공유를 세 톤으로 정리하는 방법입니다.' },
+  ],
+  'study-textbook-chapter-exam-evidence-table': [
+    { slug: 'study-exam-7day-review-quiz', reason: '한 챕터 근거표를 만든 뒤 시험 7일 전에는 하루 분량 복습 계획과 연습용 예상문제로 이어 가세요.' },
+    { slug: 'study-long-text-3layer-summary', reason: '긴 교재 본문을 한 줄·핵심·근거 3단 요약으로 먼저 정리한 뒤 근거표로 옮기는 방법입니다.' },
+    { slug: 'study-wrong-answer-cause-notes', reason: '예상문제를 풀다 틀린 문제는 원인별로 나눠 다시 풀 순서를 정하는 방법입니다.' },
+  ],
+  'winter-break-lecture-catchup-schedule': [
+    { slug: 'winter-break-study-schedule', reason: '방학 전체 생활 리듬(수학·영어·독서 시간표)을 먼저 짜고 밀린 인강 완강 일정을 끼워 넣는 방법입니다.' },
+    { slug: 'study-certificate-d30-weekly-plan', reason: '방학 중 자격증·어학 시험이 있다면 시험일부터 거꾸로 주차별 학습표를 짜는 방법입니다.' },
+    { slug: 'study-textbook-chapter-exam-evidence-table', reason: '밀린 인강을 들은 뒤 시험 범위는 교재 한 챕터 예상문제와 답안 근거표로 정리해 보세요.' },
+  ],
+  'invest-fund-disclosure-reading-checklist': [
+    { slug: 'invest-fund-two-compare-table', reason: '투자설명서에서 총보수·추적오차·분배금 위치를 먼저 확인한 뒤 두 상품을 같은 항목으로 비교표에 놓는 방법입니다.' },
+    { slug: 'invest-ipo-subscription-disclosure-checklist', reason: '상장지수펀드 공시읽기에 이어 기업공개 청약 전 증권신고서의 일정·물량을 확인하는 방법입니다.' },
+    { slug: 'invest-three-statements-checklist', reason: '회사 공시는 재무상태표·손익계산서·현금흐름표 세 표를 같은 순서로 확인하고 교차 검산합니다.' },
+  ],
+  'invest-ipo-subscription-disclosure-checklist': [
+    { slug: 'invest-fund-disclosure-reading-checklist', reason: '증권신고서의 숫자를 읽다 막히면 상장지수펀드 투자설명서 읽기 체크표의 같은 방법을 먼저 보세요.' },
+    { slug: 'invest-financial-statement-reading', reason: '상장 예정 기업의 재무제표와 공시 용어가 낯설다면 공시 읽기 가이드를 먼저 보세요.' },
+    { slug: 'invest-three-statements-checklist', reason: '증권신고서의 재무 숫자는 세 표 체크리스트로 확인하고 교차 검산합니다.' },
+  ],
+  'work-team-kpi-quarterly-plan-2027': [
+    { slug: 'work-yearend-report-2026', reason: '연말 업무 보고서의 올해 실적·어려웠던 점을 2027 분기별 KPI 실행표의 기준선으로 옮깁니다.' },
+    { slug: 'work-weekly-report-table', reason: '분기 KPI를 매주 주간보고 표로 점검하면 중간에 밀린 목표를 빨리 찾을 수 있습니다.' },
+    { slug: 'work-meeting-minutes-action-items', reason: 'KPI 합의 사항과 담당·기한을 회의록 액션아이템 표로 남기는 방법입니다.' },
+  ],
+  'work-contract-renewal-diff-table': [
+    { slug: 'work-quote-comparison-table', reason: '갱신안의 단가·조건이 적정한지 세 견적서 비교표로 함께 확인해 보세요.' },
+    { slug: 'work-email-tone-three-versions', reason: '갱신안에서 협의할 조건을 정중·표준·간결 세 톤의 업무 메일로 정리하는 방법입니다.' },
+    { slug: 'work-project-delay-risk-report', reason: '계약 갱신이 늦어지면 일정 지연을 현황·원인·대안 3개 보고 표로 정리하세요.' },
+  ],
+  'english-delivery-damage-exchange-cs-replies': [
+    { slug: 'english-business-decline-email-tones', reason: '고객 문의 답변이 거절·일정 조율과 겹치면 정중·표준·간결 세 톤으로 나눠 쓰는 방법을 함께 보세요.' },
+    { slug: 'english-hotel-cancellation-refund-email', reason: '예약 취소·환불 요청을 사유별 영문 문장표로 쓰는 방법과 함께 보면 좋습니다.' },
+    { slug: 'english-sentence-correction-3levels', reason: '완성한 CS 답변 문장을 초급·자연스러운·비즈니스 3단으로 한 번 더 다듬습니다.' },
+  ],
+  'english-us-uk-immigration-qa-cards': [
+    { slug: 'english-conversation-roleplay', reason: '식당·공항·호텔 상황극으로 입을 푼 뒤 입국심사 질문 답변 카드로 이어 가세요.' },
+    { slug: 'english-hotel-cancellation-refund-email', reason: '입국심사에서 숙소를 묻는 질문에 이어 호텔 관련 영문 이메일 문장표도 함께 보세요.' },
+    { slug: 'english-interview-self-intro-followup', reason: '면접의 1분 자기소개·꼬리질문 답변표와 같은 카드 형식으로 짧게 답하는 연습입니다.' },
   ],
 };
 

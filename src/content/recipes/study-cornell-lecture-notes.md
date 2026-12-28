@@ -29,7 +29,7 @@ limits:
   - "필기에 없는 부분을 AI가 채우지 않게 하세요. 빠진 내용은 “필기에 없음”으로 두고 내가 교재에서 채웁니다."
   - "교재나 강의 자료 전문을 그대로 붙여 넣으면 저작권 문제가 될 수 있습니다. 내가 쓴 요약 필기만 넣으세요."
 relatedSlugs:
-  - study-wrong-answer-cause-notes
+  - winter-break-lecture-catchup-schedule
   - study-long-text-3layer-summary
   - winter-break-study-schedule
 ---
@@ -196,6 +196,6 @@ relatedSlugs:
 
 ## ⑨ 관련 레시피
 
-- [오답노트 원인 분류｜틀린 이유 5가지로 나눠 다시 풀 문제 고르기](/guides/study-wrong-answer-cause-notes)
+- [밀린 인강 완강·복습 일정표｜겨울방학 목차와 강의 시간으로](/guides/winter-break-lecture-catchup-schedule)
 - [긴 지문·논문 3단 구조화 요약표｜한 줄·핵심·근거로 나눠 읽기](/guides/study-long-text-3layer-summary)
 - [겨울방학 공부 시간표｜하루 영어 루틴 포함 주간표](/guides/winter-break-study-schedule)
