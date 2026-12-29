@@ -33,7 +33,7 @@ limits:
 relatedSlugs:
   - yearend-tax-2026-missed-deduction-checklist
   - ai-receipt-memo-cleanup
-  - ai-household-budget-table
+  - health-checkup-result-4week-plan
 ---
 
 ## ① 해결할 문제
@@ -222,4 +222,4 @@ relatedSlugs:
 
 - [2026 연말정산 놓친 공제｜환급·절세 기회 놓치지 않게 AI로 누락 공제 점검표 만들기](/guides/yearend-tax-2026-missed-deduction-checklist)
 - [영수증·메모를 깔끔한 목록으로 정리하기](/guides/ai-receipt-memo-cleanup)
-- [한 달 지출을 표로 정리하는 가계부 만들기](/guides/ai-household-budget-table)
+- [건강검진 결과지 4주 실천표｜수치별 재검·생활습관 점검](/guides/health-checkup-result-4week-plan)

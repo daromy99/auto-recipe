@@ -28,9 +28,9 @@ limits:
   - "예산표는 계획일 뿐 실제 지출과 다를 수 있습니다. 월말에 실제 금액으로 고치세요."
   - "금융 상품·투자·세금 조언이 아닙니다. 저축 목표 금액은 내 형편에 맞게 직접 정하세요."
 relatedSlugs:
-  - fridge-pantry-7day-meal-plan
-  - ai-receipt-memo-cleanup
-  - annual-goal-2027-monthly-action-plan
+  - car-tax-annual-prepay-table
+  - newyear-goal-2027-weekly-plan
+  - seollal-2027-prep-plan
 ---
 
 ## ① 해결할 문제
@@ -180,6 +180,6 @@ relatedSlugs:
 
 ## ⑨ 관련 레시피
 
-- [냉장고·팬트리 재고로 짜는 7일 식단·장보기 목록｜유통기한과 예산 안에서](/guides/fridge-pantry-7day-meal-plan)
-- [영수증·메모를 깔끔한 목록으로 정리하기](/guides/ai-receipt-memo-cleanup)
-- [2027년 연간 목표 월별 실행계획과 복구 플랜 만들기](/guides/annual-goal-2027-monthly-action-plan)
+- [1월 자동차세 연납 비교표｜할인액·납부수단 비교](/guides/car-tax-annual-prepay-table)
+- [2027 새해 목표 주간 계획표｜작심삼일 끝내는 마일스톤·실행표](/guides/newyear-goal-2027-weekly-plan)
+- [2027 설 명절 준비 체크표｜일정·준비물·지출표 한 번에](/guides/seollal-2027-prep-plan)
