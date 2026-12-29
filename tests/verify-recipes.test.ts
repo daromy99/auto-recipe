@@ -113,6 +113,29 @@ describe('링크 추출/확인', () => {
       expect((await checkLink('https://a.io', { fetch: f as unknown as typeof fetch })).status).toBe('warn');
     }
   });
+  it('응답 헤더 초과(UND_ERR_HEADERS_OVERFLOW)는 fail 이 아니라 warn', async () => {
+    // Node(undici)는 응답 헤더가 크면 TypeError('fetch failed') + cause.code 로 던진다(예: gemini.google.com).
+    const overflow = async () => {
+      throw Object.assign(new TypeError('fetch failed'), {
+        cause: Object.assign(new Error('Headers Overflow Error'), { code: 'UND_ERR_HEADERS_OVERFLOW' }),
+      });
+    };
+    const r = await checkLink('https://gemini.google.com', { fetch: overflow as unknown as typeof fetch });
+    expect(r.status).toBe('warn');
+    expect(r.detail).toContain('UND_ERR_HEADERS_OVERFLOW');
+  });
+  it('HEAD 가 헤더 초과여도 GET 이 200 이면 ok', async () => {
+    const f = vi.fn(async (_u: string, init?: RequestInit) => {
+      if (init?.method === 'HEAD') {
+        throw Object.assign(new TypeError('fetch failed'), {
+          cause: Object.assign(new Error('Headers Overflow Error'), { code: 'UND_ERR_HEADERS_OVERFLOW' }),
+        });
+      }
+      return res(200);
+    });
+    expect((await checkLink('https://a.io', { fetch: f as unknown as typeof fetch })).status).toBe('ok');
+    expect(f).toHaveBeenCalledTimes(2);
+  });
   it('DNS 실패는 fail, 시간 초과는 warn', async () => {
     const dns = async () => {
       throw Object.assign(new TypeError('fetch failed'), { cause: { code: 'ENOTFOUND' } });
