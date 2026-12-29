@@ -92,6 +92,12 @@ export async function checkLink(url: string, opts: CheckLinksOptions = {}): Prom
   }
   if (r.timeout) return { url, status: 'warn', detail: `${timeoutMs}ms 시간 초과` };
   const codes = errorCodes(r.error);
+  // 응답 헤더가 매우 큰 사이트(예: gemini.google.com)는 Node(undici)의 헤더 크기 한도에 걸려
+  // TypeError('fetch failed') + cause.code 'UND_ERR_HEADERS_OVERFLOW' 로 던진다. 사이트가 없는 것이 아니라
+  // 헤더를 다 읽지 못한 것이므로 DNS 실패(fail)와 달리 warn 으로 두고 사람이 확인하게 한다.
+  if (codes.includes('UND_ERR_HEADERS_OVERFLOW')) {
+    return { url, status: 'warn', detail: 'UND_ERR_HEADERS_OVERFLOW (응답 헤더가 커서 확인 못 함)' };
+  }
   const isFail = FAIL_NET_CODES.some((c) => codes.includes(c)) || /fetch failed|getaddrinfo|ENOTFOUND/i.test(codes);
   return { url, status: isFail ? 'fail' : 'warn', detail: codes.slice(0, 120) || '연결 실패' };
 }
