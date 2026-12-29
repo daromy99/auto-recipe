@@ -1,4 +1,4 @@
-// 입문 가이드(verified 74편, 2026-12-28 미적용 주제 메일 10편 포함) 사이의 주제 기반 내부 링크.
+// 입문 가이드(verified 76편, 2026-12-29 생활 2편 포함) 사이의 주제 기반 내부 링크.
 //
 // 도구 태그가 같은 글(relatedRecipes)만으로는 "영수증 정리 → 가계부", "카드 알림 → 카드 혜택 규칙"처럼
 // 실제로 이어 읽는 흐름이 드러나지 않는다. 서치콘솔에서 노출은 있는데 클릭이 없는 글들이
@@ -31,7 +31,7 @@ export const RELATED_GUIDES: Record<string, CuratedRelated[]> = {
     { slug: 'work-email-tone-three-versions', reason: '같은 내용을 정중·표준·간결 세 톤으로 나란히 써 보고 고르는 방법으로 이어집니다.' },
   ],
   'ai-household-budget-table': [
-    { slug: 'ai-receipt-memo-cleanup', reason: '영수증·결제 메모를 먼저 정리해 두면 표에 붙여 넣을 값이 줄어듭니다.' },
+    { slug: 'car-tax-annual-prepay-table', reason: '1월에 한 번에 나가는 자동차세 연납 할인과 납부수단 혜택을 가계부 표에 넣어 큰 지출을 확인하는 방법입니다.' },
     { slug: 'household-budget-2027-12-month-plan', reason: '한 달 표를 열두 달로 늘려 새해 예산표까지 만드는 다음 단계입니다.' },
     { slug: 'fridge-pantry-7day-meal-plan', reason: '장보기 지출이 새지 않도록 냉장고 재고로 7일 식단과 장보기 목록을 먼저 짜 두는 방법입니다.' },
   ],
@@ -41,7 +41,7 @@ export const RELATED_GUIDES: Record<string, CuratedRelated[]> = {
     { slug: 'subscription-autopay-check', reason: '결제 메모를 정리한 뒤 구독·자동결제를 한 번에 점검하는 방법입니다.' },
   ],
   'ai-weekly-plan-table': [
-    { slug: 'newyear-goal-2027-weekly-plan', reason: '한 주 실행표를 새해 목표의 월간 마일스톤과 달성률 체크표로 이어 줍니다.' },
+    { slug: 'health-checkup-result-4week-plan', reason: '주간 계획표에 건강검진 4주 실천 행동과 점검일을 요일별로 배치해 매주 확인하는 방법입니다.' },
     { slug: 'work-handover-checklist', reason: '인수인계 체크리스트의 업무·마감 일정을 요일별 주간 계획표로 옮겨 남은 날짜에 하나씩 확인합니다.' },
     { slug: 'android-gdrive-obsidian-sync', reason: '계획과 노트를 폰에서도 같이 보려면 무료 동기화가 필요합니다.' },
   ],
@@ -101,7 +101,7 @@ export const RELATED_GUIDES: Record<string, CuratedRelated[]> = {
     { slug: 'card-benefit-ai-rules', reason: '공제율과 카드 혜택을 함께 따져 결제수단을 정하는 방법입니다.' },
   ],
   'household-budget-2027-12-month-plan': [
-    { slug: 'fridge-pantry-7day-meal-plan', reason: '식비가 새는 달에는 냉장고 재고로 7일 식단·장보기 목록을 짜서 장보기 예산을 줄여 보세요.' },
+    { slug: 'car-tax-annual-prepay-table', reason: '1월에 나가는 자동차세를 연납할지 정기납부할지 비교해 12개월 예산표의 1월 지출에 반영해 보세요.' },
     { slug: 'newyear-goal-2027-weekly-plan', reason: '저축·절약 같은 새해 목표를 주간 실행표로 옮기는 방법입니다.' },
     { slug: 'seollal-2027-prep-plan', reason: '명절 지출을 2027 예산표에 넣어 설 준비 비용을 미리 잡아 두는 방법입니다.' },
   ],
@@ -161,7 +161,7 @@ export const RELATED_GUIDES: Record<string, CuratedRelated[]> = {
     { slug: 'ai-reading-notes-template', reason: '복기 내용을 한 장 노트로 쌓는 방식과 함께 보면 좋습니다.' },
   ],
   'subscription-autopay-check': [
-    { slug: 'ai-household-budget-table', reason: '점검한 구독료를 한 달 가계부 표에 넣어 월 지출을 확인하세요.' },
+    { slug: 'car-tax-annual-prepay-table', reason: '매달 나가는 구독료와 함께 1월에 몰리는 자동차세 연납·정기납부도 비교표로 정리해 두세요.' },
     { slug: 'ai-receipt-memo-cleanup', reason: '결제 알림과 영수증 메모를 정리하는 방법으로 이어집니다.' },
     { slug: 'card-benefit-ai-rules', reason: '카드 실적·혜택 한도와 함께 정기결제를 관리하는 가이드입니다.' },
   ],
@@ -331,12 +331,12 @@ export const RELATED_GUIDES: Record<string, CuratedRelated[]> = {
   'indemnity-insurance-claim-docs-checklist': [
     { slug: 'yearend-tax-2026-missed-deduction-checklist', reason: '실손보험 청구에 쓴 진료·약제비 영수증은 연말정산 의료비 공제 점검에도 그대로 쓸 수 있습니다.' },
     { slug: 'ai-receipt-memo-cleanup', reason: '병원·약국 영수증과 메모를 항목별로 정리해 두면 청구 서류 점검표가 빨리 채워집니다.' },
-    { slug: 'ai-household-budget-table', reason: '내가 낸 진료비를 한 달 가계부 표에 넣어 의료비 지출을 확인하는 방법입니다.' },
+    { slug: 'health-checkup-result-4week-plan', reason: '검진 결과에서 재검·진료가 필요하다고 나오면 진료·약제비 영수증을 4주 실천표와 함께 정리해 두세요.' },
   ],
   'fridge-pantry-7day-meal-plan': [
     { slug: 'moveout-restoration-deposit-checklist', reason: '이사나 계약 만료가 다가오면 남은 재고를 며칠 안에 소진할지 점검표와 함께 짜 보세요.' },
     { slug: 'ai-household-budget-table', reason: '장보기 예산과 실제 지출을 한 달 가계부 표에 넣어 식비를 확인하는 방법입니다.' },
-    { slug: 'ai-weekly-plan-table', reason: '7일 식단을 요일별 주간 계획표로 옮겨 장 보는 날과 소진할 날을 한눈에 봅니다.' },
+    { slug: 'health-checkup-result-4week-plan', reason: '검진 결과에 식습관 항목이 있다면 4주 실천 행동을 7일 식단·장보기 목록과 함께 짜 보세요.' },
   ],
   // 2026-12-28 미적용 [오토레시피 주제] 메일(12-21~12-28) 일괄 반영 10편.
   'work-quote-comparison-table': [
@@ -388,6 +388,17 @@ export const RELATED_GUIDES: Record<string, CuratedRelated[]> = {
     { slug: 'english-conversation-roleplay', reason: '식당·공항·호텔 상황극으로 입을 푼 뒤 입국심사 질문 답변 카드로 이어 가세요.' },
     { slug: 'english-hotel-cancellation-refund-email', reason: '입국심사에서 숙소를 묻는 질문에 이어 호텔 관련 영문 이메일 문장표도 함께 보세요.' },
     { slug: 'english-interview-self-intro-followup', reason: '면접의 1분 자기소개·꼬리질문 답변표와 같은 카드 형식으로 짧게 답하는 연습입니다.' },
+  ],
+  // 2026-12-29 [오토레시피 주제] 메일(생활) 신규 2편. 구독료 점검 주제는 기존 subscription-autopay-check 와 겹쳐 제외.
+  'car-tax-annual-prepay-table': [
+    { slug: 'household-budget-2027-12-month-plan', reason: '1월에 몰리는 자동차세를 연납할지 정기납부할지 비교한 금액을 2027 예산표에 넣어 보세요.' },
+    { slug: 'card-benefit-ai-rules', reason: '자동차세 납부에 쓸 카드의 전월 실적·혜택 한도 규칙을 먼저 정리해 두면 비교가 쉬워집니다.' },
+    { slug: 'subscription-autopay-check', reason: '매달 빠져나가는 구독·자동결제와 함께 1월에 한 번에 나가는 자동차세도 점검표로 정리하세요.' },
+  ],
+  'health-checkup-result-4week-plan': [
+    { slug: 'indemnity-insurance-claim-docs-checklist', reason: '검진 후 재검·진료를 받으면 진료·약제비 영수증을 실손보험 청구 서류 점검표로 이어서 정리하세요.' },
+    { slug: 'ai-weekly-plan-table', reason: '4주 실천 행동과 점검일을 요일별 주간 계획표로 옮겨 매주 확인하는 방법입니다.' },
+    { slug: 'newyear-goal-2027-weekly-plan', reason: '4주 실천표의 점검일을 2027 새해 목표 주간 실행표와 달성률 체크표에 붙여 보세요.' },
   ],
 };
 

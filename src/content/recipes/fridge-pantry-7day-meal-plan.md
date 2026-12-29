@@ -32,7 +32,7 @@ limits:
 relatedSlugs:
   - moveout-restoration-deposit-checklist
   - ai-household-budget-table
-  - ai-weekly-plan-table
+  - health-checkup-result-4week-plan
 ---
 
 ## ① 해결할 문제
@@ -254,4 +254,4 @@ relatedSlugs:
 
 - [전월세 이사 전 원상복구·보증금 반환 체크표｜집주인에게 보낼 문구와 찍어둘 사진 목록](/guides/moveout-restoration-deposit-checklist)
 - [한 달 지출을 표로 정리하는 가계부 만들기](/guides/ai-household-budget-table)
-- [해야 할 일을 요일별로 나누는 주간 계획표 만들기](/guides/ai-weekly-plan-table)
+- [건강검진 결과지 4주 실천표｜수치별 재검·생활습관 점검](/guides/health-checkup-result-4week-plan)

@@ -29,7 +29,7 @@ limits:
   - "해지하면 저장한 자료가 사라지거나 재가입 시 조건이 달라질 수 있습니다. 해지 전에 확인표를 보세요."
   - "금액은 내가 적은 값으로 계산한 합계이며, 환율·세금·할인 때문에 실제 청구액과 다를 수 있습니다."
 relatedSlugs:
-  - ai-household-budget-table
+  - car-tax-annual-prepay-table
   - ai-receipt-memo-cleanup
   - card-benefit-ai-rules
 ---
@@ -187,6 +187,6 @@ relatedSlugs:
 
 ## ⑨ 관련 레시피
 
-- [한 달 지출을 표로 정리하는 가계부 만들기](/guides/ai-household-budget-table)
+- [1월 자동차세 연납 비교표｜할인액·납부수단 비교](/guides/car-tax-annual-prepay-table)
 - [영수증·메모를 깔끔한 목록으로 정리하기](/guides/ai-receipt-memo-cleanup)
 - [카드 전월실적·혜택 한도 관리｜카드 규칙을 AI에게 정리시키기](/guides/card-benefit-ai-rules)
