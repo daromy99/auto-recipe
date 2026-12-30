@@ -23,7 +23,7 @@ const PENDING_REVIEW = new Set<string>([]);
 const NINE_FIELDS = ['template', 'problem', 'outcome', 'privacyTip', 'limits', 'relatedSlugs'];
 
 describe('9요소 템플릿 레시피', () => {
-  it('9요소 레시피 63편(모두 검수 완료)이 template: nine 이다', () => {
+  it('9요소 레시피 66편(모두 검수 완료)이 template: nine 이다', () => {
     expect(nine.map((r) => r.slug).sort()).toEqual([
       'ai-year-review-2026',
       'annual-goal-2027-monthly-action-plan',
@@ -50,11 +50,14 @@ describe('9요소 템플릿 레시피', () => {
       'indemnity-insurance-claim-docs-checklist',
       'invest-annual-report-risk-table',
       'invest-asset-tracker-sheet',
+      'invest-audit-report-opinion-checklist',
+      'invest-cash-dividend-disclosure-checklist',
       'invest-dividend-stock-compare-table',
       'invest-financial-statement-reading',
       'invest-fund-disclosure-reading-checklist',
       'invest-fund-two-compare-table',
       'invest-ipo-subscription-disclosure-checklist',
+      'invest-overseas-capital-gains-tax-summary',
       'invest-pension-isa-account-compare',
       'invest-three-statements-checklist',
       'invest-trade-journal-review',

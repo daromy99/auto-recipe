@@ -29,9 +29,9 @@ limits:
   - "시세·환율·세금 규칙은 바뀝니다. AI가 아는 값을 쓰지 말고 증권사 화면의 원문을 직접 옮겨 적으세요."
   - "개인 상황에 따른 판단이 필요하면 금융회사나 자격 있는 전문가와 상담하세요."
 relatedSlugs:
-  - ai-household-budget-table
-  - ai-receipt-memo-cleanup
-  - household-budget-2027-12-month-plan
+  - invest-cash-dividend-disclosure-checklist
+  - invest-trade-journal-review
+  - invest-overseas-capital-gains-tax-summary
 ---
 
 ## ① 해결할 문제
@@ -196,6 +196,6 @@ relatedSlugs:
 
 ## ⑨ 관련 레시피
 
-- [한 달 지출을 표로 정리하는 가계부 만들기](/guides/ai-household-budget-table)
-- [영수증·메모를 깔끔한 목록으로 정리하기](/guides/ai-receipt-memo-cleanup)
-- [2027 가계부 12개월 예산표｜월별 수입·고정비·저축 목표 세우기](/guides/household-budget-2027-12-month-plan)
+- [현금배당 결정 공시 확인표｜배당기준일·1주당 배당·지급 예정일](/guides/invest-cash-dividend-disclosure-checklist)
+- [투자 매매일지·복기 노트｜산 이유와 판 이유 기록 정리](/guides/invest-trade-journal-review)
+- [해외 상장 기업 양도소득세 정리표｜거래내역·원화 환산 확인](/guides/invest-overseas-capital-gains-tax-summary)

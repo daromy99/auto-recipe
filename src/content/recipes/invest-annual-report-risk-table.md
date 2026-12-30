@@ -29,7 +29,7 @@ limits:
   - "AI가 문장을 줄이다가 뜻을 바꿀 수 있습니다. 표의 원문 인용은 원문과 한 글자씩 대조하세요."
   - "위험이 적혀 있지 않다고 위험이 없다는 뜻은 아닙니다. 보고서 기준일 이후 달라진 내용은 최신 공시로 확인하세요."
 relatedSlugs:
-  - invest-financial-statement-reading
+  - invest-audit-report-opinion-checklist
   - invest-three-statements-checklist
   - ai-reading-notes-template
 ---
@@ -200,6 +200,6 @@ relatedSlugs:
 
 ## ⑨ 관련 레시피
 
-- [기업 재무제표·공시 쉽게 읽기｜원문 숫자 검산표 만들기](/guides/invest-financial-statement-reading)
+- [감사보고서 감사의견 확인표｜강조사항·계속기업 불확실성 문구](/guides/invest-audit-report-opinion-checklist)
 - [재무제표 3표 체크리스트｜재무상태표·손익계산서·현금흐름표 검산표](/guides/invest-three-statements-checklist)
 - [읽은 책을 한 장으로 남기는 독서노트 만들기](/guides/ai-reading-notes-template)
