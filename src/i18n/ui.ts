@@ -96,6 +96,7 @@ const ko = {
   'recipe.relatedTools': '같은 도구를 쓰는 다른 가이드',
   'recipe.usedTools': '사용된 도구',
   'recipe.minutesTag': '전체 약 {n}분',
+  'recipe.allAi': '모든 AI 지원',
   'recipe.feedbackNo': '이 글은 한국어 원문 기준으로 피드백을 받습니다.',
 
   'target.lead': '어떤 AI에 붙여넣을까요?',
@@ -298,6 +299,7 @@ const en: Record<keyof typeof ko, string> = {
   'recipe.relatedTools': 'More guides using the same tools',
   'recipe.usedTools': 'Tools used',
   'recipe.minutesTag': 'Total ~{n} min',
+  'recipe.allAi': 'Works with all AI apps',
   'recipe.feedbackNo': 'Feedback is collected on the Korean original of this guide.',
 
   'target.lead': 'Which AI will you paste it into?',
