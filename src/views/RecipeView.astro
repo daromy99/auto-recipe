@@ -26,6 +26,7 @@ import { curatedRelated } from '../data/related-guides';
 import { buildAiPrompt, buildAllTargets, extractBlanks, extractInputExamples } from '../lib/ai-prompt';
 import { goalLabel, toolLabel, topicLabel } from '../lib/taxonomy';
 import { recipePath, topicPath, trackIndexPath } from '../lib/routes';
+import { displayTitle, supportsAllAi } from '../lib/display-title';
 import { accessForRecipe } from '../lib/access';
 import { previewFor } from '../data/result-previews';
 import { localePath, type Lang } from '../i18n';
@@ -42,6 +43,8 @@ interface Props {
 }
 const { entry, all, lang, alternatePath, alternateIndexable = false } = Astro.props;
 const r = entry.data;
+// 화면용 짧은 제목. <title>·OG·JSON-LD·복사 지시문은 원문 제목(r.title)을 그대로 쓴다.
+const shownTitle = displayTitle(entry.id, r.title, lang);
 const verified = r.reviewStatus === 'verified';
 const { Content, headings } = await render(entry);
 const path = recipePath(entry.id, r.track, lang);
@@ -63,7 +66,7 @@ const preview = previewSpec && (lang === 'ko' || previewSpec.en) ? previewSpec :
 const curated = curatedRelated(entry.id, 3).flatMap((c) => {
   const target = all.find((x: any) => x.id === c.slug);
   if (!target || target.id === entry.id) return [];
-  return [{ slug: target.id, title: target.data.title, track: target.data.track, reason: c.reason }];
+  return [{ slug: target.id, title: displayTitle(target.id, target.data.title, lang), track: target.data.track, reason: c.reason }];
 });
 const curatedIds = new Set(curated.map((c) => c.slug));
 const toolRelated = related.filter((r: any) => !curatedIds.has(r.id));
@@ -73,7 +76,7 @@ const nineRelated =
     ? (r.relatedSlugs?.length
         ? r.relatedSlugs.flatMap((s: string) => all.filter((x: any) => x.id === s))
         : relatedRecipes(all, entry, 3)
-      ).map((x: any) => ({ slug: x.id, title: x.data.title, track: x.data.track, linkable: true }))
+      ).map((x: any) => ({ slug: x.id, title: displayTitle(x.id, x.data.title, lang), track: x.data.track, linkable: true }))
     : [];
 // 짧은 문장 복사는 입문 가이드에서만 — 개발자용 레시피의 대괄호는 코드·YAML 배열이라 입력칸이 방해가 된다.
 const blanks = r.track === 'beginner' ? extractBlanks(entry.body ?? '') : [];
@@ -121,7 +124,7 @@ const alternates = alternatePath ? ({ [lang]: path, [lang === 'ko' ? 'en' : 'ko'
     breadcrumbLd([{ name: t(lang, 'nav.home'), path: localePath(lang, '/') }, { name: sectionName, path: indexPath }, { name: r.title, path }]),
   ]}
 >
-  <Breadcrumbs items={[{ name: t(lang, 'nav.home'), href: localePath(lang, '/') }, { name: sectionName, href: indexPath }, { name: r.title }]} />
+  <Breadcrumbs items={[{ name: t(lang, 'nav.home'), href: localePath(lang, '/') }, { name: sectionName, href: indexPath }, { name: shownTitle }]} />
   <main class="container-x py-6">
     <div class="recipe-layout">
       <div class="recipe-main">
@@ -133,12 +136,13 @@ const alternates = alternatePath ? ({ [lang]: path, [lang === 'ko' ? 'en' : 'ko'
               <a class="exec-hero__topic" href={topicPath(primaryTopic, lang)}>{topicLabel(lang, primaryTopic)}</a>
               <ReviewBadge reviewStatus={r.reviewStatus} verifiedAt={r.verifiedAt} showDate={false} lang={lang} />
             </div>
-            <h1 class="exec-hero__title">{r.title}</h1>
+            <h1 class="exec-hero__title">{shownTitle}</h1>
             <p class="exec-hero__summary">{r.description}</p>
             <ul class="exec-hero__facts">
               {r.estimatedMinutes && <li class="exec-hero__fact">⏱ {t(lang, 'recipe.minutesTag', { n: r.estimatedMinutes })}</li>}
               <li><CostBadge tier={access.tier} large lang={lang} /></li>
               <li><LevelBadge level={r.level} lang={lang} /></li>
+              {supportsAllAi(r.tools) && <li class="exec-hero__fact">{t(lang, 'recipe.allAi')}</li>}
             </ul>
 
             {
@@ -247,7 +251,7 @@ const alternates = alternatePath ? ({ [lang]: path, [lang === 'ko' ? 'en' : 'ko'
               <h2 id="series-next" class="section-title">{t(lang, 'recipe.seriesNext')}</h2>
               <ul class="card-list card-list--narrow">
                 <li class="related-link">
-                  <a class="related-link__title" href={recipePath(seriesNext.id, seriesNext.data.track, lang)}>{seriesNext.data.title}</a>
+                  <a class="related-link__title" href={recipePath(seriesNext.id, seriesNext.data.track, lang)}>{displayTitle(seriesNext.id, seriesNext.data.title, lang)}</a>
                 </li>
               </ul>
             </section>

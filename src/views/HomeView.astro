@@ -6,6 +6,7 @@ import { loadRecipes, loadGuidesEn } from '../lib/recipes';
 import { recipePath, topicPath } from '../lib/routes';
 import { countByTopic, topicsWithRecipes } from '../lib/filter';
 import { TOPIC_ICONS, topicLabel } from '../lib/taxonomy';
+import { displayTitle, supportsAllAi } from '../lib/display-title';
 import { HOME_PICKS } from '../data/home-curation';
 import { homePreviews } from '../data/result-previews';
 import { FREE_TOOLS } from '../data/free-tools';
@@ -34,10 +35,10 @@ const enGuides = ko ? [] : guidesAll;
 const previews = homePreviews(lang).flatMap((spec) => {
   const enEntry = enGuides.find((g) => g.id === spec.slug);
   if (enEntry) {
-    return [{ spec, title: enEntry.data.title, href: recipePath(enEntry.id, enEntry.data.track, 'en') }];
+    return [{ spec, title: displayTitle(enEntry.id, enEntry.data.title, 'en'), allAi: supportsAllAi(enEntry.data.tools), href: recipePath(enEntry.id, enEntry.data.track, 'en') }];
   }
   const recipe = allKo.find((r) => r.id === spec.slug);
-  return recipe ? [{ spec, title: recipe.data.title, href: recipePath(recipe.id, recipe.data.track, lang) }] : [];
+  return recipe ? [{ spec, title: displayTitle(recipe.id, recipe.data.title), allAi: supportsAllAi(recipe.data.tools), href: recipePath(recipe.id, recipe.data.track, lang) }] : [];
 });
 const L = (p: string) => localePath(lang, p);
 ---
@@ -91,10 +92,11 @@ const L = (p: string) => localePath(lang, p);
           <h2 class="section-title" id="preview-title">{t(lang, 'preview.title')}</h2>
           <p class="text-sm text-muted">{t(lang, 'preview.desc')}</p>
           <div class="result-grid mt-3">
-            {previews.map(({ spec, title, href }) => (
+            {previews.map(({ spec, title, allAi, href }) => (
               <div>
                 <ResultPreview preview={spec} lang={lang} />
                 <a class="result-link" href={href}>{title}</a>
+                {allAi && <p class="text-xs text-muted">{t(lang, 'recipe.allAi')}</p>}
               </div>
             ))}
           </div>

@@ -10,6 +10,7 @@ import { recipePath } from '../lib/routes';
 import { t } from '../i18n/ui';
 import type { Lang } from '../i18n';
 import { searchHaystack } from '../lib/filter';
+import { displayTitle, supportsAllAi } from '../lib/display-title';
 import type { Recipe } from '../lib/schema';
 
 interface Props {
@@ -22,6 +23,7 @@ interface Props {
 const { slug, recipe, filterable = false, lang = 'ko' } = Astro.props;
 // 실행에 유료 구독·API 가 필요한지는 카드에서도 바로 보이게 한다(무료/유료 등급 배지 1개).
 const access = accessForRecipe(recipe);
+const shownTitle = displayTitle(slug, recipe.title, lang);
 const draft = recipe.reviewStatus !== 'verified';
 const dataAttrs = filterable
   ? {
@@ -31,14 +33,14 @@ const dataAttrs = filterable
       'data-level': recipe.level,
       'data-goals': recipe.goals.join(','),
       'data-cost': costLevelFor(recipe),
-      'data-search': searchHaystack(recipe),
+      'data-search': searchHaystack({ ...recipe, title: `${recipe.title} ${shownTitle}` }),
     }
   : {};
 ---
 
 <li class="card" {...dataAttrs}>
-  <p class="card__topic">{topicLabel(lang, recipe.topics[0])}</p>
-  <h3 class="card__title"><a href={recipePath(slug, recipe.track, lang)}>{recipe.title}</a></h3>
+  <p class="card__topic">{topicLabel(lang, recipe.topics[0])}{supportsAllAi(recipe.tools) && <span class="card__ai"> · {t(lang, 'recipe.allAi')}</span>}</p>
+  <h3 class="card__title"><a href={recipePath(slug, recipe.track, lang)}>{shownTitle}</a></h3>
   <p class="card__summary">{recipe.description}</p>
   <div class="card__tags">
     {/* 배지 최대 2개: [소요시간] + [무료/유료]. 초안이면 소요시간 대신 '초안' 배지를 보여 준다. */}
