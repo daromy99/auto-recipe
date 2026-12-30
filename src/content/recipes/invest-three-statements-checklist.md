@@ -29,7 +29,7 @@ limits:
   - "비율에는 정답 기준선이 없습니다. 업종·회계 기준·기간에 따라 달라지므로 같은 회사의 같은 기간끼리 비교합니다."
   - "재무제표는 과거 기록입니다. 앞으로의 결과를 알려 주지 않으며, 원문이 아닌 요약·전망치는 붙여 넣지 마세요."
 relatedSlugs:
-  - invest-financial-statement-reading
+  - invest-audit-report-opinion-checklist
   - invest-annual-report-risk-table
   - invest-fund-two-compare-table
 ---
@@ -205,6 +205,6 @@ relatedSlugs:
 
 ## ⑨ 관련 레시피
 
-- [기업 재무제표·공시 쉽게 읽기｜원문 숫자 검산표 만들기](/guides/invest-financial-statement-reading)
+- [감사보고서 감사의견 확인표｜강조사항·계속기업 불확실성 문구](/guides/invest-audit-report-opinion-checklist)
 - [사업보고서 리스크 요약표｜위험 문장을 원문 위치와 함께 표로](/guides/invest-annual-report-risk-table)
 - [상장지수펀드 2개 비교표｜보수·구성·분배 주기를 공식 자료로 나란히](/guides/invest-fund-two-compare-table)

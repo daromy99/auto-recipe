@@ -1,4 +1,4 @@
-// 입문 가이드(verified 76편, 2026-12-29 생활 2편 포함) 사이의 주제 기반 내부 링크.
+// 입문 가이드(verified 79편, 2026-12-30 투자 3편 포함) 사이의 주제 기반 내부 링크.
 //
 // 도구 태그가 같은 글(relatedRecipes)만으로는 "영수증 정리 → 가계부", "카드 알림 → 카드 혜택 규칙"처럼
 // 실제로 이어 읽는 흐름이 드러나지 않는다. 서치콘솔에서 노출은 있는데 클릭이 없는 글들이
@@ -136,9 +136,9 @@ export const RELATED_GUIDES: Record<string, CuratedRelated[]> = {
     { slug: 'work-team-kpi-quarterly-plan-2027', reason: '연말 실적과 미달 원인을 바탕으로 2027년 팀 업무계획을 분기별 KPI 실행표로 쪼개는 다음 단계입니다.' },
   ],
   'invest-asset-tracker-sheet': [
-    { slug: 'invest-fund-two-compare-table', reason: '자산 표에 넣기 전에 비교하는 두 상품의 보수·구성을 공식 자료로 나란히 놓는 방법입니다.' },
+    { slug: 'invest-cash-dividend-disclosure-checklist', reason: '자산 관리표에 배당 입금을 적기 전에 공시에서 배당기준일·지급 예정일을 확인하는 방법입니다.' },
     { slug: 'invest-trade-journal-review', reason: '투자 자산 숫자를 정리한 뒤 매매 이유를 복기 노트로 남기는 방법입니다.' },
-    { slug: 'invest-dividend-stock-compare-table', reason: '자산 표에 넣기 전 두 회사의 배당 이력과 배당성향을 공시 원문으로 나란히 비교하는 방법입니다.' },
+    { slug: 'invest-overseas-capital-gains-tax-summary', reason: '자산 표에 담긴 해외 거래 손익은 양도소득세 신고 전에 거래내역·원화 환산표로 한 번 더 정리해 보세요.' },
   ],
   'english-sentence-correction-3levels': [
     { slug: 'english-conversation-roleplay', reason: '고친 문장을 상황극에서 말로 연습하는 방법으로 이어집니다.' },
@@ -158,7 +158,7 @@ export const RELATED_GUIDES: Record<string, CuratedRelated[]> = {
   'invest-trade-journal-review': [
     { slug: 'invest-asset-tracker-sheet', reason: '복기 기록과 함께 자산 숫자를 표로 모아 검산하는 방법입니다.' },
     { slug: 'invest-financial-statement-reading', reason: '판단의 근거가 되는 공시를 원문으로 읽는 방법입니다.' },
-    { slug: 'ai-reading-notes-template', reason: '복기 내용을 한 장 노트로 쌓는 방식과 함께 보면 좋습니다.' },
+    { slug: 'invest-overseas-capital-gains-tax-summary', reason: '한 해 거래 기록을 돌아본 뒤에는 양도소득세 신고 전 거래내역과 원화 환산을 정리표로 확인해 보세요.' },
   ],
   'subscription-autopay-check': [
     { slug: 'car-tax-annual-prepay-table', reason: '매달 나가는 구독료와 함께 1월에 몰리는 자동차세 연납·정기납부도 비교표로 정리해 두세요.' },
@@ -181,12 +181,12 @@ export const RELATED_GUIDES: Record<string, CuratedRelated[]> = {
     { slug: 'invest-dividend-stock-compare-table', reason: '상품이 아닌 회사의 배당 이력을 공시 원문으로 비교하는 체크표로 이어집니다.' },
   ],
   'invest-three-statements-checklist': [
-    { slug: 'invest-financial-statement-reading', reason: '용어와 숫자 위치가 낯설다면 공시 읽기 가이드를 먼저 보세요.' },
+    { slug: 'invest-audit-report-opinion-checklist', reason: '재무제표 세 표를 확인한 뒤 감사보고서의 감사의견과 강조사항·계속기업 불확실성 문구를 원문 위치와 함께 확인해 보세요.' },
     { slug: 'invest-annual-report-risk-table', reason: '숫자 다음에는 회사가 사업보고서에 직접 쓴 위험 문장을 표로 모아 봅니다.' },
     { slug: 'invest-fund-two-compare-table', reason: '기업이 아닌 상품 두 개를 공식 자료로 나란히 비교하는 방법입니다.' },
   ],
   'invest-annual-report-risk-table': [
-    { slug: 'invest-financial-statement-reading', reason: '주석과 숫자가 어렵다면 재무제표 용어 풀이와 검산표를 먼저 보세요.' },
+    { slug: 'invest-audit-report-opinion-checklist', reason: '사업보고서의 위험 문장 다음에는 감사보고서의 감사의견과 계속기업 불확실성 문구를 같은 표 형식으로 확인해 보세요.' },
     { slug: 'invest-three-statements-checklist', reason: '위험 문장에 나온 금액은 세 표 체크리스트로 확인하고 검산합니다.' },
     { slug: 'ai-reading-notes-template', reason: '원문 문장과 내 해석을 나눠 한 장 노트로 쌓는 방법입니다.' },
   ],
@@ -236,7 +236,7 @@ export const RELATED_GUIDES: Record<string, CuratedRelated[]> = {
     { slug: 'work-project-delay-risk-report', reason: '주간보고에 지연 항목이 쌓이면 원인과 대안 3개를 비교한 지연 보고 표로 이어집니다.' },
   ],
   'invest-dividend-stock-compare-table': [
-    { slug: 'invest-fund-two-compare-table', reason: '회사가 아닌 상품 두 개를 공식 자료로 나란히 비교하는 방법도 함께 보세요.' },
+    { slug: 'invest-cash-dividend-disclosure-checklist', reason: '회사의 배당 이력과 배당성향을 비교한 뒤, 이번 배당 결정 공시의 배당기준일·지급 예정일을 확인하는 표로 이어집니다.' },
     { slug: 'invest-three-statements-checklist', reason: '배당성향의 바탕이 되는 순이익은 재무제표 3표 체크리스트로 확인하고 검산합니다.' },
     { slug: 'invest-asset-tracker-sheet', reason: '비교한 숫자와 내 자산 숫자를 한 표에서 직접 검산하는 방법입니다.' },
   ],
@@ -399,6 +399,22 @@ export const RELATED_GUIDES: Record<string, CuratedRelated[]> = {
     { slug: 'indemnity-insurance-claim-docs-checklist', reason: '검진 후 재검·진료를 받으면 진료·약제비 영수증을 실손보험 청구 서류 점검표로 이어서 정리하세요.' },
     { slug: 'ai-weekly-plan-table', reason: '4주 실천 행동과 점검일을 요일별 주간 계획표로 옮겨 매주 확인하는 방법입니다.' },
     { slug: 'newyear-goal-2027-weekly-plan', reason: '4주 실천표의 점검일을 2027 새해 목표 주간 실행표와 달성률 체크표에 붙여 보세요.' },
+  ],
+  // 2026-12-30 [오토레시피 주제] 메일(투자) 신규 3편. 배당 비교표는 단일 배당 결정 공시 확인표로, 사업보고서 리스크 요약표는 감사보고서 감사의견 확인표로 이어지게 연결.
+  'invest-cash-dividend-disclosure-checklist': [
+    { slug: 'invest-dividend-stock-compare-table', reason: '이번 배당 결정 공시를 확인한 뒤 여러 해 배당 이력과 배당성향을 공시 원문으로 비교하는 표로 이어집니다.' },
+    { slug: 'invest-three-statements-checklist', reason: '배당 총액이 나오는 배당 재원과 이익은 재무제표 3표 체크리스트로 확인하고 검산합니다.' },
+    { slug: 'invest-financial-statement-reading', reason: '공시 항목과 재무제표 용어가 낯설다면 원문 숫자 검산표 만들기를 먼저 보세요.' },
+  ],
+  'invest-overseas-capital-gains-tax-summary': [
+    { slug: 'invest-asset-tracker-sheet', reason: '해외 거래 손익을 정리한 뒤 자산 숫자를 한 표에서 직접 검산하는 방법입니다.' },
+    { slug: 'invest-trade-journal-review', reason: '신고 전에 거래 이유와 결과를 매매일지·복기 노트로 되돌아보는 방법입니다.' },
+    { slug: 'invest-pension-isa-account-compare', reason: '해외 거래 손익 정리와 함께 연금 계좌의 한도·세제·인출 조건은 공식 안내로 비교표에 정리해 보세요.' },
+  ],
+  'invest-audit-report-opinion-checklist': [
+    { slug: 'invest-annual-report-risk-table', reason: '감사보고서의 감사의견을 확인한 뒤 사업보고서에 직접 쓴 위험 문장도 원문 위치와 함께 모아 보세요.' },
+    { slug: 'invest-three-statements-checklist', reason: '감사보고서가 근거로 삼는 재무상태표·손익계산서·현금흐름표를 같은 순서로 확인하고 검산합니다.' },
+    { slug: 'invest-financial-statement-reading', reason: '감사보고서의 문단과 재무제표 용어가 낯설다면 공시 읽기 가이드를 먼저 보세요.' },
   ],
 };
 

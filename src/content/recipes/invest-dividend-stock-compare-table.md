@@ -29,7 +29,7 @@ limits:
   - "AI가 숫자를 잘못 옮기거나 계산을 틀릴 수 있습니다. 핵심 숫자는 공시 원문과 계산기로 다시 확인하세요."
   - "배당 관련 세금은 개인마다 다릅니다. 세율과 신고 방법은 국세청 등 공식 안내에서 직접 확인하세요."
 relatedSlugs:
-  - invest-fund-two-compare-table
+  - invest-cash-dividend-disclosure-checklist
   - invest-three-statements-checklist
   - invest-asset-tracker-sheet
 ---
@@ -208,6 +208,6 @@ relatedSlugs:
 
 ## ⑨ 관련 레시피
 
-- [상장지수펀드 2개 비교표｜보수·구성·분배 주기를 공식 자료로 나란히](/guides/invest-fund-two-compare-table)
+- [현금배당 결정 공시 확인표｜배당기준일·1주당 배당·지급 예정일](/guides/invest-cash-dividend-disclosure-checklist)
 - [재무제표 3표 체크리스트｜재무상태표·손익계산서·현금흐름표 검산표](/guides/invest-three-statements-checklist)
 - [투자 자산 관리표｜비중·손익을 직접 검산하는 표 만들기](/guides/invest-asset-tracker-sheet)

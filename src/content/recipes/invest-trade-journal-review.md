@@ -31,7 +31,7 @@ limits:
 relatedSlugs:
   - invest-asset-tracker-sheet
   - invest-financial-statement-reading
-  - ai-reading-notes-template
+  - invest-overseas-capital-gains-tax-summary
 ---
 
 ## ① 해결할 문제
@@ -196,4 +196,4 @@ relatedSlugs:
 
 - [투자 자산 관리표｜비중·손익을 직접 검산하는 표 만들기](/guides/invest-asset-tracker-sheet)
 - [기업 재무제표·공시 쉽게 읽기｜원문 숫자 검산표 만들기](/guides/invest-financial-statement-reading)
-- [읽은 책을 한 장으로 남기는 독서노트 만들기](/guides/ai-reading-notes-template)
+- [해외 상장 기업 양도소득세 정리표｜거래내역·원화 환산 확인](/guides/invest-overseas-capital-gains-tax-summary)
