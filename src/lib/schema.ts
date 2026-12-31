@@ -37,7 +37,8 @@ export const RecipeSchema = z
     // 'beginner' = 입문 가이드(/guides), 'dev' = 개발자용(/dev). 생략하면 dev.
     track: z.enum(['beginner', 'dev']).default('dev'),
     // ── 표준 9요소 템플릿(선택). 없으면 기존 7섹션 레시피로 동작한다. ──
-    template: z.enum(['nine']).optional(),
+    // 'longform' = 프롬프트 템플릿과 구분되는 심층 비교·실전 실패기 가이드(① 한눈에 보는 결론 ~ ⑨ 함께 보면 좋은 가이드).
+    template: z.enum(['nine', 'longform']).optional(),
     // ① 해결할 문제 한 줄
     problem: z.string().min(1).max(160).optional(),
     // ② 예상 결과 한 줄
@@ -52,6 +53,12 @@ export const RecipeSchema = z
   .superRefine((v, ctx) => {
     if (v.reviewStatus === 'verified' && !v.verifiedAt) {
       ctx.addIssue({ code: 'custom', path: ['verifiedAt'], message: 'reviewStatus: verified 이면 verifiedAt 이 필요합니다' });
+    }
+    if (v.template === 'longform') {
+      if (!v.problem) ctx.addIssue({ code: 'custom', path: ['problem'], message: 'template: longform 이면 problem 이 필요합니다' });
+      if (!v.outcome) ctx.addIssue({ code: 'custom', path: ['outcome'], message: 'template: longform 이면 outcome 이 필요합니다' });
+      if (!v.limits || v.limits.length === 0) ctx.addIssue({ code: 'custom', path: ['limits'], message: 'template: longform 이면 limits 가 1개 이상 필요합니다' });
+      if (!v.relatedSlugs || v.relatedSlugs.length < 2) ctx.addIssue({ code: 'custom', path: ['relatedSlugs'], message: 'template: longform 이면 relatedSlugs 가 2개 이상 필요합니다' });
     }
   });
 

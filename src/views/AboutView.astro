@@ -34,6 +34,9 @@ const L = (p: string) => localePath(lang, p);
           <p>
             개발 환경을 다뤄 본 분을 위해 GitHub Actions·Gemini·Cloudflare 등으로 반복 작업을 자동화하는 <a href="/dev">개발자용 레시피</a>도 계속 운영합니다.
           </p>
+          <p class="text-sm text-muted">
+            최종 업데이트: 2026-12-31 · 자세한 기준은 <a href="/editorial-policy">편집 원칙</a>에서 안내합니다.
+          </p>
           <h2>가이드는 이렇게 만듭니다</h2>
           <ul>
             <li>가이드 초안은 AI의 도움을 받아 작성하며, 운영자가 검수하기 전까지는 &lsquo;초안(검수 중)&rsquo; 표시를 붙입니다.</li>
@@ -42,6 +45,27 @@ const L = (p: string) => localePath(lang, p);
             <li>가격·버전처럼 바뀌는 숫자는 출처와 기준일을 함께 적습니다.</li>
             <li>영어 버전은 한국어 가이드를 바탕으로 AI의 도움을 받아 옮긴 것이며, 같은 기준으로 검수합니다.</li>
           </ul>
+          <h2 id="editorial-policy">작성·검수 원칙</h2>
+          <ul>
+            <li><strong>근거가 있는 것만 씁니다.</strong> 정부·공공기관·도구 공식 문서·공식 가격 페이지와 직접 실행·계산해 확인한 결과를 근거로 씁니다. 확인하지 못한 내용은 &lsquo;확인 필요&rsquo;로 표시하거나 싣지 않습니다.</li>
+            <li><strong>숫자에는 출처와 기준일을 붙입니다.</strong> 가격·한도·세율·버전은 바뀌므로 기준일을 적고, 계산 예시에는 계산식을 함께 보여 줍니다.</li>
+            <li><strong>템플릿만 바꾼 글을 늘리지 않습니다.</strong> 같은 주제는 기존 글을 보강하고, 비교표·고치기 전·후 예시·판단 기준·검증 방법·AI 대신 공식 사이트나 전문가를 써야 하는 경우처럼 실제로 겪는 문제를 깊이 다룹니다.</li>
+            <li><strong>과장·보장을 쓰지 않습니다.</strong> 결과를 장담하는 표현 대신, 내 상황에서 무엇을 확인해야 하는지 적습니다.</li>
+            <li><strong>틀린 내용은 고치고 날짜를 남깁니다.</strong> 확인 후 본문을 고치고 마지막 업데이트 날짜를 갱신하며, 제보는 <a href="/contact">문의 페이지</a>로 받습니다.</li>
+          </ul>
+          <h2 id="ai-transparency">AI를 어디까지 쓰나</h2>
+          <p>
+            이 사이트는 AI를 다루는 가이드를 다루는 곳이기도 하고, 글을 쓰는 과정에서도 AI를 <strong>보조 도구</strong>로 씁니다. AI가 자동으로 게시하는 글은 없습니다.
+          </p>
+          <ul>
+            <li><strong>AI가 하는 일:</strong> 초안 작성, 문장 다듬기, 영어 번역, 표·서식 정리.</li>
+            <li><strong>사람이 하는 일:</strong> 주제 선정, 사실 확인, 숫자 검산, 공식 출처 대조, 금지어·개인정보 검사, 최종 검수, 게시 결정.</li>
+            <li>AI가 지어낸 숫자·출처·통계·체험담은 쓰지 않으며, 예시로 든 금액·이름·상황에는 &lsquo;가상&rsquo;이라고 밝힙니다.</li>
+            <li>비밀번호, 계좌 정보, 주민번호, API 키 같은 민감한 정보는 글을 쓰는 과정에서도 AI에 입력하지 않습니다.</li>
+          </ul>
+          <p>
+            <a href="/editorial-policy">편집 원칙 전문 보기 →</a>
+          </p>
           <h2 id="cost">요금과 비용 표기</h2>
           <p>
             레시피와 가이드를 읽고 복사하는 데는 비용이 없고, 회원가입도 필요하지 않습니다. 대신 실행할 때 드는 비용은 숨기지 않고 적습니다. 레시피마다 <strong>무료 도구로 실행</strong>할 수 있는지, <strong>유료 구독·API 키</strong>가 필요한지를 배지로 표시하고, 어떤 도구가 유료인지도 함께 적습니다.
@@ -72,6 +96,9 @@ const L = (p: string) => localePath(lang, p);
           <p>
             For people comfortable with a dev environment, the <a href="/en/dev">developer recipes</a> keep running: automations built on GitHub Actions, Gemini, Cloudflare and more. Those recipes are in Korean.
           </p>
+          <p class="text-sm text-muted">
+            Last updated: 2026-12-31 · The full standards are on the <a href="/en/editorial-policy">editorial policy</a> page.
+          </p>
           <h2>How guides are made</h2>
           <ul>
             <li>Guide drafts are written with AI help and carry a “Draft (under review)” badge until the operator reviews them.</li>
@@ -80,6 +107,27 @@ const L = (p: string) => localePath(lang, p);
             <li>Numbers that change, such as prices and versions, come with a source and a date.</li>
             <li>English versions are translated from the Korean guides with AI help and reviewed by the same standard.</li>
           </ul>
+          <h2 id="editorial-policy">Writing and review standards</h2>
+          <ul>
+            <li><strong>Only what has evidence.</strong> Guides rely on official documents from government and public bodies, official tool documentation and pricing pages, and results we ran or calculated ourselves. Unconfirmed points are labelled or left out.</li>
+            <li><strong>Sources and dates on numbers.</strong> Prices, limits, rates and versions change, so they carry a date, and calculation examples show the formula.</li>
+            <li><strong>No cloned templates.</strong> We improve existing guides on the same topic and cover real problems in depth: comparison tables, before-and-after examples, decision criteria, verification steps, and when to use an official site or a professional instead of AI.</li>
+            <li><strong>No exaggeration or promises.</strong> Instead of guaranteeing an outcome, we say what to check in your own situation.</li>
+            <li><strong>Corrections carry a date.</strong> When something is wrong we confirm it, fix the text and update the last-updated date. Reports come through the <a href="/en/contact">contact page</a>.</li>
+          </ul>
+          <h2 id="ai-transparency">How we use AI</h2>
+          <p>
+            This site covers how to use AI and also uses AI as an <strong>assistant tool</strong> while writing. No article is published automatically by AI.
+          </p>
+          <ul>
+            <li><strong>AI does:</strong> first drafts, wording polish, English translation, table and formatting work.</li>
+            <li><strong>A person does:</strong> choosing topics, factual checks, re-checking calculations, comparing against official sources, safety and privacy checks, final review and the decision to publish.</li>
+            <li>We do not use numbers, sources, statistics or experiences invented by AI. Example amounts, names and situations are marked as fictional.</li>
+            <li>Passwords, account details, national ID numbers and API keys are never entered into an AI tool while writing.</li>
+          </ul>
+          <p>
+            <a href="/en/editorial-policy">Read the full editorial policy →</a>
+          </p>
           <h2 id="cost">Cost, stated up front</h2>
           <p>
             Reading and copying any recipe or guide is free, and no account is needed. What it costs to run one is not hidden: each recipe is marked <strong>runs on free tools</strong> or <strong>needs a paid plan or API key</strong>, and says which of its tools are paid.

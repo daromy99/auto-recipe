@@ -12,6 +12,7 @@ import ResultPreview from '../components/ResultPreview.astro';
 import ExampleTabs from '../components/ExampleTabs.astro';
 import CollapsibleSection from '../components/CollapsibleSection.astro';
 import NineElementGuide from '../components/NineElementGuide.astro';
+import LongformSummary from '../components/LongformSummary.astro';
 import ToolsBox from '../components/ToolsBox.astro';
 import AiPromptButton from '../components/AiPromptButton.astro';
 import AdSlot from '../components/AdSlot.astro';
@@ -72,7 +73,7 @@ const curatedIds = new Set(curated.map((c) => c.slug));
 const toolRelated = related.filter((r: any) => !curatedIds.has(r.id));
 // ⑨ 관련 레시피: relatedSlugs 가 있으면 그 글, 없으면 같은 도구를 쓰는 글. 같은 언어 글만 링크한다.
 const nineRelated =
-  r.template === 'nine'
+  r.template === 'nine' || r.template === 'longform'
     ? (r.relatedSlugs?.length
         ? r.relatedSlugs.flatMap((s: string) => all.filter((x: any) => x.id === s))
         : relatedRecipes(all, entry, 3)
@@ -102,6 +103,7 @@ const prompts = buildAllTargets((target) =>
 // 데스크톱 우측 sticky 목차: 화면이 직접 그리는 블록 + 본문 H2(Astro 가 만든 id 그대로) + 하단 '실행 환경 및 비용'.
 const toc: Array<{ id: string; text: string }> = [
   ...(r.template === 'nine' ? [{ id: 'nine-title', text: t(lang, 'nine.title') }] : []),
+  ...(r.template === 'longform' ? [{ id: 'longform-summary', text: lang === 'ko' ? '이 가이드 한눈에' : 'At a glance' }] : []),
   { id: 'prereq', text: t(lang, 'recipe.prereq') },
   ...(preview ? [{ id: 'result-preview', text: t(lang, 'preview.title') }] : []),
   ...headings.filter((h: { depth: number }) => h.depth === 2).map((h: { slug: string; text: string }) => ({ id: h.slug, text: h.text })),
@@ -176,6 +178,19 @@ const alternates = alternatePath ? ({ [lang]: path, [lang === 'ko' ? 'en' : 'ko'
                 limits={r.limits}
                 hasPreview={Boolean(preview)}
                 related={nineRelated}
+              />
+            )
+          }
+
+          {
+            r.template === 'longform' && (
+              <LongformSummary
+                lang={lang}
+                problem={r.problem ?? r.description}
+                outcome={r.outcome ?? r.description}
+                limits={r.limits ?? []}
+                updatedAt={r.updatedAt}
+                verifiedAt={r.verifiedAt}
               />
             )
           }

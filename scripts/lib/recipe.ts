@@ -117,13 +117,28 @@ export const NINE_ELEMENT_SECTIONS = [
   '⑨ 관련 레시피',
 ] as const;
 
-/** 본문에 `① 해결할 문제` H2가 있으면 9요소, 없으면 기존 7섹션으로 검사한다. */
+/** 심층 비교·실전 실패기 템플릿(`template: longform`)의 H2 섹션. */
+export const LONGFORM_SECTIONS = [
+  '① 한눈에 보는 결론',
+  '② 왜 갈리나',
+  '③ 비교표',
+  '④ 고치기 전·후',
+  '⑤ 판단 기준',
+  '⑥ 검증 체크리스트',
+  '⑦ AI 대신 공식·전문가를 써야 할 때',
+  '⑧ 자주 묻는 질문',
+  '⑨ 함께 보면 좋은 가이드',
+] as const;
+
+/** 본문에 `① 해결할 문제` H2가 있으면 9요소, `① 한눈에 보는 결론`이 있으면 심층 가이드, 없으면 기존 7섹션으로 검사한다. */
 export function checkSections(body: string): Check[] {
   const headings = extractH2(body);
   const errors: Check[] = [];
+  const longFirst = LONGFORM_SECTIONS[0];
+  const isLongform = headings.some((h) => h === longFirst || h.startsWith(`${longFirst} `));
   const first = NINE_ELEMENT_SECTIONS[0];
   const isNine = headings.some((h) => h === first || h.startsWith(`${first} `));
-  const required: readonly string[] = isNine ? NINE_ELEMENT_SECTIONS : REQUIRED_SECTIONS;
+  const required: readonly string[] = isLongform ? LONGFORM_SECTIONS : isNine ? NINE_ELEMENT_SECTIONS : REQUIRED_SECTIONS;
   let last = -1;
   for (const name of required) {
     const idx = headings.findIndex((h) => h === name || h.startsWith(`${name} `));

@@ -1380,6 +1380,102 @@ export const RESULT_PREVIEWS: PreviewSpec[] = [
       },
     },
   },
+  {
+    slug: 'ai-assistant-work-comparison',
+    kind: 'table',
+    ko: {
+      title: '업무 4개 작업 비교표',
+      caption: '요약·글쓰기·표 정리·코딩 보조에서 자주 갈리는 지점과 확인 방법입니다.',
+      table: {
+        columns: ['작업', '강점으로 꼽히는 요청', '자주 나는 실패', '확인 방법'],
+        rows: [
+          ['요약', '긴 회의록에서 결정·할 일 뽑기', '원문에 없는 해석을 보태거나 숫자를 빠뜨림', '원문 검색으로 문장·숫자 대조'],
+          ['글쓰기', '메일·공지 초안을 여러 톤으로', '너무 길어지고 사실과 의견이 섞임', '받는 사람·목적·길이를 먼저 지정'],
+          ['표 정리', '흩어진 메모를 표로 바꾸기', '합계 불일치·중복 행·분류 오류', '계산기 재계산과 원본 행 수 대조'],
+          ['코딩 보조', '수식·스크립트 초안, 오류 원인 찾기', '없는 함수·옵션을 지거나 환경을 틀림', '실제 실행과 공식 문서 대조'],
+        ],
+        footer: '가상 예시 · 모델·요금제가 바뀌면 다시 비교 · 같은 입력으로 3종 비교',
+      },
+    },
+  },
+  {
+    slug: 'ai-prompt-fail-7-reasons',
+    kind: 'table',
+    ko: {
+      title: '프롬프트가 망하는 7가지 이유',
+      caption: '망하는 신호를 보고 고치는 한 줄을 바로 찾는 점검표입니다.',
+      table: {
+        columns: ['이유', '망하는 신호', '고치는 한 줄'],
+        rows: [
+          ['1. 목표가 모호', '일반론·상투적 문장이 나옴', '“이 결과는 ○○이 □□하는 데 쓴다”를 첫 줄에'],
+          ['2. 형식 누락', '매번 모양이 달라짐', '“표로, 열은 …, 5줄 이내”'],
+          ['3. 자료 없음', '고유명사·숫자가 틀림', '원문을 함께 주고 “이 자료만 사용”'],
+          ['4. 숫자 검증 누락', '합계·비율이 안 맞음', '“계산식과 합계를 함께 보여 줘”'],
+          ['5. 금지 조건 없음', '없는 내용을 보탬', '“원문에 없으면 ‘원문에 없음’”'],
+          ['6. 한 번에 많이 시킴', '뒤쪽 항목이 부실', '결과물 하나만 요청, 나머지는 다음 대화에'],
+          ['7. 결과를 그대로 씀', '보내고 나서 오류를 발견', '받는 즉시 원문·공식 사이트 대조'],
+        ],
+        footer: '가상 점검표 · 같은 실수가 두 번이면 규칙을 바꾸기',
+      },
+    },
+  },
+  {
+    slug: 'ai-tax-legal-calculation-safety',
+    kind: 'table',
+    ko: {
+      title: '공식 사이트 교차 검증 체크리스트',
+      caption: 'AI가 댄 숫자·조항을 국세청·홈택스·국가법령정보센터에서 대조하는 확인표입니다.',
+      table: {
+        columns: ['확인 단계', '확인할 것', '확인처', '완료 기준'],
+        rows: [
+          ['적용 연도', '몇 년 귀속인지 본다', '국세청·홈택스 안내 상단', '내가 신고할 연도와 같음'],
+          ['요건', '내 상황이 요건에 맞는지 본다', '국세청 제도 안내', '요건 문장과 내 상황을 한 줄씩 대조'],
+          ['숫자', '세율·한도·기한을 본다', '공식 안내 본문', '출처 문서명·기준일을 적음'],
+          ['내 입력값', '내 소득·납부액을 본다', '홈택스 조회, 급여명세서', '화면 값과 내 메모가 일치'],
+          ['계산', '계산식을 다시 누른다', '계산기', '공식 예시와 결과가 같음'],
+          ['법령', '조항 번호·시행일 확인', '국가법령정보센터', '검색 결과에 실제 조항이 있음'],
+        ],
+        footer: '가상 예시 · 세율·한도·기한은 공식 안내 기준일 확인 · 최종 신고는 홈택스·전문가',
+      },
+    },
+  },
+  {
+    slug: 'ai-household-budget-receipt-errors',
+    kind: 'table',
+    ko: {
+      title: '가계부 검산 결과 (가상)',
+      caption: '원본 행 수·합계·환불을 대조해 오류를 잡은 뒤의 표입니다.',
+      table: {
+        columns: ['구분', '원본 대조 전 (가상)', '검산 후 (가상)', '차이'],
+        rows: [
+          ['표 행 수', '7행', '7행 (원본 8행 중 중복 1건 합침)', '원본 8행 − 중복 1행 = 7행'],
+          ['지출 합계', '113,200원', '108,200원', '환불 5,000원을 빼서 113,200 − 5,000 = 108,200'],
+          ['수입 합계', '0원', '2,800,000원', '급여는 지출과 따로 표시'],
+        ],
+        footer: '가상 금액 · 계산기 재계산 · 원본 행 수 대조',
+      },
+    },
+  },
+  {
+    slug: 'english-business-email-ai-translation',
+    kind: 'table',
+    ko: {
+      title: '어색한 번역 6가지 수정표',
+      caption: '공손함 과잉·명령형 오역·호칭 같은 6가지 표현을 고친 문장과 비교합니다.',
+      table: {
+        columns: ['표현 유형', '어색한 AI 번역 (가상)', '고친 문장 (가상)'],
+        rows: [
+          ['1. 공손함 과잉', 'I would like to kindly ask you to review it at your earliest convenience.', 'Could you review it by Friday?'],
+          ['2. 명령형 오역', 'Please send us the invoice immediately.', 'Could you send the invoice by Friday?'],
+          ['3. 호칭·직책', 'Dear person in charge, / Hello, Mr. Kim manager', 'Hi Alex, / Hello, + 팀 이름'],
+          ['4. 겸양·자기비하', 'We are lacking, but we will try our best.', 'We will look into it and update you by Friday.'],
+          ['5. 시간·압박', 'Please reply as soon as possible.', 'Could you let me know by Wednesday?'],
+          ['6. 맺음말', 'Thank you for your hard work.', 'Thank you for your help on this. + Best regards,'],
+        ],
+        footer: '가상 문장 · 이름·날짜 확인 · 역번역으로 뜻 확인',
+      },
+    },
+  },
 ];
 
 const bySlug = new Map(RESULT_PREVIEWS.map((p) => [p.slug, p]));

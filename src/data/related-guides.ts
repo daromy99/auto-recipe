@@ -17,7 +17,7 @@ export interface CuratedRelated {
 export const RELATED_GUIDES: Record<string, CuratedRelated[]> = {
   'ai-about-me-one-page': [
     { slug: 'ai-persona-tone-assistant', reason: '소개글에 이어 말투·지침까지 정하면 AI 답변이 내 문장처럼 바뀝니다.' },
-    { slug: 'ai-message-reply-drafts', reason: '내 소개와 상황을 넣어 두면 메일·메시지 답장 초안이 훨씬 정확해집니다.' },
+    { slug: 'ai-assistant-work-comparison', reason: 'AI에게 알려 둔 내 규칙이 어느 앱에서 잘 지켜지는지 같은 입력으로 비교해 보는 방법입니다.' },
     { slug: 'ai-widget-startpage-tweaks', reason: '정리한 소개글을 시작 페이지에 띄워 두는 방법으로 이어집니다.' },
   ],
   'ai-persona-tone-assistant': [
@@ -28,10 +28,10 @@ export const RELATED_GUIDES: Record<string, CuratedRelated[]> = {
   'ai-message-reply-drafts': [
     { slug: 'moveout-restoration-deposit-checklist', reason: '집주인에게 보낼 원상복구·보증금 반환 문구는 체크표로 근거 사진과 함께 정리한 뒤 메시지 초안으로 다듬어 보세요.' },
     { slug: 'markdown-gemini-sns-drafts', reason: '메일 답장뿐 아니라 게시글 초안까지 같은 방식으로 만들 수 있습니다.' },
-    { slug: 'work-customer-complaint-reply-three-types', reason: '어려운 답장 초안을 쓰는 방법에 이어, 고객 불만에는 사과·조치·보상·재발 방지 순서로 답하는 답변 3종을 만들어 보세요.' },
+    { slug: 'ai-prompt-fail-7-reasons', reason: '답장 초안이 마음에 안 들 때 빠진 칸(목표·형식·금지·검증)을 점검표로 고치는 방법입니다.' },
   ],
   'ai-household-budget-table': [
-    { slug: 'car-tax-annual-prepay-table', reason: '1월에 한 번에 나가는 자동차세 연납 할인과 납부수단 혜택을 가계부 표에 넣어 큰 지출을 확인하는 방법입니다.' },
+    { slug: 'ai-household-budget-receipt-errors', reason: '가계부 표를 만든 뒤 합계 불일치·중복 집계·분류 착각을 원본 행 수와 계산기로 검산하는 방법입니다.' },
     { slug: 'household-budget-2027-12-month-plan', reason: '한 달 표를 열두 달로 늘려 새해 예산표까지 만드는 다음 단계입니다.' },
     { slug: 'fridge-pantry-7day-meal-plan', reason: '장보기 지출이 새지 않도록 냉장고 재고로 7일 식단과 장보기 목록을 먼저 짜 두는 방법입니다.' },
   ],
@@ -41,7 +41,7 @@ export const RELATED_GUIDES: Record<string, CuratedRelated[]> = {
     { slug: 'subscription-autopay-check', reason: '결제 메모를 정리한 뒤 구독·자동결제를 한 번에 점검하는 방법입니다.' },
   ],
   'ai-weekly-plan-table': [
-    { slug: 'health-checkup-result-4week-plan', reason: '주간 계획표에 건강검진 4주 실천 행동과 점검일을 요일별로 배치해 매주 확인하는 방법입니다.' },
+    { slug: 'ai-prompt-fail-7-reasons', reason: '주간 계획표가 마음에 안 들 때 빠진 조건·형식을 점검표로 고쳐 다시 시키는 방법입니다.' },
     { slug: 'work-handover-checklist', reason: '인수인계 체크리스트의 업무·마감 일정을 요일별 주간 계획표로 옮겨 남은 날짜에 하나씩 확인합니다.' },
     { slug: 'android-gdrive-obsidian-sync', reason: '계획과 노트를 폰에서도 같이 보려면 무료 동기화가 필요합니다.' },
   ],
@@ -68,7 +68,7 @@ export const RELATED_GUIDES: Record<string, CuratedRelated[]> = {
   'card-benefit-ai-rules': [
     { slug: 'macrodroid-card-alert-gmail', reason: '카드 결제 알림을 모으는 단계가 먼저 필요합니다.' },
     { slug: 'card-spending-ratio-check-2026', reason: '정해 둔 혜택 규칙이 소득공제 비율과 어떻게 맞물리는지 확인하는 가이드입니다.' },
-    { slug: 'subscription-autopay-check', reason: '카드에 묶인 정기결제를 찾아 해지 후보를 가려내는 점검 가이드입니다.' },
+    { slug: 'ai-tax-legal-calculation-safety', reason: '혜택·공제 계산에 AI를 쓸 때 세율·한도를 국세청·홈택스 공식 안내와 대조하는 루틴입니다.' },
   ],
   'gmail-receipts-apps-script-sheet': [
     { slug: 'macrodroid-card-alert-gmail', reason: '메일이 아니라 폰 알림부터 모으는 방법도 있습니다.' },
@@ -88,7 +88,7 @@ export const RELATED_GUIDES: Record<string, CuratedRelated[]> = {
   'yearend-tax-2026-missed-deduction-checklist': [
     { slug: 'yearend-tax-2026-what-changed', reason: '올해 바뀐 항목만 먼저 훑고 싶다면 이 가이드가 짧습니다.' },
     { slug: 'indemnity-insurance-claim-docs-checklist', reason: '병원비 영수증은 실손보험 청구 서류 점검표로 먼저 정리해 두면 의료비 공제 준비도 쉬워집니다.' },
-    { slug: 'invest-pension-isa-account-compare', reason: '연금저축·IRP·ISA의 한도와 세제 규칙을 공식 안내로 비교표에 정리하는 방법입니다.' },
+    { slug: 'ai-tax-legal-calculation-safety', reason: '공제 항목을 AI로 정리한 뒤 세율·한도·기한을 국세청·홈택스 공식 안내와 교차 검증하는 루틴입니다.' },
   ],
   'yearend-tax-2026-what-changed': [
     { slug: 'yearend-tax-2026-missed-deduction-checklist', reason: '바뀐 항목을 확인했으면 전체 공제 누락 점검으로 이어가세요.' },
@@ -112,13 +112,13 @@ export const RELATED_GUIDES: Record<string, CuratedRelated[]> = {
   ],
   'newyear-goal-2027-weekly-plan': [
     { slug: 'household-budget-2027-12-month-plan', reason: '돈이 걸린 목표가 있다면 새해 12개월 예산표와 함께 세우세요.' },
-    { slug: 'holiday-leave-plan-2027', reason: '2027년 황금연휴를 미리 잡아 두면 주간 실행표에 쉬는 주를 비워 둘 수 있습니다.' },
+    { slug: 'ai-household-budget-receipt-errors', reason: '목표에 넣은 생활비 숫자가 맞도록 가계부 표를 100% 검산하는 방법입니다.' },
     { slug: 'ai-year-review-2026', reason: '오늘의 내 기록으로 올해를 결산하면 2027 목표와 첫 행동을 더 구체적으로 정할 수 있습니다.' },
   ],
   'english-conversation-roleplay': [
     { slug: 'english-roleplay-10min-drill', reason: '상황극을 하루 10분 시간 틀로 매일 반복하는 연습으로 이어 갈 수 있습니다.' },
     { slug: 'english-us-uk-immigration-qa-cards', reason: '공항 체크인 상황극에 이어 미국·영국 입국심사 예상 질문과 답변 카드로 연습하는 방법입니다.' },
-    { slug: 'english-hotel-cancellation-refund-email', reason: '호텔 체크인 상황극에 이어, 예약 취소·환불 요청을 영문 이메일 문장표로 쓰는 방법입니다.' },
+    { slug: 'english-business-email-ai-translation', reason: '상황극으로 익힌 표현을 실제 비즈니스 메일에서 어색하게 번역되는 6가지 표현과 고치는 공식으로 이어 가세요.' },
   ],
   'holiday-leave-plan-2027': [
     { slug: 'ai-weekly-plan-table', reason: '황금연휴 전후의 준비 할 일을 요일별 주간 계획표로 옮기는 기본 가이드입니다.' },
@@ -228,7 +228,7 @@ export const RELATED_GUIDES: Record<string, CuratedRelated[]> = {
   'work-email-tone-three-versions': [
     { slug: 'work-customer-complaint-reply-three-types', reason: '고객 불만에 답할 때는 사과·조치·보상·재발 방지 순서로 답변 3종을 만드는 방법을 함께 보세요.' },
     { slug: 'english-business-decline-email-tones', reason: '같은 거절·조율 내용을 영어 메일로 쓸 때 정중·표준·간결 세 톤으로 바꾸는 방법입니다.' },
-    { slug: 'work-handover-checklist', reason: '휴가·퇴사 전 인수인계 안내 메시지와 기간·대상자 공유를 세 톤으로 정리하는 방법입니다.' },
+    { slug: 'ai-assistant-work-comparison', reason: '같은 글쓰기 요청을 ChatGPT·Claude·Gemini에 넣어 어느 쪽이 내 톤을 잘 살리는지 비교하는 기준표입니다.' },
   ],
   'work-weekly-report-table': [
     { slug: 'work-team-kpi-quarterly-plan-2027', reason: '주간보고에 쌓는 한 주 실적을 2027 분기별 KPI 실행표의 점검 기준으로 이어 보는 방법입니다.' },
@@ -273,7 +273,7 @@ export const RELATED_GUIDES: Record<string, CuratedRelated[]> = {
   'english-business-decline-email-tones': [
     { slug: 'english-hotel-cancellation-refund-email', reason: '거절·조율에 이어 호텔 예약 취소·환불 요청을 사유별 영문 문장표로 쓰는 방법입니다.' },
     { slug: 'english-sentence-correction-3levels', reason: '내가 쓴 영어 문장을 초급·자연스러운·비즈니스 3단으로 고치는 방법입니다.' },
-    { slug: 'english-delivery-damage-exchange-cs-replies', reason: '거절·조율에 이어 배송 지연·파손·교환 문의에 답하는 해외 고객 CS 영문 답변 3종입니다.' },
+    { slug: 'english-business-email-ai-translation', reason: '거절 메일을 AI로 번역할 때 공손함 과잉·명령형 오역을 고치는 6가지 표현과 수정 공식입니다.' },
   ],
   // 2026-12-21 연말·감정·자기이해 초안 6편(생활·가족). 운영자 검수 전 draft.
   'yearend-thankyou-letter': [
@@ -431,6 +431,33 @@ export const RELATED_GUIDES: Record<string, CuratedRelated[]> = {
     { slug: 'work-email-tone-three-versions', reason: '같은 불만 답변을 정중·표준·간결 세 톤으로 나란히 써 보고 채널에 맞는 톤을 고르는 방법입니다.' },
     { slug: 'english-delivery-damage-exchange-cs-replies', reason: '해외 고객의 배송 지연·파손·교환 문의에 답하는 영문 CS 답변 3종과 같은 세 상황 구조를 비교해 보세요.' },
     { slug: 'ai-message-reply-drafts', reason: '어려운 메일·메시지 답장을 초안으로 쓰는 방법으로 첫 답변 문장을 빠르게 잡을 수 있습니다.' },
+  ],
+  // 2026-12-31 애드센스 '가치가 별로 없는 콘텐츠' 방어용 E-E-A-T 보강 — 심층 비교·실전 실패기 5편(template: longform).
+  // 프롬프트 템플릿이 아니라 비교표·고치기 전후·판단 기준·검증 루틴·'이럴 땐 공식·전문가'를 담은 롱폼 가이드다.
+  'ai-assistant-work-comparison': [
+    { slug: 'ai-about-me-one-page', reason: 'AI에게 알려 줄 내 업무 규칙과 말투를 한 장으로 먼저 정리해 두면 어느 앱에서든 비교가 쉬워집니다.' },
+    { slug: 'work-email-tone-three-versions', reason: '글쓰기 작업의 결과를 정중·표준·간결 세 톤으로 나눠 보고 내 업무에 맞는 쪽을 고르는 방법입니다.' },
+    { slug: 'ai-message-reply-drafts', reason: '짧은 메일 초안을 AI로 잡고 내가 고치는 흐름과 함께 보면 글쓰기 비교 기준이 잡힙니다.' },
+  ],
+  'ai-prompt-fail-7-reasons': [
+    { slug: 'ai-about-me-one-page', reason: '프롬프트 맨 앞에 넣을 내 소개·말투·규칙을 한 장으로 정리하는 방법입니다.' },
+    { slug: 'ai-assistant-work-comparison', reason: '고친 프롬프트를 ChatGPT·Claude·Gemini에 같은 조건으로 넣어 비교하는 기준표입니다.' },
+    { slug: 'ai-household-budget-table', reason: '표·숫자 프롬프트의 6칸(역할·목표·자료·형식·금지·검증)을 실제 가계부 표에 적용해 보는 예입니다.' },
+  ],
+  'ai-tax-legal-calculation-safety': [
+    { slug: 'yearend-tax-2026-missed-deduction-checklist', reason: '공제 항목을 점검표로 정리한 뒤, 세율·한도·기한은 국세청·홈택스 공식 안내에서 대조하는 가이드입니다.' },
+    { slug: 'yearend-tax-2026-what-changed', reason: '올해 바뀐 제도를 먼저 확인해 AI 답의 기준일이 맞는지 가려내는 데 씁니다.' },
+    { slug: 'card-spending-ratio-check-2026', reason: '카드 사용액·소득공제 비율 계산을 계산기로 검산하는 가이드입니다.' },
+  ],
+  'ai-household-budget-receipt-errors': [
+    { slug: 'ai-household-budget-table', reason: '가계부 표를 처음 만드는 가이드로, 만든 표를 이 글의 검산법으로 확인하세요.' },
+    { slug: 'ai-receipt-memo-cleanup', reason: '흩어진 영수증·결제 메모를 목록으로 옮기는 단계에서 중복과 환불을 구분하는 방법입니다.' },
+    { slug: 'household-budget-2027-12-month-plan', reason: '검산한 지출을 12개월 예산표로 옮겨 달마다 확인하는 다음 단계입니다.' },
+  ],
+  'english-business-email-ai-translation': [
+    { slug: 'english-sentence-correction-3levels', reason: '같은 문장을 초급·자연스러운·비즈니스 3단 톤으로 고쳐 보는 가이드입니다.' },
+    { slug: 'english-business-decline-email-tones', reason: '거절·조율 상황의 영문 이메일을 정중·표준·간결 세 톤으로 비교하는 가이드입니다.' },
+    { slug: 'work-email-tone-three-versions', reason: '영어로 옮기기 전에 한국어 원문의 톤을 먼저 정리하는 가이드입니다.' },
   ],
 };
 
