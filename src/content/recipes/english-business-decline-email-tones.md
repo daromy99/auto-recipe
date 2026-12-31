@@ -31,7 +31,7 @@ limits:
 relatedSlugs:
   - english-hotel-cancellation-refund-email
   - english-sentence-correction-3levels
-  - english-delivery-damage-exchange-cs-replies
+  - english-business-email-ai-translation
 ---
 
 ## ① 해결할 문제
@@ -213,4 +213,4 @@ relatedSlugs:
 
 - [해외 호텔 예약 취소·환불 영문 이메일｜사유별 문장표와 단호한 표현](/guides/english-hotel-cancellation-refund-email)
 - [내 영어 문장 교정｜초급·자연스러운·비즈니스 3단 비교](/guides/english-sentence-correction-3levels)
-- [해외 고객 CS 영문 답변 3종｜배송 지연·파손·교환](/guides/english-delivery-damage-exchange-cs-replies)
+- [영어 비즈니스 메일 AI 번역이 어색해지는 6가지 표현｜고치는 공식](/guides/english-business-email-ai-translation)

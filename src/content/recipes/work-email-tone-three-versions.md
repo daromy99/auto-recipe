@@ -31,7 +31,7 @@ limits:
 relatedSlugs:
   - work-customer-complaint-reply-three-types
   - english-business-decline-email-tones
-  - work-handover-checklist
+  - ai-assistant-work-comparison
 ---
 
 ## ① 해결할 문제
@@ -184,4 +184,4 @@ relatedSlugs:
 
 - [고객 불만 답변 3종｜사과부터 재발 방지까지](/guides/work-customer-complaint-reply-three-types)
 - [비즈니스 영문 거절·조율 이메일 3종｜정중·표준·간결 톤으로 바꿔 쓰기](/guides/english-business-decline-email-tones)
-- [휴가·퇴사 전 인수인계서｜머릿속 업무를 체크리스트로](/guides/work-handover-checklist)
+- [ChatGPT·Claude·Gemini 업무 비교｜강점과 실패 패턴](/guides/ai-assistant-work-comparison)

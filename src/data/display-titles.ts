@@ -79,6 +79,11 @@ export const DISPLAY_TITLES: Record<string, string> = {
   'yearend-emotion-journal': '표로 돌아보는 올해 감정 정리',
   'yearend-tax-2026-missed-deduction-checklist': '2026 연말정산 놓친 공제 점검표',
   'yearend-tax-2026-what-changed': '2026 연말정산 달라진 공제 확인하기',
+  'ai-assistant-work-comparison': 'AI 3종 업무 비교: 요약·글쓰기·표·코딩',
+  'ai-prompt-fail-7-reasons': 'AI 프롬프트가 망하는 7가지 이유',
+  'ai-tax-legal-calculation-safety': '세금·법률 계산에 AI를 믿으면 안 되는 이유',
+  'ai-household-budget-receipt-errors': '가계부·영수증 AI 정리 오류와 검산법',
+  'english-business-email-ai-translation': '영어 비즈니스 메일 AI 번역 고치는 공식',
   'yearend-thankyou-letter': '연말 감사 편지·새해 인사말 쓰기',
   'youtube-summary-notion-log': '유튜브 요약을 노션에 자동 저장하기',
 };

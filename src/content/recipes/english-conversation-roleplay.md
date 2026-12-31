@@ -31,7 +31,7 @@ limits:
 relatedSlugs:
   - english-roleplay-10min-drill
   - english-us-uk-immigration-qa-cards
-  - english-hotel-cancellation-refund-email
+  - english-business-email-ai-translation
 ---
 
 ## ① 해결할 문제
@@ -196,4 +196,4 @@ relatedSlugs:
 
 - [10분 영어 역할극 회화｜2분 준비·6분 대화·2분 정리로 매일 연습](/guides/english-roleplay-10min-drill)
 - [미국·영국 입국심사 예상 질문 답변 카드｜영어·뜻·꼬리질문](/guides/english-us-uk-immigration-qa-cards)
-- [해외 호텔 예약 취소·환불 영문 이메일｜사유별 문장표와 단호한 표현](/guides/english-hotel-cancellation-refund-email)
+- [영어 비즈니스 메일 AI 번역이 어색해지는 6가지 표현｜고치는 공식](/guides/english-business-email-ai-translation)

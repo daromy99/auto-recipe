@@ -1,0 +1,197 @@
+---
+// 편집 원칙(Editorial Policy). 누가·어떻게 만들고 검수하는지, AI를 어디까지 쓰는지, 숫자·출처·정정·광고 원칙을 밝힌다.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { CONTACT_EMAIL, OPERATOR_NAME, OPERATOR_NAME_EN, OPERATOR_REPRESENTATIVE, siteName } from '../lib/site';
+import { localePath, type Lang } from '../i18n';
+import { t } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const ko = lang === 'ko';
+const name = siteName(lang);
+const pageTitle = ko ? '편집 원칙' : 'Editorial policy';
+const updatedLabel = ko ? '시행일' : 'Effective date';
+const updatedAt = '2026-12-31';
+---
+
+<BaseLayout
+  title={pageTitle}
+  description={ko
+    ? `${name}가 가이드를 어떻게 기획·작성·검수하는지, AI를 어디까지 쓰고 사람이 무엇을 확인하는지, 숫자·출처·정정·광고 원칙을 안내합니다.`
+    : `How ${name} plans, writes and reviews its guides, where AI is used and what a person checks, and our rules for numbers, sources, corrections and ads.`}
+  path={localePath(lang, '/editorial-policy')}
+  lang={lang}
+  alternates={{ ko: '/editorial-policy', en: '/en/editorial-policy' }}
+>
+  <Breadcrumbs
+    items={[
+      { name: t(lang, 'nav.home'), href: localePath(lang, '/') },
+      { name: t(lang, 'crumb.about'), href: localePath(lang, '/about') },
+      { name: pageTitle },
+    ]}
+  />
+  <main class="container-x prose-kr py-6">
+    <h1>{pageTitle}</h1>
+    {
+      ko ? (
+        <>
+          <p>
+            이 페이지는 {name}가 가이드와 레시피를 <strong>누가, 어떤 기준으로 만들고 검수하는지</strong>를 투명하게 밝히기 위한 편집 원칙입니다. 모든 글에 이 원칙을 적용하며, 운영사는{' '}
+            {OPERATOR_NAME}({OPERATOR_NAME_EN}, 대표자 {OPERATOR_REPRESENTATIVE})입니다.
+          </p>
+          <p class="text-sm text-muted">
+            {updatedLabel}: {updatedAt} · 운영사: {OPERATOR_NAME} ({OPERATOR_NAME_EN}) · 문의:{' '}
+            <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
+          </p>
+
+          <h2 id="who">1. 누가 만들고 운영하나</h2>
+          <p>
+            {name}의 가이드는 운영사 {OPERATOR_NAME}가 직접 기획하고 검수해 게시합니다. 회원가입 없이 누구나 무료로 읽을 수 있고, 읽고 복사하는 데 비용이 들지 않습니다. 글의 내용과 정확성에 대한 책임은 운영사에 있습니다.
+          </p>
+
+          <h2 id="what">2. 무엇을 쓰고, 무엇을 쓰지 않나</h2>
+          <ul>
+            <li><strong>근거가 있는 것만 씁니다.</strong> 정부·공공기관·도구 공식 문서·공식 가격 페이지, 그리고 직접 실행하거나 계산해 확인한 결과를 근거로 씁니다.</li>
+            <li><strong>확인하지 못한 것은 확인 필요로 표시합니다.</strong> 기억이나 추측으로 숫자·기능·제도를 적지 않고, 확인하지 못한 부분은 &lsquo;확인 필요&rsquo;라고 밝히거나 싣지 않습니다.</li>
+            <li><strong>템플릿만 바꾼 글을 늘리지 않습니다.</strong> 같은 주제는 기존 글을 보강하고, 입력·결과물·독자가 겪는 상황이 다를 때만 새 글을 씁니다.</li>
+            <li><strong>실제로 겪는 실수와 판단을 다룹니다.</strong> 비교표, 고치기 전·후 예시, 판단 기준, 검증 방법, AI 대신 공식 사이트나 전문가를 써야 하는 경우를 함께 적습니다.</li>
+            <li><strong>과장·보장을 쓰지 않습니다.</strong> &lsquo;무조건&rsquo;, &lsquo;완벽&rsquo;, &lsquo;보장&rsquo;처럼 결과를 장담하는 문장으로 제목이나 설명을 쓰지 않습니다.</li>
+          </ul>
+
+          <h2 id="ai">3. AI 활용 투명성</h2>
+          <p>
+            이 사이트는 AI를 다루는 가이드를 다루는 곳이기도 하고, 글을 쓰는 과정에서도 AI를 <strong>보조 도구</strong>로 씁니다. 어디까지 AI가 하고 무엇을 사람이 확인하는지는 아래와 같습니다.
+          </p>
+          <ul>
+            <li><strong>AI가 하는 일:</strong> 초안 작성, 문장 다듬기, 영어 번역, 서식·표 정리.</li>
+            <li><strong>사람이 하는 일:</strong> 주제 선정, 사실 확인, 숫자 검산, 공식 출처와의 대조, 금지어·개인정보 검사, 최종 검수, 게시 결정.</li>
+            <li><strong>AI가 자동으로 게시하는 글은 없습니다.</strong> 모든 글은 운영자의 검수를 거친 뒤에만 &lsquo;검수 완료&rsquo;로 바뀌고 검색에 노출됩니다.</li>
+            <li>AI가 지어낸 숫자·출처·통계·체험담은 쓰지 않습니다. 예시로 든 금액·이름·상황에는 &lsquo;가상&rsquo;이라고 밝힙니다.</li>
+            <li>비밀번호, 계좌 정보, 주민번호, API 키 같은 민감한 정보는 글을 쓰는 과정에서도 AI에 입력하지 않습니다.</li>
+          </ul>
+
+          <h2 id="review">4. 검수 절차</h2>
+          <ol>
+            <li><strong>기계 검사:</strong> 필수 항목(제목·설명·도구·주제·검수 상태 등), 필수 섹션 순서, 코드·표 형식, 금지어·개인정보 패턴, 내부 링크를 자동으로 검사합니다.</li>
+            <li><strong>사실·출처 대조:</strong> 숫자·가격·제도·기능이 공식 문서와 기준일이 맞는지 사람이 다시 확인합니다.</li>
+            <li><strong>운영자 검수:</strong> 검수를 마친 글에만 &lsquo;검수 완료&rsquo; 배지와 검수일을 붙입니다. 검수 전 초안은 &lsquo;초안&rsquo; 배지를 달고, 검색엔진에 노출하지 않으며, 광고도 붙이지 않습니다.</li>
+            <li><strong>게시 뒤 점검:</strong> 가격·정책·제도가 바뀌면 다시 확인해 내용과 기준일을 갱신합니다.</li>
+          </ol>
+
+          <h2 id="numbers">5. 숫자·가격·제도 표기 원칙</h2>
+          <ul>
+            <li>가격·한도·세율·버전처럼 바뀌는 숫자에는 <strong>출처와 기준일</strong>을 함께 적습니다.</li>
+            <li>계산 예시에는 계산식을 함께 보여 주고, 독자가 계산기로 다시 확인할 수 있게 적습니다.</li>
+            <li>세금·법률·의료·투자에 관한 내용은 일반적인 정보·정리 방법일 뿐, 세무사·변호사·의사 등 전문가의 판단을 대신하지 않습니다. 최종 확인은 공식 기관 안내나 전문가에게 받도록 안내합니다.</li>
+            <li>AI가 알려 준 숫자는 그대로 믿지 말고 공식 사이트에서 확인하도록 각 가이드에 적습니다.</li>
+          </ul>
+
+          <h2 id="updates">6. 업데이트와 정정</h2>
+          <ul>
+            <li>각 글에는 <strong>검수일</strong>과 <strong>마지막 업데이트 날짜</strong>를 표시합니다.</li>
+            <li>틀린 내용을 발견하면 확인한 뒤 본문을 고치고 날짜를 갱신합니다. 중대한 수정은 수정한 날짜와 내용을 덧붙입니다.</li>
+            <li>오류 제보는 <a href={localePath(lang, '/contact')}>문의 페이지</a>나 <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>로 받습니다. 제보를 확인하고 처리 결과를 회신합니다.</li>
+          </ul>
+
+          <h2 id="ads">7. 광고와 편집의 분리</h2>
+          <ul>
+            <li>사이트에는 Google AdSense 광고가 붙을 수 있습니다. 광고는 본문 편집과 무관하며, 광고주나 제휴사가 글의 내용·순서·순위에 영향을 주지 않습니다.</li>
+            <li>제휴(어필리에이트) 링크가 있으면 해당 위치에 고지합니다. 독자에게 불리한 조건을 숨기며 추천하지 않습니다.</li>
+            <li>광고 클릭을 유도하는 문구나 광고처럼 보이는 가짜 버튼을 두지 않습니다.</li>
+          </ul>
+
+          <h2 id="privacy">8. 개인정보와 예시</h2>
+          <p>
+            글과 예시에는 실제 이름·연락처·계정·계좌 정보·주민번호·API 키를 쓰지 않습니다. 예시는 가상의 값이나 플레이스홀더만 사용합니다. 무료 툴에 입력한 값은 브라우저 안에서만 계산되며 서버로 보내지 않습니다. 자세한 내용은{' '}
+            <a href={localePath(lang, '/privacy')}>개인정보처리방침</a>을 참고하세요.
+          </p>
+
+          <h2 id="contact">9. 이 원칙에 대한 문의</h2>
+          <p>
+            편집 원칙에 대한 문의, 정정 요청, 제휴·광고 관련 문의는 <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> 또는 <a href={localePath(lang, '/contact')}>문의 페이지</a>로 보내 주세요. 운영사는 {OPERATOR_NAME} ({OPERATOR_NAME_EN}), 대표자는 {OPERATOR_REPRESENTATIVE}입니다.
+          </p>
+        </>
+      ) : (
+        <>
+          <p>
+            This page explains <strong>who makes and reviews</strong> the guides and recipes on {name}, and by which standards. Every article follows these rules. The site is operated by {OPERATOR_NAME_EN} ({OPERATOR_NAME}), represented by {OPERATOR_REPRESENTATIVE}.
+          </p>
+          <p class="text-sm text-muted">
+            {updatedLabel}: {updatedAt} · Operator: {OPERATOR_NAME_EN} ({OPERATOR_NAME}) · Contact:{' '}
+            <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
+          </p>
+
+          <h2 id="who">1. Who makes and runs the site</h2>
+          <p>
+            The guides on {name} are planned, reviewed and published by the operator, {OPERATOR_NAME_EN}. Anyone can read and copy them for free without signing up. Responsibility for the content and its accuracy rests with the operator.
+          </p>
+
+          <h2 id="what">2. What we write, and what we do not</h2>
+          <ul>
+            <li><strong>Only what has evidence.</strong> We rely on official documents from government and public bodies, official tool documentation and pricing pages, and results we ran or calculated ourselves.</li>
+            <li><strong>Unconfirmed points are marked as such.</strong> We do not write numbers, features or rules from memory or guesswork; anything unconfirmed is labelled or left out.</li>
+            <li><strong>No cloned templates.</strong> We improve existing guides on the same topic and write a new one only when the input, output or reader’s situation is different.</li>
+            <li><strong>Real mistakes and real decisions.</strong> Each guide includes comparison tables, before-and-after examples, decision criteria, verification steps, and cases where an official site or a professional should replace AI.</li>
+            <li><strong>No exaggeration or promises.</strong> Titles and descriptions avoid claims that guarantee an outcome.</li>
+          </ul>
+
+          <h2 id="ai">3. How we use AI, stated plainly</h2>
+          <p>
+            This site covers how to use AI, and we also use AI as an <strong>assistant tool</strong> while writing. Here is where AI stops and a person takes over.
+          </p>
+          <ul>
+            <li><strong>AI does:</strong> first drafts, wording polish, English translation, table formatting.</li>
+            <li><strong>A person does:</strong> choosing topics, factual checks, re-checking calculations, comparing against official sources, safety and privacy checks, final review and the decision to publish.</li>
+            <li><strong>No article is published automatically by AI.</strong> A guide becomes “Reviewed” and enters search only after the operator’s review.</li>
+            <li>We do not use numbers, sources, statistics or experiences invented by AI. Example amounts, names and situations are marked as fictional.</li>
+            <li>Passwords, account details, national ID numbers and API keys are never entered into an AI tool while writing.</li>
+          </ul>
+
+          <h2 id="review">4. Review process</h2>
+          <ol>
+            <li><strong>Automated checks:</strong> required fields, section order, code and table syntax, forbidden words and personal-data patterns, and internal links.</li>
+            <li><strong>Source check:</strong> a person re-checks that numbers, prices, rules and features match official documents and carry a date.</li>
+            <li><strong>Operator review:</strong> only reviewed guides show the “Reviewed” badge with a review date. Drafts carry a “Draft” badge, are kept out of search engines and carry no ads.</li>
+            <li><strong>After publishing:</strong> when prices, policies or rules change, we re-check and update the content and its date.</li>
+          </ol>
+
+          <h2 id="numbers">5. Numbers, prices and rules</h2>
+          <ul>
+            <li>Changing figures such as prices, limits, rates and versions come with a <strong>source and a date</strong>.</li>
+            <li>Calculation examples show the formula so a reader can re-check them with a calculator.</li>
+            <li>Tax, legal, medical and money topics are general information and ways to organise the work; they do not replace advice from a qualified professional. We point readers to official guidance or a professional for the final word.</li>
+            <li>Every guide reminds readers not to trust numbers from an AI without checking the official site.</li>
+          </ul>
+
+          <h2 id="updates">6. Updates and corrections</h2>
+          <ul>
+            <li>Each article shows its <strong>review date</strong> and <strong>last updated date</strong>.</li>
+            <li>When we find a mistake, we confirm it, correct the text and update the date. Significant corrections note what changed and when.</li>
+            <li>Report an error through the <a href={localePath(lang, '/contact')}>contact page</a> or <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>. We confirm reports and reply with what we did.</li>
+          </ul>
+
+          <h2 id="ads">7. Ads kept apart from editing</h2>
+          <ul>
+            <li>The site may show Google AdSense ads. Ads are independent of the editorial content; advertisers and partners do not influence what we write or how articles are ordered.</li>
+            <li>Affiliate links, if any, are disclosed where they appear. We do not hide conditions that are worse for the reader.</li>
+            <li>We do not use wording that pushes ad clicks or fake buttons that look like ads.</li>
+          </ul>
+
+          <h2 id="privacy">8. Privacy and examples</h2>
+          <p>
+            Articles and examples never contain real names, contact details, accounts, bank details, national ID numbers or API keys. Examples use fictional values or placeholders. Values typed into the free tools are calculated inside your browser and never sent to a server. See the{' '}
+            <a href={localePath(lang, '/privacy')}>privacy policy</a> for details.
+          </p>
+
+          <h2 id="contact">9. Questions about this policy</h2>
+          <p>
+            Questions about this editorial policy, corrections, or partnership and advertising enquiries go to <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a> or the <a href={localePath(lang, '/contact')}>contact page</a>. The operator is {OPERATOR_NAME_EN} ({OPERATOR_NAME}), represented by {OPERATOR_REPRESENTATIVE}.
+          </p>
+        </>
+      )
+    }
+  </main>
+</BaseLayout>

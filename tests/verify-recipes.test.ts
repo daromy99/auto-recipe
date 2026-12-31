@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { checkFences, checkRecipeText, checkSections, extractFences, extractH2, NINE_ELEMENT_SECTIONS, REQUIRED_SECTIONS } from '../scripts/lib/recipe';
+import { checkFences, checkRecipeText, checkSections, extractFences, extractH2, LONGFORM_SECTIONS, NINE_ELEMENT_SECTIONS, REQUIRED_SECTIONS } from '../scripts/lib/recipe';
 import { checkLink, checkLinks, extractLinks } from '../scripts/lib/links';
 import { buildReviewPrompt, parseReviewResponse } from '../scripts/lib/ai-review';
 import { contentHash, lookupCache } from '../scripts/lib/cache';
@@ -41,6 +41,21 @@ describe('필수 섹션', () => {
   it('코드 펜스 안의 ## 는 제목으로 보지 않는다', () => {
     const body = `${goodBody}\n\`\`\`md\n## ⑧ 가짜\n\`\`\`\n`;
     expect(extractH2(body)).not.toContain('⑧ 가짜');
+  });
+  it('심층 가이드(longform) 섹션이 순서대로 있으면 통과', () => {
+    const body = LONGFORM_SECTIONS.map((s) => `## ${s}\n\n내용\n`).join('\n');
+    expect(checkSections(body)).toEqual([]);
+  });
+  it('심층 가이드 섹션 누락·순서 오류를 잡는다', () => {
+    const missing = LONGFORM_SECTIONS.filter((s) => !s.startsWith('⑦')).map((s) => `## ${s}\n`).join('\n');
+    expect(checkSections(missing)[0].message).toContain('⑦ AI 대신 공식·전문가');
+    const list = [...LONGFORM_SECTIONS];
+    [list[1], list[2]] = [list[2], list[1]];
+    expect(checkSections(list.map((s) => `## ${s}\n`).join('\n')).some((e) => e.message.includes('순서'))).toBe(true);
+  });
+  it('심층 가이드 섹션은 부제가 붙어도 인식한다', () => {
+    const body = LONGFORM_SECTIONS.map((s, i) => `## ${s}${i === 1 ? ' — 같은 질문인데 답이 다른 이유' : ''}\n`).join('\n');
+    expect(checkSections(body)).toEqual([]);
   });
 });
 

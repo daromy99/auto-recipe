@@ -30,8 +30,8 @@ limits:
   - "의학·재정·법률이 걸린 목표는 전문가 상담을 대신하지 못합니다."
   - "목표가 많으면 주간 실행표가 너무 빽빽해집니다. 목표 1개나 2개로 시작하세요."
 relatedSlugs:
-  - annual-goal-2027-monthly-action-plan
-  - ai-weekly-plan-table
+  - ai-household-budget-receipt-errors
+  - ai-year-review-2026
   - household-budget-2027-12-month-plan
 ---
 
@@ -223,6 +223,6 @@ relatedSlugs:
 
 ## ⑨ 관련 레시피
 
-- [2027년 연간 목표 월별 실행계획과 복구 플랜 만들기](/guides/annual-goal-2027-monthly-action-plan)
-- [해야 할 일을 요일별로 나누는 주간 계획표 만들기](/guides/ai-weekly-plan-table)
+- [가계부·영수증·예산표 AI 정리 오류｜100% 검산법](/guides/ai-household-budget-receipt-errors)
+- [챗GPT 나 성적표·AI 대화 연말 결산](/guides/ai-year-review-2026)
 - [2027년 가계부·생활비 12개월 예산표 설계하기](/guides/household-budget-2027-12-month-plan)
