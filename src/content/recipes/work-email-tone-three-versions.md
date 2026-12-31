@@ -29,7 +29,7 @@ limits:
   - "민감한 내용(인사·계약·법적 문제)은 AI 초안에 의존하지 말고 담당 부서와 먼저 상의하세요."
   - "비공개 업무 내용을 AI에 입력하면 안 되는 회사 규정이 있을 수 있습니다. 회사 정책을 먼저 확인하세요."
 relatedSlugs:
-  - ai-message-reply-drafts
+  - work-customer-complaint-reply-three-types
   - english-business-decline-email-tones
   - work-handover-checklist
 ---
@@ -182,6 +182,6 @@ relatedSlugs:
 
 ## ⑨ 관련 레시피
 
-- [어려운 메일·메시지 답장을 초안으로 쓰기](/guides/ai-message-reply-drafts)
+- [고객 불만 답변 3종｜사과부터 재발 방지까지](/guides/work-customer-complaint-reply-three-types)
 - [비즈니스 영문 거절·조율 이메일 3종｜정중·표준·간결 톤으로 바꿔 쓰기](/guides/english-business-decline-email-tones)
 - [휴가·퇴사 전 인수인계서｜머릿속 업무를 체크리스트로](/guides/work-handover-checklist)

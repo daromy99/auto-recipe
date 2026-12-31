@@ -32,7 +32,7 @@ limits:
 relatedSlugs:
   - work-contract-renewal-diff-table
   - work-email-tone-three-versions
-  - work-meeting-minutes-action-items
+  - work-price-increase-customer-notice
 ---
 
 ## ① 해결할 문제
@@ -220,4 +220,4 @@ relatedSlugs:
 
 - [거래처 계약 갱신안 비교표｜기존 계약서와 달라진 조항만](/guides/work-contract-renewal-diff-table)
 - [업무 이메일 톤 3종｜정중·표준·간결 버전을 한 번에 비교해 고르기](/guides/work-email-tone-three-versions)
-- [회의록 액션아이템 표｜메모를 결정사항·담당·기한 표로 정리](/guides/work-meeting-minutes-action-items)
+- [거래처 단가 인상 공지문｜반발 줄이는 문장으로 바꾸기](/guides/work-price-increase-customer-notice)

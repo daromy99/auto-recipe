@@ -32,7 +32,7 @@ limits:
 relatedSlugs:
   - work-meeting-minutes-action-items
   - ai-weekly-plan-table
-  - work-email-tone-three-versions
+  - work-interview-question-scorecard
 ---
 
 ## ① 해결할 문제
@@ -231,4 +231,4 @@ relatedSlugs:
 
 - [회의록 액션아이템 표｜메모를 결정사항·담당·기한 표로 정리](/guides/work-meeting-minutes-action-items)
 - [해야 할 일을 요일별로 나누는 주간 계획표 만들기](/guides/ai-weekly-plan-table)
-- [업무 이메일 톤 3종｜정중·표준·간결 버전을 한 번에 비교해 고르기](/guides/work-email-tone-three-versions)
+- [채용 면접 질문·평가표｜이력서만 넣으면 완성](/guides/work-interview-question-scorecard)

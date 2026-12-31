@@ -1,4 +1,4 @@
-// 입문 가이드(verified 79편, 2026-12-30 투자 3편 포함) 사이의 주제 기반 내부 링크.
+// 입문 가이드(verified 82편, 2026-12-31 업무 3편 포함) 사이의 주제 기반 내부 링크.
 //
 // 도구 태그가 같은 글(relatedRecipes)만으로는 "영수증 정리 → 가계부", "카드 알림 → 카드 혜택 규칙"처럼
 // 실제로 이어 읽는 흐름이 드러나지 않는다. 서치콘솔에서 노출은 있는데 클릭이 없는 글들이
@@ -28,7 +28,7 @@ export const RELATED_GUIDES: Record<string, CuratedRelated[]> = {
   'ai-message-reply-drafts': [
     { slug: 'moveout-restoration-deposit-checklist', reason: '집주인에게 보낼 원상복구·보증금 반환 문구는 체크표로 근거 사진과 함께 정리한 뒤 메시지 초안으로 다듬어 보세요.' },
     { slug: 'markdown-gemini-sns-drafts', reason: '메일 답장뿐 아니라 게시글 초안까지 같은 방식으로 만들 수 있습니다.' },
-    { slug: 'work-email-tone-three-versions', reason: '같은 내용을 정중·표준·간결 세 톤으로 나란히 써 보고 고르는 방법으로 이어집니다.' },
+    { slug: 'work-customer-complaint-reply-three-types', reason: '어려운 답장 초안을 쓰는 방법에 이어, 고객 불만에는 사과·조치·보상·재발 방지 순서로 답하는 답변 3종을 만들어 보세요.' },
   ],
   'ai-household-budget-table': [
     { slug: 'car-tax-annual-prepay-table', reason: '1월에 한 번에 나가는 자동차세 연납 할인과 납부수단 혜택을 가계부 표에 넣어 큰 지출을 확인하는 방법입니다.' },
@@ -226,7 +226,7 @@ export const RELATED_GUIDES: Record<string, CuratedRelated[]> = {
     { slug: 'work-project-delay-risk-report', reason: '회의에서 일정이 밀린 안건은 현황·원인·대안을 한 장 보고 표로 정리하세요.' },
   ],
   'work-email-tone-three-versions': [
-    { slug: 'ai-message-reply-drafts', reason: '받은 메일에 답장하는 초안을 쓰는 방법과 함께 쓰면 좋습니다.' },
+    { slug: 'work-customer-complaint-reply-three-types', reason: '고객 불만에 답할 때는 사과·조치·보상·재발 방지 순서로 답변 3종을 만드는 방법을 함께 보세요.' },
     { slug: 'english-business-decline-email-tones', reason: '같은 거절·조율 내용을 영어 메일로 쓸 때 정중·표준·간결 세 톤으로 바꾸는 방법입니다.' },
     { slug: 'work-handover-checklist', reason: '휴가·퇴사 전 인수인계 안내 메시지와 기간·대상자 공유를 세 톤으로 정리하는 방법입니다.' },
   ],
@@ -310,7 +310,7 @@ export const RELATED_GUIDES: Record<string, CuratedRelated[]> = {
   'english-resume-achievement-bullets': [
     { slug: 'work-yearend-report-2026', reason: '연말 보고서에 모은 성과 숫자를 영문 성과 문장으로 옮기면 쓸 재료가 바로 생깁니다.' },
     { slug: 'english-interview-self-intro-followup', reason: '이력서에 쓴 성과 문장을 영어 면접 1분 자기소개와 꼬리질문 답변으로 이어 가세요.' },
-    { slug: 'english-sentence-correction-3levels', reason: '완성한 영문 성과 문장을 초급·자연스러운·비즈니스 3단으로 한 번 더 다듬습니다.' },
+    { slug: 'work-interview-question-scorecard', reason: '지원자 이력서의 성과 문장을 읽고, 그 경력을 실제로 확인할 면접 질문·평가표를 만드는 방법입니다.' },
   ],
   'english-hotel-cancellation-refund-email': [
     { slug: 'english-business-decline-email-tones', reason: '거절·일정 조율을 세 톤으로 쓰는 영문 이메일 가이드와 함께 보면 좋습니다.' },
@@ -318,7 +318,7 @@ export const RELATED_GUIDES: Record<string, CuratedRelated[]> = {
     { slug: 'english-conversation-roleplay', reason: '호텔 체크인 상황극 표현을 먼저 연습하고 취소·환불 이메일로 이어 갈 수 있습니다.' },
   ],
   'english-interview-self-intro-followup': [
-    { slug: 'english-meeting-30sec-script', reason: '회의에서 쓰는 결론·이유·요청 3단 문장 틀을 면접 답변에 그대로 쓸 수 있습니다.' },
+    { slug: 'work-interview-question-scorecard', reason: '지원자 답변표를 준비했다면, 면접관 입장에서 평가 항목·면접 질문·좋은 답변 신호·점수 기준을 담은 평가표도 함께 만들어 보세요.' },
     { slug: 'english-opic-surprise-1min-skeleton', reason: '도입·설명·경험·마무리 4칸 1분 답변 골격으로 말하기 구조를 먼저 연습하세요.' },
     { slug: 'english-resume-achievement-bullets', reason: '면접에서 말할 경력의 근거를 영문 이력서 성과 문장으로 먼저 정리해 두면 좋습니다.' },
   ],
@@ -342,12 +342,12 @@ export const RELATED_GUIDES: Record<string, CuratedRelated[]> = {
   'work-quote-comparison-table': [
     { slug: 'work-contract-renewal-diff-table', reason: '견적서 비교로 업체를 고른 뒤에는 기존 계약서와 갱신안의 달라진 조항을 비교표로 확인하세요.' },
     { slug: 'work-email-tone-three-versions', reason: '견적서 조건을 더 물어보는 메일을 정중·표준·간결 세 톤으로 써 볼 수 있습니다.' },
-    { slug: 'work-meeting-minutes-action-items', reason: '견적 비교 결과와 결정 사항을 회의록 액션아이템 표로 남기는 방법입니다.' },
+    { slug: 'work-price-increase-customer-notice', reason: '견적을 다시 비교해 단가를 정했다면, 거래처에 보낼 인상 공지문을 제목·본문·예상 문의·답변 문장으로 정리해 안내하는 방법입니다.' },
   ],
   'work-handover-checklist': [
     { slug: 'work-meeting-minutes-action-items', reason: '진행 중 업무의 결정 사항과 담당·기한을 회의록 표로 먼저 정리해 두면 인수인계가 쉬워집니다.' },
     { slug: 'ai-weekly-plan-table', reason: '인수인계 체크리스트의 마감 일정을 요일별 주간 계획표로 옮겨 남은 날짜에 하나씩 확인합니다.' },
-    { slug: 'work-email-tone-three-versions', reason: '휴가·퇴사 전 인수인계 안내 메시지와 기간·대상자 공유를 세 톤으로 정리하는 방법입니다.' },
+    { slug: 'work-interview-question-scorecard', reason: '면접 평가표로 채용을 마친 뒤에는 새 담당자에게 전달할 업무 인수인계서를 체크리스트로 정리하세요.' },
   ],
   'study-textbook-chapter-exam-evidence-table': [
     { slug: 'study-exam-7day-review-quiz', reason: '한 챕터 근거표를 만든 뒤 시험 7일 전에는 하루 분량 복습 계획과 연습용 예상문제로 이어 가세요.' },
@@ -376,13 +376,13 @@ export const RELATED_GUIDES: Record<string, CuratedRelated[]> = {
   ],
   'work-contract-renewal-diff-table': [
     { slug: 'work-quote-comparison-table', reason: '갱신안의 단가·조건이 적정한지 세 견적서 비교표로 함께 확인해 보세요.' },
-    { slug: 'work-email-tone-three-versions', reason: '갱신안에서 협의할 조건을 정중·표준·간결 세 톤의 업무 메일로 정리하는 방법입니다.' },
+    { slug: 'work-price-increase-customer-notice', reason: '갱신 계약서에 단가 인상 조항이 있다면 적용일·인상률·사유를 넣어 거래처에 보낼 공지문을 미리 만들어 두세요.' },
     { slug: 'work-project-delay-risk-report', reason: '계약 갱신이 늦어지면 일정 지연을 현황·원인·대안 3개 보고 표로 정리하세요.' },
   ],
   'english-delivery-damage-exchange-cs-replies': [
     { slug: 'english-business-decline-email-tones', reason: '고객 문의 답변이 거절·일정 조율과 겹치면 정중·표준·간결 세 톤으로 나눠 쓰는 방법을 함께 보세요.' },
     { slug: 'english-hotel-cancellation-refund-email', reason: '예약 취소·환불 요청을 사유별 영문 문장표로 쓰는 방법과 함께 보면 좋습니다.' },
-    { slug: 'english-sentence-correction-3levels', reason: '완성한 CS 답변 문장을 초급·자연스러운·비즈니스 3단으로 한 번 더 다듬습니다.' },
+    { slug: 'work-customer-complaint-reply-three-types', reason: '해외 고객 CS 답변과 같은 형식으로, 국내 고객 불만에는 사과·조치·보상·재발 방지까지 담은 답변 3종을 만들어 보세요.' },
   ],
   'english-us-uk-immigration-qa-cards': [
     { slug: 'english-conversation-roleplay', reason: '식당·공항·호텔 상황극으로 입을 푼 뒤 입국심사 질문 답변 카드로 이어 가세요.' },
@@ -415,6 +415,22 @@ export const RELATED_GUIDES: Record<string, CuratedRelated[]> = {
     { slug: 'invest-annual-report-risk-table', reason: '감사보고서의 감사의견을 확인한 뒤 사업보고서에 직접 쓴 위험 문장도 원문 위치와 함께 모아 보세요.' },
     { slug: 'invest-three-statements-checklist', reason: '감사보고서가 근거로 삼는 재무상태표·손익계산서·현금흐름표를 같은 순서로 확인하고 검산합니다.' },
     { slug: 'invest-financial-statement-reading', reason: '감사보고서의 문단과 재무제표 용어가 낯설다면 공시 읽기 가이드를 먼저 보세요.' },
+  ],
+  // 2026-12-31 [오토레시피 주제] 메일(업무) 신규 3편. 단가 인상 공지문·채용 면접 평가표·고객 불만 답변 3종.
+  'work-price-increase-customer-notice': [
+    { slug: 'work-quote-comparison-table', reason: '인상률을 안내하기 전에 거래처 견적서 세 장을 같은 조건으로 비교해 근거를 먼저 확인해 보세요.' },
+    { slug: 'work-contract-renewal-diff-table', reason: '단가 인상은 계약 갱신안과 달라진 조항을 비교표로 정리한 뒤 공지문에 옮기면 빠뜨리는 조항이 줄어듭니다.' },
+    { slug: 'work-email-tone-three-versions', reason: '같은 단가 조정 내용을 정중·표준·간결 세 톤으로 나란히 써 보고 거래처에 맞는 톤을 고르는 방법입니다.' },
+  ],
+  'work-interview-question-scorecard': [
+    { slug: 'english-interview-self-intro-followup', reason: '지원자가 준비하는 1분 자기소개·꼬리질문 답변표를 반대편에서 보면 면접 질문과 좋은 답변 신호를 잡기 쉬워집니다.' },
+    { slug: 'english-resume-achievement-bullets', reason: '이력서의 성과 문장이 어떻게 쓰이는지 보면 그 숫자를 확인하는 경력 확인 질문을 만들 수 있습니다.' },
+    { slug: 'work-handover-checklist', reason: '면접 평가표로 채용을 마친 뒤에는 새 담당자에게 전달할 업무 인수인계서를 체크리스트로 정리하세요.' },
+  ],
+  'work-customer-complaint-reply-three-types': [
+    { slug: 'work-email-tone-three-versions', reason: '같은 불만 답변을 정중·표준·간결 세 톤으로 나란히 써 보고 채널에 맞는 톤을 고르는 방법입니다.' },
+    { slug: 'english-delivery-damage-exchange-cs-replies', reason: '해외 고객의 배송 지연·파손·교환 문의에 답하는 영문 CS 답변 3종과 같은 세 상황 구조를 비교해 보세요.' },
+    { slug: 'ai-message-reply-drafts', reason: '어려운 메일·메시지 답장을 초안으로 쓰는 방법으로 첫 답변 문장을 빠르게 잡을 수 있습니다.' },
   ],
 };
 
