@@ -31,7 +31,7 @@ limits:
   - "계약서에는 개인정보와 영업 비밀이 있습니다. 회사 보안 규정이 허용한 도구에만 가린 텍스트를 넣으세요."
 relatedSlugs:
   - work-quote-comparison-table
-  - work-email-tone-three-versions
+  - work-price-increase-customer-notice
   - work-project-delay-risk-report
 ---
 
@@ -221,5 +221,5 @@ relatedSlugs:
 ## ⑨ 관련 레시피
 
 - [거래처 견적서 3장 비교표｜숨은 조건까지 한 표로](/guides/work-quote-comparison-table)
-- [업무 이메일 톤 3종｜정중·표준·간결 버전을 한 번에 비교해 고르기](/guides/work-email-tone-three-versions)
+- [거래처 단가 인상 공지문｜반발 줄이는 문장으로 바꾸기](/guides/work-price-increase-customer-notice)
 - [프로젝트 지연·리스크 보고서｜현황·원인·대안 3개를 한 장 표로](/guides/work-project-delay-risk-report)

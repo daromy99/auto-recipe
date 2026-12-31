@@ -29,7 +29,7 @@ limits:
   - "이 표는 답변 연습을 돕는 도구이며 채용 결과를 보장하지 않습니다."
   - "회사 이름·면접관 이름·개인 정보는 가명으로 바꾸고, 실제 면접 질문을 그대로 옮기지 마세요."
 relatedSlugs:
-  - english-meeting-30sec-script
+  - work-interview-question-scorecard
   - english-opic-surprise-1min-skeleton
   - english-resume-achievement-bullets
 ---
@@ -208,6 +208,6 @@ relatedSlugs:
 
 ## ⑨ 관련 레시피
 
-- [영어 회의 발언 30초 스크립트｜결론·이유·요청 3단 문장과 교정표](/guides/english-meeting-30sec-script)
+- [채용 면접 질문·평가표｜이력서만 넣으면 완성](/guides/work-interview-question-scorecard)
 - [오픽(OPIc) 돌발 주제 1분 답변 골격｜도입·설명·경험·마무리 4칸 만들기](/guides/english-opic-surprise-1min-skeleton)
 - [한글 경력 → 영문 이력서 성과 문장｜숫자·역량 키워드 4칸 표](/guides/english-resume-achievement-bullets)

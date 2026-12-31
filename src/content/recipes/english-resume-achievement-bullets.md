@@ -31,7 +31,7 @@ limits:
 relatedSlugs:
   - work-yearend-report-2026
   - english-interview-self-intro-followup
-  - english-sentence-correction-3levels
+  - work-interview-question-scorecard
 ---
 
 ## ① 해결할 문제
@@ -202,4 +202,4 @@ relatedSlugs:
 
 - [2026 연말 업무 실적 보고서｜메모로 성과 정리 초안 만들기](/guides/work-yearend-report-2026)
 - [영어 면접 1분 자기소개·꼬리질문 답변표｜30초·60초와 핵심 표현](/guides/english-interview-self-intro-followup)
-- [내 영어 문장 교정｜초급·자연스러운·비즈니스 3단 비교](/guides/english-sentence-correction-3levels)
+- [채용 면접 질문·평가표｜이력서만 넣으면 완성](/guides/work-interview-question-scorecard)

@@ -32,7 +32,7 @@ limits:
 relatedSlugs:
   - english-business-decline-email-tones
   - english-hotel-cancellation-refund-email
-  - english-sentence-correction-3levels
+  - work-customer-complaint-reply-three-types
 ---
 
 ## ① 해결할 문제
@@ -205,4 +205,4 @@ CS답변/
 
 - [비즈니스 영문 거절·조율 이메일 3종｜정중·표준·간결 톤으로 바꿔 쓰기](/guides/english-business-decline-email-tones)
 - [해외 호텔 예약 취소·환불 영문 이메일｜사유별 문장표와 단호한 표현](/guides/english-hotel-cancellation-refund-email)
-- [내 영어 문장 교정｜초급·자연스러운·비즈니스 3단 비교](/guides/english-sentence-correction-3levels)
+- [고객 불만 답변 3종｜사과부터 재발 방지까지](/guides/work-customer-complaint-reply-three-types)

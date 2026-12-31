@@ -23,7 +23,7 @@ const PENDING_REVIEW = new Set<string>([]);
 const NINE_FIELDS = ['template', 'problem', 'outcome', 'privacyTip', 'limits', 'relatedSlugs'];
 
 describe('9요소 템플릿 레시피', () => {
-  it('9요소 레시피 66편(모두 검수 완료)이 template: nine 이다', () => {
+  it('9요소 레시피 69편(모두 검수 완료)이 template: nine 이다', () => {
     expect(nine.map((r) => r.slug).sort()).toEqual([
       'ai-year-review-2026',
       'annual-goal-2027-monthly-action-plan',
@@ -79,9 +79,12 @@ describe('9요소 템플릿 레시피', () => {
       'winter-break-lecture-catchup-schedule',
       'winter-break-study-schedule',
       'work-contract-renewal-diff-table',
+      'work-customer-complaint-reply-three-types',
       'work-email-tone-three-versions',
       'work-handover-checklist',
+      'work-interview-question-scorecard',
       'work-meeting-minutes-action-items',
+      'work-price-increase-customer-notice',
       'work-project-delay-risk-report',
       'work-quote-comparison-table',
       'work-team-kpi-quarterly-plan-2027',
