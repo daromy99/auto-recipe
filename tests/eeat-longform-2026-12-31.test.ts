@@ -29,6 +29,14 @@ const TOPICS: Record<string, string[]> = {
   'english-business-email-ai-translation': ['english', 'work'],
 };
 const SLUGS = Object.keys(TOPICS);
+// 2027-01-01에 이어 붙인 심층 점검표 5편(별도 테스트 tests/eeat-longform-2027-01-01.test.ts).
+const LONGFORM_2027 = [
+  'jeonse-contract-registry-check',
+  'secondhand-trade-scam-checklist',
+  'travel-money-exchange-roaming-compare',
+  'labor-contract-annual-leave-check',
+  'windows-pc-slow-storage-check',
+];
 const NEW = new Set(SLUGS);
 
 const tableRows = (body: string) =>
@@ -38,14 +46,14 @@ const tableRows = (body: string) =>
     .map((l) => l.split('|').slice(1, -1).map((c) => c.trim()));
 
 describe('심층 비교·실전 실패기 5편 공통 규격(2026-12-31)', () => {
-  it('template: longform 은 정확히 이 5편이다', () => {
+  it('template: longform 은 2026-12-31 5편과 2027-01-01 5편뿐이다', () => {
     const longform = readdirSync(DIR)
       .filter((f) => f.endsWith('.md'))
       .map((f) => ({ slug: f.replace(/\.md$/, ''), fm: (parseRecipe(readFileSync(join(DIR, f), 'utf8')).frontmatter ?? {}) as Record<string, any> }))
       .filter((r) => r.fm.template === 'longform')
       .map((r) => r.slug)
       .sort();
-    expect(longform).toEqual([...SLUGS].sort());
+    expect(longform).toEqual([...SLUGS, ...LONGFORM_2027].sort());
   });
 
   for (const slug of SLUGS) {

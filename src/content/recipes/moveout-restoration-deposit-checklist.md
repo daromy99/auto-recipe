@@ -31,7 +31,7 @@ limits:
   - "계약서·신분증 사본에는 개인정보가 있습니다. AI에는 가명과 가상 금액으로만 적으세요."
 relatedSlugs:
   - fridge-pantry-7day-meal-plan
-  - ai-weekly-plan-table
+  - secondhand-trade-scam-checklist
   - ai-message-reply-drafts
 ---
 
@@ -223,5 +223,5 @@ relatedSlugs:
 ## ⑨ 관련 레시피
 
 - [냉장고·팬트리 재고로 짜는 7일 식단·장보기 목록｜유통기한과 예산 안에서](/guides/fridge-pantry-7day-meal-plan)
-- [해야 할 일을 요일별로 나누는 주간 계획표 만들기](/guides/ai-weekly-plan-table)
+- [중고거래 사기 예방 체크리스트｜직거래·택배·안전결제 비교와 사기 신호 7가지](/guides/secondhand-trade-scam-checklist) — 이사 전 안 쓰는 가구·가전을 정리할 때 거래 확인 항목을 점검하는 가이드입니다.
 - [어려운 메일·메시지 답장을 초안으로 쓰기](/guides/ai-message-reply-drafts)

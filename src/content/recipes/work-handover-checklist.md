@@ -31,7 +31,7 @@ limits:
   - "휴가·퇴사 관련 권리와 절차는 회사 인사 규정과 담당자 안내를 따르세요. 이 가이드는 정리 초안을 돕습니다."
 relatedSlugs:
   - work-meeting-minutes-action-items
-  - ai-weekly-plan-table
+  - labor-contract-annual-leave-check
   - work-interview-question-scorecard
 ---
 
@@ -230,5 +230,5 @@ relatedSlugs:
 ## ⑨ 관련 레시피
 
 - [회의록 액션아이템 표｜메모를 결정사항·담당·기한 표로 정리](/guides/work-meeting-minutes-action-items)
-- [해야 할 일을 요일별로 나누는 주간 계획표 만들기](/guides/ai-weekly-plan-table)
+- [근로계약서·연차·주휴수당 확인표](/guides/labor-contract-annual-leave-check) — 휴가·퇴사 전에 남은 연차와 급여 정산 항목을 확인하는 가이드입니다.
 - [채용 면접 질문·평가표｜이력서만 넣으면 완성](/guides/work-interview-question-scorecard)

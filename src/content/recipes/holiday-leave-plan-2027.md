@@ -30,7 +30,7 @@ limits:
   - "선거일·임시공휴일은 정부가 따로 지정하면 추가됩니다. 발표된 뒤에는 바뀐 날짜로 다시 물어보세요."
   - "연차 사용 단위(반차·분할 사용)와 소멸 시한은 회사 규정을 따릅니다. AI가 짠 배분표는 초안일 뿐입니다."
 relatedSlugs:
-  - ai-weekly-plan-table
+  - travel-money-exchange-roaming-compare
   - newyear-goal-2027-weekly-plan
   - annual-goal-2027-monthly-action-plan
 ---
@@ -258,6 +258,6 @@ relatedSlugs:
 
 ## ⑨ 관련 레시피
 
-- [해야 할 일을 요일별로 나누는 주간 계획표 만들기](/guides/ai-weekly-plan-table)
+- [해외여행 환전·카드 수수료·로밍 비교표](/guides/travel-money-exchange-roaming-compare) — 연차로 잡은 황금연휴 여행 경비가 새는 지점을 점검하는 가이드입니다.
 - [2027 새해 목표 주간 계획표｜작심삼일 끝내는 마일스톤·실행표](/guides/newyear-goal-2027-weekly-plan)
 - [2027년 연간 목표｜작심삼일 방지! 월별 실행계획과 복구 플랜 만들기](/guides/annual-goal-2027-monthly-action-plan)

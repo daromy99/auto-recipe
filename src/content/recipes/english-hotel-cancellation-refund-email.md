@@ -29,7 +29,7 @@ limits:
   - "소비자 분쟁이나 법적 절차가 필요하면 소비자 상담 기관이나 예약처 공식 창구의 안내를 따르세요."
   - "예약번호·카드번호·여권번호 같은 민감한 번호는 가명으로 바꾸고 보내기 전에 지우세요."
 relatedSlugs:
-  - english-business-decline-email-tones
+  - travel-money-exchange-roaming-compare
   - english-delivery-damage-exchange-cs-replies
   - english-conversation-roleplay
 ---
@@ -206,6 +206,6 @@ relatedSlugs:
 
 ## ⑨ 관련 레시피
 
-- [비즈니스 영문 거절·조율 이메일 3종｜정중·표준·간결 톤으로 바꿔 쓰기](/guides/english-business-decline-email-tones)
+- [해외여행 환전·카드 수수료·로밍 비교표](/guides/travel-money-exchange-roaming-compare) — 호텔을 예약하기 전에 환전·카드 수수료·로밍을 비교해 두면 여행 경비가 덜 샙니다.
 - [해외 고객 CS 영문 답변 3종｜배송 지연·파손·교환](/guides/english-delivery-damage-exchange-cs-replies)
 - [영어 회화 상황극 선생님｜식당·공항·호텔 롤플레이 표현 비교표](/guides/english-conversation-roleplay)

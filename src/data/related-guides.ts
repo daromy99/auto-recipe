@@ -1,4 +1,4 @@
-// 입문 가이드(verified 90편, 2027-01-01 공부 3편 포함) 사이의 주제 기반 내부 링크.
+// 입문 가이드(verified 95편, 2027-01-01 공부 3편·심층 점검표 5편 포함) 사이의 주제 기반 내부 링크.
 //
 // 도구 태그가 같은 글(relatedRecipes)만으로는 "영수증 정리 → 가계부", "카드 알림 → 카드 혜택 규칙"처럼
 // 실제로 이어 읽는 흐름이 드러나지 않는다. 서치콘솔에서 노출은 있는데 클릭이 없는 글들이
@@ -36,7 +36,7 @@ export const RELATED_GUIDES: Record<string, CuratedRelated[]> = {
     { slug: 'fridge-pantry-7day-meal-plan', reason: '장보기 지출이 새지 않도록 냉장고 재고로 7일 식단과 장보기 목록을 먼저 짜 두는 방법입니다.' },
   ],
   'ai-receipt-memo-cleanup': [
-    { slug: 'ai-household-budget-table', reason: '정리한 결제 내역을 가계부 표로 바로 넘길 수 있습니다.' },
+    { slug: 'secondhand-trade-scam-checklist', reason: '결제 메모를 정리하다 중고거래가 시작됐다면, 플랫폼 밖 링크·계좌 송금을 피하는 확인 체크리스트를 함께 보세요.' },
     { slug: 'indemnity-insurance-claim-docs-checklist', reason: '병원·약국 영수증과 메모를 실손보험 청구 서류 점검표로 이어서 정리하는 방법입니다.' },
     { slug: 'subscription-autopay-check', reason: '결제 메모를 정리한 뒤 구독·자동결제를 한 번에 점검하는 방법입니다.' },
   ],
@@ -57,13 +57,13 @@ export const RELATED_GUIDES: Record<string, CuratedRelated[]> = {
   ],
   'ai-widget-startpage-tweaks': [
     { slug: 'ai-wallpaper-image-prompts', reason: '바탕화면 그림부터 만들고 싶다면 이미지 프롬프트 가이드를 먼저 보세요.' },
-    { slug: 'ai-weekly-plan-table', reason: '시작 페이지에 띄울 이번 주 계획을 표로 정리할 수 있습니다.' },
+    { slug: 'windows-pc-slow-storage-check', reason: 'PC 시작 페이지·위젯을 정리하기 전에 느려짐과 저장공간을 먼저 점검하는 가이드입니다.' },
     { slug: 'ai-about-me-one-page', reason: '화면에 넣을 내 소개 문구를 AI로 정리하는 방법입니다.' },
   ],
   'android-gdrive-obsidian-sync': [
     { slug: 'ai-reading-notes-template', reason: '동기화한 노트에 어떤 형식으로 기록할지 정하는 가이드입니다.' },
     { slug: 'gmail-receipts-apps-script-sheet', reason: '구글 계정으로 메일 영수증을 시트에 모으는 방법도 같은 계정에서 시작합니다.' },
-    { slug: 'ai-weekly-plan-table', reason: '노트에 흩어진 할 일을 한 주 표로 묶는 방법으로 이어집니다.' },
+    { slug: 'windows-pc-slow-storage-check', reason: 'PC와 폰 동기화가 느려질 때 작업 관리자와 저장공간을 점검하는 가이드입니다.' },
   ],
   'card-benefit-ai-rules': [
     { slug: 'macrodroid-card-alert-gmail', reason: '카드 결제 알림을 모으는 단계가 먼저 필요합니다.' },
@@ -102,7 +102,7 @@ export const RELATED_GUIDES: Record<string, CuratedRelated[]> = {
   ],
   'household-budget-2027-12-month-plan': [
     { slug: 'car-tax-annual-prepay-table', reason: '1월에 나가는 자동차세를 연납할지 정기납부할지 비교해 12개월 예산표의 1월 지출에 반영해 보세요.' },
-    { slug: 'newyear-goal-2027-weekly-plan', reason: '저축·절약 같은 새해 목표를 주간 실행표로 옮기는 방법입니다.' },
+    { slug: 'jeonse-contract-registry-check', reason: '전세 보증금·월세 부담을 예산표에 넣기 전에 계약 전 확인 항목을 점검하는 가이드입니다.' },
     { slug: 'seollal-2027-prep-plan', reason: '명절 지출을 2027 예산표에 넣어 설 준비 비용을 미리 잡아 두는 방법입니다.' },
   ],
   'annual-goal-2027-monthly-action-plan': [
@@ -121,7 +121,7 @@ export const RELATED_GUIDES: Record<string, CuratedRelated[]> = {
     { slug: 'english-business-email-ai-translation', reason: '상황극으로 익힌 표현을 실제 비즈니스 메일에서 어색하게 번역되는 6가지 표현과 고치는 공식으로 이어 가세요.' },
   ],
   'holiday-leave-plan-2027': [
-    { slug: 'ai-weekly-plan-table', reason: '황금연휴 전후의 준비 할 일을 요일별 주간 계획표로 옮기는 기본 가이드입니다.' },
+    { slug: 'travel-money-exchange-roaming-compare', reason: '연차로 잡은 황금연휴 여행의 환전·카드 수수료·로밍을 비교하는 준비 가이드입니다.' },
     { slug: 'newyear-goal-2027-weekly-plan', reason: '2027 목표의 주간 실행표에 쉬는 주와 연차 주를 함께 넣어 계획이 덜 밀립니다.' },
     { slug: 'seollal-2027-prep-plan', reason: '2027 설 연휴 준비표로 명절 일정과 지출을 미리 정리할 수 있습니다.' },
   ],
@@ -313,7 +313,7 @@ export const RELATED_GUIDES: Record<string, CuratedRelated[]> = {
     { slug: 'work-interview-question-scorecard', reason: '지원자 이력서의 성과 문장을 읽고, 그 경력을 실제로 확인할 면접 질문·평가표를 만드는 방법입니다.' },
   ],
   'english-hotel-cancellation-refund-email': [
-    { slug: 'english-business-decline-email-tones', reason: '거절·일정 조율을 세 톤으로 쓰는 영문 이메일 가이드와 함께 보면 좋습니다.' },
+    { slug: 'travel-money-exchange-roaming-compare', reason: '호텔을 예약하기 전에 환전·카드 수수료·로밍을 비교해 두면 여행 경비가 덜 샙니다.' },
     { slug: 'english-delivery-damage-exchange-cs-replies', reason: '호텔 취소·환불에 이어 배송 지연·파손·교환 문의를 영어로 답하는 고객 응대 문장표입니다.' },
     { slug: 'english-conversation-roleplay', reason: '호텔 체크인 상황극 표현을 먼저 연습하고 취소·환불 이메일로 이어 갈 수 있습니다.' },
   ],
@@ -325,7 +325,7 @@ export const RELATED_GUIDES: Record<string, CuratedRelated[]> = {
   // 2026-12-24 생활 3편(전월세 원상복구·보증금 / 실손보험 청구 서류 / 냉장고·팬트리 7일 식단).
   'moveout-restoration-deposit-checklist': [
     { slug: 'fridge-pantry-7day-meal-plan', reason: '이사 전 냉장고·팬트리 재고를 7일 식단으로 소진하면 버리는 음식과 짐을 줄일 수 있습니다.' },
-    { slug: 'ai-weekly-plan-table', reason: '원상복구·청소·퇴거 촬영 점검 항목을 이사일부터 거꾸로 요일별 주간 계획표로 옮기는 방법입니다.' },
+    { slug: 'secondhand-trade-scam-checklist', reason: '이사 전 안 쓰는 가구·가전을 중고로 정리할 때 사기 신호와 거래 전후 확인 체크리스트를 함께 점검하세요.' },
     { slug: 'ai-message-reply-drafts', reason: '집주인에게 보낼 원상복구·보증금 반환 문구를 정중한 메시지 초안으로 다듬는 방법입니다.' },
   ],
   'indemnity-insurance-claim-docs-checklist': [
@@ -346,7 +346,7 @@ export const RELATED_GUIDES: Record<string, CuratedRelated[]> = {
   ],
   'work-handover-checklist': [
     { slug: 'work-meeting-minutes-action-items', reason: '진행 중 업무의 결정 사항과 담당·기한을 회의록 표로 먼저 정리해 두면 인수인계가 쉬워집니다.' },
-    { slug: 'ai-weekly-plan-table', reason: '인수인계 체크리스트의 마감 일정을 요일별 주간 계획표로 옮겨 남은 날짜에 하나씩 확인합니다.' },
+    { slug: 'labor-contract-annual-leave-check', reason: '휴가·퇴사 전에 남은 연차와 급여 정산 항목을 계약서·급여명세서로 확인하는 가이드입니다.' },
     { slug: 'work-interview-question-scorecard', reason: '면접 평가표로 채용을 마친 뒤에는 새 담당자에게 전달할 업무 인수인계서를 체크리스트로 정리하세요.' },
   ],
   'study-textbook-chapter-exam-evidence-table': [
@@ -377,7 +377,7 @@ export const RELATED_GUIDES: Record<string, CuratedRelated[]> = {
   'work-contract-renewal-diff-table': [
     { slug: 'work-quote-comparison-table', reason: '갱신안의 단가·조건이 적정한지 세 견적서 비교표로 함께 확인해 보세요.' },
     { slug: 'work-price-increase-customer-notice', reason: '갱신 계약서에 단가 인상 조항이 있다면 적용일·인상률·사유를 넣어 거래처에 보낼 공지문을 미리 만들어 두세요.' },
-    { slug: 'work-project-delay-risk-report', reason: '계약 갱신이 늦어지면 일정 지연을 현황·원인·대안 3개 보고 표로 정리하세요.' },
+    { slug: 'labor-contract-annual-leave-check', reason: '계약서 두 장을 조항별로 비교하듯 근로계약서와 급여명세서도 항목별로 대조하는 방법입니다.' },
   ],
   'english-delivery-damage-exchange-cs-replies': [
     { slug: 'english-business-decline-email-tones', reason: '고객 문의 답변이 거절·일정 조율과 겹치면 정중·표준·간결 세 톤으로 나눠 쓰는 방법을 함께 보세요.' },
@@ -445,7 +445,7 @@ export const RELATED_GUIDES: Record<string, CuratedRelated[]> = {
     { slug: 'ai-household-budget-table', reason: '표·숫자 프롬프트의 6칸(역할·목표·자료·형식·금지·검증)을 실제 가계부 표에 적용해 보는 예입니다.' },
   ],
   'ai-tax-legal-calculation-safety': [
-    { slug: 'yearend-tax-2026-missed-deduction-checklist', reason: '공제 항목을 점검표로 정리한 뒤, 세율·한도·기한은 국세청·홈택스 공식 안내에서 대조하는 가이드입니다.' },
+    { slug: 'jeonse-contract-registry-check', reason: '세금·계약 문구를 공식 안내로 확인하듯, 전세 계약 전 등기부등본과 임대인을 대조하는 가이드입니다.' },
     { slug: 'yearend-tax-2026-what-changed', reason: '올해 바뀐 제도를 먼저 확인해 AI 답의 기준일이 맞는지 가려내는 데 씁니다.' },
     { slug: 'card-spending-ratio-check-2026', reason: '카드 사용액·소득공제 비율 계산을 계산기로 검산하는 가이드입니다.' },
   ],
@@ -474,6 +474,32 @@ export const RELATED_GUIDES: Record<string, CuratedRelated[]> = {
     { slug: 'study-wrong-answer-7day-resolve-plan', reason: '만든 규칙 암기카드를 7일 재풀이 복습표에 넣어 확인 문제를 다시 푸는 날짜와 통과 기준을 잡으세요.' },
     { slug: 'study-wrong-answer-cause-notes', reason: '문법 선지를 틀린 이유를 원인별로 나눠 두면 암기카드에 담을 규칙이 더 또렷해집니다.' },
     { slug: 'study-exam-7day-review-quiz', reason: '시험 7일 전에는 암기카드의 확인 문제로 복습하고, 하루 분량 계획표에 카드 점검 시간을 넣어 보세요.' },
+  ],
+  // 2027-01-01 애드센스 대응 심층 비교·실전 점검표 5편(template: longform) — 계약·거래·여행·노무·PC 점검.
+  'jeonse-contract-registry-check': [
+    { slug: 'moveout-restoration-deposit-checklist', reason: '계약이 끝날 때 보증금을 돌려받기 위해 찍어 둘 사진과 집주인에게 보낼 문구를 정리한 가이드입니다.' },
+    { slug: 'ai-tax-legal-calculation-safety', reason: '계약·법령·숫자를 공식 안내와 교차 검증하는 같은 루틴을 다룹니다.' },
+    { slug: 'household-budget-2027-12-month-plan', reason: '전세 보증금·월세 부담을 12개월 예산표에 넣어 미리 준비하는 방법입니다.' },
+  ],
+  'secondhand-trade-scam-checklist': [
+    { slug: 'ai-message-reply-drafts', reason: '거래를 거절하거나 확인을 요청할 때 쓸 문구를 정중하게 다듬는 가이드입니다.' },
+    { slug: 'ai-tax-legal-calculation-safety', reason: '분쟁·법률 문제를 공식 기관 안내로 확인하는 같은 루틴입니다.' },
+    { slug: 'moveout-restoration-deposit-checklist', reason: '이사 전 안 쓰는 가구·가전을 정리할 때 거래 확인 기준을 함께 점검해 보세요.' },
+  ],
+  'travel-money-exchange-roaming-compare': [
+    { slug: 'holiday-leave-plan-2027', reason: '연차를 붙여 여행 날짜를 먼저 잡고 경비를 준비하는 가이드입니다.' },
+    { slug: 'english-us-uk-immigration-qa-cards', reason: '출국·입국 때 자주 나오는 질문과 영어 답변을 미리 준비하는 가이드입니다.' },
+    { slug: 'english-hotel-cancellation-refund-email', reason: '여행 일정이 바뀌었을 때 보낼 영문 문장표를 정리한 가이드입니다.' },
+  ],
+  'labor-contract-annual-leave-check': [
+    { slug: 'work-contract-renewal-diff-table', reason: '계약서 두 장을 조항별로 나란히 놓고 달라진 부분만 뽑는 같은 방법을 다룹니다.' },
+    { slug: 'ai-tax-legal-calculation-safety', reason: '금액·기한·법 조항을 공식 안내와 교차 검증하는 루틴입니다.' },
+    { slug: 'work-handover-checklist', reason: '퇴사·휴가 전에 남은 업무와 연차·정산 항목을 함께 정리하는 가이드입니다.' },
+  ],
+  'windows-pc-slow-storage-check': [
+    { slug: 'android-gdrive-obsidian-sync', reason: 'PC 저장공간과 동기화 폴더를 정리하는 방법을 함께 살펴보세요.' },
+    { slug: 'ai-widget-startpage-tweaks', reason: 'PC 시작 화면을 가볍게 정리하는 가이드입니다.' },
+    { slug: 'ai-assistant-work-comparison', reason: 'AI에게 점검표·비교표를 맡길 때 어느 앱이 어떤 작업에 맞는지 비교한 가이드입니다.' },
   ],
 };
 

@@ -29,7 +29,7 @@ limits:
   - "금융 상품·투자·세금 조언이 아닙니다. 저축 목표 금액은 내 형편에 맞게 직접 정하세요."
 relatedSlugs:
   - car-tax-annual-prepay-table
-  - newyear-goal-2027-weekly-plan
+  - jeonse-contract-registry-check
   - seollal-2027-prep-plan
 ---
 
@@ -181,5 +181,5 @@ relatedSlugs:
 ## ⑨ 관련 레시피
 
 - [1월 자동차세 연납 비교표｜할인액·납부수단 비교](/guides/car-tax-annual-prepay-table)
-- [2027 새해 목표 주간 계획표｜작심삼일 끝내는 마일스톤·실행표](/guides/newyear-goal-2027-weekly-plan)
+- [전세 계약 전 등기부등본·집주인 확인 체크표｜갑구·을구 읽는 법과 위험 신호](/guides/jeonse-contract-registry-check) — 보증금·월세 부담을 예산표에 넣기 전에 계약 전 확인 항목을 점검하는 가이드입니다.
 - [2027 설 명절 준비 체크표｜일정·준비물·지출표 한 번에](/guides/seollal-2027-prep-plan)
