@@ -237,7 +237,7 @@ describe('가계부·영수증 AI 오류 검산법(ai-household-budget-receipt-e
   });
 
   it('검산 5단계와 원본 행 수·계산기 재계산을 요구한다', () => {
-    expect(body).toContain('100% 검산법 5단계');
+    expect(body).toContain('전수 검산법 5단계');
     expect(body).toContain('원본 줄 수');
     expect(body).toContain('계산기로');
     expect(body).toContain('거래 유형');

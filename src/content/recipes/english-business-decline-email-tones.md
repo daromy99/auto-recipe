@@ -120,7 +120,7 @@ relatedSlugs:
 
 ## ⑥ 실제 결과 예시
 
-아래는 **가상 상황(보고서 제출일을 1월 8일에서 1월 15일로 조율)**으로 만든 예시입니다. 사람·회사·날짜는 임의입니다.
+아래는 **가상 상황**(보고서 제출일을 1월 8일에서 1월 15일로 조율)으로 만든 예시입니다. 사람·회사·날짜는 임의입니다.
 
 **제목 후보 (가상)**: Request to adjust the report deadline / Update on the report schedule / Proposed new date for the report
 

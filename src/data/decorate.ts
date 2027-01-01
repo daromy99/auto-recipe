@@ -44,11 +44,13 @@ export function wallpaperSvg(p: Palette, w: number, h: number): string {
 }
 
 // ───────────── HTML 완성 파일 ─────────────
-const HEAD = (title: string) =>
-  `<!doctype html>\n<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${title}</title>`;
+// 내려받아 브라우저에서 여는 단독 파일이라 사이트 페이지처럼 색인하지 않는다(noindex).
+// 파일마다 다른 설명을 두어 빈 설명·중복 설명이 생기지 않게 한다.
+const HEAD = (title: string, description: string) =>
+  `<!doctype html>\n<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${title}</title><meta name="description" content="${description}"><meta name="robots" content="noindex, follow">`;
 
 /** 오늘 위젯: 시계·날짜·D-day·할 일 3개(이 브라우저에만 저장). */
-export const TODAY_WIDGET_HTML = `${HEAD('Today widget')}
+export const TODAY_WIDGET_HTML = `${HEAD('Today widget', '브라우저에서 여는 오늘 위젯 HTML 파일 — 시계·날짜·D-day·할 일 3개를 이 브라우저에만 저장합니다.')}
 <style>
 :root{--bg:#0f1b22;--card:#16262e;--fg:#e8f3f1;--accent:#5eead4}
 *{box-sizing:border-box}
@@ -113,7 +115,7 @@ for (let i = 0; i < SETTINGS.todoCount; i++) {
 `;
 
 /** 시작 페이지: 인사말·검색창·바로가기. */
-export const START_PAGE_HTML = `${HEAD('Start page')}
+export const START_PAGE_HTML = `${HEAD('Start page', '브라우저 시작 페이지로 쓰는 HTML 파일 — 인사말·검색창·바로가기를 파일 맨 위 설정에서 바꿀 수 있습니다.')}
 <style>
 :root{--bg:#effaf7;--fg:#073b38;--accent:#0f766e}
 *{box-sizing:border-box}
@@ -159,7 +161,7 @@ for (const [label, url] of LINKS) { const a = document.createElement('a'); a.tex
 `;
 
 /** 바탕화면 만들기: 색·무늬·크기를 고르고 PNG 로 저장. */
-export const WALLPAPER_MAKER_HTML = `${HEAD('Wallpaper maker')}
+export const WALLPAPER_MAKER_HTML = `${HEAD('Wallpaper maker', '바탕화면 색을 골라 데스크톱·휴대폰용 배경 PNG를 만드는 HTML 파일 — 입력값은 서버로 전송되지 않습니다.')}
 <style>
 *{box-sizing:border-box}
 body{margin:0;padding:20px;font-family:system-ui,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;color:#16212a}
