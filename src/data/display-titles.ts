@@ -87,6 +87,11 @@ export const DISPLAY_TITLES: Record<string, string> = {
   'ai-tax-legal-calculation-safety': '세금·법률 계산에 AI를 믿으면 안 되는 이유',
   'ai-household-budget-receipt-errors': '가계부·영수증 AI 정리 오류와 검산법',
   'english-business-email-ai-translation': '영어 비즈니스 메일 AI 번역 고치는 공식',
+  'jeonse-contract-registry-check': '전세 계약 전 등기부등본 확인 체크표',
+  'secondhand-trade-scam-checklist': '중고거래 사기 예방 체크리스트',
+  'travel-money-exchange-roaming-compare': '해외여행 환전·카드·로밍 비교표',
+  'labor-contract-annual-leave-check': '근로계약서·연차·주휴수당 확인표',
+  'windows-pc-slow-storage-check': '윈도우 PC 느려짐·저장공간 점검표',
   'yearend-thankyou-letter': '연말 감사 편지·새해 인사말 쓰기',
   'youtube-summary-notion-log': '유튜브 요약을 노션에 자동 저장하기',
 };

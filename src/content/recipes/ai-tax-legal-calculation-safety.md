@@ -28,7 +28,7 @@ limits:
   - "AI는 내 소득·주택·부양 상황을 모릅니다. 일반 안내와 내 사정을 섞어 결론 내리지 않습니다."
   - "AI가 알려 준 법 조항 번호·시행일·세율은 그 자체로 믿지 말고 공식 사이트에서 직접 찾아야 합니다."
 relatedSlugs:
-  - yearend-tax-2026-missed-deduction-checklist
+  - jeonse-contract-registry-check
   - yearend-tax-2026-what-changed
   - card-spending-ratio-check-2026
 ---
@@ -245,7 +245,7 @@ AI가 “○○법 제○조”처럼 조항을 대면 실제로 있는 조항�
 
 ## ⑨ 함께 보면 좋은 가이드
 
-- [2026 연말정산 놓친 공제｜환급·절세 기회 놓치지 않게 AI로 누락 공제 점검표 만들기](/guides/yearend-tax-2026-missed-deduction-checklist) — 공제 항목을 점검표로 정리하는 가이드입니다.
+- [전세 계약 전 등기부등본·집주인 확인 체크표｜갑구·을구 읽는 법과 위험 신호](/guides/jeonse-contract-registry-check) — 계약·법령·숫자를 공식 안내와 대조하는 같은 루틴을 계약 전 점검에 적용한 가이드입니다.
 - [2026 연말정산 달라진 점｜올해 바뀐 공제만 골라 내가 받을 항목과 준비물 확인하기](/guides/yearend-tax-2026-what-changed) — 제도가 바뀐 항목을 확인하는 가이드입니다.
 - [연말정산 카드 소득공제｜총급여 25% 기준으로 신용카드·체크카드·현금영수증 유리한 조합 확인하기](/guides/card-spending-ratio-check-2026) — 카드 사용액 계산을 검산하는 가이드입니다.
 
