@@ -112,7 +112,7 @@ export const RELATED_GUIDES: Record<string, CuratedRelated[]> = {
   ],
   'newyear-goal-2027-weekly-plan': [
     { slug: 'household-budget-2027-12-month-plan', reason: '돈이 걸린 목표가 있다면 새해 12개월 예산표와 함께 세우세요.' },
-    { slug: 'ai-household-budget-receipt-errors', reason: '목표에 넣은 생활비 숫자가 맞도록 가계부 표를 100% 검산하는 방법입니다.' },
+    { slug: 'ai-household-budget-receipt-errors', reason: '목표에 넣은 생활비 숫자가 맞도록 가계부 표를 전수 검산하는 방법입니다.' },
     { slug: 'ai-year-review-2026', reason: '오늘의 내 기록으로 올해를 결산하면 2027 목표와 첫 행동을 더 구체적으로 정할 수 있습니다.' },
   ],
   'english-conversation-roleplay': [
