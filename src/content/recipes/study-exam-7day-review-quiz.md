@@ -29,8 +29,8 @@ limits:
   - "하루 공부 시간은 내 컨디션에 맞게 줄이세요. 잠을 줄여 계획을 채우는 것은 권하지 않습니다."
   - "비공개 시험 문제나 교재 전문을 그대로 붙여 넣지 마세요. 내가 요약한 범위 설명만 넣습니다."
 relatedSlugs:
-  - study-wrong-answer-cause-notes
-  - winter-break-study-schedule
+  - study-wrong-answer-7day-resolve-plan
+  - study-korean-grammar-rule-cards
   - study-textbook-chapter-exam-evidence-table
 ---
 
@@ -188,6 +188,6 @@ D-1에는 새로운 내용 없이 훑기만 하도록 계획을 바꿔 줘. 체�
 
 ## ⑨ 관련 레시피
 
-- [오답노트 원인 분류｜틀린 이유 5가지로 나눠 다시 풀 문제 고르기](/guides/study-wrong-answer-cause-notes)
-- [겨울방학 공부 시간표｜하루 영어 루틴 포함 주간표](/guides/winter-break-study-schedule)
+- [틀린 문제만 7일 재풀이 복습표｜오답 유형·재풀이 날짜·통과 기준](/guides/study-wrong-answer-7day-resolve-plan)
+- [공무원 국어 문법 틀린 선지 규칙 암기카드｜헷갈린 규칙·반례·확인 문제](/guides/study-korean-grammar-rule-cards)
 - [교재 한 챕터 시험 예상문제·답안 근거표｜근거 페이지와 암기 키워드](/guides/study-textbook-chapter-exam-evidence-table)

@@ -31,7 +31,7 @@ limits:
   - "시험 범위 밖의 일반 지식이 섞일 수 있습니다. 내가 준 쪽수와 단원 안의 내용만 쓰도록 규칙에 적으세요."
 relatedSlugs:
   - study-exam-7day-review-quiz
-  - study-long-text-3layer-summary
+  - study-korean-grammar-rule-cards
   - study-wrong-answer-cause-notes
 ---
 
@@ -206,5 +206,5 @@ relatedSlugs:
 ## ⑨ 관련 레시피
 
 - [시험 7일 복습 계획｜범위별 하루 분량과 예상문제 만들기](/guides/study-exam-7day-review-quiz)
-- [긴 지문·논문 3단 구조화 요약표｜한 줄·핵심·근거로 나눠 읽기](/guides/study-long-text-3layer-summary)
+- [공무원 국어 문법 틀린 선지 규칙 암기카드｜헷갈린 규칙·반례·확인 문제](/guides/study-korean-grammar-rule-cards)
 - [오답노트 원인 분류｜틀린 이유 5가지로 나눠 다시 풀 문제 고르기](/guides/study-wrong-answer-cause-notes)

@@ -30,8 +30,8 @@ limits:
   - "시험지·교재 문제 전문을 통째로 붙여 넣지 말고, 내가 요약한 한 줄 설명만 넣으세요."
 relatedSlugs:
   - study-cornell-lecture-notes
-  - study-exam-7day-review-quiz
-  - ai-weekly-plan-table
+  - study-practical-exam-partial-credit-grading
+  - study-wrong-answer-7day-resolve-plan
 ---
 
 ## ① 해결할 문제
@@ -193,5 +193,5 @@ relatedSlugs:
 ## ⑨ 관련 레시피
 
 - [강의노트 코넬식 표｜단서·노트·요약 칸으로 복습용 정리](/guides/study-cornell-lecture-notes)
-- [시험 7일 복습 계획｜범위별 하루 분량과 예상문제 만들기](/guides/study-exam-7day-review-quiz)
-- [해야 할 일을 요일별로 나누는 주간 계획표 만들기](/guides/ai-weekly-plan-table)
+- [정보처리기사 실기 답안 부분점수 채점표｜감점 사유와 보완 용어 정리](/guides/study-practical-exam-partial-credit-grading)
+- [틀린 문제만 7일 재풀이 복습표｜오답 유형·재풀이 날짜·통과 기준](/guides/study-wrong-answer-7day-resolve-plan)
