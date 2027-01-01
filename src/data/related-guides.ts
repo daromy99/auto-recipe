@@ -1,4 +1,4 @@
-// 입문 가이드(verified 82편, 2026-12-31 업무 3편 포함) 사이의 주제 기반 내부 링크.
+// 입문 가이드(verified 90편, 2027-01-01 공부 3편 포함) 사이의 주제 기반 내부 링크.
 //
 // 도구 태그가 같은 글(relatedRecipes)만으로는 "영수증 정리 → 가계부", "카드 알림 → 카드 혜택 규칙"처럼
 // 실제로 이어 읽는 흐름이 드러나지 않는다. 서치콘솔에서 노출은 있는데 클릭이 없는 글들이
@@ -197,12 +197,12 @@ export const RELATED_GUIDES: Record<string, CuratedRelated[]> = {
   ],
   'study-wrong-answer-cause-notes': [
     { slug: 'study-cornell-lecture-notes', reason: '개념이 약한 오답은 코넬식 표로 수업 필기를 다시 정리해 보세요.' },
-    { slug: 'study-exam-7day-review-quiz', reason: '원인을 나눈 뒤 시험 7일 전 복습 계획과 연습용 예상문제로 이어 가세요.' },
-    { slug: 'ai-weekly-plan-table', reason: '다시 풀 날짜를 한 주 계획표에 넣어 두는 방법입니다.' },
+    { slug: 'study-practical-exam-partial-credit-grading', reason: '실기 답안을 부분점수 기준으로 채점해 감점 사유를 뽑은 뒤, 그 감점을 원인별로 나눠 고치는 방법입니다.' },
+    { slug: 'study-wrong-answer-7day-resolve-plan', reason: '원인을 나눈 뒤 틀린 문제만 모아 7일 재풀이 날짜와 통과 기준을 잡는 복습표로 이어 가세요.' },
   ],
   'study-exam-7day-review-quiz': [
-    { slug: 'study-wrong-answer-cause-notes', reason: '모의 풀이에서 틀린 문제를 원인별로 나눠 다음 날 다시 풀게 도와줍니다.' },
-    { slug: 'winter-break-study-schedule', reason: '방학 중 시험이 있다면 방학 시간표에 7일 계획을 끼워 넣는 방법입니다.' },
+    { slug: 'study-wrong-answer-7day-resolve-plan', reason: '7일 계획으로 연습문제를 푼 뒤 틀린 문제만 모아 7일 재풀이 복습표로 다시 도는 방법입니다.' },
+    { slug: 'study-korean-grammar-rule-cards', reason: '국어 문법처럼 선지가 헷갈리는 과목은 틀린 선지를 규칙 암기카드로 바꿔 외우는 방법입니다.' },
     { slug: 'study-textbook-chapter-exam-evidence-table', reason: '시험 전 교재 한 챕터는 예상문제와 답안 근거 문장·페이지를 한 표로 정리하는 방법입니다.' },
   ],
   'english-roleplay-10min-drill': [
@@ -247,7 +247,7 @@ export const RELATED_GUIDES: Record<string, CuratedRelated[]> = {
   ],
   'study-certificate-d30-weekly-plan': [
     { slug: 'study-exam-7day-review-quiz', reason: '마지막 7일은 하루씩 복습 계획과 연습용 예상문제로 이어 가세요.' },
-    { slug: 'ai-weekly-plan-table', reason: '주차 계획을 요일별 할 일 표로 옮겨 매일 확인하는 기본 가이드입니다.' },
+    { slug: 'study-practical-exam-partial-credit-grading', reason: 'D-30 계획의 기출 풀이 주차에는 내가 쓴 답안을 모범답안과 부분점수 기준으로 채점해 약점을 표로 남기세요.' },
     { slug: 'english-toeic-part7-evidence-table', reason: '어학 시험이라면 읽기 문제를 근거 문장 번호로 되짚는 오답 분석표를 함께 쓰세요.' },
   ],
   'study-long-text-3layer-summary': [
@@ -351,7 +351,7 @@ export const RELATED_GUIDES: Record<string, CuratedRelated[]> = {
   ],
   'study-textbook-chapter-exam-evidence-table': [
     { slug: 'study-exam-7day-review-quiz', reason: '한 챕터 근거표를 만든 뒤 시험 7일 전에는 하루 분량 복습 계획과 연습용 예상문제로 이어 가세요.' },
-    { slug: 'study-long-text-3layer-summary', reason: '긴 교재 본문을 한 줄·핵심·근거 3단 요약으로 먼저 정리한 뒤 근거표로 옮기는 방법입니다.' },
+    { slug: 'study-korean-grammar-rule-cards', reason: '교재의 암기 키워드를 규칙 암기카드로 바꿔, 틀린 선지의 헷갈린 규칙·반례·확인 문제까지 카드로 만드는 방법입니다.' },
     { slug: 'study-wrong-answer-cause-notes', reason: '예상문제를 풀다 틀린 문제는 원인별로 나눠 다시 풀 순서를 정하는 방법입니다.' },
   ],
   'winter-break-lecture-catchup-schedule': [
@@ -458,6 +458,22 @@ export const RELATED_GUIDES: Record<string, CuratedRelated[]> = {
     { slug: 'english-sentence-correction-3levels', reason: '같은 문장을 초급·자연스러운·비즈니스 3단 톤으로 고쳐 보는 가이드입니다.' },
     { slug: 'english-business-decline-email-tones', reason: '거절·조율 상황의 영문 이메일을 정중·표준·간결 세 톤으로 비교하는 가이드입니다.' },
     { slug: 'work-email-tone-three-versions', reason: '영어로 옮기기 전에 한국어 원문의 톤을 먼저 정리하는 가이드입니다.' },
+  ],
+  // 2027-01-01 [오토레시피 주제] 메일(공부) 신규 3편. 실기 부분점수 채점표·틀린 문제 7일 재풀이 복습표·국어 문법 규칙 암기카드.
+  'study-practical-exam-partial-credit-grading': [
+    { slug: 'study-wrong-answer-cause-notes', reason: '채점표에서 감점 사유를 확인한 뒤, 왜 틀렸는지 5가지 원인으로 나눠 고치는 방법입니다.' },
+    { slug: 'study-textbook-chapter-exam-evidence-table', reason: '감점된 핵심 용어는 교재 한 챕터 예상문제·답안 근거표로 근거 문장과 페이지까지 확인하세요.' },
+    { slug: 'study-certificate-d30-weekly-plan', reason: '기출 풀이 주차를 D-30 주간 학습표에 넣고, 매주 채점 결과로 약한 단원을 다시 잡는 방법입니다.' },
+  ],
+  'study-wrong-answer-7day-resolve-plan': [
+    { slug: 'study-practical-exam-partial-credit-grading', reason: '틀린 문제를 추릴 때 내가 쓴 답안을 모범답안과 부분점수 기준으로 채점해 감점 사유까지 남기는 방법입니다.' },
+    { slug: 'study-wrong-answer-cause-notes', reason: '재풀이 전에 틀린 이유를 5가지 원인으로 나눠 두면 같은 유형을 다시 틀리는 일이 줄어듭니다.' },
+    { slug: 'study-exam-7day-review-quiz', reason: '시험 7일 전 범위별 복습 계획과 연습용 예상문제로 새 문제를 먼저 풀어 본 뒤 이 재풀이 표로 이어 가세요.' },
+  ],
+  'study-korean-grammar-rule-cards': [
+    { slug: 'study-wrong-answer-7day-resolve-plan', reason: '만든 규칙 암기카드를 7일 재풀이 복습표에 넣어 확인 문제를 다시 푸는 날짜와 통과 기준을 잡으세요.' },
+    { slug: 'study-wrong-answer-cause-notes', reason: '문법 선지를 틀린 이유를 원인별로 나눠 두면 암기카드에 담을 규칙이 더 또렷해집니다.' },
+    { slug: 'study-exam-7day-review-quiz', reason: '시험 7일 전에는 암기카드의 확인 문제로 복습하고, 하루 분량 계획표에 카드 점검 시간을 넣어 보세요.' },
   ],
 };
 

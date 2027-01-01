@@ -491,3 +491,30 @@ describe('신규 3편 짧은 문장(업무 — 단가 인상 공지문·채용 �
     });
   }
 });
+
+describe('신규 3편 짧은 문장(공부 — 실기 부분점수 채점표·틀린 문제 7일 재풀이 복습표·국어 문법 규칙 암기카드, 2027-01-01)', () => {
+  const slugs = [
+    'study-practical-exam-partial-credit-grading',
+    'study-wrong-answer-7day-resolve-plan',
+    'study-korean-grammar-rule-cards',
+  ];
+  const titleOf = (f: string) => /^title:\s*(.+)$/m.exec(readFileSync(`${dir}/${f}`, 'utf-8'))![1].replace(/^["']|["']$/g, '');
+  for (const s of slugs) {
+    it(s + ': 빈칸 4개 이상, 예시값을 채우면 150~240자 안에 내 상황이 들어간다', () => {
+      const f = s + '.md';
+      const fs = extractBlanks(body(f));
+      expect(fs.length, s).toBeGreaterThanOrEqual(4);
+      for (const x of fs) expect(x.example.length, `${s}: ${x.label}`).toBeGreaterThan(0);
+      const fills = Object.fromEntries(fs.map((x) => [x.label, x.example]));
+      const full = buildShortPrompt({ title: titleOf(f), fields: fs }, 'allai', 'ko', fills);
+      expect(full, full).toContain('내 상황');
+      expect(full).toContain(fs[0].example.slice(0, 15));
+      expect(full.length, full).toBeGreaterThanOrEqual(150);
+      expect(full.length, full).toBeLessThanOrEqual(240);
+      const empty = buildShortPrompt({ title: titleOf(f), fields: fs }, 'allai', 'ko');
+      expect(empty).not.toContain('내 상황');
+      expect(empty.length).toBeLessThanOrEqual(240);
+      expect(empty).toContain('쉬운 말로 알려 줘.');
+    });
+  }
+});

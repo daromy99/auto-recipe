@@ -30,7 +30,7 @@ limits:
   - "기출 문제·교재 내용을 통째로 붙여 넣지 마세요. 저작권이 있는 자료는 목차와 내 약점 메모 정도만 씁니다."
 relatedSlugs:
   - study-exam-7day-review-quiz
-  - ai-weekly-plan-table
+  - study-practical-exam-partial-credit-grading
   - english-toeic-part7-evidence-table
 ---
 
@@ -189,5 +189,5 @@ D30학습/
 ## ⑨ 관련 레시피
 
 - [시험 7일 전 복습 계획표와 연습용 예상문제｜D-7부터 하루씩](/guides/study-exam-7day-review-quiz)
-- [한 주 계획표 만들기｜AI와 요일별 할 일 정하기](/guides/ai-weekly-plan-table)
+- [정보처리기사 실기 답안 부분점수 채점표｜감점 사유와 보완 용어 정리](/guides/study-practical-exam-partial-credit-grading)
 - [토익 파트7 지문 근거 찾기·오답 분석표｜정답 문장에 밑줄 긋는 연습](/guides/english-toeic-part7-evidence-table)
