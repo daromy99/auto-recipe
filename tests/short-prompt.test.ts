@@ -518,3 +518,26 @@ describe('신규 3편 짧은 문장(공부 — 실기 부분점수 채점표·�
     });
   }
 });
+
+describe('신규 2편 짧은 문장(영어 — 영문 계약서 독소조항 체크표·해외 판매 상품 상세페이지 영문 카피·FAQ, 2027-01-02)', () => {
+  const slugs = ['english-contract-red-flag-checklist', 'english-product-page-copy-faq'];
+  const titleOf = (f: string) => /^title:\s*(.+)$/m.exec(readFileSync(`${dir}/${f}`, 'utf-8'))![1].replace(/^["']|["']$/g, '');
+  for (const s of slugs) {
+    it(s + ': 빈칸 4개 이상, 예시값을 채우면 150~240자 안에 내 상황이 들어간다', () => {
+      const f = s + '.md';
+      const fs = extractBlanks(body(f));
+      expect(fs.length, s).toBeGreaterThanOrEqual(4);
+      for (const x of fs) expect(x.example.length, `${s}: ${x.label}`).toBeGreaterThan(0);
+      const fills = Object.fromEntries(fs.map((x) => [x.label, x.example]));
+      const full = buildShortPrompt({ title: titleOf(f), fields: fs }, 'allai', 'ko', fills);
+      expect(full, full).toContain('내 상황');
+      expect(full).toContain(fs[0].example.slice(0, 15));
+      expect(full.length, full).toBeGreaterThanOrEqual(150);
+      expect(full.length, full).toBeLessThanOrEqual(240);
+      const empty = buildShortPrompt({ title: titleOf(f), fields: fs }, 'allai', 'ko');
+      expect(empty).not.toContain('내 상황');
+      expect(empty.length).toBeLessThanOrEqual(240);
+      expect(empty).toContain('쉬운 말로 알려 줘.');
+    });
+  }
+});

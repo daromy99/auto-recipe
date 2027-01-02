@@ -1625,6 +1625,67 @@ export const RESULT_PREVIEWS: PreviewSpec[] = [
       },
     },
   },
+  // 2027-01-02 [오토레시피 주제] 메일(영어) 신규 2편. 영문 계약서 독소조항 체크표·해외 판매 상품 상세페이지 영문 카피·FAQ.
+  {
+    slug: 'english-contract-red-flag-checklist',
+    kind: 'table',
+    ko: {
+      title: '영문 계약서 독소조항 체크표 (가상)',
+      caption: '조항 원문·쉬운 뜻·불리한 점·수정 요청 영문 문장이 한 표로 정리됩니다.',
+      table: {
+        columns: ['조항 원문', '쉬운 뜻', '내게 불리한 점', '수정 요청 영문 문장'],
+        rows: [
+          [
+            '4.2 Payment within 90 days after final acceptance',
+            '최종 승인 후 90일 뒤에 지급한다는 뜻',
+            '일을 끝내고 3개월을 기다림·지연 이자 없음',
+            'Could we revise the payment term to 14 days after delivery and add a late fee of 1.5% per month?',
+          ],
+          [
+            '6.1 Contractor assigns all IP, including drafts, upon commencement',
+            '일을 시작하는 순간 초안까지 모든 권리가 넘어감',
+            '대금을 다 받기 전에 권리가 먼저 이전됨',
+            'Could we limit the assignment to the final approved deliverables and transfer ownership only after full payment?',
+          ],
+          [
+            '8.3 Contractor shall indemnify Client without limitation',
+            '수급자가 한도 없이 모두 배상한다는 뜻',
+            '받은 용역비보다 큰 금액을 배상할 수 있음',
+            'Could we cap the Contractor\'s total liability at the fees paid under this Agreement?',
+          ],
+        ],
+        footer: '가상 계약서(Company A) · 법률 자문 아님 · 서명 전 전문가 확인',
+      },
+    },
+  },
+  {
+    slug: 'english-product-page-copy-faq',
+    kind: 'table',
+    ko: {
+      title: '상세페이지 영문 카피·FAQ 문장표 (가상)',
+      caption: '섹션별 영문 문장·강조 포인트·피해야 할 표현이 한 표로 정리됩니다.',
+      table: {
+        columns: ['섹션', '영문 문장', '강조 포인트', '피해야 할 표현'],
+        rows: [
+          ['헤드라인', 'Keep Your Lunch Warm for 6 Hours — No Microwave Needed', '전자레인지 없이 6시간 보온', '"100% hot forever" — 결과 과장'],
+          [
+            '배송 안내',
+            'Orders ship within 2 business days. Delivery takes 5–10 business days depending on your country.',
+            '출고 2영업일·배송 5~10영업일·관세 구매자 부담',
+            '"free shipping worldwide" — 확인 안 된 약속',
+          ],
+          [
+            '반품·교환 안내',
+            'Returns are accepted within 14 days of delivery for unused items in the original packaging.',
+            '14일 이내·미사용품·반품 전 연락',
+            '"full refund anytime" — 조건이 빠진 약속',
+          ],
+          ['CTA', 'Add to Cart', '바로 구매 버튼 한 줄', '"Buy now or regret it" — 압박 문구'],
+        ],
+        footer: '가상 상품 Lunch Box A · 과장·효능 보증 금지 · 정책은 판매자 확인',
+      },
+    },
+  },
 ];
 
 const bySlug = new Map(RESULT_PREVIEWS.map((p) => [p.slug, p]));

@@ -32,7 +32,7 @@ limits:
 relatedSlugs:
   - work-quote-comparison-table
   - work-price-increase-customer-notice
-  - labor-contract-annual-leave-check
+  - english-contract-red-flag-checklist
 ---
 
 ## ① 해결할 문제
@@ -222,4 +222,4 @@ relatedSlugs:
 
 - [거래처 견적서 3장 비교표｜숨은 조건까지 한 표로](/guides/work-quote-comparison-table)
 - [거래처 단가 인상 공지문｜반발 줄이는 문장으로 바꾸기](/guides/work-price-increase-customer-notice)
-- [근로계약서·연차·주휴수당 확인표](/guides/labor-contract-annual-leave-check) — 계약서 두 장을 조항별로 비교하듯 근로계약서와 급여명세서도 항목별로 대조하는 가이드입니다.
+- [해외 클라이언트 영문 계약서 독소조항 체크표｜서명 전 확인할 조항과 수정 요청 문장](/guides/english-contract-red-flag-checklist) — 갱신안·영문 계약서에 불리한 조항이 보이면 조항별 쉬운 뜻과 수정 요청 영문 문장을 담은 체크표로 정리해 보세요.

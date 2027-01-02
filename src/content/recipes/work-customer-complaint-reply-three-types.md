@@ -32,7 +32,7 @@ limits:
 relatedSlugs:
   - work-email-tone-three-versions
   - english-delivery-damage-exchange-cs-replies
-  - ai-message-reply-drafts
+  - english-product-page-copy-faq
 ---
 
 ## ① 해결할 문제
@@ -198,4 +198,4 @@ relatedSlugs:
 
 - [업무 이메일 톤 3종｜정중·표준·간결 버전을 한 번에 비교해 고르기](/guides/work-email-tone-three-versions)
 - [해외 고객 CS 영문 답변 3종｜배송 지연·파손·교환](/guides/english-delivery-damage-exchange-cs-replies)
-- [어려운 메일·메시지 답장을 초안으로 쓰기](/guides/ai-message-reply-drafts)
+- [해외 판매 상품 상세페이지 영문 카피·FAQ｜특징·배송·반품 조건으로 문장표](/guides/english-product-page-copy-faq) — 반품·교환 불만이 반복된다면 상세페이지에 배송 기간과 반품 조건을 영문 카피와 FAQ로 먼저 적어 두는 방법입니다.

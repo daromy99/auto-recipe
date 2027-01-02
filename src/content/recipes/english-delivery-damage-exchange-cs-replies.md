@@ -31,7 +31,7 @@ limits:
   - "이 가이드는 문장 초안을 돕는 도구이며 고객 응대 결과나 환불 결과를 보장하지 않습니다."
 relatedSlugs:
   - english-business-decline-email-tones
-  - english-hotel-cancellation-refund-email
+  - english-product-page-copy-faq
   - work-customer-complaint-reply-three-types
 ---
 
@@ -204,5 +204,5 @@ CS답변/
 ## ⑨ 관련 레시피
 
 - [비즈니스 영문 거절·조율 이메일 3종｜정중·표준·간결 톤으로 바꿔 쓰기](/guides/english-business-decline-email-tones)
-- [해외 호텔 예약 취소·환불 영문 이메일｜사유별 문장표와 단호한 표현](/guides/english-hotel-cancellation-refund-email)
+- [해외 판매 상품 상세페이지 영문 카피·FAQ｜특징·배송·반품 조건으로 문장표](/guides/english-product-page-copy-faq) — 고객 문의에 답하기 전에 상품 상세페이지에 배송 기간과 반품·교환 조건을 영문 카피와 FAQ로 적어 두는 방법입니다.
 - [고객 불만 답변 3종｜사과부터 재발 방지까지](/guides/work-customer-complaint-reply-three-types)
