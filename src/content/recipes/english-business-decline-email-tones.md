@@ -29,7 +29,7 @@ limits:
   - "비공개 업무 정보를 AI에 입력하면 안 되는 회사 규정이 있을 수 있습니다. 회사 정책을 먼저 확인하세요."
   - "이 가이드는 문장 초안을 돕는 도구이며 협상 결과나 관계가 좋아지는 것을 보장하지 않습니다."
 relatedSlugs:
-  - english-hotel-cancellation-refund-email
+  - english-contract-red-flag-checklist
   - english-sentence-correction-3levels
   - english-business-email-ai-translation
 ---
@@ -211,6 +211,6 @@ relatedSlugs:
 
 ## ⑨ 관련 레시피
 
-- [해외 호텔 예약 취소·환불 영문 이메일｜사유별 문장표와 단호한 표현](/guides/english-hotel-cancellation-refund-email)
+- [해외 클라이언트 영문 계약서 독소조항 체크표｜서명 전 확인할 조항과 수정 요청 문장](/guides/english-contract-red-flag-checklist) — 거절·조율 메일을 쓰기 전에 영문 계약서에서 불리한 조항을 골라 쉬운 뜻과 수정 요청 문장을 정리하는 체크표입니다.
 - [내 영어 문장 교정｜초급·자연스러운·비즈니스 3단 비교](/guides/english-sentence-correction-3levels)
 - [영어 비즈니스 메일 AI 번역이 어색해지는 6가지 표현｜고치는 공식](/guides/english-business-email-ai-translation)

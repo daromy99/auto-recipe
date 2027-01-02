@@ -1,4 +1,4 @@
-// 입문 가이드(verified 95편, 2027-01-01 공부 3편·심층 점검표 5편 포함) 사이의 주제 기반 내부 링크.
+// 입문 가이드(verified 97편, 2027-01-02 영어 2편 포함) 사이의 주제 기반 내부 링크.
 //
 // 도구 태그가 같은 글(relatedRecipes)만으로는 "영수증 정리 → 가계부", "카드 알림 → 카드 혜택 규칙"처럼
 // 실제로 이어 읽는 흐름이 드러나지 않는다. 서치콘솔에서 노출은 있는데 클릭이 없는 글들이
@@ -271,7 +271,7 @@ export const RELATED_GUIDES: Record<string, CuratedRelated[]> = {
     { slug: 'english-meeting-30sec-script', reason: '결론·이유·요청 3단 틀로 30초 발언을 준비하는 방법과 비교해 보세요.' },
   ],
   'english-business-decline-email-tones': [
-    { slug: 'english-hotel-cancellation-refund-email', reason: '거절·조율에 이어 호텔 예약 취소·환불 요청을 사유별 영문 문장표로 쓰는 방법입니다.' },
+    { slug: 'english-contract-red-flag-checklist', reason: '거절·조율 메일을 쓰기 전에 영문 계약서에서 불리한 조항을 골라 쉬운 뜻과 수정 요청 문장을 정리하는 체크표입니다.' },
     { slug: 'english-sentence-correction-3levels', reason: '내가 쓴 영어 문장을 초급·자연스러운·비즈니스 3단으로 고치는 방법입니다.' },
     { slug: 'english-business-email-ai-translation', reason: '거절 메일을 AI로 번역할 때 공손함 과잉·명령형 오역을 고치는 6가지 표현과 수정 공식입니다.' },
   ],
@@ -377,11 +377,11 @@ export const RELATED_GUIDES: Record<string, CuratedRelated[]> = {
   'work-contract-renewal-diff-table': [
     { slug: 'work-quote-comparison-table', reason: '갱신안의 단가·조건이 적정한지 세 견적서 비교표로 함께 확인해 보세요.' },
     { slug: 'work-price-increase-customer-notice', reason: '갱신 계약서에 단가 인상 조항이 있다면 적용일·인상률·사유를 넣어 거래처에 보낼 공지문을 미리 만들어 두세요.' },
-    { slug: 'labor-contract-annual-leave-check', reason: '계약서 두 장을 조항별로 비교하듯 근로계약서와 급여명세서도 항목별로 대조하는 방법입니다.' },
+    { slug: 'english-contract-red-flag-checklist', reason: '갱신안·영문 계약서에 불리한 조항이 보이면 조항별 쉬운 뜻과 수정 요청 영문 문장을 담은 체크표로 정리해 보세요.' },
   ],
   'english-delivery-damage-exchange-cs-replies': [
     { slug: 'english-business-decline-email-tones', reason: '고객 문의 답변이 거절·일정 조율과 겹치면 정중·표준·간결 세 톤으로 나눠 쓰는 방법을 함께 보세요.' },
-    { slug: 'english-hotel-cancellation-refund-email', reason: '예약 취소·환불 요청을 사유별 영문 문장표로 쓰는 방법과 함께 보면 좋습니다.' },
+    { slug: 'english-product-page-copy-faq', reason: '고객 문의에 답하기 전에 상품 상세페이지에 배송 기간과 반품·교환 조건을 영문 카피와 FAQ로 적어 두는 방법입니다.' },
     { slug: 'work-customer-complaint-reply-three-types', reason: '해외 고객 CS 답변과 같은 형식으로, 국내 고객 불만에는 사과·조치·보상·재발 방지까지 담은 답변 3종을 만들어 보세요.' },
   ],
   'english-us-uk-immigration-qa-cards': [
@@ -430,7 +430,7 @@ export const RELATED_GUIDES: Record<string, CuratedRelated[]> = {
   'work-customer-complaint-reply-three-types': [
     { slug: 'work-email-tone-three-versions', reason: '같은 불만 답변을 정중·표준·간결 세 톤으로 나란히 써 보고 채널에 맞는 톤을 고르는 방법입니다.' },
     { slug: 'english-delivery-damage-exchange-cs-replies', reason: '해외 고객의 배송 지연·파손·교환 문의에 답하는 영문 CS 답변 3종과 같은 세 상황 구조를 비교해 보세요.' },
-    { slug: 'ai-message-reply-drafts', reason: '어려운 메일·메시지 답장을 초안으로 쓰는 방법으로 첫 답변 문장을 빠르게 잡을 수 있습니다.' },
+    { slug: 'english-product-page-copy-faq', reason: '반품·교환 불만이 반복된다면 상세페이지에 배송 기간과 반품 조건을 영문 카피와 FAQ로 먼저 적어 두는 방법입니다.' },
   ],
   // 2026-12-31 애드센스 '가치가 별로 없는 콘텐츠' 방어용 E-E-A-T 보강 — 심층 비교·실전 실패기 5편(template: longform).
   // 프롬프트 템플릿이 아니라 비교표·고치기 전후·판단 기준·검증 루틴·'이럴 땐 공식·전문가'를 담은 롱폼 가이드다.
@@ -474,6 +474,17 @@ export const RELATED_GUIDES: Record<string, CuratedRelated[]> = {
     { slug: 'study-wrong-answer-7day-resolve-plan', reason: '만든 규칙 암기카드를 7일 재풀이 복습표에 넣어 확인 문제를 다시 푸는 날짜와 통과 기준을 잡으세요.' },
     { slug: 'study-wrong-answer-cause-notes', reason: '문법 선지를 틀린 이유를 원인별로 나눠 두면 암기카드에 담을 규칙이 더 또렷해집니다.' },
     { slug: 'study-exam-7day-review-quiz', reason: '시험 7일 전에는 암기카드의 확인 문제로 복습하고, 하루 분량 계획표에 카드 점검 시간을 넣어 보세요.' },
+  ],
+  // 2027-01-02 [오토레시피 주제] 메일(영어) 신규 2편. 영문 계약서 독소조항 체크표·해외 판매 상품 상세페이지 영문 카피·FAQ.
+  'english-contract-red-flag-checklist': [
+    { slug: 'work-contract-renewal-diff-table', reason: '두 계약서의 달라진 조항을 비교표로 뽑은 뒤, 영문 계약서 원문은 조항별로 풀어 불리한 점과 수정 요청 문장까지 정리해 보세요.' },
+    { slug: 'english-business-decline-email-tones', reason: '계약서 수정 요청을 보내고 조율할 때 정중·표준·간결 세 톤의 영문 이메일로 다듬는 방법입니다.' },
+    { slug: 'labor-contract-annual-leave-check', reason: '계약서 문구를 항목별로 대조하는 같은 방식을 근로계약서와 급여명세서에 적용한 가이드입니다.' },
+  ],
+  'english-product-page-copy-faq': [
+    { slug: 'english-delivery-damage-exchange-cs-replies', reason: '상세페이지의 반품·교환 안내를 보고 온 해외 고객의 배송 지연·파손·교환 문의에 답하는 영문 CS 답변 3종입니다.' },
+    { slug: 'work-customer-complaint-reply-three-types', reason: '상세페이지의 반품·교환 조건으로도 풀리지 않는 불만에 사과·조치·재발 방지까지 담은 답변 3종을 만드는 방법입니다.' },
+    { slug: 'english-sentence-correction-3levels', reason: '상세페이지 카피 문장을 초급·자연스러운·비즈니스 3단으로 고쳐 더 짧고 자연스럽게 다듬는 방법입니다.' },
   ],
   // 2027-01-01 애드센스 대응 심층 비교·실전 점검표 5편(template: longform) — 계약·거래·여행·노무·PC 점검.
   'jeonse-contract-registry-check': [
